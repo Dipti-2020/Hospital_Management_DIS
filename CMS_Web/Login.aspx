@@ -17,7 +17,7 @@
 
             <!----------------------- Login Container -------------------------->
 
-            <div class="row border rounded-5 p-3 bg-white shadow box-area">
+            <div class="row border rounded-3 p-3 bg-white shadow box-area">
 
                 <!--------------------------- Left Box ----------------------------->
 
@@ -34,10 +34,10 @@
                     <div class="row">
                         <div class="header-text mb-3 text-center ">
                             <%--<img src="Images/SmallLogo.png" style="width: 100px;" />--%>
-                            <img src="Images/Logo_of_Aura.jpeg" style="width: 120px;"/>
+                            <img src="Images/Logo_of_Aura.jpeg" style="width: 150px;"/>
                         </div>
                         <div>
-                            <p class="mb-2" style="font-family: Verdana, Geneva, Tahoma, sans-serif; font-size:22px;" >Welcome</p>
+                            <p class="mb-3" style="font-family: Verdana, Geneva, Tahoma, sans-serif; font-size:22px;" >Welcome Back !</p>
                             <%--<p class="mb-3">Aura Dental Care</p>--%>
                         </div>
                         <center>
@@ -81,7 +81,6 @@
                         </center>
                     </div>
                 </div>
-
             </div>
         </div>
   </form>
