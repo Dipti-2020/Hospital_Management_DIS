@@ -154,6 +154,10 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="About.aspx" />
+    <Content Include="AddAppointment.aspx" />
+    <Content Include="AddClinic.aspx" />
+    <Content Include="AddDentist.aspx" />
+    <Content Include="AddPatients.aspx" />
     <Content Include="Contact.aspx" />
     <Content Include="Content\all.css" />
     <Content Include="Content\all.min.css" />
@@ -346,6 +350,7 @@
     <Content Include="Css\commoncss.css" />
     <Content Include="Css\Login.css" />
     <Content Include="Default.aspx" />
+    <Content Include="ExistingPatient.aspx" />
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
     <Content Include="Images\Login_image_of_aura1.jpeg" />
@@ -383,6 +388,7 @@
     <Content Include="Content\DataTables\css\semanticui.scss" />
     <Content Include="Content\DataTables\css\mixins.scss" />
     <Content Include="Content\DataTables\css\common.scss" />
+    <Content Include="CMS.Master" />
     <None Include="Scripts\jquery-3.4.1.intellisense.js" />
     <Content Include="Scripts\DataTables\autoFill.bootstrap.js" />
     <Content Include="Scripts\DataTables\autoFill.bootstrap.min.js" />
@@ -522,6 +528,34 @@
     <Content Include="webfonts\fa-brands-400.eot" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AddAppointment.aspx.cs">
+      <DependentUpon>AddAppointment.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AddAppointment.aspx.designer.cs">
+      <DependentUpon>AddAppointment.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AddClinic.aspx.cs">
+      <DependentUpon>AddClinic.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AddClinic.aspx.designer.cs">
+      <DependentUpon>AddClinic.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AddDentist.aspx.cs">
+      <DependentUpon>AddDentist.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AddDentist.aspx.designer.cs">
+      <DependentUpon>AddDentist.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AddPatients.aspx.cs">
+      <DependentUpon>AddPatients.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AddPatients.aspx.designer.cs">
+      <DependentUpon>AddPatients.aspx</DependentUpon>
+    </Compile>
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="About.aspx.cs">
       <DependentUpon>About.aspx</DependentUpon>
@@ -531,6 +565,13 @@
       <DependentUpon>About.aspx</DependentUpon>
     </Compile>
     <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="CMS.Master.cs">
+      <DependentUpon>CMS.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CMS.Master.designer.cs">
+      <DependentUpon>CMS.Master</DependentUpon>
+    </Compile>
     <Compile Include="Contact.aspx.cs">
       <DependentUpon>Contact.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -544,6 +585,13 @@
     </Compile>
     <Compile Include="Default.aspx.designer.cs">
       <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ExistingPatient.aspx.cs">
+      <DependentUpon>ExistingPatient.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ExistingPatient.aspx.designer.cs">
+      <DependentUpon>ExistingPatient.aspx</DependentUpon>
     </Compile>
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
