@@ -1,0 +1,49 @@
+﻿body {
+    font-family: sans-serif;
+    font-size:13px;
+    background-color:white;
+    width:100%;
+}
+.HeadingLabel {
+    background-color:teal;
+    color:white;
+    font-size:13px; 
+    font-weight:bold;
+    height:35px;
+    width:100%;
+    padding:6px 6px;
+    margin-bottom:3px;
+}
+.sub-heading {
+    color: #0070c0;
+    font-size: 13px;
+    font-weight: bold;
+}
+.textboxCss {
+    height: 35px;
+    width: 100%;
+}
+.record_style {
+    font:bold 12px verdana;
+}
+.btnStyle {
+    padding:5px;
+    background-color:#028e8e;
+    color:white;
+    font-weight:bold;
+    border-radius:5px;
+    width:80px;
+    }
+.even-row {
+    background-color: lightblue;  
+}
+.odd-row {
+    background-color: #ffffff; 
+}
+.form-control input[type=radio] {
+    margin-right: 10px;
+}
+.form-check-input + .form-check-input {
+    margin-left: 20px;
+}
+   
