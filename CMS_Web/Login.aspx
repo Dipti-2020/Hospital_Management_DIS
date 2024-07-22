@@ -76,7 +76,7 @@
                         </div>
                             <div class="form-group p-1 mb-3 justify-content-between ">
                                 <asp:Button CssClass="btn" ID="btnLogin" runat="server" Text="Login" BackColor="#1F5EC5" ForeColor="White" Width="100px" />
-                                <asp:Button CssClass="btn" ID="btnCancel" runat="server" Text="Cancel" BackColor="#1F5EC5" ForeColor="White" Width="100px"/>
+                                <asp:Button CssClass="btn" ID="btnReset" runat="server" Text="Reset" BackColor="#1F5EC5" ForeColor="White" Width="100px"/>
                             </div>
                         </center>
                     </div>

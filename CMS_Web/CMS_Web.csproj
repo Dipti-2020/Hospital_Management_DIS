@@ -349,6 +349,7 @@
     <Content Include="Content\v4-shims.min.css" />
     <Content Include="Css\commoncss.css" />
     <Content Include="Css\Login.css" />
+    <Content Include="Css\MasterCSS.css" />
     <Content Include="Default.aspx" />
     <Content Include="ExistingPatient.aspx" />
     <Content Include="favicon.ico" />
