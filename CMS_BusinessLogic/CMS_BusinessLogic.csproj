@@ -93,12 +93,23 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Add_Clinic_BL.cs" />
     <Compile Include="Class1.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
     <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CMS_DataLayer\CMS_DataLayer.csproj">
+      <Project>{69252845-452f-41ff-89cf-14b7940f5e39}</Project>
+      <Name>CMS_DataLayer</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\CMS_EntityLayer\CMS_EntityLayer.csproj">
+      <Project>{1a10639f-bffa-422b-acc6-6d08fd8994de}</Project>
+      <Name>CMS_EntityLayer</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

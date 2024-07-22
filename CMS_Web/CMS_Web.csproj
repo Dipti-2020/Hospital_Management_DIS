@@ -351,7 +351,6 @@
     <Content Include="Css\Login.css" />
     <Content Include="Css\MasterCSS.css" />
     <Content Include="Default.aspx" />
-    <Content Include="ExistingPatient.aspx" />
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
     <Content Include="Images\Login_image_of_aura1.jpeg" />
@@ -390,6 +389,7 @@
     <Content Include="Content\DataTables\css\mixins.scss" />
     <Content Include="Content\DataTables\css\common.scss" />
     <Content Include="CMS.Master" />
+    <Content Include="dbScript\CMS_DB.zip" />
     <None Include="Scripts\jquery-3.4.1.intellisense.js" />
     <Content Include="Scripts\DataTables\autoFill.bootstrap.js" />
     <Content Include="Scripts\DataTables\autoFill.bootstrap.min.js" />
@@ -587,13 +587,6 @@
     <Compile Include="Default.aspx.designer.cs">
       <DependentUpon>Default.aspx</DependentUpon>
     </Compile>
-    <Compile Include="ExistingPatient.aspx.cs">
-      <DependentUpon>ExistingPatient.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ExistingPatient.aspx.designer.cs">
-      <DependentUpon>ExistingPatient.aspx</DependentUpon>
-    </Compile>
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -640,6 +633,16 @@
     <None Include="Web.Release.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CMS_BusinessLogic\CMS_BusinessLogic.csproj">
+      <Project>{f3dcb1ce-879a-4feb-81ad-2f1f3dc23d7d}</Project>
+      <Name>CMS_BusinessLogic</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\CMS_EntityLayer\CMS_EntityLayer.csproj">
+      <Project>{1a10639f-bffa-422b-acc6-6d08fd8994de}</Project>
+      <Name>CMS_EntityLayer</Name>
+    </ProjectReference>
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

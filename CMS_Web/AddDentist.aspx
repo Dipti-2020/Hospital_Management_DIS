@@ -72,6 +72,14 @@
                     
                 </div>
             </div>
+            <div class="row mb-2">
+                <div class="col-lg-6 text-end">
+                   <asp:Button ID="btnSubmit" runat="server" Text="Submit" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" />
+                   &nbsp;&nbsp;
+                   <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="90px" />
+
+               </div>
+            </div>
             
         </div>
     </div>
