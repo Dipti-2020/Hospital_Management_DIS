@@ -5,20 +5,23 @@
     width:100%;
 }
 .HeadingLabel {
-    background-color:teal;
-    color:white;
-    font-size:13px; 
-    font-weight:bold;
-    height:35px;
-    width:100%;
-    padding:6px 6px;
-    margin-bottom:3px;
-}
-.sub-heading {
-    color: #0070c0;
+    background-color: #BD4F8D;
+    color: white;
+    border-radius:4px;
     font-size: 13px;
     font-weight: bold;
+    height: 35px;
+    width: 100%;
+    padding: 6px 6px;
+    margin-bottom: 3px;
 }
+.sub-heading {
+    margin-left:5px;
+    color: #157ede;
+    font-size: 20px;
+    font-weight: bold;
+/*    text-align:center;
+*/}
 .textboxCss {
     height: 35px;
     width: 100%;

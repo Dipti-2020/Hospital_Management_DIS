@@ -1,26 +1,35 @@
 ﻿body
 {
-    margin: 0;
-    padding: 0;
+    margin: 0px;
+    padding: 0px;
     font-family: Arial, sans-serif;
     background-color: #f2f2f2;
 }
 /* Header Styles */
 header {
-    background-color: #077d7f;
-    color: #fff;
+    background-color: #fff;
+    color: #157ede;
+    margin-left:10px;
+    /*margin:10px;*/
     padding: 10px;
     display: flex;
     align-items: center;
 }
 .header-icon {
-    margin-right: 10px;
-    font-size: 24px;
+    margin-right:20px;
+    font-size: 15px;
+    font:bold;
     margin-left:auto;
 }
-.nav-pills li a:hover {
-    background-color: #157ede;
+.nav-pills li {
+    background-color: #fff;
+    font:bold;
+    font-size:15px;
 }
+    .nav-pills li a:hover {
+        background-color: #BD4F8D;
+        color:white;
+    }
 
 .nav-pills i.fa-caret-down {
     float: right;
@@ -28,9 +37,9 @@ header {
 
 /* Container Styles */
 .container-fluid {
-    display:flex;
-    justify-content:space-between;
-    padding:0px;
+    display: flex;
+    justify-content: space-between;
+    padding: 0px;
 }
 
 .container-content {
@@ -39,11 +48,11 @@ header {
     /*margin: 0 auto;*/
 }
 .left_part {
-    width:26%;
+    width:24%;
 }
 
 .right_part {
-    width: 74%;
+    width: 76%;
 }
 
 .social-icons a:hover {

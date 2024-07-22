@@ -38,11 +38,8 @@ p{
     border-radius: 30px;
 }
 
-
 /*------------ For small screens------------*/
-
 @media only screen and (max-width: 768px) {
-
     .box-area {
         margin: 0 10px;
     }
@@ -55,4 +52,10 @@ p{
     .right-box {
         padding: 20px;
     }
+}
+.forgot {
+    color: #BD4F8D!important;
+    font: bold 13px arial,vardana;
+    text-align: right;
+    margin-right: 4px;
 }

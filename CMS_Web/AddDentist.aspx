@@ -10,11 +10,12 @@
     <div class="container p-3">
     <div class="row">
         <asp:Label ID="lblDentist" runat="server" Text="ADD DENTIST" CssClass="HeadingLabel"></asp:Label>
-        <div class="card p-3 border-0">
+        <div class="card p-3 border-0 ">
+
             <div class="row mb-2">
-                <asp:Label ID="lblDentistInfo" runat="server" Text="Dentist Information" Style="font-size: 20px;"></asp:Label>
+                <asp:Label ID="lblDentistInfo" runat="server" Text="Dentist Information" CssClass="sub-heading"></asp:Label>
             </div>
-            <div class="row mb-2">
+            <div class="row mb-2 ">
                 <div class="col-lg-2">
                     <asp:Label ID="lblFName" runat="server" Text="First Name:"></asp:Label>
                 </div>
@@ -68,10 +69,14 @@
                 <div class="col-lg-2">
                     <asp:Label ID="lblSignature" runat="server" Text="Signature:"></asp:Label>
                 </div>
-                <div class="col-lg-4">
-                    
-                </div>
+                <div class="col-lg-4">                 </div>
             </div>
+
+            <div class="form-group p-1 mb-3 justify-content-between ">
+                         <asp:Button CssClass="btn" ID="btnSave" runat="server" Text="Save" BackColor="#B96398" ForeColor="White" Width="100px" />
+                         <asp:Button CssClass="btn" ID="btnReset" runat="server" Text="Reset" BackColor="#1F5EC5" ForeColor="White" Width="100px" />
+            </div>
+
             
         </div>
     </div>

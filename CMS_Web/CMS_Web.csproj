@@ -347,7 +347,7 @@
     <Content Include="Content\svg-with-js.min.css" />
     <Content Include="Content\v4-shims.css" />
     <Content Include="Content\v4-shims.min.css" />
-    <Content Include="Css\commoncss.css" />
+    <Content Include="Css\CommonCss.css" />
     <Content Include="Css\Login.css" />
     <Content Include="Css\MasterCSS.css" />
     <Content Include="Default.aspx" />
