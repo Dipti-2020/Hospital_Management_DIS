@@ -15,6 +15,13 @@
     padding: 6px 6px;
     margin-bottom: 3px;
 }
+.card {
+   
+} 
+.label {
+    margin-right:4px;
+}
+
 .sub-heading {
     margin-left:5px;
     color: #157ede;
