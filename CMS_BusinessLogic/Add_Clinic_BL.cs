@@ -1,0 +1,64 @@
+﻿using CMS_DataLayer;
+using CMS_EntityLayer;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace CMS_BusinessLogic
+{
+    public class Add_Clinic_BL
+    {
+        /// <summary>
+        /// This function is used to Save the clinic information
+        /// Created By:Diptimayee
+        /// Created On:22/07/2024
+        /// </summary>
+        /// <param name="clinic_Entity"></param>
+        public void SaveClinicDetailsBL(Add_Clinic_Entity clinic_Entity)
+        {
+            Add_Clinic_DL clinic_DL= new Add_Clinic_DL();
+            try
+            {
+                clinic_DL.SaveClinicDetailsDL(clinic_Entity);
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+        }
+        /// <summary>
+        /// This function is used to delete the clinic information
+        /// Created By:Diptimayee
+        /// Created On:22/07/2024
+        /// </summary>
+        /// <param name="Clinic_ID"></param>
+        public void DeleteClinicDetailsBL(int Clinic_ID)
+        {
+            try
+            {
+                Add_Clinic_DL clinic_DL = new Add_Clinic_DL();
+                clinic_DL.DeleteClinicDetailsDL(Clinic_ID);
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+        }
+        /// <summary>
+        /// This function is used to show the grid view
+        /// Created On:Diptimayee
+        /// Created On:22/07/2024
+        /// </summary>
+        /// <returns></returns>
+        public DataSet ShowGridViewDetailsBL()
+        {
+            DataSet ds_grid = new DataSet();
+            Add_Clinic_DL clinic_DL = new Add_Clinic_DL();
+            ds_grid = clinic_DL.ShowGridViewDetailsDL();
+            return ds_grid;
+        }
+    }
+}

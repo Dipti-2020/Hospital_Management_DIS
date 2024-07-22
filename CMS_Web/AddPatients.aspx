@@ -146,7 +146,11 @@
                         <asp:DropDownList ID="ddAbout" runat="server" data-toggle="dropdown" CssClass="form-select"></asp:DropDownList>
                     </div>
                 </div>
+                <div class="row mb-2 center">
+                    
+                        <asp:Button ID="btnSave" runat="server" Text="Save & Continue" class="form-group btnStyle" BorderColor="#028E8E" Width="100px" />
 
+                </div>
 
             </div>
         </div>

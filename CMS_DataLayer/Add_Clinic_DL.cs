@@ -1,0 +1,115 @@
+﻿using CMS_EntityLayer;
+using CMS_Repository;
+using System;
+using MySql.Data.MySqlClient;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace CMS_DataLayer
+{
+    public class Add_Clinic_DL
+    {
+        /// <summary>
+        /// This function is used to Save the clinic information
+        /// Created By:Diptimayee
+        /// Created On:22/07/2024
+        /// </summary>
+        /// <param name="clinic_Entity"></param>
+        public void SaveClinicDetailsDL(Add_Clinic_Entity clinic_Entity)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                { 
+                connection.Open();
+                    using (MySqlCommand cmd = new MySqlCommand("Add_Clinic", connection))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.AddWithValue("@pClinicName", clinic_Entity.ClinicName);
+                        cmd.Parameters.AddWithValue("@pContactNumber", clinic_Entity.ContactNo);
+                        cmd.Parameters.AddWithValue("@pAddress", clinic_Entity.Address);
+                        cmd.Parameters.AddWithValue("@pCountryName", clinic_Entity.Country);
+                        cmd.Parameters.AddWithValue("@pCreatedBy", clinic_Entity.CreatedBy);
+                        cmd.Parameters.AddWithValue("@pCreatedDate", clinic_Entity.CreatedDate);
+                        cmd.ExecuteNonQuery();
+                    }
+
+                }
+                catch (Exception ex)
+                {
+                    throw (ex);
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+        /// <summary>
+        /// This function is used to delete the clinic information
+        /// Created By:Diptimayee
+        /// Created On:22/07/2024
+        /// </summary>
+        /// <param name="Clinic_ID"></param>
+        public void DeleteClinicDetailsDL(int Clinic_ID)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    using (MySqlCommand cmd = new MySqlCommand("Delete_Clinic", connection))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.AddWithValue("@clinic_Id", Clinic_ID);
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw (ex);
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+        /// <summary>
+        /// This function is used to show the grid view
+        /// Created On:Diptimayee
+        /// Created On:22/07/2024
+        /// </summary>
+        /// <returns></returns>
+        public DataSet ShowGridViewDetailsDL()
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Show_Clinic_Details", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                    DataSet ds_grid = new DataSet();
+                    da.Fill(ds_grid);
+                    return ds_grid;
+                }
+                catch (Exception ex)
+                {
+                    throw (ex);
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+    }
+}

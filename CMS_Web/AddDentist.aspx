@@ -76,7 +76,6 @@
                          <asp:Button CssClass="btn" ID="btnSave" runat="server" Text="Save" BackColor="#B96398" ForeColor="White" Width="100px" />
                          <asp:Button CssClass="btn" ID="btnReset" runat="server" Text="Reset" BackColor="#1F5EC5" ForeColor="White" Width="100px" />
             </div>
-
             
         </div>
     </div>
