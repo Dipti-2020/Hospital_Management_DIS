@@ -10,7 +10,7 @@ namespace CMS_EntityLayer
     {
         public string ClinicName { get; set; }
         public int ClinicID { get; set; }
-        public int ContactNo { get; set; }
+        public long ContactNo { get; set; }
         public string Address { get; set; }
         public string Country { get; set; }
         public string CreatedBy { get; set; }

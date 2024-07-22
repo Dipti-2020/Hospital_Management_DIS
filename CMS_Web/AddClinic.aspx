@@ -2,6 +2,7 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <link href="Content/bootstrap.min.css" rel="stylesheet" />
 <link href="Css/commoncss.css" rel="stylesheet" />
+    
 <link href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css" rel="stylesheet">
 <script src="Scripts/DataTables/jquery.dataTables.min.js"></script>
 <script src="Scripts/jquery-3.4.1.min.js"></script>
@@ -51,9 +52,9 @@ $(document).ready(function () {
                         <asp:Label ID="lblCountry" runat="server" Text="Country:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:DropDownList ID="ddCountry" runat="server" data-toggle="dropdown" CssClass="form-select">
+                        <asp:TextBox ID="txtCountry" runat="server"  CssClass="form-control textboxCss">
                             
-                        </asp:DropDownList>
+                        </asp:TextBox>
                     </div>
 
                 </div>

@@ -34,9 +34,9 @@ namespace CMS_Web
             try
             {
                 clinic_Entity.ClinicName = txtCName.Text;
-                clinic_Entity.ContactNo = Convert.ToInt32(txtNumber.Text);
+                clinic_Entity.ContactNo = Convert.ToInt64(txtNumber.Text);
                 clinic_Entity.Address = txtAddress.Text;
-                clinic_Entity.Country = ddCountry.Text;
+                clinic_Entity.Country = txtCountry.Text;
                 clinic_Entity.CreatedBy = "admin";
                 clinic_Entity.CreatedDate = DateTime.Now;
                 clinic_BL.SaveClinicDetailsBL(clinic_Entity);
@@ -60,7 +60,7 @@ namespace CMS_Web
             txtCName.Text = "";
             txtNumber.Text = "";
             txtAddress.Text = "";
-            ddCountry.SelectedIndex = -1;
+            txtCountry.Text = "";
         }
         /// <summary>
         /// This function is used to show the grid view
