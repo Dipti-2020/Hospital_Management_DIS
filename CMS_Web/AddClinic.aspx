@@ -7,10 +7,10 @@
 <script src="Scripts/DataTables/jquery.dataTables.min.js"></script>
 <script src="Scripts/jquery-3.4.1.min.js"></script>
     <script>
-$(document).ready(function () {
+        $(document).ready(function () {
 
-    $('#<%=ClinicGridView.ClientID %>').prepend($("<thead></thead>").append($(this).find("tr:first"))).DataTable();
-  });
+            $('#<%=ClinicGridView.ClientID %>').prepend($("<thead></thead>").append($(this).find("tr:first"))).DataTable();
+});
 
     </script>
 </asp:Content>
@@ -52,9 +52,7 @@ $(document).ready(function () {
                         <asp:Label ID="lblCountry" runat="server" Text="Country:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:TextBox ID="txtCountry" runat="server"  CssClass="form-control textboxCss">
-                            
-                        </asp:TextBox>
+                        <asp:DropDownList ID ="ddCountry" runat="server" data-toggle="dropdown" CssClass="form-select"></asp:DropDownList>
                     </div>
 
                 </div>
@@ -73,6 +71,7 @@ $(document).ready(function () {
     <asp:Label ID="lblGridView" runat="server" Text="VIEW DETAILS" CssClass="HeadingLabel"></asp:Label>
 
     <asp:GridView ID="ClinicGridView" runat="server" CssClass="p-5 table table-bordered table-striped" DataKeyNames="ClinicID"
+        OnRowEditing="ClinicGridView_RowEditing" OnRowCancelingEdit="ClinicGridView_RowCancelingEdit" OnRowDeleting="ClinicGridView_RowDeleting" OnRowUpdating="ClinicGridView_RowUpdating"
         AutoGenerateColumns="False" Width="100%" >
         <Columns>
             <asp:TemplateField HeaderText="Clinic Name">
@@ -129,9 +128,17 @@ $(document).ready(function () {
                 </ItemTemplate>
                 <ItemStyle HorizontalAlign="Center" />
             </asp:TemplateField>
+            <asp:TemplateField HeaderText="UpdatedDate">
+                    <EditItemTemplate>
+                        <asp:TextBox runat="server" ID="txtGridUdate" Text='<%#Bind("UpdatedDate") %>'></asp:TextBox>
+                    </EditItemTemplate>
+                    <ItemTemplate>
+                        <asp:Label runat="server" ID="lblGridUdate" Text='<%#Bind("UpdatedDate") %>'></asp:Label>
+                    </ItemTemplate>
+                </asp:TemplateField>
             <asp:TemplateField HeaderText="Status">
                 <EditItemTemplate>
-                    
+                    <asp:LinkButton ID="btnUpdate" runat="server" CommandName="Update">Update</asp:LinkButton>
                     &nbsp;|&nbsp;<asp:LinkButton ID="btnCan" runat="server" CommandName="cancel">Cancel</asp:LinkButton>
                 </EditItemTemplate>
                 <ItemTemplate>

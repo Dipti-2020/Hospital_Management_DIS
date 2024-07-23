@@ -10,12 +10,13 @@ using System.Web.UI.WebControls;
 
 namespace CMS_Web
 {
-	public partial class AddClinic : System.Web.UI.Page
-	{
-		protected void Page_Load(object sender, EventArgs e)
-		{
+    public partial class AddClinic : System.Web.UI.Page
+    {
+        protected void Page_Load(object sender, EventArgs e)
+        {
             if (!this.IsPostBack)
             {
+                BindCountryDropdown();
                 ShowGridViewDetails();
             }
 
@@ -34,9 +35,9 @@ namespace CMS_Web
             try
             {
                 clinic_Entity.ClinicName = txtCName.Text;
-                clinic_Entity.ContactNo = Convert.ToInt64(txtNumber.Text);
+                clinic_Entity.ContactNo = txtNumber.Text;
                 clinic_Entity.Address = txtAddress.Text;
-                clinic_Entity.Country = txtCountry.Text;
+                clinic_Entity.CountryID = Convert.ToInt32(ddCountry.SelectedValue);
                 clinic_Entity.CreatedBy = "admin";
                 clinic_Entity.CreatedDate = DateTime.Now;
                 clinic_BL.SaveClinicDetailsBL(clinic_Entity);
@@ -60,7 +61,141 @@ namespace CMS_Web
             txtCName.Text = "";
             txtNumber.Text = "";
             txtAddress.Text = "";
-            txtCountry.Text = "";
+            ddCountry.SelectedIndex = -1;
+        }
+        /// <summary>
+        /// This function is used to get the Country Dropdown
+        /// Created By:Diptimayee
+        /// Created On:23/07/2024
+        /// </summary>
+        public void BindCountryDropdown()
+        {
+            DataSet CountryDD = new DataSet();
+            Add_Clinic_BL clinic_BL = new Add_Clinic_BL();
+            try
+            {
+                CountryDD = clinic_BL.BindCountryDrodownBL();
+                if (CountryDD != null && CountryDD.Tables.Count > 0 && CountryDD.Tables[0].Rows.Count > 0)
+                {
+
+
+                    ddCountry.DataSource = CountryDD.Tables[0];
+                    ddCountry.DataTextField = "CountryName";
+                    ddCountry.DataValueField = "CountryID";
+                    ddCountry.DataBind();
+                    ddCountry.Items.Insert(0, new ListItem("Select Country name", ""));
+                }
+                else
+                {
+                    ddCountry.Items.Clear();
+                    ddCountry.Items.Insert(0, new ListItem("No countries found", ""));
+                }
+
+            }
+            catch (Exception ex)
+            {
+                Response.Write("<script>alert('Error in Country name: " + ex.Message + "');</script>");
+            }
+            finally
+            {
+                CountryDD.Dispose();
+            }
+        }
+        /// <summary>
+        /// This function is used to edit the row
+        /// Created By:Diptimayee
+        /// Created On:23/07/2024
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        protected void ClinicGridView_RowEditing(object sender, GridViewEditEventArgs e)
+        {
+            try
+            {
+                ClinicGridView.EditIndex = e.NewEditIndex;
+                ShowGridViewDetails();
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+        }
+        /// <summary>
+        /// This function is used to cancel the edit row
+        /// Created By:Diptimayee
+        /// Created On:23/07/2024
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        protected void ClinicGridView_RowCancelingEdit(object sender, GridViewCancelEditEventArgs e)
+        {
+            try
+            {
+                ClinicGridView.EditIndex = -1;
+                ShowGridViewDetails();
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+        }
+        /// <summary>
+        /// This function is used to update the grid view details
+        /// Created By:Diptimayee
+        /// Created On:23/07/2024
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        protected void ClinicGridView_RowUpdating(object sender, GridViewUpdateEventArgs e)
+        {
+            Add_Clinic_BL clinic_BL = new Add_Clinic_BL();
+            Add_Clinic_Entity entity = new Add_Clinic_Entity();
+            try
+            {
+                int rowIndex = e.RowIndex;
+                entity.ClinicID = Convert.ToInt32(ClinicGridView.DataKeys[rowIndex].Value);
+                entity.ClinicName = ((TextBox)ClinicGridView.Rows[rowIndex].FindControl("txtGridClinic")).Text;
+                entity.ContactNo = ((TextBox)ClinicGridView.Rows[rowIndex].FindControl("txtGridNumber")).Text;
+                entity.Address = ((TextBox)ClinicGridView.Rows[rowIndex].FindControl("txtGridAddress")).Text;
+                entity.CountryID = Convert.ToInt32(((TextBox)ClinicGridView.Rows[rowIndex].FindControl("txtGridCountry")).Text);
+                entity.UpdatedDate = DateTime.Now;
+                clinic_BL.UpdateClinicDetailsBL(entity);
+
+                ClinicGridView.EditIndex = -1;
+                ShowGridViewDetails();
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            finally
+            {
+            }
+        }
+        /// <summary>
+        /// This function is used to delete the row
+        /// Created By:Diptimayee
+        /// Created On:23/07/2024
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        protected void ClinicGridView_RowDeleting(object sender, GridViewDeleteEventArgs e)
+        {
+            Add_Clinic_BL clinic_BL = new Add_Clinic_BL();
+            try
+            {
+                int rowIndex = e.RowIndex;
+                int id = Convert.ToInt32(ClinicGridView.DataKeys[rowIndex].Value);
+                clinic_BL.DeleteClinicDetailsBL(id);
+                ShowGridViewDetails();
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            finally
+            {
+            }
         }
         /// <summary>
         /// This function is used to show the grid view
