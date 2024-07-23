@@ -11,6 +11,13 @@ namespace CMS_BusinessLogic
 {
     public class LoginBL
     {
+        /// <summary>
+        /// Created by : Nilambari
+        /// Created On : 23/7/24
+        /// This method is used to validate login credentials
+        /// </summary>
+        /// <param name="logent"></param>
+        /// <returns></returns>
         public DataSet getMyLogin(LoginEntity logent)
         {
 
