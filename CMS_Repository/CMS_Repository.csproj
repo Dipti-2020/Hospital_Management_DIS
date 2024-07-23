@@ -100,5 +100,11 @@
     <None Include="app.config" />
     <None Include="packages.config" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CMS_EntityLayer\CMS_EntityLayer.csproj">
+      <Project>{1a10639f-bffa-422b-acc6-6d08fd8994de}</Project>
+      <Name>CMS_EntityLayer</Name>
+    </ProjectReference>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

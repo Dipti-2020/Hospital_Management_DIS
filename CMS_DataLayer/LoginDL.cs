@@ -1,12 +1,48 @@
-﻿using System;
+﻿using CMS_EntityLayer;
+using CMS_Repository;
+using MySql.Data.MySqlClient;
+using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
 namespace CMS_DataLayer
 {
-    internal class LoginDL
+    public class LoginDL
     {
+        public DataSet getMyLogin(LoginEntity logent)
+        {
+            BaseRepository baserepo = new BaseRepository();
+
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+
+                    MySqlCommand cmd = new MySqlCommand("SELECT user_email FROM login_master where user_email = @useremail and password = @password", connection);
+                    cmd.Parameters.AddWithValue("@useremail", logent.UserEmail);
+                    cmd.Parameters.AddWithValue("@password", logent.Password);
+
+                    MySqlDataAdapter sda = new MySqlDataAdapter(cmd);
+
+                    DataSet ds = new DataSet();
+                    sda.Fill(ds);
+                    return ds;
+                }
+                catch (Exception ex)
+                {
+                    throw (ex);
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+
+            }
+
+        }
     }
 }

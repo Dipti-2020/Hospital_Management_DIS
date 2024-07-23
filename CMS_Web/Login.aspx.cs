@@ -5,6 +5,8 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using CMS_EntityLayer;
+using CMS_BusinessLogic;
 
 namespace CMS_Web
 {
@@ -21,7 +23,7 @@ namespace CMS_Web
             LoginBL objLogin = new LoginBL();
             try
             {
-                login.Usermail = txtEmailID.Text;
+                login.UserEmail = txtEmailID.Text;
                 Session["useremail"] = txtEmailID.Text;
                 login.Password = txtPassword.Text;
 
@@ -32,8 +34,8 @@ namespace CMS_Web
                 }
                 else
                 {
-                    Response.Write("<script>alert('Welcome To Dashboard!!');</script>");
-                    Response.Redirect("my_profile.aspx");
+                    Response.Write("<script>alert('Login Successfull !!');</script>");
+                    //Response.Redirect("AddClinic.aspx");
                 }
             }
             catch (Exception ex)

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace CMS_EntityLayer
 {
-    internal class LoginEntity
+    public class LoginEntity
     {
         public string UserEmail { get; set; }
         public string Password { get; set; }
