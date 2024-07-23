@@ -22,7 +22,8 @@
     <form id="form1" runat="server">
 
         <header>
-            <img src="Images/Logo_of_Aura.jpeg" style="width: 150px" />
+            <%--<img src="Images/Logo_of_Aura.jpeg" style="width: 150px" />--%>
+            <img src="Images/LogoofAura.png"/>
             <div class="header-icon">
                 <i class="fas fa-user me-0"></i>
                 <asp:Label ID="lblname" runat="server" Text="Dr. Kalyani"></asp:Label>
@@ -38,7 +39,7 @@
         </header>
         <div class="container-fluid">
             <div class="row w-100">
-                <div class="left_part d-flex flex-column justify-content-between col-auto min-vh-100" style="border-radius: 4px;">
+                <div class="left_part d-flex flex-column justify-content-between col-auto">
                     <div>
                         <ul class="nav nav-pills flex-column pt-5 mt-sm-0" id="menu">
                             <li class="nav-item disabled">
@@ -141,7 +142,7 @@
             </div>
         </div>
         <footer class="footer">
-            <p>&copy; Copyright @2024</p>
+            <p class="text-center">&copy; Copyright @2024</p>
         </footer>
     </form>
 </body>

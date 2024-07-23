@@ -95,6 +95,7 @@
   <ItemGroup>
     <Compile Include="Add_Clinic_DL.cs" />
     <Compile Include="Class1.cs" />
+    <Compile Include="LoginDL.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

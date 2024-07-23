@@ -8,13 +8,18 @@
 }
 /* Header Styles */
 header {
-    background-color: #fff;
+    /*background-color:#d6eafc; light blue*/
+    /*background-color:#fcd9ed; light pink*/
+    background-color:#ffeee2;
     color: #157ede;
-    margin-left:10px;
-    /*margin:10px;*/
+    margin-left:0px;
     padding: 10px;
     display: flex;
     align-items: center;
+}
+img {
+    margin-left:10px;
+    width :150px;
 }
 .header-icon {
     margin-right:20px;
@@ -23,7 +28,7 @@ header {
     margin-left:auto;
 }
 .nav-pills li {
-    background-color: #fff;
+    /*background-color: #fff;*/
     font:bold;
     font-size:13px;
 }
@@ -49,7 +54,11 @@ header {
     /*margin: 0 auto;*/
 }
 .left_part {
-    width:26%;
+    /*background-color: #d6eafc;*/
+    /*background-color:#fcd9ed;*/
+    background-color: #ffeee2;
+    width: 26%;
+    min-height: 82vh;
 }
 
 .right_part {
@@ -89,12 +98,18 @@ header {
 footer {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    background-color:grey;
-    color: #fff;
-    padding: 20px;
     text-align: center;
+    background-color: #BD4F8D;
+    color: #fff;
+    padding: 5px;
 }
+p {
+    align-items:center;
+}
+.text-center {
+    margin:0 auto;
+}
+
 
 .footer-contact,
 .footer-follow,
@@ -123,5 +138,3 @@ footer {
     font-size: 24px;
     margin-right: 10px;
 }
-
-  /*/* Style the social icons on hover */

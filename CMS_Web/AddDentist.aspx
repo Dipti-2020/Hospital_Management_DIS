@@ -12,8 +12,7 @@
     <div class="container p-3">
         <div class="row">
             <asp:Label ID="lblDentist" runat="server" Text="ADD DENTIST" CssClass="HeadingLabel"></asp:Label>
-            <div class="text-center">
-                <div class="card p-3 border-0 text-center ">
+                <div class="card p-3 border-0 ">
                     <div class="row mb-2">
                         <asp:Label ID="lblDentistInfo" runat="server" Text="Dentist Information" CssClass="sub-heading"></asp:Label>
                     </div>
@@ -80,7 +79,6 @@
                     </div>
 
                 </div>
-            </div>
         </div>
     </div>
 </asp:Content>

@@ -354,6 +354,7 @@
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
     <Content Include="Images\Login_image_of_aura1.jpeg" />
+    <Content Include="Images\LogoofAura.png" />
     <Content Include="Images\Logo_of_Aura.jpeg" />
     <Content Include="Images\SmallLogo.png" />
     <Content Include="Login.aspx" />

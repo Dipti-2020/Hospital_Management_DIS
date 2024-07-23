@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Web;
 using System.Web.UI;
@@ -16,12 +17,35 @@ namespace CMS_Web
 
         protected void btnLogin_Click(object sender, EventArgs e)
         {
+            LoginEntity login = new LoginEntity();
+            LoginBL objLogin = new LoginBL();
+            try
+            {
+                login.Usermail = txtEmailID.Text;
+                Session["useremail"] = txtEmailID.Text;
+                login.Password = txtPassword.Text;
 
+                DataSet ds = objLogin.getMyLogin(login);
+                if (ds.Tables[0].Rows.Count == 0)
+                {
+                    Response.Write("<script>alert('Invalid Credentials !!');</script>");
+                }
+                else
+                {
+                    Response.Write("<script>alert('Welcome To Dashboard!!');</script>");
+                    Response.Redirect("my_profile.aspx");
+                }
+            }
+            catch (Exception ex)
+            {
+                Response.Write("<script>alert('" + ex.Message + "');</script>");
+            }
         }
 
         protected void btnReset_Click(object sender, EventArgs e)
         {
-
+            txtEmailID.Text = string.Empty;
+            txtPassword.Text = string.Empty;
         }
     }
 }
