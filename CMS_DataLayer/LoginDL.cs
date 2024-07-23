@@ -12,6 +12,13 @@ namespace CMS_DataLayer
 {
     public class LoginDL
     {
+        /// <summary>
+        /// Created by : Nilambari
+        /// Created On : 23/7/24
+        /// This method is used to validate login credentials
+        /// </summary>
+        /// <param name="logent"></param>
+        /// <returns></returns>
         public DataSet getMyLogin(LoginEntity logent)
         {
             BaseRepository baserepo = new BaseRepository();
@@ -21,13 +28,10 @@ namespace CMS_DataLayer
                 try
                 {
                     connection.Open();
-
                     MySqlCommand cmd = new MySqlCommand("SELECT user_email FROM login_master where user_email = @useremail and password = @password", connection);
                     cmd.Parameters.AddWithValue("@useremail", logent.UserEmail);
                     cmd.Parameters.AddWithValue("@password", logent.Password);
-
                     MySqlDataAdapter sda = new MySqlDataAdapter(cmd);
-
                     DataSet ds = new DataSet();
                     sda.Fill(ds);
                     return ds;
@@ -40,9 +44,7 @@ namespace CMS_DataLayer
                 {
                     connection.Dispose();
                 }
-
             }
-
         }
     }
 }

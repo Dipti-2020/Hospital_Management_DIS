@@ -10,13 +10,24 @@ using CMS_BusinessLogic;
 
 namespace CMS_Web
 {
+    /// <summary>
+    /// This class is to check login credentials
+    /// Created by : Nilambari
+    /// Created On : 23/7/24
+    /// </summary>
     public partial class Login : System.Web.UI.Page
     {
         protected void Page_Load(object sender, EventArgs e)
         {
 
         }
-
+        /// <summary>
+        /// Created by : Nilambari
+        /// Created On : 23/7/24
+        /// This method checks login credentials
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         protected void btnLogin_Click(object sender, EventArgs e)
         {
             LoginEntity login = new LoginEntity();
@@ -43,7 +54,13 @@ namespace CMS_Web
                 Response.Write("<script>alert('" + ex.Message + "');</script>");
             }
         }
-
+        /// <summary>
+        /// Created by : Nilambari
+        /// Created On : 23/7/24
+        /// This method resets all controls
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         protected void btnReset_Click(object sender, EventArgs e)
         {
             txtEmailID.Text = string.Empty;
