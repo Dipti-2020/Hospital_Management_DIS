@@ -32,17 +32,18 @@ img {
     font-size:13px;
 }
 .nav-item.disabled .nav-link {
-    color: #04054d; /* Change the color */
-    font-size: 12px; /* Change the font size */
-    font-weight: bold; /* Optional: make the text bold */
-}    
-
-
-    .nav-pills li a:hover {
-        background-color: #1c8ef6;
-        /*color:white;*/
-    }
-
+    color: #157ede; 
+    font-size: 12px; 
+    font-weight: bold;
+}
+.nav-pills li a:hover {
+    color: white;
+    background-color: #faf4d3;
+}
+.nav-item .nav-link:hover {
+    color: #fff; /* Text color on hover for submenu items */
+    background-color: #007bff; /* Background color on hover for submenu items */
+}
 .nav-pills i.fa-caret-down {
     float: right;
 }
