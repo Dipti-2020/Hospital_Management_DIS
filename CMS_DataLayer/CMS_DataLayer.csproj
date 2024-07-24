@@ -93,6 +93,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Add_AppointmentDL.cs" />
     <Compile Include="Add_Clinic_DL.cs" />
     <Compile Include="Add_Dentist_DL.cs" />
     <Compile Include="Class1.cs" />

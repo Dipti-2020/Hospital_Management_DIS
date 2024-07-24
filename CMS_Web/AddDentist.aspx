@@ -29,9 +29,7 @@
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtFName" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
-                </div>
-                <div class="row mb-2">
-                    <div class="col-lg-2">
+                     <div class="col-lg-2">
                         <asp:Label ID="lblLName" runat="server" Text="Last Name:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
@@ -47,9 +45,7 @@
                         <asp:TextBox ID="txtEmail" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                         <asp:RegularExpressionValidator ID="revEmail" runat="server" ControlToValidate="txtEmail" ValidationExpression="^\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*$" ErrorMessage="Please enter a valid email address." Display="Dynamic"> </asp:RegularExpressionValidator>
                     </div>
-                </div>
-                <div class="row mb-2">
-                    <div class="col-lg-2">
+                                    <div class="col-lg-2">
                         <asp:Label ID="lblNumber" runat="server" Text="Contact No:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
@@ -64,9 +60,7 @@
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtNameAppear" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
-                </div>
-                <div class="row mb-2">
-                    <div class="col-lg-2">
+                                    <div class="col-lg-2">
                         <asp:Label ID="lblLicense" runat="server" Text="License No:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
@@ -80,16 +74,14 @@
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtDegree" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
-                </div>
-                <div class="row mb-2">
-                    <div class="col-lg-2">
+                                    <div class="col-lg-2">
                         <asp:Label ID="lblSignature" runat="server" Text="Signature:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                     </div>
                 </div>
-                <div class="row mb-2">
-                    <div class="col-lg-6 text-end">
+                <div class="row text-end mb-2">
+                    <div class="col-lg">
                         <asp:Button ID="btnSubmit" runat="server" Text="Submit" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnSubmit_Click" />
                         &nbsp;&nbsp;
                    <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="90px" OnClick="btnCancel_Click" />

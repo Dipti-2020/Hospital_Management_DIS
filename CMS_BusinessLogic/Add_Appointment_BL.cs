@@ -1,0 +1,101 @@
+﻿using CMS_DataLayer;
+using CMS_EntityLayer;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace CMS_BusinessLogic
+{
+    public class Add_Appointment_BL
+    {
+        /// <summary>
+        /// This function is used to save the appointment details
+        /// Created By:Diptimayee
+        /// Created On:23/07/2024
+        /// </summary>
+        /// <param name="appointment_Entity"></param>
+        public void SaveAppointmentDetailsBL(Add_Appointment_Entity appointment_Entity)
+        {
+            Add_AppointmentDL appointmentDL= new Add_AppointmentDL();
+            try
+            {
+                appointmentDL.SaveAppointmentDetailsDL(appointment_Entity);
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();  
+            }
+        }
+        /// <summary>
+        /// This function is used to delete the Appointment information
+        /// Created By:Diptimayee
+        /// Created On:23/07/2024
+        /// </summary>
+        /// <param name="Appointment_ID"></param>
+        public void DeleteAppointmentDetailsBL(int Appointment_ID)
+        {
+            try
+            {
+               Add_AppointmentDL appointmentDL = new Add_AppointmentDL();
+                appointmentDL.DeleteAppointmentDetailsDL(Appointment_ID);
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+        }
+        /// <summary>
+        /// This function is used to bind the appointment dropdown
+        /// Created By:Diptimayee
+        /// Created date:23/07/2024
+        /// </summary>
+        public DataSet BindDentistDrodownBL()
+        {
+            DataSet dropdown = new DataSet();
+            Add_AppointmentDL appointmentDL = new Add_AppointmentDL(); 
+            try
+            {
+                dropdown = appointmentDL.BindDentistDropdownDL();
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            return dropdown;
+        }
+        /// <summary>
+        /// This function is used to update the Appointment details
+        /// Created By:Diptimayee
+        /// Created On:23/07/2024
+        /// </summary>
+        /// <param name="appointment_Entity"></param>
+        public void UpdateAppointmentDetailsBL(Add_Appointment_Entity appointment_Entity)
+        {
+            try
+            {
+                Add_AppointmentDL appointmentDL=new Add_AppointmentDL();
+                appointmentDL.UpdateAppointmentDetailsDL(appointment_Entity);
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+        }
+        /// <summary>
+        /// This function is used to show the grid view
+        /// Created On:Diptimayee
+        /// Created On:23/07/2024
+        /// </summary>
+        /// <returns></returns>
+        public DataSet ShowGridViewDetailsBL()
+        {
+            DataSet ds_grid = new DataSet();
+            Add_AppointmentDL appointmentDL= new Add_AppointmentDL();
+            ds_grid = appointmentDL.ShowGridViewDetailsDL();
+            return ds_grid;
+        }
+    }
+}

@@ -1,0 +1,27 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace CMS_EntityLayer
+{
+    public class Add_Appointment_Entity
+    {
+        public int AppointmentID { get; set; }
+        public string FirstName { get; set; }
+        public string LastName { get; set; }
+        public string Gender { get; set; }
+        public string ContactNumber { get; set; }
+        public DateTime AppointmentDate { get; set; }
+        public TimeSpan StartTime { get; set;}
+        public TimeSpan EndTime { get; set;}
+        public string Notes { get; set; }
+        public int DentistInChargeID { get; set; }
+        public string DentistInChargeName { get; set; }
+        
+        public string CreatedBy { get; set; }
+        public DateTime CreatedDate { get; set;}
+        public DateTime UpdatedDate { get; set;}
+    }
+}
