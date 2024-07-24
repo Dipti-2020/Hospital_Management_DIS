@@ -9,11 +9,10 @@
     <script src="Scripts/jquery-3.4.1.min.js"></script>
     <script>
         $(document).ready(function () {
-
-            $('#<%=ClinicGridView.ClientID %>').prepend($("<thead></thead>").append($(this).find("tr:first"))).DataTable();
+            $('#<%= ClinicGridView.ClientID %>').prepend($("<thead></thead>").append($(this).find("tr:first"))).DataTable();
         });
-
     </script>
+   
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="container p-3">

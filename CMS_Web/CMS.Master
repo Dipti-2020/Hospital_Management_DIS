@@ -7,11 +7,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CMS</title>
-    <link href="Content/bootstrap.min.css" rel="stylesheet" />
-    <link href="Content/all.css" rel="stylesheet" />
-    <link href="Css/MasterCSS.css" rel="stylesheet" />
-    <script src="Scripts/jquery-3.4.1.slim.min.js"></script>
-    <script src="Scripts/DataTables/jquery.dataTables.min.js"></script>
+    <link href="../Content/bootstrap.min.css" rel="stylesheet" />
+    <link href="../Content/all.css" rel="stylesheet" />
+    <link href="../Css/MasterCSS.css" rel="stylesheet" />
+     <link href="https://cdn.datatables.net/1.10.20/css/jquery.dataTables.css" rel="stylesheet" type="text/css" />
+    <script src="../Scripts/jquery-3.4.1.slim.min.js"></script>
+    <script src="../Scripts/jquery.dataTables.min.js"></script>
+
     <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
     <script type="text/javascript" src="https://cdn.datatables.net/1.10.20/js/jquery.dataTables.min.js"></script>
 
@@ -41,30 +43,30 @@
             <div class="row w-100">
                 <div class="left_part d-flex flex-column justify-content-between col-auto">
                     <div>
+
                         <ul class="nav nav-pills flex-column pt-5 mt-sm-0" id="menu">
+
                             <li class="nav-item disabled">
                                 <a href="#sidemenu" data-bs-toggle="collapse" class="nav-link text-center text-sm-start ">
                                     <i class="fa fa-home "></i><span class=" ms-3 d-none d-sm-inline">My Dashboard</span>
                                     <i class="fa fa-caret-down "></i>
                                 </a>
-
                             </li>
+
                             <li class="nav-item disabled">
-                                <a href="#sidemenu" data-bs-toggle="collapse" class="nav-link text-center text-sm-start ">
-                                    <i class="fa fa-home "></i><span class=" ms-3 d-none d-sm-inline">Clinic Managemnet</span>
+                                <a href="#smenu" data-bs-toggle="collapse" class="nav-link text-center text-sm-start ">
+                                    <i class="fa fa-home "></i><span class=" ms-3 d-none d-sm-inline">Clinic Management</span>
                                     <i class="fa fa-caret-down "></i>
                                 </a>
-                                <ul class="nav collapse ms-1 flex-column" id="sidemenu1" data-bs-parent="#menu">
+                                <ul class="nav collapse ms-1 flex-column" id="smenu" data-bs-parent="#menu">
                                     <li class="nav-item ">
-                                        <a class="nav-link text-white ms-4 py-0" href="AddClinic.aspx">- Add Clinic </a></li>
+                                        <a class="nav-link ms-4 py-0" href="AddClinic.aspx">- Add Clinic </a></li>
                                     <li class="nav-item ">
-                                        <a class="nav-link text-white ms-4 py-0" href="AddDentist.aspx">- Add Dentist </a></li>
+                                        <a class="nav-link ms-4 py-0" href="AddDentist.aspx">- Add Dentist </a></li>
                                     <li class="nav-item ">
-                                        <a class="nav-link text-white ms-4 py-0" href="AddPatients.aspx">- Add Patients </a></li>
+                                        <a class="nav-link ms-4 py-0" href="AddPatients.aspx">- Add Patients </a></li>
                                     <li class="nav-item ">
-                                        <a class="nav-link text-white ms-4 py-0" href="AddAppointments.aspx">- Add Appointment </a></li>
-
-
+                                        <a class="nav-link ms-4 py-0" href="AddAppointments.aspx">- Add Appointment </a></li>
                                 </ul>
                             </li>
 
@@ -145,5 +147,7 @@
             <p class="text-center">&copy; Copyright @2024</p>
         </footer>
     </form>
+    <script src="../Scripts/bootstrap.bundle.min.js"></script>
+    <script src="../Scripts/Master.js"></script>
 </body>
 </html>

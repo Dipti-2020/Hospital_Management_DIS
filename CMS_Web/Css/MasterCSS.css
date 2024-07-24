@@ -8,9 +8,8 @@
 }
 /* Header Styles */
 header {
-    /*background-color:#d6eafc; light blue*/
+    background-color:#d6eafc;      /*light blue*/
     /*background-color:#fcd9ed; light pink*/
-    background-color:#ffeee2;
     color: #157ede;
     margin-left:0px;
     padding: 10px;
@@ -32,9 +31,16 @@ img {
     font:bold;
     font-size:13px;
 }
+.nav-item.disabled .nav-link {
+    color: #04054d; /* Change the color */
+    font-size: 12px; /* Change the font size */
+    font-weight: bold; /* Optional: make the text bold */
+}    
+
+
     .nav-pills li a:hover {
-        background-color: #BD4F8D;
-        color:white;
+        background-color: #1c8ef6;
+        /*color:white;*/
     }
 
 .nav-pills i.fa-caret-down {
@@ -54,9 +60,8 @@ img {
     /*margin: 0 auto;*/
 }
 .left_part {
-    /*background-color: #d6eafc;*/
+    background-color: #d6eafc;
     /*background-color:#fcd9ed;*/
-    background-color: #ffeee2;
     width: 26%;
     min-height: 82vh;
 }
