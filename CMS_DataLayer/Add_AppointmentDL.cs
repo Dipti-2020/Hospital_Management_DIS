@@ -37,7 +37,7 @@ namespace CMS_DataLayer
                         cmd.Parameters.AddWithValue("@pStartTime", appointment_Entity.StartTime);
                         cmd.Parameters.AddWithValue("@pEndTime", appointment_Entity.EndTime);
                         cmd.Parameters.AddWithValue("@pNotes", appointment_Entity.Notes);
-                        cmd.Parameters.AddWithValue("@pDentistId", appointment_Entity.DentistInChargeID);
+                        cmd.Parameters.AddWithValue("@pDentistID", appointment_Entity.DentistInChargeID);
                         cmd.Parameters.AddWithValue("@pCreatedBy", appointment_Entity.CreatedBy);
                         cmd.Parameters.AddWithValue("@pCreatedDate", appointment_Entity.CreatedDate);
                         cmd.ExecuteNonQuery();
@@ -107,7 +107,6 @@ namespace CMS_DataLayer
                         cmd.Parameters.AddWithValue("@pLastName", appointment_Entity.LastName);
                         cmd.Parameters.AddWithValue("@pContactNumber", appointment_Entity.ContactNumber);
                         cmd.Parameters.AddWithValue("@pAppointmentDate", appointment_Entity.AppointmentDate);
-                        cmd.Parameters.AddWithValue("@pDentistId", appointment_Entity.DentistInChargeID);
                         cmd.Parameters.AddWithValue("@pUpdatedDate", appointment_Entity.UpdatedDate);
                         cmd.ExecuteNonQuery();
                     }
@@ -136,7 +135,7 @@ namespace CMS_DataLayer
                 try
                 {
                     connection.Open();
-                    MySqlCommand cmd = new MySqlCommand("GetDentistDetails", connection);
+                    MySqlCommand cmd = new MySqlCommand("Get_Dentist_Details", connection);
                     cmd.CommandType = CommandType.StoredProcedure;
                     MySqlDataAdapter da = new MySqlDataAdapter(cmd);
                     DataSet dentist = new DataSet();

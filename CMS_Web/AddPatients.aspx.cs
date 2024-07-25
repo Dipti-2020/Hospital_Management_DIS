@@ -1,5 +1,8 @@
-﻿using System;
+﻿using CMS_BusinessLogic;
+using CMS_EntityLayer;
+using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Web;
 using System.Web.UI;
@@ -7,11 +10,224 @@ using System.Web.UI.WebControls;
 
 namespace CMS_Web
 {
-	public partial class AddPatients : System.Web.UI.Page
-	{
-		protected void Page_Load(object sender, EventArgs e)
-		{
+    public partial class AddPatients : System.Web.UI.Page
+    {
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            if (!this.IsPostBack)
+            {
+                BindKnowAboutUsDropdDown();
+                ShowGridViewDetails();
+            }
+        }
+        /// <summary>
+        /// This function is used to save the patient details
+        /// Craeted By:Diptimayee
+        /// Created On:24/07/2024
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        protected void btnSave_Click(object sender, EventArgs e)
+        {
+            Add_Patient_Entity patient_Entity = new Add_Patient_Entity();
+            Add_Patient_BL patient_BL = new Add_Patient_BL();
+            try
+            {
+                patient_Entity.FirstName = txtFName.Text;
+                patient_Entity.MiddleName = txtMName.Text;
+                patient_Entity.LastName = txtLName.Text;
+                patient_Entity.DOB = DateTime.Parse(txtBirthDate.Text);
+                patient_Entity.Age = Convert.ToInt32(txtAge.Text);
+                patient_Entity.Email = txtEmail.Text;
+                patient_Entity.ContactNumber = txtNumber.Text;
+                patient_Entity.Profession = txtProfession.Text;
+                patient_Entity.Notes = txtNotes.Text;
+                patient_Entity.Gender = rbMale.Checked ? "Male" : "Female";
+                patient_Entity.IdentificationNumber = txtIdentification.Text;
+                patient_Entity.Address = txtAddress.Text;
+                patient_Entity.EmerContactName = txtName.Text;
+                patient_Entity.EmerContactNo = txtENumber.Text;
+                patient_Entity.KnowAboutUsID = Convert.ToInt32(ddAbout.SelectedValue);
+                patient_Entity.CreatedBy = "Admin";
+                patient_Entity.CreatedDate = DateTime.Now;
+                patient_Entity.Allergies = cbAllergies.Checked ? "Yes" : "No";
+                patient_BL.SavePatientDetailsBL(patient_Entity);
+                ShowGridViewDetails();
+                Response.Write("<script>alert('Patient added succsessfully !!');</script>");
+            }
+            catch (Exception ex)
+            {
+                Response.Write("<script>alert('" + ex.Message + "');</script>");
 
-		}
-	}
+            }
+
+        }
+        /// <summary>
+        /// This function is used to calculate the age 
+        /// Craeted By:Diptimayee
+        /// Craeted On:25/07/2024
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        protected void txtBirthDate_TextChanged(object sender, EventArgs e)
+        {
+            if (!string.IsNullOrEmpty(txtBirthDate.Text))
+            {
+                DateTime birthDate;
+                if (DateTime.TryParse(txtBirthDate.Text, out birthDate))
+                {
+                    DateTime today = DateTime.Today;
+                    int age = today.Year - birthDate.Year;
+                    if (birthDate > today.AddYears(-age))
+                        age--;
+
+                    txtAge.Text = age.ToString();
+                }
+                else
+                {
+                   
+                }
+            }
+        }
+
+        /// <summary>
+        /// This function used to bind the about us dropdown
+        /// Craeted By:Diptimayee
+        /// Created On:25/07/2024
+        /// </summary>
+        public void BindKnowAboutUsDropdDown()
+        {
+            DataSet ds_About = new DataSet();
+            Add_Patient_BL patient_BL= new Add_Patient_BL();
+            try
+            {
+                ds_About = patient_BL.BindKnowAboutUsDrodownBL();
+                ddAbout.DataSource = ds_About;
+                ddAbout.DataTextField = "Description";
+                ddAbout.DataValueField = "Id";
+                ddAbout.DataBind();
+                ddAbout.Items.Insert(0, new ListItem("   - Select -    ", ""));
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            finally
+            {
+                ds_About.Dispose();
+            }
+        }
+
+        /// <summary>
+        /// This function is used to edit the row
+        /// Created By:Diptimayee
+        /// Created On:24/07/2024
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        protected void PatientGridView_RowEditing(object sender, GridViewEditEventArgs e)
+        {
+            try
+            {
+                PatientGridView.EditIndex = e.NewEditIndex;
+                ShowGridViewDetails();
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+        }
+        /// <summary>
+        /// This function is used to cancel the edit row
+        /// Created By:Diptimayee
+        /// Created On:24/07/2024
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        protected void PatientGridView_RowCancelingEdit(object sender, GridViewCancelEditEventArgs e)
+        {
+            try
+            {
+                PatientGridView.EditIndex = -1;
+                ShowGridViewDetails();
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+        }
+        /// <summary>
+        /// This function is used to update the grid view details
+        /// Created By:Diptimayee
+        /// Created On:24/07/2024
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        protected void PatientGridView_RowUpdating(object sender, GridViewUpdateEventArgs e)
+        {
+            Add_Patient_BL patient_BL = new Add_Patient_BL();
+            Add_Patient_Entity patient_Entity = new Add_Patient_Entity();
+            try
+            {
+                int rowIndex = e.RowIndex;
+                patient_Entity.PatientID = Convert.ToInt32(PatientGridView.DataKeys[rowIndex].Value);
+                patient_Entity.FirstName = ((TextBox)PatientGridView.Rows[rowIndex].FindControl("txtGridFName")).Text;
+                patient_Entity.LastName = ((TextBox)PatientGridView.Rows[rowIndex].FindControl("txtGridLName")).Text;
+                patient_Entity.ContactNumber = ((TextBox)PatientGridView.Rows[rowIndex].FindControl("txtGridNumber")).Text;
+                patient_Entity.Email = ((TextBox)PatientGridView.Rows[rowIndex].FindControl("txtGridEmail")).Text;
+                patient_Entity.UpdatedDate = DateTime.Now;
+                patient_BL.UpdatePatientDetailsBL(patient_Entity);
+                PatientGridView.EditIndex = -1;
+                ShowGridViewDetails();
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            finally
+            {
+            }
+        }
+        /// <summary>
+        /// This function is used to delete the row
+        /// Created By:Diptimayee
+        /// Created On:24/07/2024
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        protected void PatientGridView_RowDeleting(object sender, GridViewDeleteEventArgs e)
+        {
+            Add_Patient_BL patient_BL = new Add_Patient_BL();
+            try
+            {
+                int rowIndex = e.RowIndex;
+                int id = Convert.ToInt32(PatientGridView.DataKeys[rowIndex].Value);
+                patient_BL.DeletePatientDetailsBL(id);
+                ShowGridViewDetails();
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            finally
+            {
+            }
+        }
+        /// <summary>
+        /// This function is used to show the grid view details
+        /// Craeted By:Diptimayee
+        /// Created On:24/07/2024
+        /// </summary>
+        public void ShowGridViewDetails()
+        {
+            DataSet ds_grid = new DataSet();
+            Add_Patient_BL patient_BL = new Add_Patient_BL();
+            ds_grid = patient_BL.ShowGridViewDetailsBL();
+            PatientGridView.DataSource = ds_grid;
+            PatientGridView.DataBind();
+            PatientGridView.UseAccessibleHeader = true;
+        }
+
+        
+    }
 }

@@ -67,6 +67,27 @@ namespace CMS_BusinessLogic
             return dropdown;
         }
         /// <summary>
+        /// This function is used to bind the state dropdown
+        /// Created by:Diptimayee
+        /// Craeted On:25/07/2024
+        /// </summary>
+        /// <param name="countryId"></param>
+        /// <returns></returns>
+        public DataSet BindStateDrodownBL(int countryId)
+        {
+            DataSet dropdown = new DataSet();
+            Add_Clinic_DL clinic_DL = new Add_Clinic_DL();
+            try
+            {
+                dropdown = clinic_DL.BindStateDropDownDL(countryId);
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            return dropdown;
+        }
+        /// <summary>
         /// This function is used to update the clinic details
         /// Created By:Diptimayee
         /// Created On:23/07/2024

@@ -1,11 +1,12 @@
 ﻿body {
     font-family: sans-serif;
-    font-size:13px;
-    background-color:white;
-    width:100%;
+    font-size: 13px;
+    background-color: white;
+    width: 100%;
 }
+
 .HeadingLabel {
-    background-color:#fdc7ec;
+    background-color: #fdc7ec;
     color: black;
     border-radius: 4px;
     font-size: 13px;
@@ -15,27 +16,32 @@
     padding: 6px 6px;
     margin-bottom: 3px;
 }
+
 .card {
-   
-} 
+}
+
 .label {
-    margin-right:4px;
+    margin-right: 4px;
 }
 
 .sub-heading {
-    margin-left:5px;
+    margin-left: 5px;
     color: #157ede;
     font-size: 20px;
     font-weight: bold;
-/*    text-align:center;
-*/}
+    /*    text-align:center;
+*/
+}
+
 .textboxCss {
     height: 35px;
     width: 100%;
 }
+
 .record_style {
-    font:bold 12px verdana;
+    font: bold 12px verdana;
 }
+
 .btnStyle {
     padding: 5px;
     background-color: #7ebffb;
@@ -45,26 +51,30 @@
     border-color: #157ede;
     width: 80px;
 }
+
     .btnStyle:hover {
-        background-color:navy;
-        color:white;
+        background-color: navy;
+        color: white;
     }
 
 .even-row {
-    background-color: lightblue;  
+    background-color: lightblue;
 }
+
 .odd-row {
-    background-color: #ffffff; 
+    background-color: #ffffff;
 }
+
 .form-control input[type=radio] {
     margin-right: 10px;
 }
+
 .form-check-input + .form-check-input {
     margin-left: 20px;
 }
 
 
-   /*Grid view css*/
+/*Grid view css*/
 
 /* Apply padding to the GridView */
 .p-5 {
@@ -104,7 +114,7 @@
 /* Style the table header with a blue background and white text */
 .table thead th {
     background-color: #7ebffb; /* Blue color */
-    color: navy; 
+    color: navy;
     border-bottom: 1px solid #dee2e6;
     vertical-align: bottom;
     text-align: left;

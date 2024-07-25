@@ -33,6 +33,7 @@ namespace CMS_DataLayer
                         cmd.Parameters.AddWithValue("@pContactNumber", clinic_Entity.ContactNo);
                         cmd.Parameters.AddWithValue("@pAddress", clinic_Entity.Address);
                         cmd.Parameters.AddWithValue("@pCountryId", clinic_Entity.CountryID);
+                        cmd.Parameters.AddWithValue("@pStateId", clinic_Entity.StateID);
                         cmd.Parameters.AddWithValue("@pCreatedBy", clinic_Entity.CreatedBy);
                         cmd.Parameters.AddWithValue("@pCreatedDate", clinic_Entity.CreatedDate);
                         cmd.ExecuteNonQuery();
@@ -94,7 +95,7 @@ namespace CMS_DataLayer
                 try
                 {
                     connection.Open();
-                    MySqlCommand cmd = new MySqlCommand("GetCountryDropDown", connection);
+                    MySqlCommand cmd = new MySqlCommand("Get_Country_DropDown", connection);
                     cmd.CommandType = CommandType.StoredProcedure;
                     MySqlDataAdapter da = new MySqlDataAdapter(cmd);
                     DataSet country = new DataSet();
@@ -110,6 +111,43 @@ namespace CMS_DataLayer
                     connection.Dispose();
                 }
             }
+        }
+        /// <summary>
+        /// This method is used to get states from the database
+        /// created by:Diptimayee
+        /// created on:25/07/2024
+        /// </summary>
+        /// <param name="countryid"></param>
+        /// <returns></returns>
+        public DataSet BindStateDropDownDL(int countryid)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Get_State_By_Country", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@countryid", countryid);
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+
+                    DataSet ds_states = new DataSet();
+                    da.Fill(ds_states);
+
+                    return ds_states;
+                }
+                catch (Exception ex)
+                {
+                    throw (ex);
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+
+            }
+
         }
         /// <summary>
         /// Thia function is used to update the clinic details
@@ -132,7 +170,6 @@ namespace CMS_DataLayer
                         cmd.Parameters.AddWithValue("@pClinicName", clinic_Entity.ClinicName);
                         cmd.Parameters.AddWithValue("@pContactNumber", clinic_Entity.ContactNo);
                         cmd.Parameters.AddWithValue("@pAddress", clinic_Entity.Address);
-                        cmd.Parameters.AddWithValue("@pCountryId", clinic_Entity.CountryID);
                         cmd.Parameters.AddWithValue("@pUpdatedDate", clinic_Entity.UpdatedDate);
                         cmd.ExecuteNonQuery();
                     }

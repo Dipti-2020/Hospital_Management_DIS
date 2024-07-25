@@ -2,15 +2,18 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <link href="Content/bootstrap.min.css" rel="stylesheet" />
-    <link href="Css/commoncss.css" rel="stylesheet" />
-    <link href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css" rel="stylesheet">
+    <link href="Css/CommonCss.css" rel="stylesheet" />
+
+    <%--<link href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css" rel="stylesheet">--%>
+    <link href="Content/DataTables/css/dataTables.bootstrap.min.css" rel="stylesheet" />
     <script src="Scripts/DataTables/jquery.dataTables.min.js"></script>
     <script src="Scripts/jquery-3.4.1.min.js"></script>
+
     <script>
         $(document).ready(function () {
 
             $('#<%=DentistGridView.ClientID %>').prepend($("<thead></thead>").append($(this).find("tr:first"))).DataTable();
-});
+        });
 
     </script>
 </asp:Content>
@@ -20,7 +23,7 @@
             <asp:Label ID="lblDentist" runat="server" Text="ADD DENTIST" CssClass="HeadingLabel"></asp:Label>
             <div class="card p-3 border-0">
                 <div class="row mb-2">
-                    <asp:Label ID="lblDentistInfo" runat="server" Text="Dentist Information" Style="font-size: 20px;"></asp:Label>
+                    <asp:Label ID="lblDentistInfo" runat="server" Text="Dentist Information" CssClass="sub-heading" Style="font-size: 20px;"></asp:Label>
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
