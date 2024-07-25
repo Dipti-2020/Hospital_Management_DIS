@@ -191,7 +191,15 @@
                             <asp:Label ID="lblGridNumber" runat="server" Text='<%# Bind("ContactNumber") %>'></asp:Label>
                         </ItemTemplate>
                     </asp:TemplateField>
+                    <asp:TemplateField HeaderText="DOB">
+                        <EditItemTemplate>
+                            <asp:TextBox ID="txtGridDOB" runat="server" Text='<%# Bind("DOB") %>'></asp:TextBox>
 
+                        </EditItemTemplate>
+                        <ItemTemplate>
+                            <asp:Label ID="lblGridDOB" runat="server" Text='<%# Bind("DOB") %>'></asp:Label>
+                        </ItemTemplate>
+                    </asp:TemplateField>
                     <asp:TemplateField HeaderText="Created by">
                         <EditItemTemplate>
                             <asp:TextBox ID="txtCreated" runat="server" Text='<%# Bind("CreatedBy") %>' Enabled="False"></asp:TextBox>

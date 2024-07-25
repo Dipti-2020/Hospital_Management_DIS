@@ -37,6 +37,7 @@ namespace CMS_Web
                 patient_Entity.MiddleName = txtMName.Text;
                 patient_Entity.LastName = txtLName.Text;
                 patient_Entity.DOB = DateTime.Parse(txtBirthDate.Text);
+                patient_Entity.Age = Convert.ToInt32(txtAge.Text);
                 patient_Entity.Email = txtEmail.Text;
                 patient_Entity.ContactNumber = txtNumber.Text;
                 patient_Entity.Profession = txtProfession.Text;
@@ -57,9 +58,17 @@ namespace CMS_Web
             catch (Exception ex)
             {
                 Response.Write("<script>alert('" + ex.Message + "');</script>");
-            }
-        }
 
+            }
+
+        }
+        /// <summary>
+        /// This function is used to calculate the age 
+        /// Craeted By:Diptimayee
+        /// Craeted On:25/07/2024
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         protected void txtBirthDate_TextChanged(object sender, EventArgs e)
         {
             if (!string.IsNullOrEmpty(txtBirthDate.Text))
@@ -76,7 +85,7 @@ namespace CMS_Web
                 }
                 else
                 {
-                    // Handle invalid date format if necessary
+                   
                 }
             }
         }

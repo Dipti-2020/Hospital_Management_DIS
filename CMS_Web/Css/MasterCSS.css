@@ -1,47 +1,54 @@
-﻿body
-{
+﻿body {
     margin: 0px;
     padding: 0px;
     font-family: Arial, sans-serif;
     background-color: #f2f2f2;
-    margin-left:20px;
+    margin-left: 20px;
 }
 /* Header Styles */
 header {
-    background-color:#d6eafc;      /*light blue*/
+    background-color: #d6eafc; /*light blue*/
     /*background-color:#fcd9ed; light pink*/
     color: #157ede;
-    margin-left:0px;
+    margin-left: 0px;
     padding: 10px;
     display: flex;
     align-items: center;
 }
+
 img {
-    margin-left:10px;
-    width :150px;
+    margin-left: 10px;
+    width: 150px;
 }
+
 .header-icon {
-    margin-right:20px;
+    margin-right: 20px;
     font-size: 15px;
-    font:bold;
-    margin-left:auto;
+    font: bold;
+    margin-left: auto;
 }
+
 .nav-pills li {
     /*background-color: #fff;*/
-    font:bold;
-    font-size:13px;
+    font: bold;
+    font-size: 13px;
 }
+
 .nav-item.disabled .nav-link {
-    color: #04054d; /* Change the color */
-    font-size: 12px; /* Change the font size */
-    font-weight: bold; /* Optional: make the text bold */
-}    
+    color: #157ede;
+    font-size: 12px;
+    font-weight: bold;
+}
 
+.nav-pills li a:hover {
+    color: white;
+    background-color: #faf4d3;
+}
 
-    .nav-pills li a:hover {
-        background-color: #1c8ef6;
-        /*color:white;*/
-    }
+.nav-item .nav-link:hover {
+    color: #fff; /* Text color on hover for submenu items */
+    background-color: #007bff; /* Background color on hover for submenu items */
+}
 
 .nav-pills i.fa-caret-down {
     float: right;
@@ -55,13 +62,13 @@ img {
 }
 
 .container-content {
-    flex:1;
-    width:100%;
+    flex: 1;
+    width: 100%;
     /*margin: 0 auto;*/
 }
+
 .left_part {
     background-color: #d6eafc;
-    /*background-color:#fcd9ed;*/
     width: 26%;
     min-height: 82vh;
 }
@@ -71,7 +78,7 @@ img {
 }
 
 .social-icons a:hover {
-    color: #077d7f; /* Changes the color */
+    color: #077d7f;
 }
 
 .footer-nav ul {
@@ -104,15 +111,21 @@ footer {
     display: flex;
     justify-content: space-between;
     text-align: center;
-    background-color: #BD4F8D;
+    /*background-color: #353333;*/
+    background-color: #bdb7b7;
     color: #fff;
     padding: 5px;
+    height: 100px;
 }
+
 p {
-    align-items:center;
+    color: black;
+    justify-content: center;
+    align-items: center;
 }
+
 .text-center {
-    margin:0 auto;
+    margin: 0 auto;
 }
 
 

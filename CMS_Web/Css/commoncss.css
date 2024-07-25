@@ -1,13 +1,14 @@
 ﻿body {
     font-family: sans-serif;
-    font-size:13px;
-    background-color:white;
-    width:100%;
+    font-size: 13px;
+    background-color: white;
+    width: 100%;
 }
+
 .HeadingLabel {
-    background-color: #BD4F8D;
-    color: white;
-    border-radius:4px;
+    background-color: #fdc7ec;
+    color: black;
+    border-radius: 4px;
     font-size: 13px;
     font-weight: bold;
     height: 35px;
@@ -15,45 +16,113 @@
     padding: 6px 6px;
     margin-bottom: 3px;
 }
+
 .card {
-   
-} 
+}
+
 .label {
-    margin-right:4px;
+    margin-right: 4px;
 }
 
 .sub-heading {
-    margin-left:5px;
+    margin-left: 5px;
     color: #157ede;
     font-size: 20px;
     font-weight: bold;
-/*    text-align:center;
-*/}
+    /*    text-align:center;
+*/
+}
+
 .textboxCss {
     height: 35px;
     width: 100%;
 }
+
 .record_style {
-    font:bold 12px verdana;
+    font: bold 12px verdana;
 }
+
 .btnStyle {
-    padding:5px;
-    background-color:#028e8e;
-    color:white;
-    font-weight:bold;
-    border-radius:5px;
-    width:80px;
+    padding: 5px;
+    background-color: #7ebffb;
+    color: navy;
+    font-weight: bold;
+    border-radius: 5px;
+    border-color: #157ede;
+    width: 80px;
+}
+
+    .btnStyle:hover {
+        background-color: navy;
+        color: white;
     }
+
 .even-row {
-    background-color: lightblue;  
+    background-color: lightblue;
 }
+
 .odd-row {
-    background-color: #ffffff; 
+    background-color: #ffffff;
 }
+
 .form-control input[type=radio] {
     margin-right: 10px;
 }
+
 .form-check-input + .form-check-input {
     margin-left: 20px;
 }
-   
+
+
+/*Grid view css*/
+
+/* Apply padding to the GridView */
+.p-5 {
+    padding: 2rem; /* Adjust padding as needed */
+}
+
+/* Style the table */
+.table {
+    width: 100%;
+    margin-bottom: 1rem;
+    background-color: transparent;
+    border-collapse: collapse;
+}
+
+/* Add borders to the table and cells */
+.table-bordered {
+    border: 1px solid #dee2e6;
+}
+
+    .table-bordered th,
+    .table-bordered td {
+        border: 1px solid #dee2e6;
+        padding: 0.75rem;
+        vertical-align: top;
+        text-align: left;
+    }
+
+/* Add zebra-striping to the table rows with light blue and white colors */
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: #e7f3fe; /* Light blue color */
+}
+
+.table-striped tbody tr:nth-of-type(even) {
+    background-color: #ffffff; /* White color */
+}
+
+/* Style the table header with a blue background and white text */
+.table thead th {
+    background-color: #7ebffb; /* Blue color */
+    color: navy;
+    border-bottom: 1px solid #dee2e6;
+    vertical-align: bottom;
+    text-align: left;
+    padding: 0.75rem;
+    /*font-weight: bold;*/
+}
+
+/* Hover effect for rows */
+.table-hover tbody tr:hover {
+    background-color: #d1ecf1; /* Lighter blue on hover */
+}
