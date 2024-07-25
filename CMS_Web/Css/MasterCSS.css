@@ -43,7 +43,7 @@ img {
 .nav-item .nav-link:hover {
     color: #fff; /* Text color on hover for submenu items */
     background-color: #007bff; /* Background color on hover for submenu items */
-}
+    }
 .nav-pills i.fa-caret-down {
     float: right;
 }
@@ -62,7 +62,6 @@ img {
 }
 .left_part {
     background-color: #d6eafc;
-    /*background-color:#fcd9ed;*/
     width: 26%;
     min-height: 82vh;
 }
@@ -72,7 +71,7 @@ img {
 }
 
 .social-icons a:hover {
-    color: #077d7f; /* Changes the color */
+    color: #077d7f; 
 }
 
 .footer-nav ul {
@@ -105,11 +104,13 @@ footer {
     display: flex;
     justify-content: space-between;
     text-align: center;
-    background-color: #BD4F8D;
+    background-color: #353333;
     color: #fff;
     padding: 5px;
+    height:100px;
 }
 p {
+    justify-content:center;
     align-items:center;
 }
 .text-center {
