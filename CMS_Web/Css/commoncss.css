@@ -38,12 +38,18 @@
 }
 .btnStyle {
     padding: 5px;
-    background-color: #157ede;
-    color: white;
+    background-color: #7ebffb;
+    color: navy;
     font-weight: bold;
     border-radius: 5px;
+    border-color: #157ede;
     width: 80px;
 }
+    .btnStyle:hover {
+        background-color:navy;
+        color:white;
+    }
+
 .even-row {
     background-color: lightblue;  
 }
@@ -97,13 +103,13 @@
 
 /* Style the table header with a blue background and white text */
 .table thead th {
-    background-color: #157ede; /* Blue color */
-    color: white; /* White text */
-    border-bottom: 2px solid #dee2e6;
+    background-color: #7ebffb; /* Blue color */
+    color: navy; /* White text */
+    border-bottom: 1px solid #dee2e6;
     vertical-align: bottom;
     text-align: left;
     padding: 0.75rem;
-    font-weight: bold;
+    /*font-weight: bold;*/
 }
 
 /* Hover effect for rows */

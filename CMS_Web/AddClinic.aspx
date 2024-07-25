@@ -55,9 +55,9 @@
 
                 <div class="row text-end mb-2">
                     <div class="col-lg">
-                        <asp:Button ID="btnSubmit" runat="server" Text="Submit" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnSubmit_Click" />
+                        <asp:Button ID="btnSubmit" runat="server" Text="Submit" class="form-group btnStyle" Width="85px" OnClick="btnSubmit_Click" />
                         &nbsp;&nbsp;
-                        <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="90px" OnClick="btnCancel_Click" />
+                        <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" Width="90px" OnClick="btnCancel_Click" />
 
                     </div>
                     </"div>
