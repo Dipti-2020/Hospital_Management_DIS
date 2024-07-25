@@ -66,7 +66,7 @@
                                     <li class="nav-item ">
                                         <a class="nav-link ms-4 py-0" href="AddPatients.aspx">- Add Patients </a></li>
                                     <li class="nav-item ">
-                                        <a class="nav-link ms-4 py-0" href="AddAppointments.aspx">- Add Appointment </a></li>
+                                        <a class="nav-link ms-4 py-0" href="AddAppointment.aspx">- Add Appointment </a></li>
                                 </ul>
                             </li>
 
