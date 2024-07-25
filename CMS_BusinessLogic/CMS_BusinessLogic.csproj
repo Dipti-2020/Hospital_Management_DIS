@@ -96,6 +96,7 @@
     <Compile Include="Add_Appointment_BL.cs" />
     <Compile Include="Add_Clinic_BL.cs" />
     <Compile Include="Add_Dentist_BL.cs" />
+    <Compile Include="Add_Patient_BL.cs" />
     <Compile Include="Class1.cs" />
     <Compile Include="LoginBL.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

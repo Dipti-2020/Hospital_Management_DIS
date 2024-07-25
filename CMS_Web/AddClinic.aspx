@@ -9,10 +9,11 @@
     <script src="Scripts/jquery-3.4.1.min.js"></script>
     <script>
         $(document).ready(function () {
-            $('#<%= ClinicGridView.ClientID %>').prepend($("<thead></thead>").append($(this).find("tr:first"))).DataTable();
+
+            $('#<%=ClinicGridView.ClientID %>').prepend($("<thead></thead>").append($(this).find("tr:first"))).DataTable();
         });
+
     </script>
-   
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="container p-3">
@@ -20,7 +21,7 @@
             <asp:Label ID="lblClinic" runat="server" Text="ADD CLINIC" CssClass="HeadingLabel"></asp:Label>
             <div class="card p-3 border-0">
                 <div class="row mb-2">
-                    <asp:Label ID="lblClinicInfo" runat="server" Text="Clinic Information" Style="font-size: 20px;"></asp:Label>
+                    <asp:Label ID="lblClinicInfo" runat="server" Text="Clinic Information" CssClass="sub-heading" Style="font-size: 20px;"></asp:Label>
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
@@ -48,9 +49,19 @@
                         <asp:Label ID="lblCountry" runat="server" Text="Country:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:DropDownList ID="ddCountry" runat="server" data-toggle="dropdown" CssClass="form-select"></asp:DropDownList>
+                        <asp:DropDownList ID="ddCountry" runat="server" data-toggle="dropdown" CssClass="form-select" AutoPostBack="true" OnSelectedIndexChanged="ddCountry_SelectedIndexChanged1"></asp:DropDownList>
                     </div>
-
+                </div>
+                <div class="row mb-2">
+                    <div class="col-lg-2">
+                        <asp:Label ID="lblState" runat="server" Text="State"></asp:Label>
+                    </div>
+                    <div class="col-lg-4">
+                        <asp:DropDownList ID="ddState" runat="server" data-toggle="dropdown" CssClass="form-select"></asp:DropDownList>
+                    </div>
+                    <div class="col-lg-6 text-end">
+                        <a href="#" class="add-branch-link" style="font-size: 16px; font-weight: bold;">+ Add New Branch</a>
+                    </div>
                 </div>
 
                 <div class="row text-end mb-2">
@@ -60,12 +71,12 @@
                         <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="90px" OnClick="btnCancel_Click" />
 
                     </div>
-                </"div>
-            </div>
-        
                 </div>
-        
-            <div class="row overflow-auto">
+            </div>
+
+        </div>
+
+        <div class="row overflow-auto">
             <asp:Label ID="lblGridView" runat="server" Text="VIEW DETAILS" CssClass="HeadingLabel"></asp:Label>
 
             <asp:GridView ID="ClinicGridView" runat="server" CssClass="p-5 table table-bordered table-striped" DataKeyNames="ClinicID"
@@ -105,6 +116,15 @@
                         </EditItemTemplate>
                         <ItemTemplate>
                             <asp:Label ID="lblGridCountry" runat="server" Text='<%# Bind("CountryName") %>'></asp:Label>
+                        </ItemTemplate>
+                        <ItemStyle HorizontalAlign="Center" />
+                    </asp:TemplateField>
+                    <asp:TemplateField HeaderText="State Name">
+                        <EditItemTemplate>
+                            <asp:TextBox ID="txtGridState" runat="server" Text='<%# Bind("StateName") %>'></asp:TextBox>
+                        </EditItemTemplate>
+                        <ItemTemplate>
+                            <asp:Label ID="lblGridState" runat="server" Text='<%# Bind("StateName") %>'></asp:Label>
                         </ItemTemplate>
                         <ItemStyle HorizontalAlign="Center" />
                     </asp:TemplateField>
@@ -153,5 +173,5 @@
             </asp:GridView>
         </div>
     </div>
-        </div>
+    </div>
 </asp:Content>

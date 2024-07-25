@@ -146,7 +146,6 @@ namespace CMS_Web
                 appointment_Entity.LastName = ((TextBox)AppointmentGridView.Rows[rowIndex].FindControl("txtGridLName")).Text;
                 appointment_Entity.ContactNumber = ((TextBox)AppointmentGridView.Rows[rowIndex].FindControl("txtGridNumber")).Text;
                 appointment_Entity.AppointmentDate = Convert.ToDateTime(((TextBox)AppointmentGridView.Rows[rowIndex].FindControl("txtGridDate")).Text);
-                appointment_Entity.DentistInChargeID = Convert.ToInt32(((TextBox)AppointmentGridView.Rows[rowIndex].FindControl("txtGridDentist")).Text);
                 appointment_Entity.UpdatedDate = DateTime.Now;
                 appointment_BL.UpdateAppointmentDetailsBL(appointment_Entity);
 

@@ -38,12 +38,13 @@ namespace CMS_Web
                 clinic_Entity.ContactNo = txtNumber.Text;
                 clinic_Entity.Address = txtAddress.Text;
                 clinic_Entity.CountryID = Convert.ToInt32(ddCountry.SelectedValue);
+                clinic_Entity.StateID= Convert.ToInt32(ddState.SelectedValue);
                 clinic_Entity.CreatedBy = "admin";
                 clinic_Entity.CreatedDate = DateTime.Now;
                 clinic_BL.SaveClinicDetailsBL(clinic_Entity);
                 ShowGridViewDetails();
                 Response.Write("<script>alert('Clinic added succsessfully !!');</script>");
-            }
+              }
             catch (Exception ex)
             {
                 Response.Write("<script>alert('" + ex.Message + "');</script>");
@@ -77,11 +78,9 @@ namespace CMS_Web
                 CountryDD = clinic_BL.BindCountryDrodownBL();
                 if (CountryDD != null && CountryDD.Tables.Count > 0 && CountryDD.Tables[0].Rows.Count > 0)
                 {
-
-
                     ddCountry.DataSource = CountryDD.Tables[0];
                     ddCountry.DataTextField = "CountryName";
-                    ddCountry.DataValueField = "CountryID";
+                    ddCountry.DataValueField = "CountryId";
                     ddCountry.DataBind();
                     ddCountry.Items.Insert(0, new ListItem("Select Country name", ""));
                 }
@@ -90,7 +89,6 @@ namespace CMS_Web
                     ddCountry.Items.Clear();
                     ddCountry.Items.Insert(0, new ListItem("No countries found", ""));
                 }
-
             }
             catch (Exception ex)
             {
@@ -99,6 +97,34 @@ namespace CMS_Web
             finally
             {
                 CountryDD.Dispose();
+            }
+        }
+        /// <summary>
+        /// This function is used to bind the state dropdown
+        /// Created By:Diptimayee
+        /// Created On:25/07/2024
+        /// </summary>
+        /// <param name="countryid"></param>
+        public void BindStateDropdDown(int countryid)
+        {
+            DataSet ds_states = new DataSet();
+            Add_Clinic_BL clinic_BL = new Add_Clinic_BL();
+            try
+            {
+                ds_states = clinic_BL.BindStateDrodownBL(countryid);
+                ddState.DataSource = ds_states;
+                ddState.DataTextField = "StateName";
+                ddState.DataValueField = "StateID";
+                ddState.DataBind();
+                ddState.Items.Insert(0, new ListItem("Select State", ""));
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            finally
+            {
+                ds_states.Dispose();
             }
         }
         /// <summary>
@@ -157,7 +183,6 @@ namespace CMS_Web
                 entity.ClinicName = ((TextBox)ClinicGridView.Rows[rowIndex].FindControl("txtGridClinic")).Text;
                 entity.ContactNo = ((TextBox)ClinicGridView.Rows[rowIndex].FindControl("txtGridNumber")).Text;
                 entity.Address = ((TextBox)ClinicGridView.Rows[rowIndex].FindControl("txtGridAddress")).Text;
-                entity.CountryID = Convert.ToInt32(((TextBox)ClinicGridView.Rows[rowIndex].FindControl("txtGridCountry")).Text);
                 entity.UpdatedDate = DateTime.Now;
                 clinic_BL.UpdateClinicDetailsBL(entity);
 
@@ -210,6 +235,15 @@ namespace CMS_Web
             ClinicGridView.DataSource = ds_grid;
             ClinicGridView.DataBind();
             ClinicGridView.UseAccessibleHeader = true;
+        }
+
+        protected void ddCountry_SelectedIndexChanged1(object sender, EventArgs e)
+        {
+            int countryid;
+            if (int.TryParse(ddCountry.SelectedValue, out countryid))
+            {
+                BindStateDropdDown(countryid);
+            }
         }
     }
 }
