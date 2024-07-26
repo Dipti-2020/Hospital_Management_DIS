@@ -32,7 +32,7 @@
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtFName" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
-                     <div class="col-lg-2">
+                    <div class="col-lg-2">
                         <asp:Label ID="lblLName" runat="server" Text="Last Name:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
@@ -48,7 +48,7 @@
                         <asp:TextBox ID="txtEmail" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                         <asp:RegularExpressionValidator ID="revEmail" runat="server" ControlToValidate="txtEmail" ValidationExpression="^\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*$" ErrorMessage="Please enter a valid email address." Display="Dynamic"> </asp:RegularExpressionValidator>
                     </div>
-                                    <div class="col-lg-2">
+                    <div class="col-lg-2">
                         <asp:Label ID="lblNumber" runat="server" Text="Contact No:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
@@ -63,7 +63,7 @@
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtNameAppear" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
-                                    <div class="col-lg-2">
+                    <div class="col-lg-2">
                         <asp:Label ID="lblLicense" runat="server" Text="License No:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
@@ -77,10 +77,23 @@
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtDegree" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
-                                    <div class="col-lg-2">
+                    <div class="col-lg-2">
                         <asp:Label ID="lblSignature" runat="server" Text="Signature:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
+                    </div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-lg-2">
+                        <asp:Label ID="lblPhoto" runat="server" Text="Photo:"></asp:Label>
+                    </div>
+                    <div class="col-lg-4">
+                        <asp:FileUpload ID="fileUpload" runat="server" />
+                        <asp:Button ID="btnUpload" runat="server" Text="Upload" OnClick="btnUpload_Click" class="form-group btnStyle" Width="85px" />
+                        <asp:Label ID="lblUploadStatus" runat="server" Text="" ForeColor="Green"></asp:Label>
+                        <asp:Label ID="lblPhotoFilePath" runat="server" Text="" Visible="false"></asp:Label>
+                        <asp:Label ID="lblPhotoSize" runat="server" Text="Recommended size: 150x150 pixels. File size should be under 100 KB. Accepted formats: JPG, JPEG." ForeColor="Gray" CssClass="mt-2"></asp:Label>
+                        <asp:Image ID="imgPreview" runat="server" CssClass="mt-2" Visible="false" />
                     </div>
                 </div>
                 <div class="row text-end mb-2">
@@ -100,22 +113,22 @@
             <asp:GridView ID="DentistGridView" runat="server" CssClass="p-5 table table-bordered table-striped" DataKeyNames="DentistID"
                 OnRowEditing="DentistGridView_RowEditing" OnRowCancelingEdit="DentistGridView_RowCancelingEdit" OnRowDeleting="DentistGridView_RowDeleting" OnRowUpdating="DentistGridView_RowUpdating" AutoGenerateColumns="False" Width="100%">
                 <Columns>
-                    <asp:TemplateField HeaderText="First Name">
+                    <asp:TemplateField HeaderText="Dentist Name">
                         <EditItemTemplate>
-                            <asp:TextBox ID="txtGridFName" runat="server" Text='<%# Bind("FirstName") %>'></asp:TextBox>
+                            <asp:TextBox ID="txtGridDName" runat="server" Text='<%# Bind("NameInPrescription") %>'></asp:TextBox>
                         </EditItemTemplate>
                         <ItemTemplate>
-                            <asp:Label ID="lblGridFName" runat="server" Text='<%# Bind("FirstName") %>'></asp:Label>
+                            <asp:Label ID="lblGridDName" runat="server" Text='<%# Bind("NameInPrescription") %>'></asp:Label>
                         </ItemTemplate>
                     </asp:TemplateField>
-                    <asp:TemplateField HeaderText="Last Name">
+                    <%--<asp:TemplateField HeaderText="Last Name">
                         <EditItemTemplate>
                             <asp:TextBox ID="txtGridLName" runat="server" Text='<%# Bind("LastName") %>'></asp:TextBox>
                         </EditItemTemplate>
                         <ItemTemplate>
                             <asp:Label ID="lblGridLName" runat="server" Text='<%# Bind("LastName") %>'></asp:Label>
                         </ItemTemplate>
-                    </asp:TemplateField>
+                    </asp:TemplateField>--%>
                     <asp:TemplateField HeaderText="Email">
                         <EditItemTemplate>
                             <asp:TextBox ID="txtGridEmail" runat="server" Text='<%# Bind("Email") %>'></asp:TextBox>
@@ -135,7 +148,7 @@
                         </ItemTemplate>
                         <ItemStyle HorizontalAlign="Center" />
                     </asp:TemplateField>
-                    <asp:TemplateField HeaderText="License No.">
+                    <%-- <asp:TemplateField HeaderText="License No.">
                         <EditItemTemplate>
                             <asp:TextBox ID="txtGridLicense" runat="server" Text='<%# Bind("LicenseNo") %>'></asp:TextBox>
                         </EditItemTemplate>
@@ -143,7 +156,7 @@
                             <asp:Label ID="lblGridLicense" runat="server" Text='<%# Bind("LicenseNo") %>'></asp:Label>
                         </ItemTemplate>
                         <ItemStyle HorizontalAlign="Center" />
-                    </asp:TemplateField>
+                    </asp:TemplateField>--%>
                     <asp:TemplateField HeaderText="Created by">
                         <EditItemTemplate>
                             <asp:TextBox ID="txtCreated" runat="server" Text='<%# Bind("CreatedBy") %>' Enabled="False"></asp:TextBox>

@@ -36,8 +36,32 @@ namespace CMS_Web
                 patient_Entity.FirstName = txtFName.Text;
                 patient_Entity.MiddleName = txtMName.Text;
                 patient_Entity.LastName = txtLName.Text;
-                patient_Entity.DOB = DateTime.Parse(txtBirthDate.Text);
-                patient_Entity.Age = Convert.ToInt32(txtAge.Text);
+                if (DateTime.TryParse(txtBirthDate.Text, out DateTime dob))
+                {
+                    if (dob.Date == DateTime.Today)
+                    {
+                        Response.Write("<script>alert('Date of Birth cannot be the current date.');</script>");
+                        return;
+                    }
+                    patient_Entity.DOB = dob;
+                }
+                else if (string.IsNullOrEmpty(txtBirthDate.Text))
+                {
+                    patient_Entity.DOB = null; 
+                }
+                else
+                {
+                    Response.Write("<script>alert('Invalid Date of Birth format.');</script>");
+                    return;
+                }
+                if (int.TryParse(txtAge.Text, out int age))
+                {
+                    patient_Entity.Age = age;
+                }
+                else
+                {
+                    patient_Entity.Age = null; 
+                }
                 patient_Entity.Email = txtEmail.Text;
                 patient_Entity.ContactNumber = txtNumber.Text;
                 patient_Entity.Profession = txtProfession.Text;
@@ -172,7 +196,7 @@ namespace CMS_Web
                 int rowIndex = e.RowIndex;
                 patient_Entity.PatientID = Convert.ToInt32(PatientGridView.DataKeys[rowIndex].Value);
                 patient_Entity.FirstName = ((TextBox)PatientGridView.Rows[rowIndex].FindControl("txtGridFName")).Text;
-                patient_Entity.LastName = ((TextBox)PatientGridView.Rows[rowIndex].FindControl("txtGridLName")).Text;
+                //patient_Entity.LastName = ((TextBox)PatientGridView.Rows[rowIndex].FindControl("txtGridLName")).Text;
                 patient_Entity.ContactNumber = ((TextBox)PatientGridView.Rows[rowIndex].FindControl("txtGridNumber")).Text;
                 patient_Entity.Email = ((TextBox)PatientGridView.Rows[rowIndex].FindControl("txtGridEmail")).Text;
                 patient_Entity.UpdatedDate = DateTime.Now;

@@ -157,20 +157,12 @@
             <asp:GridView ID="PatientGridView" runat="server" CssClass="p-5 table table-bordered table-striped" DataKeyNames="PatientID"
                 OnRowEditing="PatientGridView_RowEditing" OnRowCancelingEdit="PatientGridView_RowCancelingEdit" OnRowDeleting="PatientGridView_RowDeleting" OnRowUpdating="PatientGridView_RowUpdating" AutoGenerateColumns="False" Width="100%">
                 <Columns>
-                    <asp:TemplateField HeaderText="First Name">
+                    <asp:TemplateField HeaderText="Name">
                         <EditItemTemplate>
                             <asp:TextBox ID="txtGridFName" runat="server" Text='<%# Bind("FirstName") %>'></asp:TextBox>
                         </EditItemTemplate>
                         <ItemTemplate>
                             <asp:Label ID="lblGridFName" runat="server" Text='<%# Bind("FirstName") %>'></asp:Label>
-                        </ItemTemplate>
-                    </asp:TemplateField>
-                    <asp:TemplateField HeaderText="Last Name">
-                        <EditItemTemplate>
-                            <asp:TextBox ID="txtGridLName" runat="server" Text='<%# Bind("LastName") %>'></asp:TextBox>
-                        </EditItemTemplate>
-                        <ItemTemplate>
-                            <asp:Label ID="lblGridLName" runat="server" Text='<%# Bind("LastName") %>'></asp:Label>
                         </ItemTemplate>
                     </asp:TemplateField>
                     <asp:TemplateField HeaderText="Email">
@@ -182,22 +174,13 @@
                             <asp:Label ID="lblGridEmail" runat="server" Text='<%# Bind("Email") %>'></asp:Label>
                         </ItemTemplate>
                     </asp:TemplateField>
-                    <asp:TemplateField HeaderText="Contact Number">
+                    <asp:TemplateField HeaderText="Contact No">
                         <EditItemTemplate>
                             <asp:TextBox ID="txtGridNumber" runat="server" Text='<%# Bind("ContactNumber") %>'></asp:TextBox>
 
                         </EditItemTemplate>
                         <ItemTemplate>
                             <asp:Label ID="lblGridNumber" runat="server" Text='<%# Bind("ContactNumber") %>'></asp:Label>
-                        </ItemTemplate>
-                    </asp:TemplateField>
-                    <asp:TemplateField HeaderText="DOB">
-                        <EditItemTemplate>
-                            <asp:TextBox ID="txtGridDOB" runat="server" Text='<%# Bind("DOB") %>'></asp:TextBox>
-
-                        </EditItemTemplate>
-                        <ItemTemplate>
-                            <asp:Label ID="lblGridDOB" runat="server" Text='<%# Bind("DOB") %>'></asp:Label>
                         </ItemTemplate>
                     </asp:TemplateField>
                     <asp:TemplateField HeaderText="Created by">

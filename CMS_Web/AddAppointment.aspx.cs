@@ -37,14 +37,14 @@ namespace CMS_Web
                 appointment_Entity.LastName = txtLName.Text;
                 appointment_Entity.Gender = rbMale.Checked ? "Male" : "Female";
                 appointment_Entity.ContactNumber = txtNumber.Text;
-                appointment_Entity.AppointmentDate = DateTime.Parse(txtDate.Text); 
-                appointment_Entity.StartTime = TimeSpan.Parse(txtStartTime.Text); 
-                appointment_Entity.EndTime = TimeSpan.Parse(txtEndTime.Text); 
+                appointment_Entity.AppointmentDate = DateTime.Parse(txtDate.Text);
+                appointment_Entity.StartTime = TimeSpan.Parse(txtStartTime.Text);
+                appointment_Entity.EndTime = TimeSpan.Parse(txtEndTime.Text);
                 appointment_Entity.Notes = txtNotes.Text;
                 appointment_Entity.DentistInChargeID = Convert.ToInt32(ddDentist.SelectedValue);
                 appointment_Entity.CreatedBy = "admin";
                 appointment_Entity.CreatedDate = DateTime.Now;
-                appointment_BL.SaveAppointmentDetailsBL(appointment_Entity);                      
+                appointment_BL.SaveAppointmentDetailsBL(appointment_Entity);
                 ShowGridViewDetails();
                 Response.Write("<script>alert('Appointment added succsessfully !!');</script>");
             }
@@ -143,7 +143,6 @@ namespace CMS_Web
                 int rowIndex = e.RowIndex;
                 appointment_Entity.AppointmentID = Convert.ToInt32(AppointmentGridView.DataKeys[rowIndex].Value);
                 appointment_Entity.FirstName = ((TextBox)AppointmentGridView.Rows[rowIndex].FindControl("txtGridFName")).Text;
-                appointment_Entity.LastName = ((TextBox)AppointmentGridView.Rows[rowIndex].FindControl("txtGridLName")).Text;
                 appointment_Entity.ContactNumber = ((TextBox)AppointmentGridView.Rows[rowIndex].FindControl("txtGridNumber")).Text;
                 appointment_Entity.AppointmentDate = Convert.ToDateTime(((TextBox)AppointmentGridView.Rows[rowIndex].FindControl("txtGridDate")).Text);
                 appointment_Entity.UpdatedDate = DateTime.Now;
@@ -193,9 +192,13 @@ namespace CMS_Web
         public void ShowGridViewDetails()
         {
             DataSet ds_grid = new DataSet();
-            Add_Appointment_BL appointment_BL= new Add_Appointment_BL();
+            Add_Appointment_BL appointment_BL = new Add_Appointment_BL();
             ds_grid = appointment_BL.ShowGridViewDetailsBL();
-            AppointmentGridView.DataSource = ds_grid;
+            DataTable dt = ds_grid.Tables[0];
+            DataView dv = dt.DefaultView;
+            dv.Sort = "CreatedDate DESC";
+            DataTable sortedDT = dv.ToTable();
+            AppointmentGridView.DataSource = sortedDT;
             AppointmentGridView.DataBind();
             AppointmentGridView.UseAccessibleHeader = true;
         }
