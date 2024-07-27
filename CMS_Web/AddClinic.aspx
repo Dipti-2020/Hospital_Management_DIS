@@ -21,7 +21,12 @@
             <asp:Label ID="lblClinic" runat="server" Text="ADD CLINIC" CssClass="HeadingLabel"></asp:Label>
             <div class="card p-3 border-0">
                 <div class="row mb-2">
-                    <asp:Label ID="lblClinicInfo" runat="server" Text="Clinic Information" CssClass="sub-heading" Style="font-size: 20px;"></asp:Label>
+                    <div class="col-lg-6">
+                        <asp:Label ID="lblClinicInfo" runat="server" Text="Clinic Information" CssClass="sub-heading" Style="font-size: 20px;"></asp:Label>
+                    </div>
+                    <div class="col-lg-6 text-end">
+                        <a href="#" class="add-branch-link" style="font-size: 16px; font-weight: bold;">+ Add New Branch</a>
+                    </div>
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
@@ -59,27 +64,19 @@
                     <div class="col-lg-4">
                         <asp:DropDownList ID="ddState" runat="server" data-toggle="dropdown" CssClass="form-select"></asp:DropDownList>
                     </div>
-                    <div class="col-lg-6 text-end">
-                        <a href="#" class="add-branch-link" style="font-size: 16px; font-weight: bold;">+ Add New Branch</a>
-                    </div>
                 </div>
-
                 <div class="row text-end mb-2">
                     <div class="col-lg">
                         <asp:Button ID="btnSubmit" runat="server" Text="Submit" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnSubmit_Click" />
                         &nbsp;&nbsp;
                         <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="90px" OnClick="btnCancel_Click" />
-
                     </div>
                 </div>
             </div>
-
         </div>
-
         <div class="row overflow-auto">
             <asp:Label ID="lblGridView" runat="server" Text="VIEW DETAILS" CssClass="HeadingLabel"></asp:Label>
-
-            <asp:GridView ID="ClinicGridView" runat="server" CssClass="p-5 table table-bordered table-striped" DataKeyNames="ClinicID"
+            <asp:GridView ID="ClinicGridView" runat="server" CssClass="p-5 table table-bordered table-striped table-hover" DataKeyNames="ClinicID"
                 OnRowEditing="ClinicGridView_RowEditing" OnRowCancelingEdit="ClinicGridView_RowCancelingEdit" OnRowDeleting="ClinicGridView_RowDeleting" OnRowUpdating="ClinicGridView_RowUpdating"
                 AutoGenerateColumns="False" Width="100%">
                 <Columns>
@@ -110,7 +107,7 @@
                         </ItemTemplate>
                         <ItemStyle HorizontalAlign="Center" />
                     </asp:TemplateField>
-                    <asp:TemplateField HeaderText="Country Name">
+                    <%--<asp:TemplateField HeaderText="Country Name">
                         <EditItemTemplate>
                             <asp:TextBox ID="txtGridCountry" runat="server" Text='<%# Bind("CountryName") %>'></asp:TextBox>
                         </EditItemTemplate>
@@ -118,8 +115,8 @@
                             <asp:Label ID="lblGridCountry" runat="server" Text='<%# Bind("CountryName") %>'></asp:Label>
                         </ItemTemplate>
                         <ItemStyle HorizontalAlign="Center" />
-                    </asp:TemplateField>
-                    <asp:TemplateField HeaderText="State Name">
+                    </asp:TemplateField>--%>
+                    <%--<asp:TemplateField HeaderText="State Name">
                         <EditItemTemplate>
                             <asp:TextBox ID="txtGridState" runat="server" Text='<%# Bind("StateName") %>'></asp:TextBox>
                         </EditItemTemplate>
@@ -127,7 +124,7 @@
                             <asp:Label ID="lblGridState" runat="server" Text='<%# Bind("StateName") %>'></asp:Label>
                         </ItemTemplate>
                         <ItemStyle HorizontalAlign="Center" />
-                    </asp:TemplateField>
+                    </asp:TemplateField>--%>
                     <asp:TemplateField HeaderText="Created by">
                         <EditItemTemplate>
                             <asp:TextBox ID="txtCreated" runat="server" Text='<%# Bind("CreatedBy") %>' Enabled="False"></asp:TextBox>
@@ -172,6 +169,5 @@
 
             </asp:GridView>
         </div>
-    </div>
     </div>
 </asp:Content>

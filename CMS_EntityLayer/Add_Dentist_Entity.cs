@@ -14,6 +14,7 @@ namespace CMS_EntityLayer
 
         public string Email { get; set; }
         public string ContactNumber { get; set; }
+        public string PhotoFilePath { get; set; }
         public string NameInPrescription { get; set; }
         public string LicenseNo { get; set; }
         public string Degree { get; set; }

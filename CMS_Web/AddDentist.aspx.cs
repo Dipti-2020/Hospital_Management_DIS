@@ -3,6 +3,7 @@ using CMS_EntityLayer;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.IO;
 using System.Linq;
 using System.Web;
 using System.Web.UI;
@@ -35,6 +36,7 @@ namespace CMS_Web
                 dentist_Entity.FirstName = txtFName.Text;
                 dentist_Entity.LastName = txtLName.Text;
                 dentist_Entity.ContactNumber = txtNumber.Text;
+                dentist_Entity.PhotoFilePath = lblPhotoFilePath.Text;
                 dentist_Entity.Email = txtEmail.Text;
                 dentist_Entity.NameInPrescription = txtNameAppear.Text;
                 dentist_Entity.LicenseNo = txtLicense.Text;
@@ -122,8 +124,8 @@ namespace CMS_Web
             {
                 int rowIndex = e.RowIndex;
                 dentist_Entity.DentistID = Convert.ToInt32(DentistGridView.DataKeys[rowIndex].Value);
-                dentist_Entity.FirstName = ((TextBox)DentistGridView.Rows[rowIndex].FindControl("txtGridFName")).Text;
-                dentist_Entity.LastName = ((TextBox)DentistGridView.Rows[rowIndex].FindControl("txtGridLName")).Text;
+                dentist_Entity.NameInPrescription = ((TextBox)DentistGridView.Rows[rowIndex].FindControl("txtGridDName")).Text;
+                //dentist_Entity.LastName = ((TextBox)DentistGridView.Rows[rowIndex].FindControl("txtGridLName")).Text;
                 dentist_Entity.Email = ((TextBox)DentistGridView.Rows[rowIndex].FindControl("txtGridEmail")).Text;
                 dentist_Entity.ContactNumber = ((TextBox)DentistGridView.Rows[rowIndex].FindControl("txtGridNumber")).Text;
                 dentist_Entity.LicenseNo = ((TextBox)DentistGridView.Rows[rowIndex].FindControl("txtGridLicense")).Text;
@@ -176,9 +178,53 @@ namespace CMS_Web
             DataSet ds_grid = new DataSet();
             Add_Dentist_BL dentist_BL = new Add_Dentist_BL();
             ds_grid = dentist_BL.ShowGridViewDetailsBL();
-            DentistGridView.DataSource = ds_grid;
+            DataTable dt = ds_grid.Tables[0];
+            DataView dv = dt.DefaultView;
+            dv.Sort = "CreatedDate DESC";
+            DataTable sortedDT = dv.ToTable();
+            DentistGridView.DataSource = sortedDT;
             DentistGridView.DataBind();
             DentistGridView.UseAccessibleHeader = true;
+        }
+
+        protected void btnUpload_Click(object sender, EventArgs e)
+        {
+            if (fileUpload.HasFile)
+            {
+                try
+                {
+                    string[] allowedExtensions = { ".jpg", ".jpeg", ".png", ".gif" };
+                    string fileExtension = Path.GetExtension(fileUpload.FileName).ToLower();
+
+                    if (allowedExtensions.Contains(fileExtension))
+                    {
+                        string folderPath = @"D:\CLINIC PROJECT\ClinicManagement_CMS\CMS_Web\Images";
+
+                        if (!Directory.Exists(folderPath))
+                        {
+                            Directory.CreateDirectory(folderPath);
+                        }
+                        string fileName = Path.GetFileName(fileUpload.FileName);
+                        string filePath = Path.Combine(folderPath, fileName);
+                        fileUpload.SaveAs(filePath);
+                        lblPhotoFilePath.Text=filePath;
+                        lblUploadStatus.Text = "File uploaded successfully!";
+
+                    }
+                    else
+                    {
+
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Response.Write("<script>alert('Error uploading document: " + ex.Message + "');</script>");
+                }
+            }
+            else
+            {
+                Response.Write("<script>alert('Please select a file to upload.');</script>");
+            }
         }
     }
 }

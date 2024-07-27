@@ -33,6 +33,7 @@ namespace CMS_DataLayer
                         cmd.Parameters.AddWithValue("@p_LastName", dentist_Entity.LastName);
                         cmd.Parameters.AddWithValue("@p_Email", dentist_Entity.Email);
                         cmd.Parameters.AddWithValue("@p_ContactNumber", dentist_Entity.ContactNumber);
+                        cmd.Parameters.AddWithValue("@p_PhotoFilePath", dentist_Entity.PhotoFilePath);
                         cmd.Parameters.AddWithValue("@p_NameInPrescription", dentist_Entity.NameInPrescription);
                         cmd.Parameters.AddWithValue("@p_LicenseNo", dentist_Entity.LicenseNo);
                         cmd.Parameters.AddWithValue("@p_Degree", dentist_Entity.Degree);

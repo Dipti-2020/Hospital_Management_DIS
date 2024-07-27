@@ -38,13 +38,13 @@ namespace CMS_Web
                 clinic_Entity.ContactNo = txtNumber.Text;
                 clinic_Entity.Address = txtAddress.Text;
                 clinic_Entity.CountryID = Convert.ToInt32(ddCountry.SelectedValue);
-                clinic_Entity.StateID= Convert.ToInt32(ddState.SelectedValue);
+                clinic_Entity.StateID = Convert.ToInt32(ddState.SelectedValue);
                 clinic_Entity.CreatedBy = "admin";
                 clinic_Entity.CreatedDate = DateTime.Now;
                 clinic_BL.SaveClinicDetailsBL(clinic_Entity);
                 ShowGridViewDetails();
                 Response.Write("<script>alert('Clinic added succsessfully !!');</script>");
-              }
+            }
             catch (Exception ex)
             {
                 Response.Write("<script>alert('" + ex.Message + "');</script>");
@@ -232,7 +232,11 @@ namespace CMS_Web
             DataSet ds_grid = new DataSet();
             Add_Clinic_BL clinic_BL = new Add_Clinic_BL();
             ds_grid = clinic_BL.ShowGridViewDetailsBL();
-            ClinicGridView.DataSource = ds_grid;
+            DataTable dt = ds_grid.Tables[0];
+            DataView dv = dt.DefaultView;
+            dv.Sort = "CreatedDate DESC";
+            DataTable sortedDT = dv.ToTable();
+            ClinicGridView.DataSource = sortedDT;
             ClinicGridView.DataBind();
             ClinicGridView.UseAccessibleHeader = true;
         }
