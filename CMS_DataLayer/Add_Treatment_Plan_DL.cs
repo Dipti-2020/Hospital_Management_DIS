@@ -46,6 +46,121 @@ namespace CMS_DataLayer
                 }
             }
         }
-        
+        public void DeleteTreatmentPlanDL(int Plan_ID)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    using (MySqlCommand cmd = new MySqlCommand("Delete_Patient_Treatment_Plan", connection))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.AddWithValue("@p_TreatmentPlanID", Plan_ID);
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw (ex);
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+        /// <summary>
+        /// Thia function is used to update the Treatment Plan details
+        /// Created By:Diptimayee
+        /// Created On:26/07/2024
+        /// </summary>
+        /// <param name="entity"></param>
+        public void UpdateTreatmentPlanDL(Add_Treatment_Plan_Entity entity)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    using (MySqlCommand cmd = new MySqlCommand("Update_Patient_Treatment_Plan", connection))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.AddWithValue("@p_TreatmentPlanID", entity.TreatmentPlanID);
+                        cmd.Parameters.AddWithValue("@p_PatientID", entity.PatientID);
+                        cmd.Parameters.AddWithValue("@p_TreatmentPlanDate", entity.TreatmentDate);
+                        cmd.Parameters.AddWithValue("@p_TreatmentPlanDescription", entity.TreatmentPlanDescription);
+                        cmd.Parameters.AddWithValue("@p_UpadtedDate", entity.Updateddate);
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+        public DataSet BindPatientDropdownDL()
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Get_Patient_Details", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                    DataSet Patient = new DataSet();
+                    da.Fill(Patient);
+                    return Patient;
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+        /// <summary>
+        /// This function is used to show the grid view details
+        /// Created By:Diptimayee
+        /// Created date:26/07/2024
+        /// </summary>
+        /// <returns></returns>
+        public DataSet ShowGridViewDetailsDL()
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Show_Patient_Treatment_Plans", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                    DataSet ds_grid = new DataSet();
+                    da.Fill(ds_grid);
+                    return ds_grid;
+                }
+                catch (Exception ex)
+                {
+                    throw (ex);
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
     }
 }
