@@ -9,13 +9,12 @@
 header {
     background-color: #d6eafc; /*light blue*/
     /*background-color:#fcd9ed; light pink*/
-    color: #157ede;
+    color: black;
     margin-left: 0px;
     padding: 10px;
     display: flex;
     align-items: center;
 }
-
 img {
     margin-left: 10px;
     width: 150px;
@@ -35,7 +34,7 @@ img {
 }
 
 .nav-item.disabled .nav-link {
-    color: #157ede;
+    color: black;
     font-size: 12px;
     font-weight: bold;
 }
@@ -112,10 +111,10 @@ footer {
     justify-content: space-between;
     text-align: center;
     /*background-color: #353333;*/
-    background-color: #bdb7b7;
-    color: #fff;
+    background-color: #d6eafc;
+    color: white;
     padding: 5px;
-    height: 100px;
+    height: 50px;
 }
 
 p {

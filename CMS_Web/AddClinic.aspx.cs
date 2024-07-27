@@ -16,8 +16,8 @@ namespace CMS_Web
         {
             if (!this.IsPostBack)
             {
-                BindCountryDropdown();
-                ShowGridViewDetails();
+                //BindCountryDropdown();
+                //ShowGridViewDetails();
             }
 
         }
