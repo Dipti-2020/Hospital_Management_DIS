@@ -57,28 +57,28 @@
             <Columns>
                 <asp:TemplateField HeaderText="Patient Name">
                     <EditItemTemplate>
-                        <asp:TextBox ID="txtGridPName" runat="server" Text='<%# Bind("FirstName") %>'></asp:TextBox>
+                        <asp:TextBox ID="txtGridPName" runat="server" Text='<%# Bind("PatientName") %>'></asp:TextBox>
                     </EditItemTemplate>
                     <ItemTemplate>
-                        <asp:Label ID="lblGridPName" runat="server" Text='<%# Bind("FirstName") %>'></asp:Label>
+                        <asp:Label ID="lblGridPName" runat="server" Text='<%# Bind("PatientName") %>'></asp:Label>
                     </ItemTemplate>
                 </asp:TemplateField>
                 <asp:TemplateField HeaderText="Plan Desc">
                     <EditItemTemplate>
-                        <asp:TextBox ID="txtGridPDesc" runat="server" Text='<%# Bind("Email") %>'></asp:TextBox>
+                        <asp:TextBox ID="txtGridPDesc" runat="server" Text='<%# Bind("TreatmentPlanDescription") %>'></asp:TextBox>
 
                     </EditItemTemplate>
                     <ItemTemplate>
-                        <asp:Label ID="lblGridPDesc" runat="server" Text='<%# Bind("Email") %>'></asp:Label>
+                        <asp:Label ID="lblGridPDesc" runat="server" Text='<%# Bind("TreatmentPlanDescription") %>'></asp:Label>
                     </ItemTemplate>
                 </asp:TemplateField>
                 <asp:TemplateField HeaderText="Plan Date">
                     <EditItemTemplate>
-                        <asp:TextBox ID="txtGridPDate" runat="server" Text='<%# Bind("ContactNumber") %>'></asp:TextBox>
+                        <asp:TextBox ID="txtGridPDate" runat="server" Text='<%# Bind("TreatmentPlanDate") %>'></asp:TextBox>
 
                     </EditItemTemplate>
                     <ItemTemplate>
-                        <asp:Label ID="lblGridPDate" runat="server" Text='<%# Bind("ContactNumber") %>'></asp:Label>
+                        <asp:Label ID="lblGridPDate" runat="server" Text='<%# Bind("TreatmentPlanDate") %>'></asp:Label>
                     </ItemTemplate>
                 </asp:TemplateField>
                 <asp:TemplateField HeaderText="Created by">
