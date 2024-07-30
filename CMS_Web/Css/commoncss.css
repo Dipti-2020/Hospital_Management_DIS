@@ -115,8 +115,11 @@
 
 /* Style the table header with a blue background and white text */
 .table thead th {
-    background-color:#53aafa; /* Blue color */
-    color: navy;
+    /*background-color:#53aafa;*/  /* Blue color */
+    background-color:#6db4f5;  /* light blue*/
+    
+    /*background-color:#d3cece;*/
+    color: black;
     border-bottom: 1px solid #dee2e6;
     vertical-align: bottom;
     text-align: left;
