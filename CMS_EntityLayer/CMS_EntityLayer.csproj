@@ -100,6 +100,7 @@
     <Compile Include="Add_Treatment_Plan_Entity.cs" />
     <Compile Include="Class1.cs" />
     <Compile Include="LoginEntity.cs" />
+    <Compile Include="My_DashBoard_Entity.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

@@ -85,6 +85,62 @@ namespace CMS_BusinessLogic
             }
             return dropdown;
         }
+        public DataSet BindCountryDrodownBL()
+        {
+            DataSet dropdown = new DataSet();
+            Add_Patient_DL patient_DL=new Add_Patient_DL();
+            try
+            {
+                dropdown = patient_DL.BindCountryDropdownDL();
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            return dropdown;
+        }
+        /// <summary>
+        /// This function is used to bind the state dropdown
+        /// Created by:Diptimayee
+        /// Craeted On:28/07/2024
+        /// </summary>
+        /// <param name="countryId"></param>
+        /// <returns></returns>
+        public DataSet BindStateDrodownBL(int countryId)
+        {
+            DataSet dropdown = new DataSet();
+            Add_Patient_DL patient_DL= new Add_Patient_DL();
+            try
+            {
+                dropdown =patient_DL.BindStateDropDownDL(countryId);
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            return dropdown;
+        }
+        /// <summary>
+        /// This function used to bind the citi dropdown based on state
+        /// Created by:Diptimayee
+        /// Craeted On:25/07/2024
+        /// </summary>
+        /// <param name="stateId"></param>
+        /// <returns></returns>
+        public DataSet BindCityDrodownBL(int stateId)
+        {
+            DataSet dropdown = new DataSet();
+            Add_Patient_DL patient_DL = new Add_Patient_DL();
+            try
+            {
+                dropdown = patient_DL.BindCityDropDownDL(stateId);
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            return dropdown;
+        }
         /// <summary>
         /// This function is used to show the grid view details
         /// Created By:Diptimayee

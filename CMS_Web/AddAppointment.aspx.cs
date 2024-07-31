@@ -17,6 +17,8 @@ namespace CMS_Web
             if (!this.IsPostBack)
             {
                 BindDentistDropdown();
+                BindBranchDropdown();
+                BindTreatmentDetailsDrodown();
                 ShowGridViewDetails();
             }
         }
@@ -33,6 +35,7 @@ namespace CMS_Web
             Add_Appointment_BL appointment_BL = new Add_Appointment_BL();
             try
             {
+                appointment_Entity.BranchLocation = ddBName.SelectedValue;
                 appointment_Entity.FirstName = txtFName.Text;
                 appointment_Entity.LastName = txtLName.Text;
                 appointment_Entity.Gender = rbMale.Checked ? "Male" : "Female";
@@ -40,8 +43,8 @@ namespace CMS_Web
                 appointment_Entity.AppointmentDate = DateTime.Parse(txtDate.Text);
                 appointment_Entity.StartTime = TimeSpan.Parse(txtStartTime.Text);
                 appointment_Entity.EndTime = TimeSpan.Parse(txtEndTime.Text);
-                appointment_Entity.Notes = txtNotes.Text;
-                appointment_Entity.DentistInChargeID = Convert.ToInt32(ddDentist.SelectedValue);
+                appointment_Entity.TreatmentDetails = ddTreatment.SelectedValue;
+                appointment_Entity.DoctorInChargeID = Convert.ToInt32(ddDoctor.SelectedValue);
                 appointment_Entity.CreatedBy = "admin";
                 appointment_Entity.CreatedDate = DateTime.Now;
                 appointment_BL.SaveAppointmentDetailsBL(appointment_Entity);
@@ -67,26 +70,80 @@ namespace CMS_Web
                 DentistDD = appointment_BL.BindDentistDrodownBL();
                 if (DentistDD != null && DentistDD.Tables.Count > 0 && DentistDD.Tables[0].Rows.Count > 0)
                 {
-                    ddDentist.DataSource = DentistDD.Tables[0];
-                    ddDentist.DataTextField = "DentistName";
-                    ddDentist.DataValueField = "DentistID";
-                    ddDentist.DataBind();
-                    ddDentist.Items.Insert(0, new ListItem("Select Dentist name", ""));
+                    ddDoctor.DataSource = DentistDD.Tables[0];
+                    ddDoctor.DataTextField = "DoctorName";
+                    ddDoctor.DataValueField = "DoctorID";
+                    ddDoctor.DataBind();
+                    ddDoctor.Items.Insert(0, new ListItem("Select Doctor Name", ""));
                 }
                 else
                 {
-                    ddDentist.Items.Clear();
-                    ddDentist.Items.Insert(0, new ListItem("No Dentist found", ""));
+                    ddDoctor.Items.Clear();
+                    ddDoctor.Items.Insert(0, new ListItem("No Doctor found", ""));
                 }
 
             }
             catch (Exception ex)
             {
-                Response.Write("<script>alert('Error in Dentist name: " + ex.Message + "');</script>");
+                Response.Write("<script>alert('Error in Doctor name: " + ex.Message + "');</script>");
             }
             finally
             {
                 DentistDD.Dispose();
+            }
+        }
+
+        public void BindBranchDropdown()
+        {
+            DataSet BranchDD = new DataSet();
+            Add_Appointment_BL appointment_BL = new Add_Appointment_BL();
+            try
+            {
+                BranchDD = appointment_BL.BindBranchDrodownBL();
+                if (BranchDD != null && BranchDD.Tables.Count > 0 && BranchDD.Tables[0].Rows.Count > 0)
+                {
+                    ddBName.DataSource = BranchDD.Tables[0];
+                    ddBName.DataTextField = "BranchLocation";
+                    ddBName.DataValueField = "BranchLocation";
+                    ddBName.DataBind();
+                    ddBName.Items.Insert(0, new ListItem("Select Branch Location", ""));
+                }
+                else
+                {
+                    ddBName.Items.Clear();
+                    ddBName.Items.Insert(0, new ListItem("No Branch found", ""));
+                }
+
+            }
+            catch (Exception ex)
+            {
+                Response.Write("<script>alert('Error in Branch name: " + ex.Message + "');</script>");
+            }
+            finally
+            {
+                BranchDD.Dispose();
+            }
+        }
+        public void BindTreatmentDetailsDrodown()
+        {
+            DataSet ds_Details = new DataSet();
+            Add_Appointment_BL appointment_BL = new Add_Appointment_BL();
+            try
+            {
+                ds_Details = appointment_BL.BindTreatmentDetailsDrodownBL();
+                ddTreatment.DataSource = ds_Details;
+                ddTreatment.DataTextField = "TreatmentPlanName";
+                ddTreatment.DataValueField = "TreatmentPlanName";
+                ddTreatment.DataBind();
+                ddTreatment.Items.Insert(0, new ListItem("Select Treatment Name", ""));
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            finally
+            {
+                ds_Details.Dispose();
             }
         }
         /// <summary>
@@ -142,10 +199,12 @@ namespace CMS_Web
             {
                 int rowIndex = e.RowIndex;
                 appointment_Entity.AppointmentID = Convert.ToInt32(AppointmentGridView.DataKeys[rowIndex].Value);
+                appointment_Entity.DoctorInChargeID = Convert.ToInt32(((TextBox)AppointmentGridView.Rows[rowIndex].FindControl("txtGridDName")).Text);
                 appointment_Entity.FirstName = ((TextBox)AppointmentGridView.Rows[rowIndex].FindControl("txtGridFName")).Text;
                 appointment_Entity.ContactNumber = ((TextBox)AppointmentGridView.Rows[rowIndex].FindControl("txtGridNumber")).Text;
                 appointment_Entity.AppointmentDate = Convert.ToDateTime(((TextBox)AppointmentGridView.Rows[rowIndex].FindControl("txtGridDate")).Text);
-                appointment_Entity.UpdatedDate = DateTime.Now;
+                //appointment_Entity.StartTime = TimeSpan.Parse(((TextBox)AppointmentGridView.Rows[rowIndex].FindControl("txtGridDate")).Text);
+                //appointment_Entity.UpdatedDate = DateTime.Now;
                 appointment_BL.UpdateAppointmentDetailsBL(appointment_Entity);
 
                 AppointmentGridView.EditIndex = -1;
@@ -194,13 +253,54 @@ namespace CMS_Web
             DataSet ds_grid = new DataSet();
             Add_Appointment_BL appointment_BL = new Add_Appointment_BL();
             ds_grid = appointment_BL.ShowGridViewDetailsBL();
-            DataTable dt = ds_grid.Tables[0];
-            DataView dv = dt.DefaultView;
-            dv.Sort = "CreatedDate DESC";
-            DataTable sortedDT = dv.ToTable();
-            AppointmentGridView.DataSource = sortedDT;
+            AppointmentGridView.DataSource = ds_grid;
             AppointmentGridView.DataBind();
             AppointmentGridView.UseAccessibleHeader = true;
+        }
+
+        protected void btnSearch_Click(object sender, EventArgs e)
+        {
+            string contactNumber = txtSearch.Text.Trim();
+            if (string.IsNullOrEmpty(contactNumber))
+            {
+                Response.Write("<script>alert('Please enter a contact number to search.');</script>");
+                return;
+            }
+            try
+            {
+                Add_Appointment_BL appointmentBL = new Add_Appointment_BL();
+                DataSet patientData = appointmentBL.GetPatientByContactNumberBL(contactNumber);
+
+                if (patientData != null && patientData.Tables.Count > 0 && patientData.Tables[0].Rows.Count > 0)
+                {
+                    DataRow patientRow = patientData.Tables[0].Rows[0];
+                    txtFName.Text = patientRow["FirstName"].ToString();
+                    txtLName.Text = patientRow["LastName"].ToString();
+                    txtNumber.Text = patientRow["ContactNumber"].ToString();
+                    string gender = patientRow["Gender"].ToString();
+                    if (gender == "Male")
+                    {
+                        rbMale.Checked = true;
+                    }
+                    else if (gender == "Female")
+                    {
+                        rbFemale.Checked = true;
+                    }
+                }
+                else
+                {
+                    Response.Write("<script>alert('No patient found with the provided contact number.');</script>");
+                }
+            }
+            catch (Exception ex)
+            {
+                Response.Write("<script>alert('An error occurred: " + ex.Message + "');</script>");
+            }
+        }
+
+        protected void btnAddPatient_Click(object sender, EventArgs e)
+        {
+            Response.Redirect("AddPatients.aspx");
         }
     }
 }

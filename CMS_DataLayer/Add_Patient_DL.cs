@@ -42,6 +42,9 @@ namespace CMS_DataLayer
                         cmd.Parameters.AddWithValue("@p_Gender", patient_Entity.Gender);
                         cmd.Parameters.AddWithValue("@p_IdentificationNumber", patient_Entity.IdentificationNumber);
                         cmd.Parameters.AddWithValue("@p_Address", patient_Entity.Address);
+                        cmd.Parameters.AddWithValue("@p_City", patient_Entity.CityName);
+                        cmd.Parameters.AddWithValue("@p_CountryID", patient_Entity.CountryID);
+                        cmd.Parameters.AddWithValue("@p_StateID", patient_Entity.StateID);
                         cmd.Parameters.AddWithValue("@p_Allergies", patient_Entity.Allergies);
                         cmd.Parameters.AddWithValue("@p_EmergencyContactName", patient_Entity.EmerContactName);
                         cmd.Parameters.AddWithValue("@p_EmergencyContactNumber", patient_Entity.EmerContactNo);
@@ -152,6 +155,96 @@ namespace CMS_DataLayer
                 catch (Exception ex)
                 {
                     throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+        public DataSet BindCountryDropdownDL()
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Get_Country_DropDown", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                    DataSet country = new DataSet();
+                    da.Fill(country);
+                    return country;
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+        public DataSet BindStateDropDownDL(int countryid)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Get_State_By_Country", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@countryid", countryid);
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+
+                    DataSet ds_states = new DataSet();
+                    da.Fill(ds_states);
+
+                    return ds_states;
+                }
+                catch (Exception ex)
+                {
+                    throw (ex);
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+
+            }
+
+        }
+        /// <summary>
+        /// This function will get the citi dropdown based on the state id
+        /// Creted BY:Diptimayee
+        /// Created On:30/047/2024
+        /// </summary>
+        /// <param name="StateId"></param>
+        /// <returns></returns>
+        public DataSet BindCityDropDownDL(int StateId)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Get_CitiName_By_State", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@state_id", StateId);
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+
+                    DataSet ds_cities = new DataSet();
+                    da.Fill(ds_cities);
+
+                    return ds_cities;
+                }
+                catch (Exception ex)
+                {
+                    throw (ex);
                 }
                 finally
                 {

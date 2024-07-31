@@ -20,10 +20,25 @@
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="container p-3">
         <div class="row">
-            <asp:Label ID="lblDentist" runat="server" Text="ADD DENTIST" CssClass="HeadingLabel"></asp:Label>
+            <asp:Label ID="lblDentist" runat="server" Text="ADD DOCTOR" CssClass="HeadingLabel"></asp:Label>
             <div class="card p-3 border-0">
                 <div class="row mb-2">
-                    <asp:Label ID="lblDentistInfo" runat="server" Text="Dentist Information" CssClass="sub-heading" Style="font-size: 20px;"></asp:Label>
+                    <asp:Label ID="lblDoctorInfo" runat="server" Text="Doctor Information" CssClass="sub-heading" Style="font-size: 20px;"></asp:Label>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-lg-2">
+                        <asp:Label ID="lblCName" runat="server" Text="Clinic Name:" ></asp:Label>
+                    </div>
+                    <div class="col-lg-4">
+                        <asp:TextBox ID="txtCName" runat="server" CssClass="form-control textboxCss" ReadOnly="True"></asp:TextBox>
+                    </div>
+                    <div class="col-lg-2">
+                        <asp:Label ID="lblBName" runat="server" Text="Branch Location:"></asp:Label>
+                    </div>
+                    <div class="col-lg-4">
+                        <asp:DropDownList ID="ddBName" CssClass="form-control form-select textboxCss" data-toggle="dropdown" runat="server">
+                        </asp:DropDownList>
+                    </div>
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
@@ -49,12 +64,14 @@
                         <asp:RegularExpressionValidator ID="revEmail" runat="server" ControlToValidate="txtEmail" ValidationExpression="^\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*$" ErrorMessage="Please enter a valid email address." Display="Dynamic"> </asp:RegularExpressionValidator>
                     </div>
                     <div class="col-lg-2">
-                        <asp:Label ID="lblNumber" runat="server" Text="Contact No:"></asp:Label>
+                        <asp:Label ID="lblPswd" runat="server" Text="Password:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:TextBox ID="txtNumber" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
-
+                        <asp:TextBox ID="txtPswd" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
+                        <asp:RequiredFieldValidator ID="rfvPswd" runat="server" ControlToValidate="txtPswd" ErrorMessage="Password is required." ForeColor="Red" Display="Dynamic"></asp:RequiredFieldValidator>
+                        <asp:RegularExpressionValidator ID="revPswd" runat="server" ControlToValidate="txtPswd" ErrorMessage="Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, and one number." ForeColor="Red" Display="Dynamic" ValidationExpression="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{8,}$"></asp:RegularExpressionValidator>
                     </div>
+
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
@@ -78,9 +95,11 @@
                         <asp:TextBox ID="txtDegree" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
                     <div class="col-lg-2">
-                        <asp:Label ID="lblSignature" runat="server" Text="Signature:"></asp:Label>
+                        <asp:Label ID="lblNumber" runat="server" Text="Contact No:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
+                        <asp:TextBox ID="txtNumber" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
+
                     </div>
                 </div>
                 <div class="row mb-2">
@@ -94,6 +113,11 @@
                         <asp:Label ID="lblPhotoFilePath" runat="server" Text="" Visible="false"></asp:Label>
                         <asp:Label ID="lblPhotoSize" runat="server" Text="Recommended size: 150x150 pixels. File size should be under 100 KB. Accepted formats: JPG, JPEG." ForeColor="Gray" CssClass="mt-2"></asp:Label>
                         <asp:Image ID="imgPreview" runat="server" CssClass="mt-2" Visible="false" />
+                    </div>
+                    <div class="col-lg-2">
+                        <asp:Label ID="lblSignature" runat="server" Text="Signature:"></asp:Label>
+                    </div>
+                    <div class="col-lg-4">
                     </div>
                 </div>
                 <div class="row text-end mb-2">
@@ -110,10 +134,10 @@
         <div class="row overflow-auto">
             <asp:Label ID="lblGridView" runat="server" Text="VIEW DETAILS" CssClass="HeadingLabel"></asp:Label>
 
-            <asp:GridView ID="DentistGridView" runat="server" CssClass="p-5 table table-bordered table-striped" DataKeyNames="DentistID"
-                OnRowEditing="DentistGridView_RowEditing" OnRowCancelingEdit="DentistGridView_RowCancelingEdit" OnRowDeleting="DentistGridView_RowDeleting" OnRowUpdating="DentistGridView_RowUpdating" AutoGenerateColumns="False" Width="100%">
+            <asp:GridView ID="DentistGridView" runat="server" CssClass="p-5 table table-bordered table-striped" DataKeyNames="DoctorID"
+                OnRowEditing="DentistGridView_RowEditing" OnRowCancelingEdit="DentistGridView_RowCancelingEdit" OnRowDeleting="DentistGridView_RowDeleting"  OnRowUpdating="DentistGridView_RowUpdating" AutoGenerateColumns="False" Width="100%">
                 <Columns>
-                    <asp:TemplateField HeaderText="Dentist Name">
+                    <asp:TemplateField HeaderText="Doctor Name">
                         <EditItemTemplate>
                             <asp:TextBox ID="txtGridDName" runat="server" Text='<%# Bind("NameInPrescription") %>'></asp:TextBox>
                         </EditItemTemplate>

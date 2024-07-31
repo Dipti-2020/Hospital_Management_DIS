@@ -17,7 +17,32 @@ namespace CMS_Web
         {
             if (!this.IsPostBack)
             {
+                BindBranchDropdown();
+                PopulateClinicName();
                 ShowGridViewDetails();
+            }
+        }
+
+        private void PopulateClinicName()
+        {
+            Add_Dentist_BL dentist_BL = new Add_Dentist_BL();
+            try
+            {
+                DataSet clinicDS = dentist_BL.GetClinicNameBL(); // Fetch the clinic details
+                if (clinicDS != null && clinicDS.Tables.Count > 0 && clinicDS.Tables[0].Rows.Count > 0)
+                {
+                    // Assuming you want the first clinic's name
+                    string clinicName = clinicDS.Tables[0].Rows[0]["ClinicName"].ToString();
+                    txtCName.Text = clinicName; // Set clinic name to label
+                }
+                else
+                {
+                    txtCName.Text = "Clinic name not found";
+                }
+            }
+            catch (Exception ex)
+            {
+                txtCName.Text = "Error: " + ex.Message; // Display error message if any
             }
         }
         /// <summary>
@@ -33,19 +58,23 @@ namespace CMS_Web
             Add_Dentist_BL dentist_BL = new Add_Dentist_BL();
             try
             {
+                dentist_Entity.ClinicName=txtCName.Text;
+                dentist_Entity.BranchLocation = ddBName.SelectedValue;
                 dentist_Entity.FirstName = txtFName.Text;
                 dentist_Entity.LastName = txtLName.Text;
                 dentist_Entity.ContactNumber = txtNumber.Text;
                 dentist_Entity.PhotoFilePath = lblPhotoFilePath.Text;
                 dentist_Entity.Email = txtEmail.Text;
+                dentist_Entity.Password = txtPswd.Text;
                 dentist_Entity.NameInPrescription = txtNameAppear.Text;
                 dentist_Entity.LicenseNo = txtLicense.Text;
                 dentist_Entity.Degree = txtDegree.Text;
                 dentist_Entity.CreatedBy = "admin";
                 dentist_Entity.CreatedDate = DateTime.Now;
                 dentist_BL.SaveDentistDetailsBL(dentist_Entity);
+
                 ShowGridViewDetails();
-                Response.Write("<script>alert('Dentist added succsessfully !!');</script>");
+                Response.Write("<script>alert('Doctor added succsessfully !!');</script>");
             }
             catch (Exception ex)
             {
@@ -64,13 +93,48 @@ namespace CMS_Web
             txtFName.Text = "";
             txtLName.Text = "";
             txtEmail.Text = "";
+            txtPswd.Text = "";
             txtNumber.Text = "";
             txtLicense.Text = "";
             txtNameAppear.Text = "";
             txtDegree.Text = "";
-
         }
+        /// <summary>
+        /// This function is used to bind the branch dropdown
+        /// Created By:Diptimayee
+        /// Created Date:30/07/2024
+        /// </summary>
+        public void BindBranchDropdown()
+        {
+            DataSet BranchDD = new DataSet();
+            Add_Dentist_BL dentist_BL= new Add_Dentist_BL();
+            try
+            {
+                BranchDD = dentist_BL.BindBranchDrodownBL();
+                if (BranchDD != null && BranchDD.Tables.Count > 0 && BranchDD.Tables[0].Rows.Count > 0)
+                {
+                    ddBName.DataSource = BranchDD.Tables[0];
+                    ddBName.DataTextField = "BranchLocation";
+                    ddBName.DataValueField = "BranchLocation";
+                    ddBName.DataBind();
+                    ddBName.Items.Insert(0, new ListItem("Select Branch Location", ""));
+                }
+                else
+                {
+                    ddBName.Items.Clear();
+                    ddBName.Items.Insert(0, new ListItem("No Branch found", ""));
+                }
 
+            }
+            catch (Exception ex)
+            {
+                Response.Write("<script>alert('Error in Branch name: " + ex.Message + "');</script>");
+            }
+            finally
+            {
+                BranchDD.Dispose();
+            }
+        }
         /// <summary>
         /// This function is used to edit the row
         /// Created By:Diptimayee
@@ -128,7 +192,7 @@ namespace CMS_Web
                 //dentist_Entity.LastName = ((TextBox)DentistGridView.Rows[rowIndex].FindControl("txtGridLName")).Text;
                 dentist_Entity.Email = ((TextBox)DentistGridView.Rows[rowIndex].FindControl("txtGridEmail")).Text;
                 dentist_Entity.ContactNumber = ((TextBox)DentistGridView.Rows[rowIndex].FindControl("txtGridNumber")).Text;
-                dentist_Entity.LicenseNo = ((TextBox)DentistGridView.Rows[rowIndex].FindControl("txtGridLicense")).Text;
+                //dentist_Entity.LicenseNo = ((TextBox)DentistGridView.Rows[rowIndex].FindControl("txtGridLicense")).Text;
                 dentist_Entity.UpdatedDate = DateTime.Now;
                 dentist_BL.UpdateDentistDetailsBL(dentist_Entity);
 

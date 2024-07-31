@@ -100,6 +100,8 @@
     <Compile Include="Add_Treatment_Plan_DL.cs" />
     <Compile Include="Class1.cs" />
     <Compile Include="LoginDL.cs" />
+    <Compile Include="My_DashBoard_DL.cs" />
+    <Compile Include="My_Profile_DL.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

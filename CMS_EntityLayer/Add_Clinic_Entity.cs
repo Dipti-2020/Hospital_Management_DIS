@@ -11,7 +11,10 @@ namespace CMS_EntityLayer
         public string ClinicName { get; set; }
         public int ClinicID { get; set; }
         public string ContactNo { get; set; }
+        public string BranchLocation { get; set; }
         public string Address { get; set; }
+        public string CityName { get; set; }
+        public int CityID { get; set; }
         public string Country { get; set; }
         public int CountryID { get; set; }
         public string State { get; set; }

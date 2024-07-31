@@ -10,9 +10,7 @@ namespace CMS_EntityLayer
     {
         public int TreatmentPlanID { get; set; } 
         public string TreatmentPlanDescription { get; set; }
-        public string PatientName { get; set; }
-        public int PatientID { get; set; }
-        public DateTime TreatmentDate { get; set; }
+        public string TreatmentPlanName { get; set; }
         public string CreatedBy { get; set; }
         public DateTime CreatedDate { get; set; }
         public DateTime Updateddate { get; set; }

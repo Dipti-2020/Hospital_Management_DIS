@@ -26,12 +26,15 @@ namespace CMS_DataLayer
                 try
                 {
                     connection.Open();
-                    using (MySqlCommand cmd = new MySqlCommand("Add_Dentist", connection))
+                    using (MySqlCommand cmd = new MySqlCommand("Add_Doctor", connection))
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.AddWithValue("@p_ClinicName", dentist_Entity.ClinicName);
+                        cmd.Parameters.AddWithValue("@p_BranchLocation", dentist_Entity.BranchLocation);
                         cmd.Parameters.AddWithValue("@p_FirstName", dentist_Entity.FirstName);
                         cmd.Parameters.AddWithValue("@p_LastName", dentist_Entity.LastName);
                         cmd.Parameters.AddWithValue("@p_Email", dentist_Entity.Email);
+                        cmd.Parameters.AddWithValue("@p_password", dentist_Entity.Password);
                         cmd.Parameters.AddWithValue("@p_ContactNumber", dentist_Entity.ContactNumber);
                         cmd.Parameters.AddWithValue("@p_PhotoFilePath", dentist_Entity.PhotoFilePath);
                         cmd.Parameters.AddWithValue("@p_NameInPrescription", dentist_Entity.NameInPrescription);
@@ -59,7 +62,7 @@ namespace CMS_DataLayer
         /// Created Date:22/07/2024
         /// </summary>
         /// <param name="Dentist_ID"></param>
-        public void DeleteDentistDetailsDL(int Dentist_ID)
+        public void DeleteDentistDetailsDL(int Doctor_ID)
         {
             BaseRepository baserepo = new BaseRepository();
             using (var connection = baserepo.GetDBConnection())
@@ -67,10 +70,10 @@ namespace CMS_DataLayer
                 try
                 {
                     connection.Open();
-                    using (MySqlCommand cmd = new MySqlCommand("Delete_Dentist", connection))
+                    using (MySqlCommand cmd = new MySqlCommand("Delete_Doctor", connection))
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
-                        cmd.Parameters.AddWithValue("@p_DentistID", Dentist_ID);
+                        cmd.Parameters.AddWithValue("@p_DoctorID", Doctor_ID);
                         cmd.ExecuteNonQuery();
                     }
                 }
@@ -98,18 +101,66 @@ namespace CMS_DataLayer
                 try
                 {
                     connection.Open();
-                    using (MySqlCommand cmd = new MySqlCommand("Update_Dentist", connection))
+                    using (MySqlCommand cmd = new MySqlCommand("Update_Doctort", connection))
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
-                        cmd.Parameters.AddWithValue("@pDentistID", dentist_Entity.DentistID);
-                        cmd.Parameters.AddWithValue("@pFirstName", dentist_Entity.FirstName);
-                        cmd.Parameters.AddWithValue("@pLastName", dentist_Entity.LastName);
+                        cmd.Parameters.AddWithValue("@pDoctorID", dentist_Entity.DentistID);
+                        cmd.Parameters.AddWithValue("@pPrescName", dentist_Entity.NameInPrescription);
                         cmd.Parameters.AddWithValue("@pEmail", dentist_Entity.Email);
                         cmd.Parameters.AddWithValue("@pContactNumber", dentist_Entity.ContactNumber);
-                        cmd.Parameters.AddWithValue("@pLicenseNo", dentist_Entity.LicenseNo);
                         cmd.Parameters.AddWithValue("@pUpdatedDate", dentist_Entity.UpdatedDate);
                         cmd.ExecuteNonQuery();
                     }
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+        public DataSet BindBranchDropdownDL()
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Get_Clinic_BranchLocation", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                    DataSet Branch = new DataSet();
+                    da.Fill(Branch);
+                    return Branch;
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+        public DataSet GetClinicNameDL()
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Get_Clinic_Name", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                    DataSet Name = new DataSet();
+                    da.Fill(Name);
+                    return Name;
                 }
                 catch (Exception ex)
                 {
@@ -135,7 +186,7 @@ namespace CMS_DataLayer
                 try
                 {
                     connection.Open();
-                    MySqlCommand cmd = new MySqlCommand("Show_Dentist_Details", connection);
+                    MySqlCommand cmd = new MySqlCommand("Show_Doctor_Details", connection);
                     cmd.CommandType = CommandType.StoredProcedure;
                     MySqlDataAdapter da = new MySqlDataAdapter(cmd);
                     DataSet ds_grid = new DataSet();
