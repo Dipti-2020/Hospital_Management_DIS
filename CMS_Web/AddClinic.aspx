@@ -5,7 +5,7 @@
     <%--<link href="Css/commoncss.css" rel="stylesheet" />--%>
     <link href="Css/CommonCss.css" rel="stylesheet" />
     <link href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css" rel="stylesheet">
-    <script src="Scripts/DataTables/jquery.dataTables.min.js"></script>
+    <%--<script src="Scripts/DataTables/jquery.dataTables.min.js"></script>--%>
     <script src="Scripts/jquery-3.4.1.min.js"></script>
     <script>
         $(document).ready(function () {
@@ -102,7 +102,6 @@
                     <asp:TemplateField HeaderText="Contact Number">
                         <EditItemTemplate>
                             <asp:TextBox ID="txtGridNumber" runat="server" Text='<%# Bind("ContactNumber") %>'></asp:TextBox>
-
                         </EditItemTemplate>
                         <ItemTemplate>
                             <asp:Label ID="lblGridNumber" runat="server" Text='<%# Bind("ContactNumber") %>'></asp:Label>
@@ -117,7 +116,6 @@
                         </ItemTemplate>
                         <ItemStyle HorizontalAlign="Center" />
                     </asp:TemplateField>
-
                     <asp:TemplateField HeaderText="Address">
                         <EditItemTemplate>
                             <asp:TextBox ID="txtGridAddress" runat="server" Text='<%# Bind("Address") %>'></asp:TextBox>
