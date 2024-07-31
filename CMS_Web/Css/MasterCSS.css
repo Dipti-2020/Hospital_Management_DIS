@@ -108,19 +108,22 @@ img {
 
 footer {
     display: flex;
-    justify-content: space-between;
+    /*justify-content: space-between;*/
     text-align: center;
     /*background-color: #353333;*/
     background-color: #d6eafc;
     color: white;
-    padding: 5px;
+    margin:0;
+    padding: 0;
+    box-sizing: border-box;
     height: 50px;
 }
-
 p {
     color: black;
+    font-weight: bold;
     justify-content: center;
     align-items: center;
+    
 }
 
 .text-center {

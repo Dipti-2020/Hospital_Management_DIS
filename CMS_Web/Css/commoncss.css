@@ -21,6 +21,7 @@
 }
 
 .card {
+    width:100%;
 }
 
 .label {
@@ -81,7 +82,7 @@
 /* Apply padding to the GridView */
 
 .p-5 {
-    padding: 2rem;  Adjust padding as needed 
+    padding: 2rem;  /*Adjust padding as needed */
 }
 
  /*Style the table*/ 
@@ -116,10 +117,10 @@
 
  /*Style the table header with a blue background and white text*/ 
 .table thead th {
-    background-color:#53aafa;   Blue color 
-    background-color:#6db4f5;   light blue
+    /*background-color:#53aafa;   Blue color*/ 
+    background-color:#6db4f5;   /*light blue*/
     
-    background-color:#d3cece;
+    /*background-color:#d3cece;*/
     color: black;
     border-bottom: 1px solid #dee2e6;
     vertical-align: bottom;
