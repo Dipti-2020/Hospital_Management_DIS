@@ -4,6 +4,7 @@ using MySql.Data.MySqlClient;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -29,6 +30,7 @@ namespace CMS_DataLayer
                     using (MySqlCommand cmd = new MySqlCommand("Add_Appointment", connection))
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.AddWithValue("@pBranchLocation", appointment_Entity.BranchLocation);
                         cmd.Parameters.AddWithValue("@pFirstName", appointment_Entity.FirstName);
                         cmd.Parameters.AddWithValue("@pLastName", appointment_Entity.LastName);
                         cmd.Parameters.AddWithValue("@pGender", appointment_Entity.Gender);
@@ -36,8 +38,8 @@ namespace CMS_DataLayer
                         cmd.Parameters.AddWithValue("@pAppointmentDate", appointment_Entity.AppointmentDate);
                         cmd.Parameters.AddWithValue("@pStartTime", appointment_Entity.StartTime);
                         cmd.Parameters.AddWithValue("@pEndTime", appointment_Entity.EndTime);
-                        cmd.Parameters.AddWithValue("@pNotes", appointment_Entity.Notes);
-                        cmd.Parameters.AddWithValue("@pDentistID", appointment_Entity.DentistInChargeID);
+                        cmd.Parameters.AddWithValue("@pTreatmentDetails", appointment_Entity.TreatmentDetails);
+                        cmd.Parameters.AddWithValue("@pDoctorID", appointment_Entity.DoctorInChargeID);
                         cmd.Parameters.AddWithValue("@pCreatedBy", appointment_Entity.CreatedBy);
                         cmd.Parameters.AddWithValue("@pCreatedDate", appointment_Entity.CreatedDate);
                         cmd.ExecuteNonQuery();
@@ -102,11 +104,14 @@ namespace CMS_DataLayer
                     using (MySqlCommand cmd = new MySqlCommand("Update_Appointment", connection))
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
-                        cmd.Parameters.AddWithValue("@pAppointmentID", appointment_Entity.AppointmentID);
+                        cmd.Parameters.AddWithValue("@pAppointmentID", appointment_Entity.AppointmentID); 
+                        cmd.Parameters.AddWithValue("@p_DoctorId", appointment_Entity.DoctorInChargeID);
                         cmd.Parameters.AddWithValue("@pFirstName", appointment_Entity.FirstName);
-                        cmd.Parameters.AddWithValue("@pLastName", appointment_Entity.LastName);
                         cmd.Parameters.AddWithValue("@pContactNumber", appointment_Entity.ContactNumber);
-                        cmd.Parameters.AddWithValue("@pAppointmentDate", appointment_Entity.AppointmentDate);
+                        // cmd.Parameters.AddWithValue("@pAppointmentDate", appointment_Entity.AppointmentDate);
+                        DateTime appointmentDateTime = appointment_Entity.AppointmentDate.Date + appointment_Entity.StartTime;
+                        cmd.Parameters.AddWithValue("@pAppointmentDateTime", appointmentDateTime);
+
                         cmd.Parameters.AddWithValue("@pUpdatedDate", appointment_Entity.UpdatedDate);
                         cmd.ExecuteNonQuery();
                     }
@@ -121,6 +126,33 @@ namespace CMS_DataLayer
                 }
             }
         }
+        public DataSet GetPatientByContactNumber(string contactNumber)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Get_PatientDetails_By_ContactNo", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@ContactNo", contactNumber);
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                    DataSet patient = new DataSet();
+                    da.Fill(patient);
+                    return patient;
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+         
         /// <summary>
         /// This function is used to bind the Dentist dropdown
         /// Created By:Diptimayee
@@ -135,12 +167,68 @@ namespace CMS_DataLayer
                 try
                 {
                     connection.Open();
-                    MySqlCommand cmd = new MySqlCommand("Get_Dentist_Details", connection);
+                    MySqlCommand cmd = new MySqlCommand("Get_Doctor_Details", connection);
                     cmd.CommandType = CommandType.StoredProcedure;
                     MySqlDataAdapter da = new MySqlDataAdapter(cmd);
                     DataSet dentist = new DataSet();
                     da.Fill(dentist);
                     return dentist;
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+        /// <summary>
+        /// This function used to bind the branch name
+        /// Craeted By:Diptimayee
+        /// Created On:29/07/2024
+        /// </summary>
+        /// <returns></returns>
+        public DataSet BindBranchDropdownDL()
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Get_Clinic_BranchLocation", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                    DataSet Branch = new DataSet();
+                    da.Fill(Branch);
+                    return Branch;
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+        public DataSet BindTreatmentDetailsDropdownDL()
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Get_Treatment_Details", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                    DataSet TreatmentDetails = new DataSet();
+                    da.Fill(TreatmentDetails);
+                    return TreatmentDetails;
                 }
                 catch (Exception ex)
                 {

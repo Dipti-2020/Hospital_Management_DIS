@@ -16,11 +16,44 @@ namespace CMS_Web
         {
             if (!this.IsPostBack)
             {
-                //BindCountryDropdown();
-                //ShowGridViewDetails();
+                BindCountryDropdown();
+                ShowGridViewDetails();
+                
+                if (ClinicGridView.Rows.Count > 0)
+                {
+                    GridViewRow row = ClinicGridView.Rows[0];
+                    Label lblGridClinic = (Label)row.FindControl("lblGridClinic");
+                    if (lblGridClinic != null)
+                    {
+                        txtCName.Text = lblGridClinic.Text;
+                        txtCName.ReadOnly = true;
+                    }
+                }
+                else
+                {
+                    txtCName.Text = string.Empty;
+                    txtCName.ReadOnly = false;
+                }
             }
-
         }
+        /// <summary>
+        /// This function will check if branchLocation is exist or not
+        /// </summary>
+        /// <param name="branchName"></param>
+        /// <returns></returns>
+        private bool BranchLocationExists(string branchName)
+        {
+            foreach (GridViewRow row in ClinicGridView.Rows)
+            {
+                Label lblGridBranch = (Label)row.FindControl("lblGridBLoc");
+                if (lblGridBranch != null && lblGridBranch.Text.Equals(branchName, StringComparison.OrdinalIgnoreCase))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
         /// <summary>
         /// This function used to save the clinic details
         /// Created By:Diptimayee
@@ -34,13 +67,23 @@ namespace CMS_Web
             Add_Clinic_BL clinic_BL = new Add_Clinic_BL();
             try
             {
+                clinic_Entity.BranchLocation = txtBranchName.Text.Trim();
+
+                if (BranchLocationExists(clinic_Entity.BranchLocation))
+                {
+                    Response.Write("<script>alert('Branch name already exists. Please choose a different name.');</script>");
+                    return; 
+                }
                 clinic_Entity.ClinicName = txtCName.Text;
                 clinic_Entity.ContactNo = txtNumber.Text;
+                clinic_Entity.BranchLocation = txtBranchName.Text;
                 clinic_Entity.Address = txtAddress.Text;
                 clinic_Entity.CountryID = Convert.ToInt32(ddCountry.SelectedValue);
                 clinic_Entity.StateID = Convert.ToInt32(ddState.SelectedValue);
+                clinic_Entity.CityName=ddCity.SelectedValue;
                 clinic_Entity.CreatedBy = "admin";
                 clinic_Entity.CreatedDate = DateTime.Now;
+
                 clinic_BL.SaveClinicDetailsBL(clinic_Entity);
                 ShowGridViewDetails();
                 Response.Write("<script>alert('Clinic added succsessfully !!');</script>");
@@ -63,7 +106,11 @@ namespace CMS_Web
             txtNumber.Text = "";
             txtAddress.Text = "";
             ddCountry.SelectedIndex = -1;
+            txtBranchName.Text = "";
+            ddState.SelectedIndex = -1;
+            ddCity.SelectedIndex = -1;
         }
+        
         /// <summary>
         /// This function is used to get the Country Dropdown
         /// Created By:Diptimayee
@@ -125,6 +172,34 @@ namespace CMS_Web
             finally
             {
                 ds_states.Dispose();
+            }
+        }
+        /// <summary>
+        /// This function used to bind the citi dropdown based on state
+        /// Created By:Diptimayee
+        /// Created On:30/07/2024
+        /// </summary>
+        /// <param name="StateId"></param>
+        public void BindCitiesDropDown(int StateId)
+        {
+            DataSet ds_cities = new DataSet();
+            Add_Clinic_BL clinic_BL = new Add_Clinic_BL();
+            try
+            {
+                ds_cities = clinic_BL.BindCityDrodownBL(StateId);
+                ddCity.DataSource = ds_cities;
+                ddCity.DataTextField = "CityName";
+                ddCity.DataValueField = "CityName";
+                ddCity.DataBind();
+                ddCity.Items.Insert(0, new ListItem("Select City Name", ""));
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            finally
+            {
+                ds_cities.Dispose();
             }
         }
         /// <summary>
@@ -247,6 +322,15 @@ namespace CMS_Web
             if (int.TryParse(ddCountry.SelectedValue, out countryid))
             {
                 BindStateDropdDown(countryid);
+            }
+        }
+
+        protected void ddState_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            int stateid;
+            if (int.TryParse(ddState.SelectedValue, out stateid))
+            {
+                BindCitiesDropDown(stateid);
             }
         }
     }

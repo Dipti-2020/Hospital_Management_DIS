@@ -21,6 +21,9 @@ namespace CMS_EntityLayer
         public string Gender { get; set; }
         public string IdentificationNumber { get; set; }
         public string Address { get; set; }
+        public string CityName { get; set; }
+        public int StateID { get; set; }
+        public int CountryID { get; set; }
         public string EmerContactNo { get; set; }
         public string EmerContactName { get; set; }
         public string Allergies { get; set; }

@@ -17,6 +17,7 @@ namespace CMS_Web
             if (!this.IsPostBack)
             {
                 BindKnowAboutUsDropdDown();
+                BindCountryDropdown();
                 ShowGridViewDetails();
             }
         }
@@ -69,6 +70,9 @@ namespace CMS_Web
                 patient_Entity.Gender = rbMale.Checked ? "Male" : "Female";
                 patient_Entity.IdentificationNumber = txtIdentification.Text;
                 patient_Entity.Address = txtAddress.Text;
+                patient_Entity.CityName = ddCity.SelectedValue;
+                patient_Entity.StateID = Convert.ToInt32(ddState.SelectedValue);
+                patient_Entity.CountryID = Convert.ToInt32(ddCountry.SelectedValue);
                 patient_Entity.EmerContactName = txtName.Text;
                 patient_Entity.EmerContactNo = txtENumber.Text;
                 patient_Entity.KnowAboutUsID = Convert.ToInt32(ddAbout.SelectedValue);
@@ -141,7 +145,92 @@ namespace CMS_Web
                 ds_About.Dispose();
             }
         }
-
+        public void BindCountryDropdown()
+        {
+            DataSet CountryDD = new DataSet();
+            Add_Patient_BL patient_BL=new Add_Patient_BL();
+            try
+            {
+                CountryDD = patient_BL.BindCountryDrodownBL();
+                if (CountryDD != null && CountryDD.Tables.Count > 0 && CountryDD.Tables[0].Rows.Count > 0)
+                {
+                    ddCountry.DataSource = CountryDD.Tables[0];
+                    ddCountry.DataTextField = "CountryName";
+                    ddCountry.DataValueField = "CountryId";
+                    ddCountry.DataBind();
+                    ddCountry.Items.Insert(0, new ListItem("Select Country name", ""));
+                }
+                else
+                {
+                    ddCountry.Items.Clear();
+                    ddCountry.Items.Insert(0, new ListItem("No countries found", ""));
+                }
+            }
+            catch (Exception ex)
+            {
+                Response.Write("<script>alert('Error in Country name: " + ex.Message + "');</script>");
+            }
+            finally
+            {
+                CountryDD.Dispose();
+            }
+        }
+        /// <summary>
+        /// This function is used to bind the state dropdown
+        /// Created By:Diptimayee
+        /// Created On:28/07/2024
+        /// </summary>
+        /// <param name="countryid"></param>
+        public void BindStateDropdDown(int countryid)
+        {
+            DataSet ds_states = new DataSet();
+            Add_Patient_BL patient_BL=new Add_Patient_BL();
+            try
+            {
+                ds_states = patient_BL.BindStateDrodownBL(countryid);
+                ddState.DataSource = ds_states;
+                ddState.DataTextField = "StateName";
+                ddState.DataValueField = "StateID";
+                ddState.DataBind();
+                ddState.Items.Insert(0, new ListItem("Select State", ""));
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            finally
+            {
+                ds_states.Dispose();
+            }
+        }
+        /// <summary>
+        /// This function used to bind the citi dropdown based on state
+        /// Created By:Diptimayee
+        /// Created On:30/07/2024
+        /// </summary>
+        /// <param name="StateId"></param>
+        public void BindCitiesDropDown(int StateId)
+        {
+            DataSet ds_cities = new DataSet();
+            Add_Patient_BL patient_BL = new Add_Patient_BL();
+            try
+            {
+                ds_cities = patient_BL.BindCityDrodownBL(StateId);
+                ddCity.DataSource = ds_cities;
+                ddCity.DataTextField = "CityName";
+                ddCity.DataValueField = "CityName";
+                ddCity.DataBind();
+                ddCity.Items.Insert(0, new ListItem("Select City Name", ""));
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            finally
+            {
+                ds_cities.Dispose();
+            }
+        }
         /// <summary>
         /// This function is used to edit the row
         /// Created By:Diptimayee
@@ -252,6 +341,37 @@ namespace CMS_Web
             PatientGridView.UseAccessibleHeader = true;
         }
 
-        
+        protected void ddCountry_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            int countryid;
+            if (int.TryParse(ddCountry.SelectedValue, out countryid))
+            {
+                BindStateDropdDown(countryid);
+            }
+        }
+
+        protected void ddState_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            int stateid;
+            if (int.TryParse(ddState.SelectedValue, out stateid))
+            {
+                BindCitiesDropDown(stateid);
+            }
+        }
+        protected void btnCancel_Click(object sender, EventArgs e)
+        {
+            txtAddress.Text = "";
+            txtAge.Text = "";
+            txtEmail.Text = "";
+            ddAbout.SelectedIndex = -1;
+            ddCity.SelectedIndex = -1;
+            ddCountry.SelectedIndex = -1;
+            ddState.SelectedIndex = -1;
+            txtFName.Text = "";
+            txtIdentification.Text = "";
+            txtNotes.Text = "";
+            txtMName.Text = "";
+        }
+
     }
 }

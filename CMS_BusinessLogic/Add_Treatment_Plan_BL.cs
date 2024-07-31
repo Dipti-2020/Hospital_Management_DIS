@@ -11,6 +11,12 @@ namespace CMS_BusinessLogic
 {
     public class Add_Treatment_Plan_BL
     {
+        /// <summary>
+        /// This function used to save the details
+        /// Craeted By:Diptimayee
+        /// Created On:26/07/2024
+        /// </summary>
+        /// <param name="entity"></param>
         public void SaveTreatmentPlanBL(Add_Treatment_Plan_Entity entity)
         {
             Add_Treatment_Plan_DL Plan_DL=new Add_Treatment_Plan_DL();
@@ -41,26 +47,7 @@ namespace CMS_BusinessLogic
                 ex.ToString();
             }
         }
-        /// <summary>
-        /// This function is used to bind the patient dropdown
-        /// Created By:Diptimayee
-        /// Created date:26/07/2024
-        /// </summary>
-        public DataSet BindPatientDrodownBL()
-        {
-            DataSet dropdown = new DataSet();
-            Add_Treatment_Plan_DL plan_DL = new Add_Treatment_Plan_DL();
-            try
-            {
-                dropdown = plan_DL.BindPatientDropdownDL();
-            }
-            catch (Exception ex)
-            {
-                ex.ToString();
-            }
-            return dropdown;
-        }
-        /// <summary>
+       /// <summary>
         /// This function is used to update the treatment plan details
         /// Created By:Diptimayee
         /// Created On:26/07/2024
@@ -88,7 +75,7 @@ namespace CMS_BusinessLogic
         {
             DataSet ds_grid = new DataSet();
             Add_Treatment_Plan_DL plan_DL= new Add_Treatment_Plan_DL();
-            plan_DL.ShowGridViewDetailsDL();
+            ds_grid=plan_DL.ShowGridViewDetailsDL();
             return ds_grid;
         }
     }

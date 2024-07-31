@@ -25,20 +25,23 @@ namespace CMS_DataLayer
             {
                 try
                 {
+                    
                     connection.Open();
                     using (MySqlCommand cmd = new MySqlCommand("Add_Clinic", connection))
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.AddWithValue("@pClinicName", clinic_Entity.ClinicName);
                         cmd.Parameters.AddWithValue("@pContactNumber", clinic_Entity.ContactNo);
+                        cmd.Parameters.AddWithValue("@pBranchName", clinic_Entity.BranchLocation);
                         cmd.Parameters.AddWithValue("@pAddress", clinic_Entity.Address);
                         cmd.Parameters.AddWithValue("@pCountryId", clinic_Entity.CountryID);
-                        cmd.Parameters.AddWithValue("@pStateId", clinic_Entity.StateID);
+                        cmd.Parameters.AddWithValue("@pStateId", clinic_Entity.StateID); 
+                        cmd.Parameters.AddWithValue("@pCityName", clinic_Entity.CityName);
                         cmd.Parameters.AddWithValue("@pCreatedBy", clinic_Entity.CreatedBy);
                         cmd.Parameters.AddWithValue("@pCreatedDate", clinic_Entity.CreatedDate);
-                        cmd.ExecuteNonQuery();
+                         cmd.ExecuteNonQuery();
                     }
-
+                  
                 }
                 catch (Exception ex)
                 {
@@ -81,6 +84,7 @@ namespace CMS_DataLayer
                 }
             }
         }
+        
         /// <summary>
         /// This function is used to bind the country dropdown
         /// Created By:Diptimayee
@@ -145,9 +149,42 @@ namespace CMS_DataLayer
                 {
                     connection.Dispose();
                 }
-
             }
+        }
+        /// <summary>
+        /// This function will get the citi dropdown based on the state id
+        /// Creted BY:Diptimayee
+        /// Created On:30/047/2024
+        /// </summary>
+        /// <param name="StateId"></param>
+        /// <returns></returns>
+        public DataSet BindCityDropDownDL(int StateId)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Get_CitiName_By_State", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@state_id", StateId);
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
 
+                    DataSet ds_cities = new DataSet();
+                    da.Fill(ds_cities);
+
+                    return ds_cities;
+                }
+                catch (Exception ex)
+                {
+                    throw (ex);
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
         }
         /// <summary>
         /// Thia function is used to update the clinic details
@@ -184,6 +221,7 @@ namespace CMS_DataLayer
                 }
             }
         }
+        
         /// <summary>
         /// This function is used to show the grid view
         /// Created On:Diptimayee

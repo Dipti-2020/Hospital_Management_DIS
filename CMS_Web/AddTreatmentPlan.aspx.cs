@@ -16,23 +16,27 @@ namespace CMS_Web
         {
             if (!this.IsPostBack)
             {
-                BindPatientDropdown();
-                ShowGridViewDetails();
+              ShowGridViewDetails();
             }
         }
-
+        /// <summary>
+        /// This function used to save the tratment plan details
+        /// Created By:Diptimayee
+        /// Created On:27/07/2024
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         protected void btnSubmit_Click(object sender, EventArgs e)
         {
             Add_Treatment_Plan_Entity add_entity=new Add_Treatment_Plan_Entity();
             Add_Treatment_Plan_BL plan_BL=new Add_Treatment_Plan_BL();
             try
             {
-                add_entity.PatientID = Convert.ToInt32(ddPName.SelectedValue);
-                add_entity.TreatmentDate = DateTime.Parse(txtTPlanDate.Text);
+                add_entity.TreatmentPlanName = txtTName.Text;
                 add_entity.TreatmentPlanDescription = TxtDesc.Text;
                 add_entity.CreatedBy = "admin";
                 add_entity.CreatedDate = DateTime.Now;
-               plan_BL.SaveTreatmentPlanBL(add_entity);
+                plan_BL.SaveTreatmentPlanBL(add_entity);
                 ShowGridViewDetails();
                 Response.Write("<script>alert('Plan added succsessfully !!');</script>");
             }
@@ -41,38 +45,25 @@ namespace CMS_Web
                 Response.Write("<script>alert('" + ex.Message + "');</script>");
             }
         }
-
-        public void BindPatientDropdown()
+        /// <summary>
+        /// This function is used to cancel the data
+        /// Created By:Diptimayee
+        /// Created On:27/07/2024
+        //// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        protected void btnCancel_Click(object sender, EventArgs e)
         {
-            DataSet PatientDD = new DataSet();
-            Add_Treatment_Plan_BL plan_BL = new Add_Treatment_Plan_BL();
-            try
-            {
-                PatientDD = plan_BL.BindPatientDrodownBL();
-                if (PatientDD != null && PatientDD.Tables.Count > 0 && PatientDD.Tables[0].Rows.Count > 0)
-                {
-                    ddPName.DataSource = PatientDD.Tables[0];
-                   ddPName.DataTextField = "PatientName";
-                    ddPName.DataValueField = "PatientID";
-                    ddPName.DataBind();
-                   ddPName.Items.Insert(0, new ListItem("Select Patient name", ""));
-                }
-                else
-                {
-                    ddPName.Items.Clear();
-                    ddPName.Items.Insert(0, new ListItem("No Patient found", ""));
-                }
-
-            }
-            catch (Exception ex)
-            {
-                Response.Write("<script>alert('Error in Patient name: " + ex.Message + "');</script>");
-            }
-            finally
-            {
-                PatientDD.Dispose();
-            }
+            txtTName.Text = "";
+            TxtDesc.Text = "";
         }
+        /// <summary>
+        /// This function used to edit the row
+        /// Created By:Diptimayee
+        /// Created On:27/07/2024
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         protected void TreatmentPlanGridView_RowEditing(object sender, GridViewEditEventArgs e)
         {
             try
@@ -85,6 +76,13 @@ namespace CMS_Web
                 ex.ToString();
             }
         }
+        /// <summary>
+        /// This function used to cancel the edit row
+        /// Created By:Diptimayee
+        /// Created On:27/07/2024
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         protected void TreatmentPlanGridView_RowCancelingEdit(object sender, GridViewCancelEditEventArgs e)
         {
             try
@@ -100,7 +98,7 @@ namespace CMS_Web
         /// <summary>
         /// This function is used to update the grid view details
         /// Created By:Diptimayee
-        /// Created On:26/07/2024
+        /// Created On:27/07/2024
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
@@ -112,12 +110,11 @@ namespace CMS_Web
             {
                 int rowIndex = e.RowIndex;
                 add_entity.TreatmentPlanID= Convert.ToInt32(TreatmentPlanGridView.DataKeys[rowIndex].Value);
-                add_entity.PatientID=   Convert.ToInt32(((TextBox)TreatmentPlanGridView.Rows[rowIndex].FindControl("txtGridPName")).Text);
-                add_entity.TreatmentDate = Convert.ToDateTime(((TextBox)TreatmentPlanGridView.Rows[rowIndex].FindControl("txtGridPDate")).Text);
-               add_entity.TreatmentPlanDescription = ((TextBox)TreatmentPlanGridView.Rows[rowIndex].FindControl("txtGridPDesc")).Text;
+                add_entity.TreatmentPlanName= ((TextBox)TreatmentPlanGridView.Rows[rowIndex].FindControl("txtGridTName")).Text;
+                add_entity.TreatmentPlanDescription = ((TextBox)TreatmentPlanGridView.Rows[rowIndex].FindControl("txtGridTDesc")).Text;
                 add_entity.Updateddate = DateTime.Now;
                 plan_BL.UpdateTreatmentPlanBL(add_entity);
-
+                
                 TreatmentPlanGridView.EditIndex = -1;
                 ShowGridViewDetails();
             }
@@ -164,18 +161,11 @@ namespace CMS_Web
             DataSet ds_grid = new DataSet();
             Add_Treatment_Plan_BL plan_BL = new Add_Treatment_Plan_BL();
             ds_grid = plan_BL.ShowGridViewDetailsBL();
-            //DataTable dt = ds_grid.Tables[0];
-            //DataView dv = dt.DefaultView;
-            //dv.Sort = "CreatedDate DESC";
-            //DataTable sortedDT = dv.ToTable();
             TreatmentPlanGridView.DataSource = ds_grid;
             TreatmentPlanGridView.DataBind();
             TreatmentPlanGridView.UseAccessibleHeader = true;
         }
 
-        protected void btnCancel_Click(object sender, EventArgs e)
-        {
-
-        }
+       
     }
 }

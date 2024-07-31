@@ -47,6 +47,20 @@ namespace CMS_BusinessLogic
                 ex.ToString();
             }
         }
+        public DataSet GetPatientByContactNumberBL(string ContactNo)
+        {
+            DataSet patient = new DataSet();
+            Add_AppointmentDL appointmentDL = new Add_AppointmentDL();
+            try
+            {
+                patient=appointmentDL.GetPatientByContactNumber(ContactNo);
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            return patient;
+        }
         /// <summary>
         /// This function is used to bind the appointment dropdown
         /// Created By:Diptimayee
@@ -59,6 +73,40 @@ namespace CMS_BusinessLogic
             try
             {
                 dropdown = appointmentDL.BindDentistDropdownDL();
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            return dropdown;
+        }
+        public DataSet BindTreatmentDetailsDrodownBL()
+        {
+            DataSet dropdown = new DataSet();
+            Add_AppointmentDL appointmentDL = new Add_AppointmentDL();
+            try
+            {
+                dropdown = appointmentDL.BindTreatmentDetailsDropdownDL();
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            return dropdown;
+        }
+        /// <summary>
+        /// This function is used to bind the Branch dropdown
+        /// Created By:Diptimayee
+        /// Created date:29/07/2024
+        /// </summary>
+        /// <returns></returns>
+        public DataSet BindBranchDrodownBL()
+        {
+            DataSet dropdown = new DataSet();
+            Add_AppointmentDL appointmentDL = new Add_AppointmentDL();
+            try
+            {
+                dropdown = appointmentDL.BindBranchDropdownDL();
             }
             catch (Exception ex)
             {

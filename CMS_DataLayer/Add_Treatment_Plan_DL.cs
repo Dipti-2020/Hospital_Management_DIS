@@ -28,9 +28,8 @@ namespace CMS_DataLayer
                     using (MySqlCommand cmd = new MySqlCommand("Add_Treatment_Plan", connection))
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
-                        cmd.Parameters.AddWithValue("@p_PatientId", Treatment.PatientID);
-                        cmd.Parameters.AddWithValue("@p_TreatmentPlanDate", Treatment.TreatmentDate);
-                        cmd.Parameters.AddWithValue("@p_TreatmentPlanDescription", Treatment.TreatmentPlanDescription);
+                        cmd.Parameters.AddWithValue("@p_TreatmentPlanName", Treatment.TreatmentPlanName);
+                        cmd.Parameters.AddWithValue("@p_TreatmentDescription", Treatment.TreatmentPlanDescription);
                         cmd.Parameters.AddWithValue("@p_CreatedBy", Treatment.CreatedBy);
                         cmd.Parameters.AddWithValue("@p_CreatedDate", Treatment.CreatedDate);
                         cmd.ExecuteNonQuery();
@@ -54,10 +53,10 @@ namespace CMS_DataLayer
                 try
                 {
                     connection.Open();
-                    using (MySqlCommand cmd = new MySqlCommand("Delete_Patient_Treatment_Plan", connection))
+                    using (MySqlCommand cmd = new MySqlCommand("Delete_Treatment_Plan", connection))
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
-                        cmd.Parameters.AddWithValue("@p_TreatmentPlanID", Plan_ID);
+                        cmd.Parameters.AddWithValue("@p_TreatmentID", Plan_ID);
                         cmd.ExecuteNonQuery();
                     }
                 }
@@ -85,14 +84,13 @@ namespace CMS_DataLayer
                 try
                 {
                     connection.Open();
-                    using (MySqlCommand cmd = new MySqlCommand("Update_Patient_Treatment_Plan", connection))
+                    using (MySqlCommand cmd = new MySqlCommand("Update_Treatment_Plan", connection))
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
-                        cmd.Parameters.AddWithValue("@p_TreatmentPlanID", entity.TreatmentPlanID);
-                        cmd.Parameters.AddWithValue("@p_PatientID", entity.PatientID);
-                        cmd.Parameters.AddWithValue("@p_TreatmentPlanDate", entity.TreatmentDate);
-                        cmd.Parameters.AddWithValue("@p_TreatmentPlanDescription", entity.TreatmentPlanDescription);
-                        cmd.Parameters.AddWithValue("@p_UpadtedDate", entity.Updateddate);
+                        cmd.Parameters.AddWithValue("@p_TreatmentID", entity.TreatmentPlanID);
+                        cmd.Parameters.AddWithValue("@p_TreatmentPlanName", entity.TreatmentPlanName);
+                        cmd.Parameters.AddWithValue("@p_TreatmentDescription", entity.TreatmentPlanDescription);
+                        cmd.Parameters.AddWithValue("@p_UpdatedDate", entity.Updateddate);
                         cmd.ExecuteNonQuery();
                     }
                 }
@@ -106,31 +104,7 @@ namespace CMS_DataLayer
                 }
             }
         }
-        public DataSet BindPatientDropdownDL()
-        {
-            BaseRepository baserepo = new BaseRepository();
-            using (var connection = baserepo.GetDBConnection())
-            {
-                try
-                {
-                    connection.Open();
-                    MySqlCommand cmd = new MySqlCommand("Get_Patient_Details", connection);
-                    cmd.CommandType = CommandType.StoredProcedure;
-                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
-                    DataSet Patient = new DataSet();
-                    da.Fill(Patient);
-                    return Patient;
-                }
-                catch (Exception ex)
-                {
-                    throw ex;
-                }
-                finally
-                {
-                    connection.Dispose();
-                }
-            }
-        }
+        
         /// <summary>
         /// This function is used to show the grid view details
         /// Created By:Diptimayee
@@ -145,7 +119,7 @@ namespace CMS_DataLayer
                 try
                 {
                     connection.Open();
-                    MySqlCommand cmd = new MySqlCommand("Show_Patient_Treatment_Plans", connection);
+                    MySqlCommand cmd = new MySqlCommand("Show_Treatment_Plans", connection);
                     cmd.CommandType = CommandType.StoredProcedure;
                     MySqlDataAdapter da = new MySqlDataAdapter(cmd);
                     DataSet ds_grid = new DataSet();

@@ -65,6 +65,28 @@ namespace CMS_BusinessLogic
                 ex.ToString();
             }
         }
+        public DataSet BindBranchDrodownBL()
+        {
+            DataSet dropdown = new DataSet();
+            Add_Dentist_DL dentist_DL = new Add_Dentist_DL();
+            try
+            {
+                dropdown = dentist_DL.BindBranchDropdownDL();
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            return dropdown;
+        }
+        public DataSet GetClinicNameBL()
+        {
+            
+            Add_Dentist_DL dentist_DL = new Add_Dentist_DL();
+            
+            return dentist_DL.GetClinicNameDL();
+           
+        }
         /// <summary>
         /// This function is used to show the grid details
         /// Created By:Diptimayee

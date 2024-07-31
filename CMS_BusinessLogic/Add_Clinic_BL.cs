@@ -29,6 +29,7 @@ namespace CMS_BusinessLogic
                 ex.ToString();
             }
         }
+        
         /// <summary>
         /// This function is used to delete the clinic information
         /// Created By:Diptimayee
@@ -88,6 +89,27 @@ namespace CMS_BusinessLogic
             return dropdown;
         }
         /// <summary>
+        /// This function used to bind the citi dropdown based on state
+        /// Created by:Diptimayee
+        /// Craeted On:25/07/2024
+        /// </summary>
+        /// <param name="stateId"></param>
+        /// <returns></returns>
+        public DataSet BindCityDrodownBL(int stateId)
+        {
+            DataSet dropdown = new DataSet();
+            Add_Clinic_DL clinic_DL = new Add_Clinic_DL();
+            try
+            {
+                dropdown = clinic_DL.BindCityDropDownDL(stateId);
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            return dropdown;
+        }
+        /// <summary>
         /// This function is used to update the clinic details
         /// Created By:Diptimayee
         /// Created On:23/07/2024
@@ -105,6 +127,7 @@ namespace CMS_BusinessLogic
                 ex.ToString();
             }
         }
+
         /// <summary>
         /// This function is used to show the grid view
         /// Created On:Diptimayee

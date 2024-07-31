@@ -24,6 +24,42 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.Label lblAppoinment;
 
         /// <summary>
+        /// lblSearch control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblSearch;
+
+        /// <summary>
+        /// txtSearch control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtSearch;
+
+        /// <summary>
+        /// btnSearch control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnSearch;
+
+        /// <summary>
+        /// btnAddPatient control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnAddPatient;
+
+        /// <summary>
         /// lblNewPatientInfo control.
         /// </summary>
         /// <remarks>
@@ -159,13 +195,13 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.Label lblNotes;
 
         /// <summary>
-        /// txtNotes control.
+        /// ddTreatment control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtNotes;
+        protected global::System.Web.UI.WebControls.DropDownList ddTreatment;
 
         /// <summary>
         /// lblStartTime control.
@@ -186,22 +222,22 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.TextBox txtStartTime;
 
         /// <summary>
-        /// lblDentist control.
+        /// lblBName control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblDentist;
+        protected global::System.Web.UI.WebControls.Label lblBName;
 
         /// <summary>
-        /// ddDentist control.
+        /// ddBName control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddDentist;
+        protected global::System.Web.UI.WebControls.DropDownList ddBName;
 
         /// <summary>
         /// lblEndTime control.
@@ -220,6 +256,24 @@ namespace CMS_Web
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtEndTime;
+
+        /// <summary>
+        /// lblDentist control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblDentist;
+
+        /// <summary>
+        /// ddDoctor control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.DropDownList ddDoctor;
 
         /// <summary>
         /// btnSave control.

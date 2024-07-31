@@ -2,8 +2,8 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <link href="Content/bootstrap.min.css" rel="stylesheet" />
-    <link href="Css/commoncss.css" rel="stylesheet" />
-
+    <%--<link href="Css/commoncss.css" rel="stylesheet" />--%>
+    <link href="Css/CommonCss.css" rel="stylesheet" />
     <link href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css" rel="stylesheet">
     <script src="Scripts/DataTables/jquery.dataTables.min.js"></script>
     <script src="Scripts/jquery-3.4.1.min.js"></script>
@@ -24,9 +24,6 @@
                     <div class="col-lg-6">
                         <asp:Label ID="lblClinicInfo" runat="server" Text="Clinic Information" CssClass="sub-heading" Style="font-size: 20px;"></asp:Label>
                     </div>
-                    <div class="col-lg-6 text-end">
-                        <a href="#" class="add-branch-link" style="font-size: 16px; font-weight: bold;">+ Add New Branch</a>
-                    </div>
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
@@ -45,10 +42,10 @@
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
-                        <asp:Label ID="lblAddress" runat="server" Text="Address:"></asp:Label>
+                        <asp:Label ID="lblBranchName" runat="server" Text="Branch Location:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:TextBox ID="txtAddress" runat="server" CssClass="form-control textboxCss" TextMode="MultiLine" Rows="5" Columns="30"></asp:TextBox>
+                        <asp:TextBox ID="txtBranchName" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
                     <div class="col-lg-2">
                         <asp:Label ID="lblCountry" runat="server" Text="Country:"></asp:Label>
@@ -56,17 +53,31 @@
                     <div class="col-lg-4">
                         <asp:DropDownList ID="ddCountry" runat="server" data-toggle="dropdown" CssClass="form-select" AutoPostBack="true" OnSelectedIndexChanged="ddCountry_SelectedIndexChanged1"></asp:DropDownList>
                     </div>
+
                 </div>
                 <div class="row mb-2">
+
                     <div class="col-lg-2">
                         <asp:Label ID="lblState" runat="server" Text="State"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:DropDownList ID="ddState" runat="server" data-toggle="dropdown" CssClass="form-select"></asp:DropDownList>
+                        <asp:DropDownList ID="ddState" runat="server" data-toggle="dropdown" CssClass="form-select" AutoPostBack="true" OnSelectedIndexChanged="ddState_SelectedIndexChanged"></asp:DropDownList>
+                    </div>
+                    <div class="col-lg-2">
+                        <asp:Label ID="lblCity" runat="server" Text="City"></asp:Label>
+                    </div>
+                    <div class="col-lg-4">
+                        <asp:DropDownList ID="ddCity" runat="server" data-toggle="dropdown" CssClass="form-select"></asp:DropDownList>
                     </div>
                 </div>
-                <div class="row text-end mb-2">
-                    <div class="col-lg">
+                <div class="row mb-2">
+                    <div class="col-lg-2">
+                        <asp:Label ID="lblAddress" runat="server" Text="Address:"></asp:Label>
+                    </div>
+                    <div class="col-lg-4">
+                        <asp:TextBox ID="txtAddress" runat="server" CssClass="form-control textboxCss" TextMode="MultiLine" Rows="5" Columns="30"></asp:TextBox>
+                    </div>
+                    <div class="col-lg text-end">
                         <asp:Button ID="btnSubmit" runat="server" Text="Submit" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnSubmit_Click" />
                         &nbsp;&nbsp;
                         <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="90px" OnClick="btnCancel_Click" />
@@ -97,6 +108,15 @@
                             <asp:Label ID="lblGridNumber" runat="server" Text='<%# Bind("ContactNumber") %>'></asp:Label>
                         </ItemTemplate>
                     </asp:TemplateField>
+                    <asp:TemplateField HeaderText="Branch Location">
+                        <EditItemTemplate>
+                            <asp:TextBox ID="txtGridBLoc" runat="server" Text='<%# Bind("BranchLocation") %>'></asp:TextBox>
+                        </EditItemTemplate>
+                        <ItemTemplate>
+                            <asp:Label ID="lblGridBLoc" runat="server" Text='<%# Bind("BranchLocation") %>'></asp:Label>
+                        </ItemTemplate>
+                        <ItemStyle HorizontalAlign="Center" />
+                    </asp:TemplateField>
 
                     <asp:TemplateField HeaderText="Address">
                         <EditItemTemplate>
@@ -107,24 +127,7 @@
                         </ItemTemplate>
                         <ItemStyle HorizontalAlign="Center" />
                     </asp:TemplateField>
-                    <%--<asp:TemplateField HeaderText="Country Name">
-                        <EditItemTemplate>
-                            <asp:TextBox ID="txtGridCountry" runat="server" Text='<%# Bind("CountryName") %>'></asp:TextBox>
-                        </EditItemTemplate>
-                        <ItemTemplate>
-                            <asp:Label ID="lblGridCountry" runat="server" Text='<%# Bind("CountryName") %>'></asp:Label>
-                        </ItemTemplate>
-                        <ItemStyle HorizontalAlign="Center" />
-                    </asp:TemplateField>--%>
-                    <%--<asp:TemplateField HeaderText="State Name">
-                        <EditItemTemplate>
-                            <asp:TextBox ID="txtGridState" runat="server" Text='<%# Bind("StateName") %>'></asp:TextBox>
-                        </EditItemTemplate>
-                        <ItemTemplate>
-                            <asp:Label ID="lblGridState" runat="server" Text='<%# Bind("StateName") %>'></asp:Label>
-                        </ItemTemplate>
-                        <ItemStyle HorizontalAlign="Center" />
-                    </asp:TemplateField>--%>
+
                     <asp:TemplateField HeaderText="Created by">
                         <EditItemTemplate>
                             <asp:TextBox ID="txtCreated" runat="server" Text='<%# Bind("CreatedBy") %>' Enabled="False"></asp:TextBox>
@@ -143,14 +146,14 @@
                         </ItemTemplate>
                         <ItemStyle HorizontalAlign="Center" />
                     </asp:TemplateField>
-                    <asp:TemplateField HeaderText="UpdatedDate">
+                    <%--<asp:TemplateField HeaderText="UpdatedDate">
                         <EditItemTemplate>
                             <asp:TextBox runat="server" ID="txtGridUdate" Text='<%#Bind("UpdatedDate") %>'></asp:TextBox>
                         </EditItemTemplate>
                         <ItemTemplate>
                             <asp:Label runat="server" ID="lblGridUdate" Text='<%#Bind("UpdatedDate") %>'></asp:Label>
                         </ItemTemplate>
-                    </asp:TemplateField>
+                    </asp:TemplateField>--%>
                     <asp:TemplateField HeaderText="Status">
                         <EditItemTemplate>
                             <asp:LinkButton ID="btnUpdate" runat="server" CommandName="Update">Update</asp:LinkButton>

@@ -108,13 +108,39 @@
                     </div>
                 </div>
                 <div class="row mb-2">
+
+                    <div class="col-lg-2">
+                        <asp:Label ID="lblCountry" runat="server" Text="Country"></asp:Label>
+                    </div>
+                    <div class="col-lg-4">
+                        <asp:DropDownList ID="ddCountry" CssClass="form-control form-select textboxCss" data-toggle="dropdown" runat="server" AutoPostBack="true" OnSelectedIndexChanged="ddCountry_SelectedIndexChanged">
+                        </asp:DropDownList>
+                    </div>
+                    <div class="col-lg-2">
+                        <asp:Label ID="lblState" runat="server" Text="State:"></asp:Label>
+                    </div>
+                    <div class="col-lg-4">
+                        <asp:DropDownList ID="ddState" CssClass="form-control form-select textboxCss" data-toggle="dropdown" runat="server" AutoPostBack="true" OnSelectedIndexChanged="ddState_SelectedIndexChanged">
+                        </asp:DropDownList>
+                    </div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-lg-2">
+                        <asp:Label ID="lblCity" runat="server" Text="City:"></asp:Label>
+                    </div>
+                    <div class="col-lg-4">
+                        <asp:DropDownList ID="ddCity" CssClass="form-control form-select textboxCss" data-toggle="dropdown" runat="server">
+                        </asp:DropDownList>
+                    </div>
                     <div class="col-lg-2">
                         <asp:Label ID="lblAddress" runat="server" Text="Address:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtAddress" runat="server" TextMode="MultiLine" Rows="5" Columns="30" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
+
                 </div>
+
                 <div class="row mb-2">
                     <div class="col-lg-6">
                         <asp:Label ID="lblemergency" runat="server" Text="In case of Emergency" CssClass="sub-heading" Style="font-size: 20px;"></asp:Label>
@@ -145,7 +171,10 @@
                 </div>
                 <div class="row text-end mb-2">
                     <div class="col-lg">
-                        <asp:Button ID="btnSave" runat="server" Text="Save & Continue" class="form-group btnStyle" BorderColor="#028E8E" Width="150px" OnClick="btnSave_Click" />
+
+                        <asp:Button ID="btnSave" runat="server" Text="Save" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnSave_Click" />
+                        &nbsp;&nbsp;
+                        <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="90px" OnClick="btnCancel_Click" />
                     </div>
                 </div>
 
