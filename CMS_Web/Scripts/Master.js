@@ -13,3 +13,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 });
+
+$(document).ready(function () {
+        $('.gridview_datatable').DataTable();
+});
