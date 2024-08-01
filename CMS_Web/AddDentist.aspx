@@ -27,7 +27,7 @@
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
-                        <asp:Label ID="lblCName" runat="server" Text="Clinic Name:" ></asp:Label>
+                        <asp:Label ID="lblCName" runat="server" Text="Clinic Name:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtCName" runat="server" CssClass="form-control textboxCss" ReadOnly="True"></asp:TextBox>
@@ -67,9 +67,12 @@
                         <asp:Label ID="lblPswd" runat="server" Text="Password:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:TextBox ID="txtPswd" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
+                        <asp:TextBox ID="txtPswd" runat="server" TextMode="Password" CssClass="form-control textboxCss"></asp:TextBox>
                         <asp:RequiredFieldValidator ID="rfvPswd" runat="server" ControlToValidate="txtPswd" ErrorMessage="Password is required." ForeColor="Red" Display="Dynamic"></asp:RequiredFieldValidator>
                         <asp:RegularExpressionValidator ID="revPswd" runat="server" ControlToValidate="txtPswd" ErrorMessage="Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, and one number." ForeColor="Red" Display="Dynamic" ValidationExpression="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{8,}$"></asp:RegularExpressionValidator>
+                        <span class="position-absolute top-50 end-0 translate-middle-y" style="right: 10px; border: none">
+                            <%--<i id="showPassword" class="fas fa-eye" style="color: #1F5EC5; margin-right: 10px; font-size: 18px; cursor: pointer;"></i>--%>
+                        </span>
                     </div>
 
                 </div>
@@ -135,7 +138,7 @@
             <asp:Label ID="lblGridView" runat="server" Text="VIEW DETAILS" CssClass="HeadingLabel"></asp:Label>
 
             <asp:GridView ID="DentistGridView" runat="server" CssClass="p-5 table table-bordered table-striped" DataKeyNames="DoctorID"
-                OnRowEditing="DentistGridView_RowEditing" OnRowCancelingEdit="DentistGridView_RowCancelingEdit" OnRowDeleting="DentistGridView_RowDeleting"  OnRowUpdating="DentistGridView_RowUpdating" AutoGenerateColumns="False" Width="100%">
+                OnRowEditing="DentistGridView_RowEditing" OnRowCancelingEdit="DentistGridView_RowCancelingEdit" OnRowDeleting="DentistGridView_RowDeleting" OnRowUpdating="DentistGridView_RowUpdating" AutoGenerateColumns="False" Width="100%">
                 <Columns>
                     <asp:TemplateField HeaderText="Doctor Name">
                         <EditItemTemplate>

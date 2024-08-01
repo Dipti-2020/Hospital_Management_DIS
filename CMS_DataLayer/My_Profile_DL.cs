@@ -40,5 +40,57 @@ namespace CMS_DataLayer
 
             }
         }
+        public DataSet GetAppointmentsForDateDL(DateTime date)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Get_AppointmentDetails_By_Date", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("p_date", date.Date);
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                    DataSet patient = new DataSet();
+                    da.Fill(patient);
+                    return patient;
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+        public DataSet BindDentistDropdownDL()
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Get_Doctor_Details", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                    DataSet dentist = new DataSet();
+                    da.Fill(dentist);
+                    return dentist;
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+
     }
 }

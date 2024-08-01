@@ -159,6 +159,7 @@
     <Content Include="AddDentist.aspx" />
     <Content Include="AddPatients.aspx" />
     <Content Include="AddPayment.aspx" />
+    <Content Include="AddTreatmentDetails.aspx" />
     <Content Include="AddTreatmentPlan.aspx" />
     <Content Include="Contact.aspx" />
     <Content Include="Content\all.css" />
@@ -335,6 +336,13 @@
     </Compile>
     <Compile Include="AddPayment.aspx.designer.cs">
       <DependentUpon>AddPayment.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AddTreatmentDetails.aspx.cs">
+      <DependentUpon>AddTreatmentDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AddTreatmentDetails.aspx.designer.cs">
+      <DependentUpon>AddTreatmentDetails.aspx</DependentUpon>
     </Compile>
     <Compile Include="AddTreatmentPlan.aspx.cs">
       <DependentUpon>AddTreatmentPlan.aspx</DependentUpon>

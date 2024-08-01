@@ -126,7 +126,7 @@
                         <ItemStyle HorizontalAlign="Center" />
                     </asp:TemplateField>
 
-                    <asp:TemplateField HeaderText="Created by">
+                    <%--<asp:TemplateField HeaderText="Created by">
                         <EditItemTemplate>
                             <asp:TextBox ID="txtCreated" runat="server" Text='<%# Bind("CreatedBy") %>' Enabled="False"></asp:TextBox>
                         </EditItemTemplate>
@@ -143,7 +143,7 @@
                             <asp:Label ID="lblCreatedDate" runat="server" Text='<%# Bind("CreatedDate") %>'></asp:Label>
                         </ItemTemplate>
                         <ItemStyle HorizontalAlign="Center" />
-                    </asp:TemplateField>
+                    </asp:TemplateField>--%>
                     <%--<asp:TemplateField HeaderText="UpdatedDate">
                         <EditItemTemplate>
                             <asp:TextBox runat="server" ID="txtGridUdate" Text='<%#Bind("UpdatedDate") %>'></asp:TextBox>

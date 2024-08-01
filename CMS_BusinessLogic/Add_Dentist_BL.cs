@@ -17,12 +17,12 @@ namespace CMS_BusinessLogic
         /// Created On:22/07/2024
         /// </summary>
         /// <param name="dentist_Entity"></param>
-        public void SaveDentistDetailsBL(Add_Dentist_Entity dentist_Entity)
+        public void SaveDentistDetailsBL(Add_Dentist_Entity dentist_Entity,int RoleID)
         {
             Add_Dentist_DL dentist_DL = new Add_Dentist_DL();
             try
             {
-                dentist_DL.SaveDentistDetailsDL(dentist_Entity);
+                dentist_DL.SaveDentistDetailsDL(dentist_Entity,RoleID);
             }
             catch (Exception ex)
             {

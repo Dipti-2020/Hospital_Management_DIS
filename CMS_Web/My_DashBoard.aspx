@@ -27,7 +27,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background-color: #007bff;
+            background-color: #157ede;
             color: white;
             border: none;
             border-radius: 5px;
@@ -51,6 +51,26 @@
                 font-size: 24px;
                 margin-right: 10px;
             }
+        /* Light blue background color for each card */
+        .card {
+            background-color: #e3f2fd; /* Light blue color */
+            border: none; /* Remove the default card border if needed */
+            border-radius: 8px; /* Optional: Add rounded corners */
+        }
+
+        .card-body {
+            padding: 20px; /* Adjust padding inside the card */
+        }
+
+        /* Optionally, style the card labels */
+        .card label {
+            font-weight: bold;
+            color: #0277bd; /* A darker shade of blue for the labels */
+        }
+
+        .card .form-control-plaintext {
+            font-size: 16px; /* Adjust font size if needed */
+        }
     </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -58,7 +78,7 @@
         <div class="row">
             <!-- Welcome Message -->
             <div class="col-6">
-                <h2 id="welcomeMessage" class="welcome-text">Welcome
+                <h2 id="welcomeMessage" class="welcome-text">Welcome Dr.*****
                     <asp:Label ID="lblDoctorName" runat="server" CssClass="doctor-name"></asp:Label>
                 </h2>
             </div>
@@ -69,21 +89,21 @@
                 <span id="currentTime" class="date-time"></span>
             </div>
         </div>
-        <div class="row">
-            <div class="col-md-4 mb-3">
+        <div class="row justify-content-center">
+            <div class="col-md-3 mb-3">
                 <asp:LinkButton ID="btnAddPatient" runat="server" CssClass="action-button" OnClick="btnAddPatient_Click">
-                    <i class="fas fa-user-plus"></i> Add Patient
-                </asp:LinkButton>
+                <i class="fas fa-user-plus"></i> Add Patient
+            </asp:LinkButton>
             </div>
-            <div class="col-md-4 mb-3">
+            <div class="col-md-3 mb-3">
                 <asp:LinkButton ID="btnAddAppointment" runat="server" CssClass="action-button" OnClick="btnAddAppointment_Click">
-                    <i class="fas fa-calendar-plus"></i> Add Appointment
-                </asp:LinkButton>
+                <i class="fas fa-calendar-plus"></i> Add Appointment
+            </asp:LinkButton>
             </div>
-            <div class="col-md-4 mb-3">
+            <div class="col-md-3 mb-3">
                 <asp:LinkButton ID="btnAddPayment" runat="server" CssClass="action-button" OnClick="btnAddPayment_Click">
-                    <i class="fas fa-credit-card"></i> Add Payment
-                </asp:LinkButton>
+                <i class="fas fa-credit-card"></i> Add Payment
+            </asp:LinkButton>
             </div>
         </div>
         <div class="row">
@@ -93,7 +113,7 @@
                     <div class="card-body">
                         <label>Total Patients</label>
                         <asp:Label ID="lblCard1ID" runat="server" CssClass="form-control-plaintext"></asp:Label><br />
-                        <label>Name:</label>
+                        <%--<label>lblCount</label>--%>
                         <asp:Label ID="lblCard1Name" runat="server" CssClass="form-control-plaintext"></asp:Label>
                     </div>
                 </div>
@@ -104,7 +124,7 @@
                     <div class="card-body">
                         <label>Patients for Re-call</label>
                         <asp:Label ID="lblCard2ID" runat="server" CssClass="form-control-plaintext"></asp:Label><br />
-                        <label>Name:</label>
+                        <%--<label>Name:</label>--%>
                         <asp:Label ID="lblCard2Name" runat="server" CssClass="form-control-plaintext"></asp:Label>
                     </div>
                 </div>
@@ -115,7 +135,7 @@
                     <div class="card-body">
                         <label>Upcoming Birthdays</label>
                         <asp:Label ID="lblCard3ID" runat="server" CssClass="form-control-plaintext"></asp:Label><br />
-                        <label>Name:</label>
+                        <%--<label>Name:</label>--%>
                         <asp:Label ID="lblCard3Name" runat="server" CssClass="form-control-plaintext"></asp:Label>
                     </div>
                 </div>
@@ -126,7 +146,7 @@
                     <div class="card-body">
                         <label>Upcoming Appointments</label>
                         <asp:Label ID="lblCard4ID" runat="server" CssClass="form-control-plaintext"></asp:Label><br />
-                        <label>Name:</label>
+                        <%--<label>Name:</label>--%>
                         <asp:Label ID="lblCard4Name" runat="server" CssClass="form-control-plaintext"></asp:Label>
                     </div>
                 </div>

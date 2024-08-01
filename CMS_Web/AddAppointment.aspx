@@ -23,7 +23,7 @@
                 <div class="row mb-2">
                     <div class="col-lg-2">
                         <%--<div class="input-group">--%>
-                        <asp:Label ID="lblSearch" runat="server" Text="Search for Existing Patient:"></asp:Label>
+                        <asp:Label ID="lblSearch" runat="server" Text="Search for Patient:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtSearch" runat="server" CssClass="form-control" Placeholder="Enter Mobile Number"></asp:TextBox>
@@ -197,6 +197,19 @@
                     </ItemTemplate>
                     <ItemStyle HorizontalAlign="Center" />
                 </asp:TemplateField>
+                <asp:TemplateField HeaderText="Treatment Details">
+                    <EditItemTemplate>
+                        <asp:TextBox ID="txtGridTreatment" runat="server" Text='<%# Bind("TreatmentStatus") %>'></asp:TextBox>
+                        <asp:HyperLink ID="hlTreatmentStatus" runat="server" 
+                    NavigateUrl='<%# string.Format("AddTreatmentDetails.aspx?AppointmentID={0}", Eval("AppointmentID")) %>' 
+                    Text="View Details">
+                </asp:HyperLink>
+                    </EditItemTemplate>
+                    <ItemTemplate>
+                        <asp:Label ID="lblGridTreatment" runat="server" Text='<%# Bind("TreatmentStatus") %>'></asp:Label>
+                    </ItemTemplate>
+                    <ItemStyle HorizontalAlign="Center" />
+                </asp:TemplateField>
                 <%--<asp:TemplateField HeaderText="Created by">
                     <EditItemTemplate>
                         <asp:TextBox ID="txtCreated" runat="server" Text='<%# Bind("CreatedBy") %>' Enabled="False"></asp:TextBox>
@@ -223,7 +236,7 @@
                         <asp:Label runat="server" ID="lblGridUdate" Text='<%#Bind("UpdatedDate") %>'></asp:Label>
                     </ItemTemplate>
                 </asp:TemplateField>--%>
-                <asp:TemplateField HeaderText="Status">
+                <%--<asp:TemplateField HeaderText="Status">
                     <EditItemTemplate>
                         <asp:LinkButton ID="btnUpdate" runat="server" CommandName="Update">Update</asp:LinkButton>
                         &nbsp;|&nbsp;<asp:LinkButton ID="btnCan" runat="server" CommandName="cancel">Cancel</asp:LinkButton>
@@ -235,7 +248,7 @@
                         &nbsp;&nbsp;
                     </ItemTemplate>
                     <ItemStyle HorizontalAlign="Center" />
-                </asp:TemplateField>
+                </asp:TemplateField>--%>
             </Columns>
             <HeaderStyle BackColor="#CCCCCC" />
 

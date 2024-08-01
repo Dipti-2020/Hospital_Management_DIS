@@ -18,6 +18,10 @@ namespace CMS_Web
             {
                 string email = "dipti@gmail.com"; 
                 show_Doctorprofile_data(email);
+                //lblCurrentDate.Text = DateTime.Now.ToString("MMMM d, yyyy");
+                lblGridView.Text = $"Appointment Today - {DateTime.Now.ToString("MMMM d, yyyy")}";
+                BindDentistDropdown();
+                ShowGridViewDetails();
             }
         }
         public void show_Doctorprofile_data(string MailID)
@@ -34,8 +38,9 @@ namespace CMS_Web
                     CName.Text = row["ClinicName"].ToString();
                     emailid.Text = row["Email"].ToString();
                     BLocation.Text = row["BranchLocation"].ToString();
-                    DocFName.Text = row["FirstName"].ToString();
-                    DocLName.Text = row["LastName"].ToString();
+                    string firstName = row["FirstName"].ToString();
+                    string lastName = row["LastName"].ToString();
+                    DocName.Text = $"{firstName} {lastName}";
                     DocLicense.Text = row["LicenseNo"].ToString();
                     DocDegree.Text = row["Degree"].ToString();
                     DocContact.Text = row["ContactNumber"].ToString();
@@ -51,6 +56,69 @@ namespace CMS_Web
                 ds_data.Dispose();
             }
         }
+        public void BindDentistDropdown()
+        {
+            DataSet DentistDD = new DataSet();
+            My_Profile_BL profile_BL = new My_Profile_BL();
+            try
+            {
+                DentistDD = profile_BL.BindDentistDropdownBL();
+                if (DentistDD != null && DentistDD.Tables.Count > 0 && DentistDD.Tables[0].Rows.Count > 0)
+                {
+                    ddDoctor.DataSource = DentistDD.Tables[0];
+                    ddDoctor.DataTextField = "DoctorName";
+                    ddDoctor.DataValueField = "DoctorName";
+                    ddDoctor.DataBind();
+                    ddDoctor.Items.Insert(0, new ListItem("Select Doctor Name", ""));
+                }
+                else
+                {
+                    ddDoctor.Items.Clear();
+                    ddDoctor.Items.Insert(0, new ListItem("No Doctor found", ""));
+                }
 
+            }
+            catch (Exception ex)
+            {
+                Response.Write("<script>alert('Error in Doctor name: " + ex.Message + "');</script>");
+            }
+            finally
+            {
+                DentistDD.Dispose();
+            }
+        }
+        public void ShowGridViewDetails()
+        {
+            DataSet ds_grid = new DataSet();
+            My_Profile_BL profile_BL=new My_Profile_BL();
+            ds_grid = profile_BL.GetAppointmentsForDateBL(DateTime.Now.Date);
+            if (ds_grid.Tables.Count > 0)
+            {
+                ProfileGridView.DataSource = ds_grid.Tables[0]; 
+                ProfileGridView.DataBind();
+                ProfileGridView.UseAccessibleHeader = true;
+            }
+
+        }
+
+        protected void ddDoctor_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        protected void btnAddPatient_Click(object sender, EventArgs e)
+        {
+            Response.Redirect("AddPatients.aspx");
+        }
+
+        protected void btnAddAppointment_Click(object sender, EventArgs e)
+        {
+            Response.Redirect("AddAppointment.aspx");
+        }
+
+        protected void btnAddPayment_Click(object sender, EventArgs e)
+        {
+            Response.Redirect("AddPayment.aspx");
+        }
     }
 }

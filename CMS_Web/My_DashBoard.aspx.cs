@@ -12,23 +12,19 @@ namespace CMS_Web
 {
     public partial class My_DashBoard : System.Web.UI.Page
     {
+        string MailID;
         private readonly My_DashBoard_BL _myDashBoardBL;
 
        protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
-                string email = Session["UserEmail"] as string;
-
-                if (!string.IsNullOrEmpty(email))
+                if (Session["Useremail"] != null)
                 {
-                    DisplayDoctorName(email);
-                }
-                else
-                {
-                    lblDoctorName.Text = "Guest";
+                    MailID = Session["Useremail"].ToString();
                 }
             }
+            //DisplayDoctorName(MailID);
         }
         public void DisplayDoctorName(string email)
         {

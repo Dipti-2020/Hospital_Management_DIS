@@ -2,10 +2,47 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <link href="Content/bootstrap.min.css" rel="stylesheet" />
-<link href="Css/CommonCss.css" rel="stylesheet" />
-<link href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css" rel="stylesheet">
-<script src="Scripts/DataTables/jquery.dataTables.min.js"></script>
-<script src="Scripts/jquery-3.4.1.min.js"></script>
+    <link href="Css/CommonCss.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css" rel="stylesheet">
+    <script src="Scripts/DataTables/jquery.dataTables.min.js"></script>
+    <script src="Scripts/jquery-3.4.1.min.js"></script>
+    <script>
+    $(document).ready(function () {
+
+        $('#<%=ProfileGridView.ClientID %>').prepend($("<thead></thead>").append($(this).find("tr:first"))).DataTable();
+    });
+
+    </script>
+    <style>
+        .action-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #157ede;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 20px;
+            text-align: center;
+            font-size: 13px;
+            cursor: pointer;
+            text-decoration: none;
+            width: 70%;
+            height: 50px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+
+            .action-button:hover {
+                background-color: #0056b3;
+                box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
+            }
+
+            .action-button i {
+                font-size: 24px;
+                margin-right: 10px;
+            }
+    </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="container p-3 ">
@@ -15,80 +52,153 @@
                 <div class="col-8">
                     <h5 class="sub-heading">BASIC INFORMATION</h5>
                 </div>
-                <div class="col-4 text-end">
+                <div class="col-4">
                     <asp:Button ID="btnSave" class="form-group btnStyle" runat="server" Text="EDIT" BorderColor="#028E8E" />
                 </div>
             </div>
             <div class="card p-2 border-0">
                 <div class="row mb-2">
                     <div class="col-lg-2">
-                        <asp:Label ID="lblid" runat="server" Text="Doctor ID:"></asp:Label>
-                    </div>
-                    <div class="col-lg-4">
-                        <asp:Label ID="DocId" CssClass="record_style" runat="server" Text="admin@example.com"></asp:Label>
-                    </div>
-                    <div class="col-lg-2">
                         <asp:Label ID="lblclinic" runat="server" Text="Clinic Name:"></asp:Label>
                     </div>
-                    <div class="col-lg-4">
-                        <asp:Label ID="CName" CssClass="record_style" runat="server" Text="admin@example.com"></asp:Label>
-                    </div>
-                </div>
-                <div class="row mb-2">
                     <div class="col-lg-2">
-                        <asp:Label ID="lblEmail" runat="server" Text="Email ID:"></asp:Label>
-                    </div>
-                    <div class="col-lg-4">
-                        <asp:Label ID="emailid" CssClass="record_style" runat="server" Text="admin@example.com"></asp:Label>
+                        <asp:Label ID="CName" CssClass="record_style" runat="server" Text="admin@example.com"></asp:Label>
                     </div>
                     <div class="col-lg-2">
                         <asp:Label ID="lblBranch" runat="server" Text="Branch Location:"></asp:Label>
                     </div>
-                    <div class="col-lg-4">
+                    <div class="col-lg-2">
                         <asp:Label ID="BLocation" CssClass="record_style" runat="server" Text="admin@example.com"></asp:Label>
                     </div>
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
-                        <asp:Label ID="lblFName" runat="server" Text="First Name:"></asp:Label>
+                        <asp:Label ID="lblDName" runat="server" Text="Doctor Name:"></asp:Label>
                     </div>
-                    <div class="col-lg-4">
-                        <asp:Label ID="DocFName" CssClass="record_style" runat="server" Text=""></asp:Label>
-                    </div>
-                </div>
-                <div class="row mb-2">
                     <div class="col-lg-2">
-                        <asp:Label ID="lblLName" runat="server" Text="Last Name:"></asp:Label>
+                        <asp:Label ID="DocName" CssClass="record_style" runat="server" Text=""></asp:Label>
                     </div>
-                    <div class="col-lg-4">
-                        <asp:Label ID="DocLName" CssClass="record_style" runat="server" Text=""></asp:Label>
+                    <div class="col-lg-2">
+                        <asp:Label ID="lblid" runat="server" Text="Doctor ID:"></asp:Label>
+                    </div>
+                    <div class="col-lg-2">
+                        <asp:Label ID="DocId" CssClass="record_style" runat="server" Text=""></asp:Label>
                     </div>
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
                         <asp:Label ID="lblLicense" runat="server" Text="License No:"></asp:Label>
                     </div>
-                    <div class="col-lg-4">
+                    <div class="col-lg-2">
                         <asp:Label ID="DocLicense" CssClass="record_style" runat="server" Text=""></asp:Label>
                     </div>
-                </div>
-                <div class="row mb-2">
                     <div class="col-lg-2">
                         <asp:Label ID="lblDegree" runat="server" Text="Degree:"></asp:Label>
                     </div>
-                    <div class="col-lg-4">
+                    <div class="col-lg-2">
                         <asp:Label ID="DocDegree" CssClass="record_style" runat="server" Text=""></asp:Label>
                     </div>
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
+                        <asp:Label ID="lblEmail" runat="server" Text="Email ID:"></asp:Label>
+                    </div>
+                    <div class="col-lg-2">
+                        <asp:Label ID="emailid" CssClass="record_style" runat="server" Text="admin@example.com"></asp:Label>
+                    </div>
+                    <div class="col-lg-2">
                         <asp:Label ID="lblContact" runat="server" Text="Contact No.:"></asp:Label>
                     </div>
-                    <div class="col-lg-4">
+                    <div class="col-lg-2">
                         <asp:Label ID="DocContact" CssClass="record_style" runat="server" Text=""></asp:Label>
                     </div>
                 </div>
+                <div class="row mb-2">
+                </div>
+                <div class="row mb-2">
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-md-4 mb-3">
+                        <asp:Label ID="Label82" runat="server" Text="
+                            &lt;i class=&quot;fas fa-user-plus&quot;&gt;&lt;/i&gt;
+                        " BackColor="#99FF33" Height="50px" Width="50px"></asp:Label>
+                        <asp:LinkButton ID="btnAddPatient" runat="server" CssClass="action-button" OnClick="btnAddPatient_Click">
+         Add Patient
+    </asp:LinkButton>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <asp:LinkButton ID="btnAddAppointment" runat="server" CssClass="action-button" OnClick="btnAddAppointment_Click">
+        <i class="fas fa-calendar-plus"></i> Add Appointment
+    </asp:LinkButton>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <asp:LinkButton ID="btnAddPayment" runat="server" CssClass="action-button" OnClick="btnAddPayment_Click">
+        <i class="fas fa-credit-card"></i> Add Payment
+    </asp:LinkButton>
+                    </div>
+                </div>
             </div>
+        </div>
+        <div class="row overflow-auto">
+            <asp:Label ID="lblGridView" runat="server" CssClass="HeadingLabel"></asp:Label>
+            <%--<asp:Label ID="lblCurrentDate" runat="server" CssClass="HeadingLabel"></asp:Label>--%>
+            <div class="row">
+                <div class="col-lg-4">
+    <asp:DropDownList ID="ddDoctor" runat="server" data-toggle="dropdown" CssClass="form-select" OnSelectedIndexChanged="ddDoctor_SelectedIndexChanged"></asp:DropDownList>
+</div>
+            </div>
+            <asp:GridView ID="ProfileGridView" runat="server" CssClass="table table-bordered table-striped table-hover" DataKeyNames="AppointmentID" AutoGenerateColumns="false">
+                <Columns>
+                    <asp:TemplateField HeaderText="Appointment ID">
+                        <EditItemTemplate>
+                            <asp:TextBox ID="TextBox2" runat="server" Text='<%# Bind("AppointmentID") %>'></asp:TextBox>
+                        </EditItemTemplate>
+                        <ItemTemplate>
+                            <asp:Label ID="Label81" runat="server" Text='<%# Bind("AppointmentID") %>'></asp:Label>
+                        </ItemTemplate>
+                    </asp:TemplateField>
+                    <asp:TemplateField HeaderText="Patient Name">
+                        <EditItemTemplate>
+                            <asp:TextBox ID="TextBox2" runat="server" Text='<%# Bind("PatientName") %>'></asp:TextBox>
+                        </EditItemTemplate>
+                        <ItemTemplate>
+                            <asp:Label ID="Label81" runat="server" Text='<%# Bind("PatientName") %>'></asp:Label>
+                        </ItemTemplate>
+                    </asp:TemplateField>
+                    <asp:TemplateField HeaderText="Doctor Name">
+                        <EditItemTemplate>
+                            <asp:TextBox ID="TextBox2" runat="server" Text='<%# Bind("DoctorName") %>'></asp:TextBox>
+                        </EditItemTemplate>
+                        <ItemTemplate>
+                            <asp:Label ID="Label81" runat="server" Text='<%# Bind("DoctorName") %>'></asp:Label>
+                        </ItemTemplate>
+                    </asp:TemplateField>
+                    <asp:TemplateField HeaderText="Time">
+                        <EditItemTemplate>
+                            <asp:TextBox ID="TextBox2" runat="server" Text='<%# Bind("StartTime") %>'></asp:TextBox>
+                        </EditItemTemplate>
+                        <ItemTemplate>
+                            <asp:Label ID="Label81" runat="server" Text='<%# Bind("StartTime") %>'></asp:Label>
+                        </ItemTemplate>
+                    </asp:TemplateField>
+                    <asp:TemplateField HeaderText="Notes">
+                        <%--<EditItemTemplate>
+                                    <asp:TextBox ID="TextBox2" runat="server" Text='<%# Bind("") %>'></asp:TextBox>
+                                </EditItemTemplate>
+                                <ItemTemplate>
+                                    <asp:Label ID="Label81" runat="server" Text='<%# Bind("") %>'></asp:Label>
+                                </ItemTemplate>--%>
+                    </asp:TemplateField>
+                    <asp:TemplateField HeaderText="Action">
+                        <%--<EditItemTemplate>
+                            <asp:TextBox ID="TextBox2" runat="server" Text='<%# Bind("") %>'></asp:TextBox>
+                        </EditItemTemplate>
+                        <ItemTemplate>
+                            <asp:Label ID="Label81" runat="server" Text='<%# Bind("") %>'></asp:Label>
+                        </ItemTemplate>--%>
+                    </asp:TemplateField>
+                </Columns>
+            </asp:GridView>
         </div>
     </div>
 </asp:Content>

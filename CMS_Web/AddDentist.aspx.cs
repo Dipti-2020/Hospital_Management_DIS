@@ -71,7 +71,8 @@ namespace CMS_Web
                 dentist_Entity.Degree = txtDegree.Text;
                 dentist_Entity.CreatedBy = "admin";
                 dentist_Entity.CreatedDate = DateTime.Now;
-                dentist_BL.SaveDentistDetailsBL(dentist_Entity);
+                int roleId = 2;
+                dentist_BL.SaveDentistDetailsBL(dentist_Entity, roleId);
 
                 ShowGridViewDetails();
                 Response.Write("<script>alert('Doctor added succsessfully !!');</script>");
@@ -250,7 +251,6 @@ namespace CMS_Web
             DentistGridView.DataBind();
             DentistGridView.UseAccessibleHeader = true;
         }
-
         protected void btnUpload_Click(object sender, EventArgs e)
         {
             if (fileUpload.HasFile)

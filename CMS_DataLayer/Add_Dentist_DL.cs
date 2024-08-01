@@ -18,7 +18,7 @@ namespace CMS_DataLayer
         /// Created date:22/07/2024
         /// </summary>
         /// <param name="dentist_Entity"></param>
-        public void SaveDentistDetailsDL(Add_Dentist_Entity dentist_Entity)
+        public void SaveDentistDetailsDL(Add_Dentist_Entity dentist_Entity,int roleID)
         {
             BaseRepository baserepo = new BaseRepository();
             using (var connection = baserepo.GetDBConnection())
@@ -42,6 +42,7 @@ namespace CMS_DataLayer
                         cmd.Parameters.AddWithValue("@p_Degree", dentist_Entity.Degree);
                         cmd.Parameters.AddWithValue("@p_CreatedBy", dentist_Entity.CreatedBy);
                         cmd.Parameters.AddWithValue("@p_CreatedDate", dentist_Entity.CreatedDate);
+                        cmd.Parameters.AddWithValue("@p_RoleID", roleID);
                         cmd.ExecuteNonQuery();
                     }
 

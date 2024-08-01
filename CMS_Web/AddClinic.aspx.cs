@@ -307,11 +307,7 @@ namespace CMS_Web
             DataSet ds_grid = new DataSet();
             Add_Clinic_BL clinic_BL = new Add_Clinic_BL();
             ds_grid = clinic_BL.ShowGridViewDetailsBL();
-            DataTable dt = ds_grid.Tables[0];
-            DataView dv = dt.DefaultView;
-            dv.Sort = "CreatedDate DESC";
-            DataTable sortedDT = dv.ToTable();
-            ClinicGridView.DataSource = sortedDT;
+            ClinicGridView.DataSource = ds_grid;
             ClinicGridView.DataBind();
             ClinicGridView.UseAccessibleHeader = true;
         }

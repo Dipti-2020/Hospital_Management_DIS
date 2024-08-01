@@ -20,7 +20,7 @@ namespace CMS_EntityLayer
         public string TreatmentDetails { get; set; }
         public int DoctorInChargeID { get; set; }
         public string DoctorInChargeName { get; set; }
-        
+        public string TreatmentStatus { get; set; }
         public string CreatedBy { get; set; }
         public DateTime CreatedDate { get; set;}
         public DateTime UpdatedDate { get; set;}

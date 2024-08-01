@@ -17,5 +17,19 @@ namespace CMS_BusinessLogic
             ds_data = profile_DL.show_Doctorprofile_data(MailID);
             return ds_data;
         }
+        public DataSet GetAppointmentsForDateBL(DateTime date)
+        {
+            DataSet ds_data = new DataSet();
+            My_Profile_DL profile_DL = new My_Profile_DL();
+            ds_data = profile_DL.GetAppointmentsForDateDL(date);
+            return ds_data;
+        }
+        public DataSet BindDentistDropdownBL()
+        {
+            DataSet ds_data = new DataSet();
+            My_Profile_DL profile_DL = new My_Profile_DL();
+            ds_data = profile_DL.BindDentistDropdownDL();
+            return ds_data;
+        }
     }
 }
