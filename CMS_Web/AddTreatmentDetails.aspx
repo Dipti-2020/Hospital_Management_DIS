@@ -10,7 +10,7 @@
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="container p-3">
         <div class="row">
-            <asp:Label ID="lblTreatment" runat="server" Text="TREATMENT DETAILS" CssClass="HeadingLabel"></asp:Label>
+            <asp:Label ID="lblTreatment" runat="server" Text="TREATMENT PROCEDURE" CssClass="HeadingLabel"></asp:Label>
             <div class="card p-3 border-0">
                 <div class="row mb-2">
                     <div class="col-lg-2">
@@ -25,6 +25,37 @@
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtPName" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
+                    </div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-lg-2">
+                        <asp:Label ID="lblTPlan" runat="server" Text="Treatment Plan:"></asp:Label>
+                    </div>
+                    <div class="col-lg-4">
+                        <asp:TextBox ID="txtTPlan" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
+
+                    </div>
+                    <div class="col-lg-2">
+                        <asp:Label ID="lblNotes" runat="server" Text="Medication Notes:"></asp:Label>
+                    </div>
+                    <div class="col-lg-4">
+                        <asp:TextBox ID="txtNotes" runat="server" CssClass="form-control textboxCss" TextMode="MultiLine" Rows="30" Columns="5"></asp:TextBox>
+                    </div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-lg-2">
+                        <asp:Label ID="lblReport" runat="server" Text="Atatched Report:"></asp:Label>
+                    </div>
+                    <div class="col-lg-4">
+                        <asp:TextBox ID="txtReport" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
+
+                    </div>
+                    <div class="col-lg-2">
+                        <asp:Label ID="lblStatus" runat="server" Text="Treatment Status:"></asp:Label>
+                    </div>
+                    <div class="col-lg-4">
+                        <asp:DropDownList ID="ddStatus" CssClass="form-control form-select textboxCss" data-toggle="dropdown" runat="server">
+                        </asp:DropDownList>
                     </div>
                 </div>
             </div>

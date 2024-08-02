@@ -17,7 +17,7 @@ namespace CMS_EntityLayer
         public DateTime AppointmentDate { get; set; }
         public TimeSpan StartTime { get; set;}
         public TimeSpan EndTime { get; set;}
-        public string TreatmentDetails { get; set; }
+        public string TreatmentName { get; set; }
         public int DoctorInChargeID { get; set; }
         public string DoctorInChargeName { get; set; }
         public string TreatmentStatus { get; set; }
