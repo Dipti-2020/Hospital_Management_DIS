@@ -86,7 +86,7 @@
                         <asp:TextBox ID="txtDate" runat="server" TextMode="Date" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
                     <div class="col-lg-2">
-                        <asp:Label ID="lblNotes" runat="server" Text="Treatment Details:"></asp:Label>
+                        <asp:Label ID="lblTreatment" runat="server" Text="Treatment Name:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:DropDownList ID="ddTreatment" CssClass="form-control form-select textboxCss" data-toggle="dropdown" runat="server">
@@ -197,58 +197,20 @@
                     </ItemTemplate>
                     <ItemStyle HorizontalAlign="Center" />
                 </asp:TemplateField>
+                <%--<asp:TemplateField HeaderText="Treatment Details">
+                    <ItemTemplate>
+                        <asp:LinkButton ID="btnTreatmentDetails" runat="server" CommandName="TreatmentStatus" CommandArgument='<%# Eval("AppointmentID") %>'>TreatmentStatus</asp:LinkButton>
+                    </ItemTemplate>
+                </asp:TemplateField>--%>
                 <asp:TemplateField HeaderText="Treatment Details">
-                    <EditItemTemplate>
-                        <asp:TextBox ID="txtGridTreatment" runat="server" Text='<%# Bind("TreatmentStatus") %>'></asp:TextBox>
-                        <asp:HyperLink ID="hlTreatmentStatus" runat="server" 
-                    NavigateUrl='<%# string.Format("AddTreatmentDetails.aspx?AppointmentID={0}", Eval("AppointmentID")) %>' 
-                    Text="View Details">
-                </asp:HyperLink>
-                    </EditItemTemplate>
                     <ItemTemplate>
-                        <asp:Label ID="lblGridTreatment" runat="server" Text='<%# Bind("TreatmentStatus") %>'></asp:Label>
+                        <asp:LinkButton ID="btnTreatmentDetails" runat="server"
+                            CommandName="TreatmentStatus"
+                            CommandArgument='<%# Eval("AppointmentID") %>'
+                            OnClick="btnTreatmentDetails_Click">Treatment Status</asp:LinkButton>
                     </ItemTemplate>
-                    <ItemStyle HorizontalAlign="Center" />
                 </asp:TemplateField>
-                <%--<asp:TemplateField HeaderText="Created by">
-                    <EditItemTemplate>
-                        <asp:TextBox ID="txtCreated" runat="server" Text='<%# Bind("CreatedBy") %>' Enabled="False"></asp:TextBox>
-                    </EditItemTemplate>
-                    <ItemTemplate>
-                        <asp:Label ID="lblcreated" runat="server" Text='<%# Bind("CreatedBy") %>'></asp:Label>
-                    </ItemTemplate>
-                    <ItemStyle HorizontalAlign="Center" />
-                </asp:TemplateField>
-                <asp:TemplateField HeaderText="Created Date">
-                    <EditItemTemplate>
-                        <asp:TextBox ID="txtcreatedDate" runat="server" Text='<%# Bind("CreatedDate") %>' Enabled="False"></asp:TextBox>
-                    </EditItemTemplate>
-                    <ItemTemplate>
-                        <asp:Label ID="lblCreatedDate" runat="server" Text='<%# Bind("CreatedDate") %>'></asp:Label>
-                    </ItemTemplate>
-                    <ItemStyle HorizontalAlign="Center" />
-                </asp:TemplateField>
-                <asp:TemplateField HeaderText="UpdatedDate">
-                    <EditItemTemplate>
-                        <asp:TextBox runat="server" ID="txtGridUdate" Text='<%#Bind("UpdatedDate") %>'></asp:TextBox>
-                    </EditItemTemplate>
-                    <ItemTemplate>
-                        <asp:Label runat="server" ID="lblGridUdate" Text='<%#Bind("UpdatedDate") %>'></asp:Label>
-                    </ItemTemplate>
-                </asp:TemplateField>--%>
-                <%--<asp:TemplateField HeaderText="Status">
-                    <EditItemTemplate>
-                        <asp:LinkButton ID="btnUpdate" runat="server" CommandName="Update">Update</asp:LinkButton>
-                        &nbsp;|&nbsp;<asp:LinkButton ID="btnCan" runat="server" CommandName="cancel">Cancel</asp:LinkButton>
-                    </EditItemTemplate>
-                    <ItemTemplate>
-                        <asp:LinkButton ID="btnEdit" runat="server" CommandName="Edit">Edit</asp:LinkButton>
-                        &nbsp;|&nbsp;
-            <asp:LinkButton ID="btnDelete" runat="server" CommandName="Delete">Delete</asp:LinkButton>
-                        &nbsp;&nbsp;
-                    </ItemTemplate>
-                    <ItemStyle HorizontalAlign="Center" />
-                </asp:TemplateField>--%>
+
             </Columns>
             <HeaderStyle BackColor="#CCCCCC" />
 

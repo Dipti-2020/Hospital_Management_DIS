@@ -18,7 +18,6 @@ namespace CMS_Web
             {
                 string email = "dipti@gmail.com"; 
                 show_Doctorprofile_data(email);
-                //lblCurrentDate.Text = DateTime.Now.ToString("MMMM d, yyyy");
                 lblGridView.Text = $"Appointment Today - {DateTime.Now.ToString("MMMM d, yyyy")}";
                 BindDentistDropdown();
                 ShowGridViewDetails();
@@ -67,9 +66,9 @@ namespace CMS_Web
                 {
                     ddDoctor.DataSource = DentistDD.Tables[0];
                     ddDoctor.DataTextField = "DoctorName";
-                    ddDoctor.DataValueField = "DoctorName";
+                    ddDoctor.DataValueField = "DoctorID";
                     ddDoctor.DataBind();
-                    ddDoctor.Items.Insert(0, new ListItem("Select Doctor Name", ""));
+                    ddDoctor.Items.Insert(0, new ListItem("- All Doctor -", ""));
                 }
                 else
                 {
@@ -98,12 +97,19 @@ namespace CMS_Web
                 ProfileGridView.DataBind();
                 ProfileGridView.UseAccessibleHeader = true;
             }
-
         }
 
         protected void ddDoctor_SelectedIndexChanged(object sender, EventArgs e)
         {
-
+            if (int.TryParse(ddDoctor.SelectedValue, out int doctorID) && doctorID > 0)
+            {
+                BindAppointmentsGridView(doctorID);
+            }
+            else
+            {
+                ProfileGridView.DataSource = null;
+                ProfileGridView.DataBind();
+            }
         }
 
         protected void btnAddPatient_Click(object sender, EventArgs e)
@@ -120,5 +126,31 @@ namespace CMS_Web
         {
             Response.Redirect("AddPayment.aspx");
         }
+        private void BindAppointmentsGridView(int doctorID)
+        {
+            My_Profile_BL my_Profile_BL = new My_Profile_BL();  
+            try
+            {
+                DataSet ds = my_Profile_BL.GetAppointmentsByDoctorBL(doctorID);
+                ProfileGridView.DataSource = ds;
+                ProfileGridView.DataBind();
+            }
+            catch (Exception ex)
+            {
+            }
+        }
+        protected void btnTreatmentDetails_Click(object sender, EventArgs e)
+        {
+            My_Profile_BL my_Profile_BL = new My_Profile_BL();
+            LinkButton btn = (LinkButton)sender;
+            int appointmentID = Convert.ToInt32(btn.CommandArgument);
+            var appointmentDetails = my_Profile_BL.GetAppointmentDetailsBL(appointmentID);
+
+            string patientName = appointmentDetails.Tables[0].Rows[0]["PatientName"].ToString();
+            string doctorName = appointmentDetails.Tables[0].Rows[0]["DoctorName"].ToString();
+            string url = $"AddTreatmentDetails.aspx?AppointmentID={appointmentID}&PatientName={HttpUtility.UrlEncode(patientName)}&DoctorName={HttpUtility.UrlEncode(doctorName)}";
+            Response.Redirect(url);
+        }
+
     }
 }
