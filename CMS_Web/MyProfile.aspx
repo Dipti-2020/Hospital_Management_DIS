@@ -7,41 +7,47 @@
     <script src="Scripts/DataTables/jquery.dataTables.min.js"></script>
     <script src="Scripts/jquery-3.4.1.min.js"></script>
     <script>
-    $(document).ready(function () {
-
-        $('#<%=ProfileGridView.ClientID %>').prepend($("<thead></thead>").append($(this).find("tr:first"))).DataTable();
-    });
-
+        $(document).ready(function () {
+            $('#<%=ProfileGridView.ClientID %>').prepend($("<thead></thead>").append($(this).find("tr:first"))).DataTable();
+        });
     </script>
     <style>
-        .action-button {
+        .action-container {
+            display: flex;
+            align-items: center;
+            justify-content:center;
+            /*background-color: #cce3f8; *//* Light green background */
+            padding: 20px;
+            border-radius: 5px;
+
+        }
+        .icon-label {
+            /*margin-right: 10px;*/
+            font-size: 18px; /* Adjust size as needed */
+            color: white; /* Icon color */
+            background-color: #157ede; /* Blue background */
+            padding: 10px;
+            /*border-radius: 5px;*/
+            text-align: right;
+            width: 50px;
+            height: 40px;
             display: flex;
             align-items: center;
             justify-content: center;
-            background-color: #157ede;
-            color: white;
+        }
+        .action-button {
+            background-color: #157ede; /* Blue button */
+            color: white; /* White text */
             border: none;
-            border-radius: 5px;
-            padding: 20px;
-            text-align: center;
-            font-size: 13px;
+            padding: 10px 10px;
+            /*border-radius: 5px;*/
             cursor: pointer;
             text-decoration: none;
-            width: 70%;
-            height: 50px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            transition: background-color 0.3s, box-shadow 0.3s;
         }
-
-            .action-button:hover {
-                background-color: #0056b3;
-                box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
-            }
-
-            .action-button i {
-                font-size: 24px;
-                margin-right: 10px;
-            }
+        .action-button:hover {
+            background-color: #0056b3; /* Darker blue on hover */
+            color: white;
+        }
     </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -117,24 +123,26 @@
                 </div>
                 <div class="row mb-2">
                 </div>
-                <div class="row justify-content-center">
-                    <div class="col-md-4 mb-3">
-                        <asp:Label ID="Label82" runat="server" Text="
-                            &lt;i class=&quot;fas fa-user-plus&quot;&gt;&lt;/i&gt;
-                        " BackColor="#99FF33" Height="50px" Width="50px"></asp:Label>
-                        <asp:LinkButton ID="btnAddPatient" runat="server" CssClass="action-button" OnClick="btnAddPatient_Click">
-         Add Patient
-    </asp:LinkButton>
+                <div class="row action-container">
+                    <div class="col-2 mb-2 d-flex">
+                        <asp:Label ID="Label82" runat="server" CssClass="icon-label" Text='<i class="fas fa-user-plus"></i>'></asp:Label>
+                        <asp:LinkButton ID="btnAddPatient" runat="server" CssClass="action-button" Width="120px" OnClick="btnAddPatient_Click">
+                            Add Patient
+                        </asp:LinkButton>
                     </div>
-                    <div class="col-md-3 mb-3">
-                        <asp:LinkButton ID="btnAddAppointment" runat="server" CssClass="action-button" OnClick="btnAddAppointment_Click">
-        <i class="fas fa-calendar-plus"></i> Add Appointment
-    </asp:LinkButton>
+
+                    <div class="col-2 mb-2 d-flex">
+                        <asp:Label ID="Label1" runat="server" CssClass="icon-label" Text='<i class="fas fa-calendar-plus"></i>'></asp:Label>
+                        <asp:LinkButton ID="btnAddAppointment" runat="server" CssClass="action-button" Width="120px" OnClick="btnAddAppointment_Click">
+                            Add Appointment
+                        </asp:LinkButton>
                     </div>
-                    <div class="col-md-3 mb-3">
-                        <asp:LinkButton ID="btnAddPayment" runat="server" CssClass="action-button" OnClick="btnAddPayment_Click">
-        <i class="fas fa-credit-card"></i> Add Payment
-    </asp:LinkButton>
+
+                    <div class="col-2 mb-2 d-flex">
+                        <asp:Label ID="Label2" runat="server" CssClass="icon-label" Text='<i class="fas fa-credit-card"></i>'></asp:Label>
+                        <asp:LinkButton ID="btnAddPayment" runat="server" CssClass="action-button" Width="120px" OnClick="btnAddPayment_Click">
+                             Add Payment
+                        </asp:LinkButton>
                     </div>
                 </div>
             </div>
@@ -144,8 +152,8 @@
             <%--<asp:Label ID="lblCurrentDate" runat="server" CssClass="HeadingLabel"></asp:Label>--%>
             <div class="row">
                 <div class="col-lg-4">
-    <asp:DropDownList ID="ddDoctor" runat="server" data-toggle="dropdown" CssClass="form-select" OnSelectedIndexChanged="ddDoctor_SelectedIndexChanged"></asp:DropDownList>
-</div>
+                    <asp:DropDownList ID="ddDoctor" runat="server" data-toggle="dropdown" CssClass="form-select" OnSelectedIndexChanged="ddDoctor_SelectedIndexChanged"></asp:DropDownList>
+                </div>
             </div>
             <asp:GridView ID="ProfileGridView" runat="server" CssClass="table table-bordered table-striped table-hover" DataKeyNames="AppointmentID" AutoGenerateColumns="false">
                 <Columns>
