@@ -133,7 +133,7 @@
 
                     <div class="col-2 mb-2 d-flex">
                         <asp:Label ID="Label1" runat="server" CssClass="icon-label" Text='<i class="fas fa-calendar-plus"></i>'></asp:Label>
-                        <asp:LinkButton ID="btnAddAppointment" runat="server" CssClass="action-button" Width="120px" OnClick="btnAddAppointment_Click">
+                        <asp:LinkButton ID="btnAddAppointment" runat="server" CssClass="action-button" Width="130px" OnClick="btnAddAppointment_Click">
                             Add Appointment
                         </asp:LinkButton>
                     </div>

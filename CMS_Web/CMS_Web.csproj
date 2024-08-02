@@ -202,6 +202,7 @@
     <Content Include="Images\Login_image_of_aura1.jpeg" />
     <Content Include="Images\LogoofAura.png" />
     <Content Include="Images\Logo_of_Aura.jpeg" />
+    <Content Include="Images\ProfilePhoto\nature.jpg" />
     <Content Include="Images\SmallLogo.png" />
     <Content Include="Login.aspx" />
     <Content Include="CMS.Master" />
