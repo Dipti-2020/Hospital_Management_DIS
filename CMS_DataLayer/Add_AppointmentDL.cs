@@ -38,7 +38,8 @@ namespace CMS_DataLayer
                         cmd.Parameters.AddWithValue("@pAppointmentDate", appointment_Entity.AppointmentDate);
                         cmd.Parameters.AddWithValue("@pStartTime", appointment_Entity.StartTime);
                         cmd.Parameters.AddWithValue("@pEndTime", appointment_Entity.EndTime);
-                        cmd.Parameters.AddWithValue("@pTreatmentDetails", appointment_Entity.TreatmentDetails);
+                        cmd.Parameters.AddWithValue("@pTreatmentDetails", appointment_Entity.TreatmentName);
+                        cmd.Parameters.AddWithValue("@pTreatmentStatus", appointment_Entity.TreatmentStatus);
                         cmd.Parameters.AddWithValue("@pDoctorID", appointment_Entity.DoctorInChargeID);
                         cmd.Parameters.AddWithValue("@pCreatedBy", appointment_Entity.CreatedBy);
                         cmd.Parameters.AddWithValue("@pCreatedDate", appointment_Entity.CreatedDate);
@@ -104,7 +105,7 @@ namespace CMS_DataLayer
                     using (MySqlCommand cmd = new MySqlCommand("Update_Appointment", connection))
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
-                        cmd.Parameters.AddWithValue("@pAppointmentID", appointment_Entity.AppointmentID); 
+                        cmd.Parameters.AddWithValue("@pAppointmentID", appointment_Entity.AppointmentID);
                         cmd.Parameters.AddWithValue("@p_DoctorId", appointment_Entity.DoctorInChargeID);
                         cmd.Parameters.AddWithValue("@pFirstName", appointment_Entity.FirstName);
                         cmd.Parameters.AddWithValue("@pContactNumber", appointment_Entity.ContactNumber);
@@ -152,7 +153,7 @@ namespace CMS_DataLayer
                 }
             }
         }
-         
+
         /// <summary>
         /// This function is used to bind the Dentist dropdown
         /// Created By:Diptimayee
@@ -229,6 +230,32 @@ namespace CMS_DataLayer
                     DataSet TreatmentDetails = new DataSet();
                     da.Fill(TreatmentDetails);
                     return TreatmentDetails;
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+        public DataSet GetAppointmentDetails(int appointmentID)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Get_TreatmentDetails_By_AppointmentID", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@p_AppointmentId", appointmentID);
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                    DataSet appointmentDetails = new DataSet();
+                    da.Fill(appointmentDetails);
+                    return appointmentDetails;
                 }
                 catch (Exception ex)
                 {

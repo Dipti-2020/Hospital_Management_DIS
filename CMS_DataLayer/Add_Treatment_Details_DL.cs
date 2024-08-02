@@ -1,4 +1,5 @@
-﻿using CMS_Repository;
+﻿using CMS_EntityLayer;
+using CMS_Repository;
 using MySql.Data.MySqlClient;
 using System;
 using System.Collections.Generic;
@@ -11,7 +12,7 @@ namespace CMS_DataLayer
 {
     public class Add_Treatment_Details_DL
     {
-        public DataSet GetTreatmentDetailsByAppointmentID(int appointmentID)
+       public void SaveTreatmentDetailsDL(Add_TreatmentDetails_Entity entity)
         {
             BaseRepository baserepo = new BaseRepository();
             using (var connection = baserepo.GetDBConnection())
@@ -19,14 +20,48 @@ namespace CMS_DataLayer
                 try
                 {
                     connection.Open();
-                    MySqlCommand cmd = new MySqlCommand("Get_TreatmentDetails_By_AppointmentID", connection);
-                    cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.Parameters.AddWithValue("@p_AppointmentId", appointmentID);
+                    using (MySqlCommand cmd = new MySqlCommand("Add_Treatment_Details", connection))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.AddWithValue("@p_AppointmentID", entity.AppointmentID);
+                        cmd.Parameters.AddWithValue("@p_DoctorName", entity.DoctorName);
+                        cmd.Parameters.AddWithValue("@p_PatientName", entity.PatientName);
+                        cmd.Parameters.AddWithValue("@p_TreatmentPlanID", entity.TreatmentPlanID);
+                        cmd.Parameters.AddWithValue("@p_DoctorCharges", entity.DoctorCharges);
+                        cmd.Parameters.AddWithValue("@p_TreatmentCharges", entity.TreatmentCost);
+                        cmd.Parameters.AddWithValue("@p_Notes", entity.Notes);
+                        cmd.Parameters.AddWithValue("@p_TreatmentStatus", entity.TreatementStatus);
+                        cmd.Parameters.AddWithValue("@p_AttachedReport", entity.AttachedReport);
+                        cmd.Parameters.AddWithValue("@p_VisitDate", entity.VisitDate);
+                        cmd.Parameters.AddWithValue("@p_MedicationNotes", entity.MedicationNotes);
+                        cmd.ExecuteNonQuery();
+                    }
 
+                }
+                catch (Exception ex)
+                {
+                    throw (ex);
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+        public DataSet BindTreatmentPlanDropdownDL()
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Get_Treatment_Details", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
                     MySqlDataAdapter da = new MySqlDataAdapter(cmd);
-                    DataSet treatmentDetails = new DataSet();
-                    da.Fill(treatmentDetails);
-                    return treatmentDetails;
+                    DataSet Plan = new DataSet();
+                    da.Fill(Plan);
+                    return Plan;
                 }
                 catch (Exception ex)
                 {
@@ -38,6 +73,55 @@ namespace CMS_DataLayer
                 }
             }
         }
-
+        public DataSet BindTreatmentStatusDropdownDL()
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Get_Treatment_Status", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                    DataSet Status = new DataSet();
+                    da.Fill(Status);
+                    return Status;
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+        public DataSet ShowGridViewDetailsDL()
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Show_GridView_TreatmentDetails", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                    DataSet ds_grid = new DataSet();
+                    da.Fill(ds_grid);
+                    return ds_grid;
+                }
+                catch (Exception ex)
+                {
+                    throw (ex);
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
     }
 }

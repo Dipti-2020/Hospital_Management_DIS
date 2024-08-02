@@ -132,6 +132,20 @@ namespace CMS_BusinessLogic
                 ex.ToString();
             }
         }
+        public DataSet GetAppointmentDetailsBL(int appointmentID)
+        {
+            DataSet appointmentDetails = new DataSet();
+            Add_AppointmentDL appointmentDL = new Add_AppointmentDL();
+            try
+            {
+                appointmentDetails = appointmentDL.GetAppointmentDetails(appointmentID);
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            return appointmentDetails;
+        }
         /// <summary>
         /// This function is used to show the grid view
         /// Created On:Diptimayee

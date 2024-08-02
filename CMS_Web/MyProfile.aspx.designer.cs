@@ -24,15 +24,6 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.Label lblProfile;
 
         /// <summary>
-        /// btnSave control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnSave;
-
-        /// <summary>
         /// lblclinic control.
         /// </summary>
         /// <remarks>
@@ -177,6 +168,15 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.Label DocContact;
 
         /// <summary>
+        /// btnSave control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnSave;
+
+        /// <summary>
         /// Label82 control.
         /// </summary>
         /// <remarks>
@@ -238,6 +238,24 @@ namespace CMS_Web
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblGridView;
+
+        /// <summary>
+        /// btnAllAppointments control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnAllAppointments;
+
+        /// <summary>
+        /// btnPendingAppointments control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnPendingAppointments;
 
         /// <summary>
         /// ddDoctor control.
