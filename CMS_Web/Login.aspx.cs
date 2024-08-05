@@ -7,6 +7,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using CMS_EntityLayer;
 using CMS_BusinessLogic;
+using System.Data.SqlClient;
 
 namespace CMS_Web
 {
@@ -37,6 +38,7 @@ namespace CMS_Web
                 login.UserEmail = txtEmailID.Text;
                 Session["useremail"] = txtEmailID.Text;
                 login.Password = txtPassword.Text;
+                string userEmail=txtEmailID.Text;
 
                 DataSet ds = objLogin.getMyLogin(login);
                 if (ds.Tables[0].Rows.Count == 0)
@@ -46,7 +48,18 @@ namespace CMS_Web
                 else
                 {
                     Response.Write("<script>alert('Login Successfull !!');</script>");
-                    Response.Redirect("AddClinic.aspx");
+                    LoginBL objLoginBL = new LoginBL();
+                    string imagePath = objLoginBL.GetUserImagePath(userEmail);
+
+                    if(!string.IsNullOrEmpty(imagePath))
+                    {
+                        Session["UserImagePath"] = imagePath;
+                        Response.Redirect("MyProfile.aspx");
+                    }
+                    else
+                    {
+                        Response.Write("<script>alert(' !!');</script>");
+                    }
                 }
             }
             catch (Exception ex)

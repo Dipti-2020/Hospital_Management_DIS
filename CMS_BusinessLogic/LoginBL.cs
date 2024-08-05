@@ -23,9 +23,17 @@ namespace CMS_BusinessLogic
 
             DataSet dsUser = new DataSet();
             LoginDL ldl = new LoginDL();
-
             dsUser = ldl.getMyLogin(logent);
             return dsUser;
         }
+
+        public string GetUserImagePath(string userEmail) 
+        {
+            DataSet dspath = new DataSet();
+            LoginDL loginDL = new LoginDL();
+            string email = loginDL.GetUserImagePath(userEmail);
+            return email;
+        }
+
     }
 }

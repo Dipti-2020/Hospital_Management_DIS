@@ -46,5 +46,39 @@ namespace CMS_DataLayer
                 }
             }
         }
+
+        public string GetUserImagePath(string userEmail)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            string Email="";
+
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Get_Profile_photo_path", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@userEmail", userEmail);
+
+                    using (MySqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                           Email = reader.GetString(0);
+                        }
+                    }
+                    return Email;
+                }
+                catch (Exception ex)
+                {
+                    throw (ex);
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
     }
 }
