@@ -46,7 +46,7 @@ namespace CMS_Web
                 else
                 {
                     Response.Write("<script>alert('Login Successfull !!');</script>");
-                    Response.Redirect("AddClinic.aspx");
+                    Response.Redirect("MyProfile.aspx");
                 }
             }
             catch (Exception ex)

@@ -10,7 +10,7 @@
         $(document).ready(function () {
 
             $('#<%=TreatmentDetailsGridView.ClientID %>').prepend($("<thead></thead>").append($(this).find("tr:first"))).DataTable();
-    });
+        });
 
     </script>
 </asp:Content>
@@ -83,6 +83,22 @@
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
+
+                        <asp:Label ID="lblMNotes" runat="server" Text="Medication Notes:"></asp:Label>
+                    </div>
+                    <div class="col-lg-4">
+                        <asp:TextBox ID="txtMNotes" runat="server" CssClass="form-control textboxCss" TextMode="MultiLine" Rows="30" Columns="5"></asp:TextBox>
+                    </div>
+                    <div class="col-lg-2">
+                        <asp:Label ID="lblDates" runat="server" Text="Re-Visit Date:"></asp:Label>
+                    </div>
+                    <div class="col-lg-4">
+                        <asp:TextBox ID="txtDates" runat="server" CssClass="form-control textboxCss" TextMode="Date"></asp:TextBox>
+                    </div>
+                </div>
+
+                <div class="row mb-2">
+                    <div class="col-lg-2">
                         <asp:Label ID="lblAttached" runat="server" Text="Attached Report:"></asp:Label>
                     </div>
                     <div class="col-lg-2">
@@ -93,23 +109,9 @@
                         <asp:Button ID="btnUpload" class="form-group btnStyle mb-2" runat="server" Text="Upload" BorderColor="#028E8E" OnClick="btnUpload_Click" />
                         <asp:Label ID="lblUpload" runat="server" Text=""></asp:Label>
                     </div>
-                    <div class="col-lg-2">
-                        <asp:Label ID="lblDates" runat="server" Text="Visit Date:"></asp:Label>
-                    </div>
-                    <div class="col-lg-4">
-                        <asp:TextBox ID="txtDates" runat="server" CssClass="form-control textboxCss" TextMode="Date"></asp:TextBox>
-                    </div>
-                </div>
 
-                <div class="row mb-2">
-                    <div class="col-lg-2">
-                        <asp:Label ID="lblMNotes" runat="server" Text="Medication Notes:"></asp:Label>
-                    </div>
-                    <div class="col-lg-4">
-                        <asp:TextBox ID="txtMNotes" runat="server" CssClass="form-control textboxCss" TextMode="MultiLine" Rows="30" Columns="5"></asp:TextBox>
-                    </div>
                     <div class="col-lg-6 text-end">
-                        <asp:Button ID="btnSubmit" runat="server" Text="Submit" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnSubmit_Click" />
+                        <asp:Button ID="btnSubmit" runat="server" Text="Save" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnSubmit_Click" />
                         &nbsp;&nbsp;
                         <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="90px" OnClick="btnCancel_Click" />
                     </div>
@@ -128,8 +130,8 @@
                         <asp:TextBox ID="txtGridPName" runat="server" Text='<%# Bind("PatientName") %>'></asp:TextBox>
                     </EditItemTemplate>
                     <ItemTemplate>
-                            <asp:Label ID="lblGridPName" runat="server" Text='<%# Bind("PatientName") %>'></asp:Label>
-                        </ItemTemplate>
+                        <asp:Label ID="lblGridPName" runat="server" Text='<%# Bind("PatientName") %>'></asp:Label>
+                    </ItemTemplate>
                 </asp:TemplateField>
                 <asp:TemplateField HeaderText="Treatment Plan">
                     <EditItemTemplate>
@@ -137,8 +139,8 @@
 
                     </EditItemTemplate>
                     <ItemTemplate>
-                            <asp:Label ID="lblGridTPlan" runat="server" Text='<%# Bind("TreatmentPlan") %>'></asp:Label>
-                        </ItemTemplate>
+                        <asp:Label ID="lblGridTPlan" runat="server" Text='<%# Bind("TreatmentPlan") %>'></asp:Label>
+                    </ItemTemplate>
                 </asp:TemplateField>
                 <asp:TemplateField HeaderText="Attached Document">
                     <EditItemTemplate>

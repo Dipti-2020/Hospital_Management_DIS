@@ -40,21 +40,18 @@
                 <div class="left_part d-flex flex-column justify-content-between col-auto">
                     <div>
                         <ul class="nav nav-pills flex-column pt-5 mt-sm-0" id="menu">
-                            <%--<li class="nav-item disabled">
-                                <a href="#sidemenu" data-bs-toggle="collapse" class="nav-link text-center text-sm-start ">
-                                    <i class="fa fa-home "></i><span class=" ms-3 d-none d-sm-inline">My Dashboard</span>
-                                    <i class="fa fa-caret-down "></i>
-                                </a>
-                                <ul class="nav collapse ms-1 flex-column" id="sidemenu" data-bs-parent="#menu">
-                                    <li class="nav-item ">
-                                        <a class="nav-link text-white ms-4 py-0" href="My_DashBoard.aspx"> My DashBoard </a></li>
-                                </ul>
-                            </li>--%>
+                            
                             <li class="nav-item disabled">
-                                <a href="My_DashBoard.aspx" class="nav-link text-center text-sm-start">
+                                <a href="MyProfile.aspx" class="nav-link text-center text-sm-start">
                                     <i class="fa fa-home"></i>
                                     <span class="ms-3 d-none d-sm-inline">My Dashboard</span>
+                                    <i class="fa fa-caret-down "></i>
+
                                 </a>
+                                <ul class="nav collapse ms-1 flex-column" id="s1idemenu" data-bs-parent="#menu">
+                                    <li class="nav-item ">
+                                        <a class="nav-link ms-4 py-0" href="MyProfile.aspx">- Profile </a></li>
+                                </ul>
                             </li>
                             <li class="nav-item disabled">
                                 <a href="#smenu" data-bs-toggle="collapse" class="nav-link text-center text-sm-start ">
@@ -79,10 +76,7 @@
                                     <i class="fa fa-home "></i><span class=" ms-3 d-none d-sm-inline">My Clinic </span>
                                     <i class="fa fa-caret-down "></i>
                                 </a>
-                                <ul class="nav collapse ms-1 flex-column" id="sidemenu1" data-bs-parent="#menu">
-                                    <li class="nav-item ">
-                                        <a class="nav-link ms-4 py-0" href="MyProfile.aspx">- Profile </a></li>
-                                </ul>
+
                             </li>
                             <li class="nav-item disabled">
                                 <a href="#sidemenu2" data-bs-toggle="collapse" class="nav-link">
