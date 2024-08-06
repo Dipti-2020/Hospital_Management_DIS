@@ -4,7 +4,7 @@
     <link href="Content/bootstrap.min.css" rel="stylesheet" />
     <link href="Css/CommonCss.css" rel="stylesheet" />
     <link href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css" rel="stylesheet">
-    <script src="Scripts/DataTables/jquery.dataTables.min.js"></script>
+    <%--<script src="Scripts/DataTables/jquery.dataTables.min.js"></script>--%>
     <script src="Scripts/jquery-3.4.1.min.js"></script>
     <script>
         $(document).ready(function () {
@@ -21,7 +21,6 @@
             border-radius: 5px;
             flex-wrap: nowrap;
         }
-
         .icon-label {
             /*margin-right: 10px;*/
             font-size: 18px; /* Adjust size as needed */
@@ -48,12 +47,10 @@
             display: inline-block;
             margin: 0;
         }
-
             .action-button:hover {
                 background-color: #0056b3; /* Darker blue on hover */
                 color: white;
             }
-
         .action-container .col-3 {
             display: flex;
             align-items: center;
@@ -64,13 +61,11 @@
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="container p-3 ">
         <div class="row">
-
             <asp:Label ID="lblProfile" runat="server" Text="MY PROFILE" CssClass="HeadingLabel"></asp:Label>
             <div class="row mt-3 align-items-baseline">
                 <div class="col-8">
                     <h5 class="sub-heading">Basic Information</h5>
                 </div>
-
             </div>
             <div class="card p-2 border-0">
                 <div class="row mb-2">
@@ -137,28 +132,7 @@
                     <div class="col-lg-4 text-center">
                         <asp:Button ID="btnSave" class="form-group btnStyle" runat="server" Text="EDIT" BorderColor="#028E8E" />
                     </div>
-                    <%--<div class="col-lg-4 d-flex align-items-center">
-                        <asp:Button ID="btnSave" class="form-group btnStyle" runat="server" Text="EDIT" BorderColor="#028E8E" />
-                    </div>--%>
-                </div>
-
-                <%--<div class="row mb-2">
-                    <div class="col-lg-2">
-                        <asp:LinkButton ID="btnAddPatient" runat="server" CssClass="action-button" OnClick="btnAddPatient_Click">
-            Add Patient
-        </asp:LinkButton>
-                    </div>
-                    <div class="col-lg-2">
-                        <asp:LinkButton ID="btnAddAppointment" runat="server" CssClass="action-button" OnClick="btnAddAppointment_Click">
-            Add Appointment
-        </asp:LinkButton>
-                    </div>
-                    <div class="col-lg-2">
-                        <asp:LinkButton ID="btnAddPayment" runat="server" CssClass="action-button" OnClick="btnAddPayment_Click">
-            Add Payment
-        </asp:LinkButton>
-                    </div>
-                </div>--%>
+                  </div>
                 <div class="row action-container">
                     <div class="col-3 d-flex">
                         <asp:Label ID="Label82" runat="server" CssClass="icon-label" Text='<i class="fas fa-user-plus"></i>'></asp:Label>
@@ -166,14 +140,12 @@
                             Add Patient
                         </asp:LinkButton>
                     </div>
-
                     <div class="col-3 d-flex">
                         <asp:Label ID="Label1" runat="server" CssClass="icon-label" Text='<i class="fas fa-calendar-plus"></i>'></asp:Label>
                         <asp:LinkButton ID="btnAddAppointment" runat="server" CssClass="action-button" Width="130px" OnClick="btnAddAppointment_Click">
                             Add Appointment
                         </asp:LinkButton>
                     </div>
-
                     <div class="col-3 d-flex">
                         <asp:Label ID="Label2" runat="server" CssClass="icon-label" Text='<i class="fas fa-credit-card"></i>'></asp:Label>
                         <asp:LinkButton ID="btnAddPayment" runat="server" CssClass="action-button" Width="120px" OnClick="btnAddPayment_Click">

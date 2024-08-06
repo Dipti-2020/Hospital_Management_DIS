@@ -21,6 +21,7 @@ namespace CMS_Web
         protected void Page_Load(object sender, EventArgs e)
         {
 
+
         }
         /// <summary>
         /// Created by : Nilambari
@@ -54,7 +55,8 @@ namespace CMS_Web
                     if(!string.IsNullOrEmpty(imagePath))
                     {
                         Session["UserImagePath"] = imagePath;
-                        Response.Redirect("MyProfile.aspx");
+                        Response.Redirect("MyProfile.aspx",false);
+                        Context.ApplicationInstance.CompleteRequest();
                     }
                     else
                     {
