@@ -17,12 +17,12 @@ namespace CMS_BusinessLogic
         /// Created On:22/07/2024
         /// </summary>
         /// <param name="dentist_Entity"></param>
-        public void SaveDentistDetailsBL(Add_Dentist_Entity dentist_Entity,int RoleID)
+        public void SaveDentistDetailsBL(Add_Dentist_Entity dentist_Entity)
         {
             Add_Dentist_DL dentist_DL = new Add_Dentist_DL();
             try
             {
-                dentist_DL.SaveDentistDetailsDL(dentist_Entity,RoleID);
+                dentist_DL.SaveDentistDetailsDL(dentist_Entity);
             }
             catch (Exception ex)
             {
@@ -65,6 +65,12 @@ namespace CMS_BusinessLogic
                 ex.ToString();
             }
         }
+        /// <summary>
+        /// This function is used to get the branch dropdown
+        /// Created By:Diptimayee
+        /// Created On:23/07/2024
+        /// </summary>
+        /// <returns></returns>
         public DataSet BindBranchDrodownBL()
         {
             DataSet dropdown = new DataSet();
@@ -79,6 +85,12 @@ namespace CMS_BusinessLogic
             }
             return dropdown;
         }
+        /// <summary>
+        /// This function is used to get the Clinic name dropdown
+        /// Created By:Diptimayee
+        /// Created On:23/07/2024
+        /// </summary>
+        /// <returns></returns>
         public DataSet GetClinicNameBL()
         {
             
@@ -86,6 +98,20 @@ namespace CMS_BusinessLogic
             
             return dentist_DL.GetClinicNameDL();
            
+        }
+        /// <summary>
+        /// This function is used to get the role dropdown
+        /// Created By:Diptimayee
+        /// Created On:23/07/2024
+        /// </summary>
+        /// <returns></returns>
+        public DataSet GetRoleDetailsBL()
+        {
+
+            Add_Dentist_DL dentist_DL = new Add_Dentist_DL();
+
+            return dentist_DL.GetRoleDetailsDL();
+
         }
         /// <summary>
         /// This function is used to show the grid details

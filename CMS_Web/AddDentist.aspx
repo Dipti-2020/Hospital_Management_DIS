@@ -23,7 +23,7 @@
             <asp:Label ID="lblDentist" runat="server" Text="ADD DOCTOR" CssClass="HeadingLabel"></asp:Label>
             <div class="card p-3 border-0">
                 <div class="row mb-2">
-                    <asp:Label ID="lblDoctorInfo" runat="server" Text="Doctor Information" CssClass="sub-heading" Style="font-size: 20px;"></asp:Label>
+                    <asp:Label ID="lblDoctorInfo" runat="server" Text="Doctor Information" CssClass="sub-heading"></asp:Label>
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
@@ -38,6 +38,8 @@
                     <div class="col-lg-4">
                         <asp:DropDownList ID="ddBName" CssClass="form-control form-select textboxCss" data-toggle="dropdown" runat="server">
                         </asp:DropDownList>
+                        <asp:RequiredFieldValidator ID="rfvBranchLocation" runat="server" ControlToValidate="ddBName" InitialValue="" 
+                            ErrorMessage="Branch Location is required." ForeColor="Red" Display="Dynamic"></asp:RequiredFieldValidator>
                     </div>
                 </div>
                 <div class="row mb-2">
@@ -78,10 +80,11 @@
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
-                        <asp:Label ID="lblNameAppear" runat="server" Text="Name to appear in Prescription:"></asp:Label>
+                        <asp:Label ID="lblRole" runat="server" Text="Role:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:TextBox ID="txtNameAppear" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
+                        <asp:DropDownList ID="ddRole" CssClass="form-control form-select textboxCss" data-toggle="dropdown" runat="server">
+                        </asp:DropDownList>
                     </div>
                     <div class="col-lg-2">
                         <asp:Label ID="lblLicense" runat="server" Text="License No:"></asp:Label>
@@ -118,9 +121,10 @@
                         <asp:Image ID="imgPreview" runat="server" CssClass="mt-2" Visible="false" />
                     </div>
                     <div class="col-lg-2">
-                        <asp:Label ID="lblSignature" runat="server" Text="Signature:"></asp:Label>
+                        <asp:Label ID="lblNameAppear" runat="server" Text="Name to appear in Prescription:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
+                        <asp:TextBox ID="txtNameAppear" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
                 </div>
                 <div class="row text-end mb-2">

@@ -69,6 +69,15 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.DropDownList ddBName;
 
         /// <summary>
+        /// rfvBranchLocation control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvBranchLocation;
+
+        /// <summary>
         /// lblFName control.
         /// </summary>
         /// <remarks>
@@ -168,22 +177,22 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.RegularExpressionValidator revPswd;
 
         /// <summary>
-        /// lblNameAppear control.
+        /// lblRole control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblNameAppear;
+        protected global::System.Web.UI.WebControls.Label lblRole;
 
         /// <summary>
-        /// txtNameAppear control.
+        /// ddRole control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtNameAppear;
+        protected global::System.Web.UI.WebControls.DropDownList ddRole;
 
         /// <summary>
         /// lblLicense control.
@@ -303,13 +312,22 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.Image imgPreview;
 
         /// <summary>
-        /// lblSignature control.
+        /// lblNameAppear control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblSignature;
+        protected global::System.Web.UI.WebControls.Label lblNameAppear;
+
+        /// <summary>
+        /// txtNameAppear control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtNameAppear;
 
         /// <summary>
         /// btnSubmit control.
