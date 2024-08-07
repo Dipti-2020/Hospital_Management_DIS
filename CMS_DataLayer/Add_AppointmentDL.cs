@@ -31,15 +31,14 @@ namespace CMS_DataLayer
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.AddWithValue("@pBranchLocation", appointment_Entity.BranchLocation);
-                        cmd.Parameters.AddWithValue("@pFirstName", appointment_Entity.FirstName);
-                        cmd.Parameters.AddWithValue("@pLastName", appointment_Entity.LastName);
+                        cmd.Parameters.AddWithValue("@pPatientID", appointment_Entity.patientID);
                         cmd.Parameters.AddWithValue("@pGender", appointment_Entity.Gender);
                         cmd.Parameters.AddWithValue("@pContactNumber", appointment_Entity.ContactNumber);
                         cmd.Parameters.AddWithValue("@pAppointmentDate", appointment_Entity.AppointmentDate);
                         cmd.Parameters.AddWithValue("@pStartTime", appointment_Entity.StartTime);
                         cmd.Parameters.AddWithValue("@pEndTime", appointment_Entity.EndTime);
-                        cmd.Parameters.AddWithValue("@pTreatmentDetails", appointment_Entity.TreatmentName);
                         cmd.Parameters.AddWithValue("@pTreatmentStatus", appointment_Entity.TreatmentStatus);
+                        cmd.Parameters.AddWithValue("@pTreatmentNameID", appointment_Entity.TreatmentNameID);
                         cmd.Parameters.AddWithValue("@pDoctorID", appointment_Entity.DoctorInChargeID);
                         cmd.Parameters.AddWithValue("@pCreatedBy", appointment_Entity.CreatedBy);
                         cmd.Parameters.AddWithValue("@pCreatedDate", appointment_Entity.CreatedDate);
@@ -109,7 +108,6 @@ namespace CMS_DataLayer
                         cmd.Parameters.AddWithValue("@p_DoctorId", appointment_Entity.DoctorInChargeID);
                         cmd.Parameters.AddWithValue("@pFirstName", appointment_Entity.FirstName);
                         cmd.Parameters.AddWithValue("@pContactNumber", appointment_Entity.ContactNumber);
-                        // cmd.Parameters.AddWithValue("@pAppointmentDate", appointment_Entity.AppointmentDate);
                         DateTime appointmentDateTime = appointment_Entity.AppointmentDate.Date + appointment_Entity.StartTime;
                         cmd.Parameters.AddWithValue("@pAppointmentDateTime", appointmentDateTime);
 
@@ -127,6 +125,12 @@ namespace CMS_DataLayer
                 }
             }
         }
+        /// <summary>
+        /// This function is used to fetch the patient details from treatment screen to payment screen
+        /// Craeted By:Diptimayee
+        /// </summary>
+        /// <param name="contactNumber"></param>
+        /// <returns></returns>
         public DataSet GetPatientByContactNumber(string contactNumber)
         {
             BaseRepository baserepo = new BaseRepository();
@@ -216,6 +220,11 @@ namespace CMS_DataLayer
                 }
             }
         }
+        /// <summary>
+        /// This function used to bind the treatmentdetails
+        /// Craeted By:Diptimayee
+        /// </summary>
+        /// <returns></returns>
         public DataSet BindTreatmentDetailsDropdownDL()
         {
             BaseRepository baserepo = new BaseRepository();

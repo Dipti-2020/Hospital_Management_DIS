@@ -1,0 +1,86 @@
+﻿using CMS_DataLayer;
+using CMS_EntityLayer;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace CMS_BusinessLogic
+{
+    public class Add_PaymentBL
+    {
+        /// <summary>
+        /// This function is used to save the patient payment details
+        /// Created By:Diptimayee
+        /// Created On:06/08/2024
+        /// </summary>
+        /// <param name="entity"></param>
+        public void SavePaymentDetailsBL(Add_Payment_Entity entity)
+        {
+            Add_PaymentDL paymentDL = new Add_PaymentDL();
+            try
+            {
+                paymentDL.SavePaymentDetailsDL(entity);
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+        }
+        /// <summary>
+        /// This function is used to bind the Payment Method dropdown
+        /// Created By:Diptimayee
+        /// Created date:06/08/2024
+        /// </summary>
+        /// <returns></returns>
+        public DataSet BindPaymentMethodDropdownBL()
+        {
+            DataSet dropdown = new DataSet();
+            Add_PaymentDL paymentDL = new Add_PaymentDL();
+            try
+            {
+                dropdown = paymentDL.BindPaymentMethodDropdownDL();
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            return dropdown;
+        }
+        /// <summary>
+        /// This function is used to bind the Installment Plan dropdown
+        /// Created By:Diptimayee
+        /// Created date:06/08/2024
+        /// </summary>
+        /// <returns></returns>
+        public DataSet BindInstallmentPlanDropdownBL()
+        {
+            DataSet dropdown = new DataSet();
+            Add_PaymentDL planDL = new Add_PaymentDL();
+            try
+            {
+                dropdown = planDL.BindInstallmentPlanDropdownDL();
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            return dropdown;
+        }
+        /// <summary>
+        /// This function is used to show the grid view
+        /// Created On:Diptimayee
+        /// Created On:06/08/2024
+        /// </summary>
+        /// <returns></returns>
+        public DataSet ShowGridViewDetailsBL()
+        {
+            DataSet ds_grid = new DataSet();
+            Add_PaymentDL paymentDL = new Add_PaymentDL();
+            ds_grid = paymentDL.ShowGridViewDetailsDL();
+            return ds_grid;
+        }
+    }
+}

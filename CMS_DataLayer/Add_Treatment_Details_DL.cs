@@ -12,7 +12,7 @@ namespace CMS_DataLayer
 {
     public class Add_Treatment_Details_DL
     {
-       public void SaveTreatmentDetailsDL(Add_TreatmentDetails_Entity entity)
+        public void SaveTreatmentDetailsDL(Add_TreatmentDetails_Entity entity)
         {
             BaseRepository baserepo = new BaseRepository();
             using (var connection = baserepo.GetDBConnection())
@@ -24,13 +24,13 @@ namespace CMS_DataLayer
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.AddWithValue("@p_AppointmentID", entity.AppointmentID);
-                        cmd.Parameters.AddWithValue("@p_DoctorName", entity.DoctorName);
-                        cmd.Parameters.AddWithValue("@p_PatientName", entity.PatientName);
+                        cmd.Parameters.AddWithValue("@p_DoctorID", entity.DoctorID);
+                        cmd.Parameters.AddWithValue("@p_PatientID", entity.PatientID);
                         cmd.Parameters.AddWithValue("@p_TreatmentPlanID", entity.TreatmentPlanID);
                         cmd.Parameters.AddWithValue("@p_DoctorCharges", entity.DoctorCharges);
                         cmd.Parameters.AddWithValue("@p_TreatmentCharges", entity.TreatmentCost);
                         cmd.Parameters.AddWithValue("@p_Notes", entity.Notes);
-                        cmd.Parameters.AddWithValue("@p_TreatmentStatus", entity.TreatementStatus);
+                        cmd.Parameters.AddWithValue("@p_TreatmentStatusID", entity.TreatementStatusID);
                         cmd.Parameters.AddWithValue("@p_AttachedReport", entity.AttachedReport);
                         cmd.Parameters.AddWithValue("@p_VisitDate", entity.VisitDate);
                         cmd.Parameters.AddWithValue("@p_MedicationNotes", entity.MedicationNotes);
@@ -87,6 +87,32 @@ namespace CMS_DataLayer
                     DataSet Status = new DataSet();
                     da.Fill(Status);
                     return Status;
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+        public DataSet GetPaymentDetailsDL(int TreatmentID)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Get_PaymentDetails_By_TreatmentID", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@p_TreatmentId", TreatmentID);
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                    DataSet payment = new DataSet();
+                    da.Fill(payment);
+                    return payment;
                 }
                 catch (Exception ex)
                 {

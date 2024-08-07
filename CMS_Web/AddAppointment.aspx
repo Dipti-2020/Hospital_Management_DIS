@@ -163,10 +163,10 @@
                 </asp:TemplateField>
                 <asp:TemplateField HeaderText="Patient Name">
                     <EditItemTemplate>
-                        <asp:TextBox ID="txtGridPName" runat="server" Text='<%# Bind("FirstName") %>'></asp:TextBox>
+                        <asp:TextBox ID="txtGridPName" runat="server" Text='<%# Bind("PatientName") %>'></asp:TextBox>
                     </EditItemTemplate>
                     <ItemTemplate>
-                        <asp:Label ID="lblGridPName" runat="server" Text='<%# Bind("FirstName") %>'></asp:Label>
+                        <asp:Label ID="lblGridPName" runat="server" Text='<%# Bind("PatientName") %>'></asp:Label>
                     </ItemTemplate>
                     <ItemStyle HorizontalAlign="Center" />
                 </asp:TemplateField>
@@ -188,21 +188,7 @@
                     </ItemTemplate>
                     <ItemStyle HorizontalAlign="Center" />
                 </asp:TemplateField>
-                <asp:TemplateField HeaderText="Appointment Reason">
-                    <EditItemTemplate>
-                        <asp:TextBox ID="txtGridAReason" runat="server" Text='<%# Bind("TreatmentDetails") %>'></asp:TextBox>
-                    </EditItemTemplate>
-                    <ItemTemplate>
-                        <asp:Label ID="lblGridAReason" runat="server" Text='<%# Bind("TreatmentDetails") %>'></asp:Label>
-                    </ItemTemplate>
-                    <ItemStyle HorizontalAlign="Center" />
-                </asp:TemplateField>
-                <%--<asp:TemplateField HeaderText="Treatment Details">
-                    <ItemTemplate>
-                        <asp:LinkButton ID="btnTreatmentDetails" runat="server" CommandName="TreatmentStatus" CommandArgument='<%# Eval("AppointmentID") %>'>TreatmentStatus</asp:LinkButton>
-                    </ItemTemplate>
-                </asp:TemplateField>--%>
-                <asp:TemplateField HeaderText="Treatment Details">
+                <asp:TemplateField HeaderText="Go to Treatment Page">
                     <ItemTemplate>
                         <asp:LinkButton ID="btnTreatmentDetails" runat="server"
                             CommandName="TreatmentStatus"

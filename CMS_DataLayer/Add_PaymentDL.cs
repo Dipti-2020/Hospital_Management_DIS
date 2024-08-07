@@ -1,0 +1,154 @@
+﻿using CMS_EntityLayer;
+using CMS_Repository;
+using MySql.Data.MySqlClient;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace CMS_DataLayer
+{
+    public class Add_PaymentDL
+    {
+        /// <summary>
+        /// This function is used to save the patient payment appointment 
+        /// Created By:Diptimayee
+        /// Created Date:06/08/2024
+        /// </summary>
+        /// <param name="entity"></param>
+        public void SavePaymentDetailsDL(Add_Payment_Entity entity)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    entity.BalanceAmountToPay = entity.TotalAmountToPay - (entity.AmountPaid ?? 0);
+                    using (MySqlCommand cmd = new MySqlCommand("Add_Payment", connection))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.AddWithValue("@p_AppointmentId", entity.AppointmentID);
+                        cmd.Parameters.AddWithValue("@p_PatientId", entity.PatientID);
+                        cmd.Parameters.AddWithValue("@p_DoctorId", entity.DoctorID);
+                        cmd.Parameters.AddWithValue("@p_TotalAmountToPay", entity.TotalAmountToPay);
+                        cmd.Parameters.AddWithValue("@p_AmountPaid", entity.AmountPaid);
+                        cmd.Parameters.AddWithValue("@p_BalanceAmount", entity.BalanceAmountToPay);
+                        cmd.Parameters.AddWithValue("@p_PaymentType", entity.PaymentType);
+                        cmd.Parameters.AddWithValue("@p_InstallmentPlanID", entity.InstallmentPlanID);
+                        cmd.Parameters.AddWithValue("@p_PaymentMethodID", entity.PaymentMethodID);
+                        cmd.Parameters.AddWithValue("@p_Remarks", entity.Remark);
+                        cmd.Parameters.AddWithValue("@p_PaymentDate", entity.PaymentDate);
+                        cmd.Parameters.AddWithValue("@p_CreatedBy", entity.CreatedBy);
+                        cmd.Parameters.AddWithValue("@p_CreatedDate", entity.CreatedOn);
+                        cmd.ExecuteNonQuery();
+                    }
+
+                }
+                catch (Exception ex)
+                {
+                    throw (ex);
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+        /// <summary>
+        /// This function is used to bind the Payment Method dropdown
+        /// Created By:Diptimayee
+        /// Created On:06/08/2024
+        /// </summary>
+        /// <returns></returns>
+        public DataSet BindPaymentMethodDropdownDL()
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Get_Payment_Methods", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                    DataSet Method = new DataSet();
+                    da.Fill(Method);
+                    return Method;
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+        /// <summary>
+        /// This function is used to bind the Installment Plan dropdown
+        /// Created By:Diptimayee
+        /// Created On:06/08/2024
+        /// </summary>
+        /// <returns></returns>
+        public DataSet BindInstallmentPlanDropdownDL()
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Get_Installment_Plan", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                    DataSet Installment = new DataSet();
+                    da.Fill(Installment);
+                    return Installment;
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+        /// <summary>
+        /// This function is used to show the grid view details
+        /// Created By:Diptimayee
+        /// Created date:06/08/2024
+        /// </summary>
+        /// <returns></returns>
+        public DataSet ShowGridViewDetailsDL()
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Show_Payment_Details", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                    DataSet ds_grid = new DataSet();
+                    da.Fill(ds_grid);
+                    return ds_grid;
+                }
+                catch (Exception ex)
+                {
+                    throw (ex);
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+    }
+}

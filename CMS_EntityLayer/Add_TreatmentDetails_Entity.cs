@@ -14,7 +14,7 @@ namespace CMS_EntityLayer
         public int DoctorID { get; set; }
         public string DoctorName { get; set; }
         public int TreatmentPlanID { get; set; }
-        public int TreatementStatus { get; set; }
+        public int TreatementStatusID { get; set; }
         public decimal TreatmentCost { get; set; }
         public decimal DoctorCharges { get; set; }
         public string AttachedReport { get; set; }
