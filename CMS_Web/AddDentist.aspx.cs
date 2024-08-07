@@ -258,12 +258,12 @@ namespace CMS_Web
                 try
                 {
                     string fileName = Path.GetFileName(fileUpload.FileName);
-                    string relativePath = "../ProfilePhoto/" + fileName;
+                    string relativePath = "~/Images/" + fileName;
                     string filePath = Server.MapPath(relativePath);
 
                     // Save the file to the server
                     fileUpload.SaveAs(filePath);
-                    lblPhotoFilePath.Text = filePath;
+                    lblPhotoFilePath.Text = relativePath;
                     lblUploadStatus.Text = "File uploaded successfully!";
 
                     //// Save the relative path in the database

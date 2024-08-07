@@ -17,10 +17,10 @@
             align-items: center;
             justify-content: left;
             /*background-color: #cce3f8; */ /* Light green background */
-            padding: 10px;
+            padding: 20px;
             border-radius: 5px;
-            flex-wrap: nowrap;
         }
+
         .icon-label {
             /*margin-right: 10px;*/
             font-size: 18px; /* Adjust size as needed */
@@ -44,18 +44,12 @@
             /*border-radius: 5px;*/
             cursor: pointer;
             text-decoration: none;
-            display: inline-block;
-            margin: 0;
         }
+
             .action-button:hover {
                 background-color: #0056b3; /* Darker blue on hover */
                 color: white;
             }
-        .action-container .col-3 {
-            display: flex;
-            align-items: center;
-            justify-content: center; /* Center items within the column */
-            padding: 0; /* Remove padding inside columns */
     </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -64,11 +58,14 @@
             <asp:Label ID="lblProfile" runat="server" Text="MY PROFILE" CssClass="HeadingLabel"></asp:Label>
             <div class="row mt-3 align-items-baseline">
                 <div class="col-8">
-                    <h5 class="sub-heading">Basic Information</h5>
+                    <h3 class="sub-heading">Basic Information</h3>
+                </div>
+                <div class="col-lg-4" >
+                    <asp:Button ID="btnSave" class="form-group btnStyle" runat="server" Text="EDIT" BorderColor="#028E8E" />
                 </div>
             </div>
             <div class="card p-2 border-0">
-                <div class="row mb-2">
+                <div class="row mb-2"> 
                     <div class="col-lg-2">
                         <asp:Label ID="lblclinic" runat="server" Text="Clinic Name:"></asp:Label>
                     </div>
@@ -129,30 +126,33 @@
                 <div class="row mb-2">
                 </div>
                 <div class="row mb-2">
-                    <div class="col-lg-4 text-center">
+                    <%--    <div class="col-lg-4 text-center">
                         <asp:Button ID="btnSave" class="form-group btnStyle" runat="server" Text="EDIT" BorderColor="#028E8E" />
-                    </div>
-                  </div>
+                    </div>--%>
+                </div>
                 <div class="row action-container">
-                    <div class="col-3 d-flex">
+                    <div class="col-2 d-flex">
                         <asp:Label ID="Label82" runat="server" CssClass="icon-label" Text='<i class="fas fa-user-plus"></i>'></asp:Label>
                         <asp:LinkButton ID="btnAddPatient" runat="server" CssClass="action-button" Width="120px" OnClick="btnAddPatient_Click">
                             Add Patient
                         </asp:LinkButton>
                     </div>
-                    <div class="col-3 d-flex">
+
+                    <div class="col-2 d-flex">
                         <asp:Label ID="Label1" runat="server" CssClass="icon-label" Text='<i class="fas fa-calendar-plus"></i>'></asp:Label>
                         <asp:LinkButton ID="btnAddAppointment" runat="server" CssClass="action-button" Width="130px" OnClick="btnAddAppointment_Click">
                             Add Appointment
                         </asp:LinkButton>
                     </div>
-                    <div class="col-3 d-flex">
+
+                    <div class="col-2 d-flex">
                         <asp:Label ID="Label2" runat="server" CssClass="icon-label" Text='<i class="fas fa-credit-card"></i>'></asp:Label>
                         <asp:LinkButton ID="btnAddPayment" runat="server" CssClass="action-button" Width="120px" OnClick="btnAddPayment_Click">
                              Add Payment
                         </asp:LinkButton>
                     </div>
                 </div>
+
                 <div class="row overflow-auto">
                     <asp:Label ID="lblGridView" runat="server" CssClass="HeadingLabel"></asp:Label>
                     <%--<asp:Label ID="lblCurrentDate" runat="server" CssClass="HeadingLabel"></asp:Label>--%>

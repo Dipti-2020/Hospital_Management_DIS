@@ -17,7 +17,7 @@ namespace CMS_Web
             }
             else
             {
-                UserImage.ImageUrl = "../Images/nature3.jpg"; // Default image
+                UserImage.ImageUrl = "~/Images/nature3.jpg"; // Default image
             }
         }
     }
