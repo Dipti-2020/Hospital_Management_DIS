@@ -51,17 +51,9 @@ namespace CMS_Web
                     Response.Write("<script>alert('Login Successfull !!');</script>");
                     LoginBL objLoginBL = new LoginBL();
                     string imagePath = objLoginBL.GetUserImagePath(userEmail);
-
-                    if(!string.IsNullOrEmpty(imagePath))
-                    {
-                        Session["UserImagePath"] = imagePath;
-                        Response.Redirect("MyProfile.aspx",false);
-                        Context.ApplicationInstance.CompleteRequest();
-                    }
-                    else
-                    {
-                        Response.Write("<script>alert(' !!');</script>");
-                    }
+                    Session["UserImagePath"] = imagePath;
+                    Response.Redirect("MyProfile.aspx", false);
+                    Context.ApplicationInstance.CompleteRequest();
                 }
             }
             catch (Exception ex)
