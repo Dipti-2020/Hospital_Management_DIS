@@ -20,7 +20,7 @@
             <asp:Label ID="lblPatient" runat="server" Text="ADD PATIENT" CssClass="HeadingLabel"></asp:Label>
             <div class="card p-3 border-0">
                 <div class="row mb-2">
-                    <asp:Label ID="lblPatientInfo" runat="server" Text="Patient Information" CssClass="sub-heading" Style="font-size: 20px;"></asp:Label>
+                    <asp:Label ID="lblPatientInfo" runat="server" Text="Patient Information" CssClass="sub-heading"></asp:Label>
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">

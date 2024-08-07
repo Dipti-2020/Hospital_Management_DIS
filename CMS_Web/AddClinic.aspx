@@ -22,7 +22,7 @@
             <div class="card p-3 border-0">
                 <div class="row mb-2">
                     <div class="col-lg-6">
-                        <asp:Label ID="lblClinicInfo" runat="server" Text="Clinic Information" CssClass="sub-heading" Style="font-size: 20px;"></asp:Label>
+                        <asp:Label ID="lblClinicInfo" runat="server" Text="Clinic Information" CssClass="sub-heading"></asp:Label>
                     </div>
                 </div>
                 <div class="row mb-2">
