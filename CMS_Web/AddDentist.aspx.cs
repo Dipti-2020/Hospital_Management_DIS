@@ -20,6 +20,7 @@ namespace CMS_Web
                 BindBranchDropdown();
                 PopulateClinicName();
                 ShowGridViewDetails();
+                GetRoleDetailsDropdown();
             }
         }
 
@@ -66,13 +67,14 @@ namespace CMS_Web
                 dentist_Entity.PhotoFilePath = lblPhotoFilePath.Text;
                 dentist_Entity.Email = txtEmail.Text;
                 dentist_Entity.Password = txtPswd.Text;
+                dentist_Entity.RoleID = Convert.ToInt32(ddRole.SelectedValue);
                 dentist_Entity.NameInPrescription = txtNameAppear.Text;
                 dentist_Entity.LicenseNo = txtLicense.Text;
                 dentist_Entity.Degree = txtDegree.Text;
                 dentist_Entity.CreatedBy = "admin";
                 dentist_Entity.CreatedDate = DateTime.Now;
-                int roleId = 2;
-                dentist_BL.SaveDentistDetailsBL(dentist_Entity, roleId);
+                //int roleId = 2;
+                dentist_BL.SaveDentistDetailsBL(dentist_Entity);
 
                 ShowGridViewDetails();
                 Response.Write("<script>alert('Doctor added succsessfully !!');</script>");
@@ -99,6 +101,8 @@ namespace CMS_Web
             txtLicense.Text = "";
             txtNameAppear.Text = "";
             txtDegree.Text = "";
+            ddRole.SelectedIndex = -1;
+            ddBName.SelectedIndex = -1;
         }
         /// <summary>
         /// This function is used to bind the branch dropdown
@@ -134,6 +138,37 @@ namespace CMS_Web
             finally
             {
                 BranchDD.Dispose();
+            }
+        }
+        public void GetRoleDetailsDropdown()
+        {
+            DataSet RoleDD = new DataSet();
+            Add_Dentist_BL dentist_BL = new Add_Dentist_BL();
+            try
+            {
+                RoleDD = dentist_BL.GetRoleDetailsBL();
+                if (RoleDD != null && RoleDD.Tables.Count > 0 && RoleDD.Tables[0].Rows.Count > 0)
+                {
+                    ddRole.DataSource = RoleDD.Tables[0];
+                    ddRole.DataTextField = "RoleName";
+                    ddRole.DataValueField = "RoleId";
+                    ddRole.DataBind();
+                    ddRole.Items.Insert(0, new ListItem("Select Role name", ""));
+                }
+                else
+                {
+                    ddRole.Items.Clear();
+                    ddRole.Items.Insert(0, new ListItem("No Role found", ""));
+                }
+
+            }
+            catch (Exception ex)
+            {
+                Response.Write("<script>alert('Error in Role name: " + ex.Message + "');</script>");
+            }
+            finally
+            {
+                RoleDD.Dispose();
             }
         }
         /// <summary>

@@ -19,14 +19,14 @@ namespace CMS_BusinessLogic
         /// <param name="appointment_Entity"></param>
         public void SaveAppointmentDetailsBL(Add_Appointment_Entity appointment_Entity)
         {
-            Add_AppointmentDL appointmentDL= new Add_AppointmentDL();
+            Add_AppointmentDL appointmentDL = new Add_AppointmentDL();
             try
             {
                 appointmentDL.SaveAppointmentDetailsDL(appointment_Entity);
             }
             catch (Exception ex)
             {
-                ex.ToString();  
+                ex.ToString();
             }
         }
         /// <summary>
@@ -39,7 +39,7 @@ namespace CMS_BusinessLogic
         {
             try
             {
-               Add_AppointmentDL appointmentDL = new Add_AppointmentDL();
+                Add_AppointmentDL appointmentDL = new Add_AppointmentDL();
                 appointmentDL.DeleteAppointmentDetailsDL(Appointment_ID);
             }
             catch (Exception ex)
@@ -53,7 +53,7 @@ namespace CMS_BusinessLogic
             Add_AppointmentDL appointmentDL = new Add_AppointmentDL();
             try
             {
-                patient=appointmentDL.GetPatientByContactNumber(ContactNo);
+                patient = appointmentDL.GetPatientByContactNumber(ContactNo);
             }
             catch (Exception ex)
             {
@@ -69,7 +69,7 @@ namespace CMS_BusinessLogic
         public DataSet BindDentistDrodownBL()
         {
             DataSet dropdown = new DataSet();
-            Add_AppointmentDL appointmentDL = new Add_AppointmentDL(); 
+            Add_AppointmentDL appointmentDL = new Add_AppointmentDL();
             try
             {
                 dropdown = appointmentDL.BindDentistDropdownDL();
@@ -124,7 +124,7 @@ namespace CMS_BusinessLogic
         {
             try
             {
-                Add_AppointmentDL appointmentDL=new Add_AppointmentDL();
+                Add_AppointmentDL appointmentDL = new Add_AppointmentDL();
                 appointmentDL.UpdateAppointmentDetailsDL(appointment_Entity);
             }
             catch (Exception ex)
@@ -155,7 +155,7 @@ namespace CMS_BusinessLogic
         public DataSet ShowGridViewDetailsBL()
         {
             DataSet ds_grid = new DataSet();
-            Add_AppointmentDL appointmentDL= new Add_AppointmentDL();
+            Add_AppointmentDL appointmentDL = new Add_AppointmentDL();
             ds_grid = appointmentDL.ShowGridViewDetailsDL();
             return ds_grid;
         }

@@ -151,14 +151,22 @@
                     </ItemTemplate>
                     <ItemStyle HorizontalAlign="Center" />
                 </asp:TemplateField>
-                <asp:TemplateField HeaderText="Dr.Charges">
+                <asp:TemplateField HeaderText="Total Charges">
                     <EditItemTemplate>
-                        <asp:TextBox ID="txtGridCharges" runat="server" Text='<%# Bind("DoctorCharges") %>'></asp:TextBox>
+                        <asp:TextBox ID="txtGridCharges" runat="server" Text='<%# Bind("TotalCharges") %>'></asp:TextBox>
                     </EditItemTemplate>
                     <ItemTemplate>
-                        <asp:Label ID="lblGridCharges" runat="server" Text='<%# Bind("DoctorCharges") %>'></asp:Label>
+                        <asp:Label ID="lblGridCharges" runat="server" Text='<%# Bind("TotalCharges") %>'></asp:Label>
                     </ItemTemplate>
                     <ItemStyle HorizontalAlign="Center" />
+                </asp:TemplateField>
+                <asp:TemplateField HeaderText="Go to Payment Screen">
+                    <ItemTemplate>
+                        <asp:LinkButton ID="btnPaymentDetails" runat="server"
+                            CommandName="PaymentStatus"
+                            CommandArgument='<%# Eval("TreatmentDetailsID") %>'
+                            OnClick="btnPaymentDetails_Click">Payment Status</asp:LinkButton>
+                    </ItemTemplate>
                 </asp:TemplateField>
             </Columns>
         </asp:GridView>

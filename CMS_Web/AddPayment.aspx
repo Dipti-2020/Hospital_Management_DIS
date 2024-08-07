@@ -6,6 +6,13 @@
     <link href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css" rel="stylesheet">
     <script src="Scripts/DataTables/jquery.dataTables.min.js"></script>
     <script src="Scripts/jquery-3.4.1.min.js"></script>
+    <script>
+        $(document).ready(function () {
+
+            $('#<%=PaymentGridView.ClientID %>').prepend($("<thead></thead>").append($(this).find("tr:first"))).DataTable();
+        });
+
+    </script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="container p-3">
@@ -18,7 +25,6 @@
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtAId" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
-
                     </div>
                     <div class="col-lg-2">
                         <asp:Label ID="lblDName" runat="server" Text="Doctor Name:"></asp:Label>
@@ -34,13 +40,14 @@
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtPName" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
+
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
                         <asp:Label ID="lblPType" runat="server" Text="Payment Type:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:DropDownList ID="ddPType" CssClass="form-control form-select textboxCss" data-toggle="dropdown" runat="server">
+                        <asp:DropDownList ID="ddPType" CssClass="form-control form-select textboxCss" data-toggle="dropdown" runat="server" AutoPostBack="True" OnSelectedIndexChanged="ddPType_SelectedIndexChanged">
                             <asp:ListItem Text="Select Payment Type"></asp:ListItem>
                             <asp:ListItem Text="Full Payment"></asp:ListItem>
                             <asp:ListItem Text="Installment"></asp:ListItem>
@@ -57,7 +64,7 @@
                         </asp:DropDownList>
                     </div>
                     <div class="col-lg-2">
-                        <asp:Label ID="lblPlanName" runat="server" Text="Installment Plan Name:"></asp:Label>
+                        <asp:Label ID="lblPlanName" runat="server" Text="Installment Plan:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:DropDownList ID="ddPlanName" CssClass="form-control form-select textboxCss" data-toggle="dropdown" runat="server">
@@ -97,11 +104,72 @@
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg text-end">
-                        <asp:Button ID="btnSave" runat="server" Text="Save" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" />
-                        <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="90px"/>
+                        <asp:Button ID="btnSave" runat="server" Text="Save" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnSave_Click" />
+                        <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="90px" OnClick="btnCancel_Click" />
                     </div>
                 </div>
             </div>
+
         </div>
+    </div>
+    <div class="row overflow-auto">
+        <asp:Label ID="lblGridView" runat="server" Text="VIEW DETAILS" CssClass="HeadingLabel"></asp:Label>
+
+        <asp:GridView ID="PaymentGridView" runat="server" CssClass="p-5 table table-bordered table-striped" DataKeyNames="PaymentID"
+            AutoGenerateColumns="False" Width="100%" >
+            <Columns>
+                <asp:TemplateField HeaderText="Appointment ID">
+                    <EditItemTemplate>
+                        <asp:TextBox ID="txtGridAId" runat="server" Text='<%# Bind("AppointmentID") %>'></asp:TextBox>
+                    </EditItemTemplate>
+                    <ItemTemplate>
+                        <asp:Label ID="lblGridAId" runat="server" Text='<%# Bind("AppointmentID") %>'></asp:Label>
+                    </ItemTemplate>
+                </asp:TemplateField>
+                <asp:TemplateField HeaderText="Patient Name">
+                    <EditItemTemplate>
+                        <asp:TextBox ID="txtGridPName" runat="server" Text='<%# Bind("PatientName") %>'></asp:TextBox>
+                    </EditItemTemplate>
+                    <ItemTemplate>
+                        <asp:Label ID="lblGridPName" runat="server" Text='<%# Bind("PatientName") %>'></asp:Label>
+                    </ItemTemplate>
+                    <ItemStyle HorizontalAlign="Center" />
+                </asp:TemplateField>
+                <asp:TemplateField HeaderText="Payment Type">
+                    <EditItemTemplate>
+                        <asp:TextBox ID="txtGridType" runat="server" Text='<%# Bind("PaymentType") %>'></asp:TextBox>
+                    </EditItemTemplate>
+                    <ItemTemplate>
+                        <asp:Label ID="lblGridType" runat="server" Text='<%# Bind("PaymentType") %>'></asp:Label>
+                    </ItemTemplate>
+                    <ItemStyle HorizontalAlign="Center" />
+                </asp:TemplateField>
+                <asp:TemplateField HeaderText="Amount Paid">
+                    <EditItemTemplate>
+                        <asp:TextBox ID="txtGridPaid" runat="server" Text='<%# Bind("AmountPaid") %>'></asp:TextBox>
+                    </EditItemTemplate>
+                    <ItemTemplate>
+                        <asp:Label ID="lblGridPaid" runat="server" Text='<%# Bind("AmountPaid") %>'></asp:Label>
+                    </ItemTemplate>
+                    <ItemStyle HorizontalAlign="Center" />
+                </asp:TemplateField>
+                <asp:TemplateField HeaderText="Pending Amount">
+                    <EditItemTemplate>
+                        <asp:TextBox ID="txtGridPending" runat="server" Text='<%# Bind("BalanceAmount") %>'></asp:TextBox>
+                    </EditItemTemplate>
+                    <ItemTemplate>
+                        <asp:Label ID="lblGridPending" runat="server" Text='<%# Bind("BalanceAmount") %>'></asp:Label>
+                    </ItemTemplate>
+                    <ItemStyle HorizontalAlign="Center" />
+                </asp:TemplateField>
+                <asp:TemplateField HeaderText="Generate Receipt">
+                    <ItemTemplate>
+                        <asp:LinkButton ID="lnkGenerateReceipt" runat="server" Text="Generate Receipt" CommandName="GenerateReceipt" CommandArgument='<%# Bind("PaymentID") %>' />
+                    </ItemTemplate>
+                </asp:TemplateField>
+            </Columns>
+            <HeaderStyle BackColor="#CCCCCC" />
+
+        </asp:GridView>
     </div>
 </asp:Content>

@@ -18,7 +18,7 @@ namespace CMS_DataLayer
         /// Created date:22/07/2024
         /// </summary>
         /// <param name="dentist_Entity"></param>
-        public void SaveDentistDetailsDL(Add_Dentist_Entity dentist_Entity,int roleID)
+        public void SaveDentistDetailsDL(Add_Dentist_Entity dentist_Entity)
         {
             BaseRepository baserepo = new BaseRepository();
             using (var connection = baserepo.GetDBConnection())
@@ -37,12 +37,13 @@ namespace CMS_DataLayer
                         cmd.Parameters.AddWithValue("@p_password", dentist_Entity.Password);
                         cmd.Parameters.AddWithValue("@p_ContactNumber", dentist_Entity.ContactNumber);
                         cmd.Parameters.AddWithValue("@p_PhotoFilePath", dentist_Entity.PhotoFilePath);
+                        cmd.Parameters.AddWithValue("@p_RoleID", dentist_Entity.RoleID);
                         cmd.Parameters.AddWithValue("@p_NameInPrescription", dentist_Entity.NameInPrescription);
                         cmd.Parameters.AddWithValue("@p_LicenseNo", dentist_Entity.LicenseNo);
                         cmd.Parameters.AddWithValue("@p_Degree", dentist_Entity.Degree);
                         cmd.Parameters.AddWithValue("@p_CreatedBy", dentist_Entity.CreatedBy);
                         cmd.Parameters.AddWithValue("@p_CreatedDate", dentist_Entity.CreatedDate);
-                        cmd.Parameters.AddWithValue("@p_RoleID", roleID);
+                        //cmd.Parameters.AddWithValue("@p_RoleID", roleID);
                         cmd.ExecuteNonQuery();
                     }
 
@@ -123,6 +124,12 @@ namespace CMS_DataLayer
                 }
             }
         }
+        /// <summary>
+        /// This function is used to bind the branch location in the dropdown
+        /// Craeted By:Diptimayee
+        /// Created On:23/07/2024
+        /// </summary>
+        /// <returns></returns>
         public DataSet BindBranchDropdownDL()
         {
             BaseRepository baserepo = new BaseRepository();
@@ -148,6 +155,12 @@ namespace CMS_DataLayer
                 }
             }
         }
+        /// <summary>
+        /// This function used to get the clinic name dropdown
+        /// Created By:Diptimayee
+        /// Created On:23/07/2024
+        /// </summary>
+        /// <returns></returns>
         public DataSet GetClinicNameDL()
         {
             BaseRepository baserepo = new BaseRepository();
@@ -162,6 +175,37 @@ namespace CMS_DataLayer
                     DataSet Name = new DataSet();
                     da.Fill(Name);
                     return Name;
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+        /// <summary>
+        /// This function used to get the role details dropdown
+        /// Created By:Diptimayee
+        /// Created On:23/07/2024
+        /// </summary>
+        /// <returns></returns>
+        public DataSet GetRoleDetailsDL()
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Get_Role_Details", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                    DataSet Role = new DataSet();
+                    da.Fill(Role);
+                    return Role;
                 }
                 catch (Exception ex)
                 {

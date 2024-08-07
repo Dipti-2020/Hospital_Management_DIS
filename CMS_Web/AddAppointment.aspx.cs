@@ -35,6 +35,12 @@ namespace CMS_Web
             Add_Appointment_BL appointment_BL = new Add_Appointment_BL();
             try
             {
+                if (ViewState["PatientID"] == null)
+                {
+                    Response.Write("<script>alert('Patient ID not found. Please search for a patient first.');</script>");
+                    return;
+                }
+                appointment_Entity.patientID = Convert.ToInt32(ViewState["PatientID"]);
                 appointment_Entity.BranchLocation = ddBName.SelectedValue;
                 appointment_Entity.FirstName = txtFName.Text;
                 appointment_Entity.LastName = txtLName.Text;
@@ -43,11 +49,12 @@ namespace CMS_Web
                 appointment_Entity.AppointmentDate = DateTime.Parse(txtDate.Text);
                 appointment_Entity.StartTime = TimeSpan.Parse(txtStartTime.Text);
                 appointment_Entity.EndTime = TimeSpan.Parse(txtEndTime.Text);
-                appointment_Entity.TreatmentName = ddTreatment.SelectedValue;
+                appointment_Entity.TreatmentNameID = Convert.ToInt32(ddTreatment.SelectedValue);
                 appointment_Entity.DoctorInChargeID = Convert.ToInt32(ddDoctor.SelectedValue);
                 appointment_Entity.CreatedBy = "admin";
                 appointment_Entity.CreatedDate = DateTime.Now;
                 appointment_Entity.TreatmentStatus = string.IsNullOrEmpty(appointment_Entity.TreatmentStatus) ? "No treatment details" : appointment_Entity.TreatmentStatus;
+
                 appointment_BL.SaveAppointmentDetailsBL(appointment_Entity);
                 ShowGridViewDetails();
                 Response.Write("<script>alert('Appointment added succsessfully !!');</script>");
@@ -134,7 +141,7 @@ namespace CMS_Web
                 ds_Details = appointment_BL.BindTreatmentDetailsDrodownBL();
                 ddTreatment.DataSource = ds_Details;
                 ddTreatment.DataTextField = "TreatmentPlanName";
-                ddTreatment.DataValueField = "TreatmentPlanName";
+                ddTreatment.DataValueField = "TreatmentID";
                 ddTreatment.DataBind();
                 ddTreatment.Items.Insert(0, new ListItem("Select Treatment Name", ""));
             }
@@ -277,6 +284,7 @@ namespace CMS_Web
                     DataRow patientRow = patientData.Tables[0].Rows[0];
                     txtFName.Text = patientRow["FirstName"].ToString();
                     txtLName.Text = patientRow["LastName"].ToString();
+                    int patientId = Convert.ToInt32(patientRow["PatientID"]);
                     txtNumber.Text = patientRow["ContactNumber"].ToString();
                     string gender = patientRow["Gender"].ToString();
                     if (gender == "Male")
@@ -287,6 +295,7 @@ namespace CMS_Web
                     {
                         rbFemale.Checked = true;
                     }
+                    ViewState["PatientID"] = patientId;
                 }
                 else
                 {
@@ -303,31 +312,27 @@ namespace CMS_Web
         {
             Response.Redirect("AddPatients.aspx");
         }
-
-        //protected void AppointmentGridView_RowCommand(object sender, GridViewCommandEventArgs e)
-        //{
-        //    if (e.CommandName == "TreatmentStatus")
-        //    {
-        //        //int rowindex = Convert.ToInt32(e.CommandArgument);
-        //        // GridViewRow row = AppointmentGridView.Rows[rowindex]; 
-        //        //GridViewRow grid= AppointmentGridView.Rows[AppointmentGridView.Rows.Count - 1];
-        //        string appointmentID = e.CommandArgument.ToString(); 
-
-
-        //        Response.Redirect($"AddTreatmentDetails.aspx?AppointmentID={appointmentID}");
-        //    }
-        //}
         protected void btnTreatmentDetails_Click(object sender, EventArgs e)
         {
             Add_Appointment_BL add = new Add_Appointment_BL();
             LinkButton btn = (LinkButton)sender;
             int appointmentID = Convert.ToInt32(btn.CommandArgument);
             var appointmentDetails = add.GetAppointmentDetailsBL(appointmentID);
+            if (appointmentDetails != null && appointmentDetails.Tables.Count > 0 && appointmentDetails.Tables[0].Rows.Count > 0)
+            {
+                DataRow row = appointmentDetails.Tables[0].Rows[0];
+                string patientName = row["PatientName"].ToString();
+                string doctorName = row["DoctorName"].ToString();
+                string patientId = row["PatientId"].ToString();
+                string doctorId = row["DoctorId"].ToString();
 
-            string patientName = appointmentDetails.Tables[0].Rows[0]["PatientName"].ToString();
-            string doctorName = appointmentDetails.Tables[0].Rows[0]["DoctorName"].ToString();
-            string url = $"AddTreatmentDetails.aspx?AppointmentID={appointmentID}&PatientName={HttpUtility.UrlEncode(patientName)}&DoctorName={HttpUtility.UrlEncode(doctorName)}";
-            Response.Redirect(url);
+                string url = $"AddTreatmentDetails.aspx?AppointmentID={appointmentID}&PatientName={HttpUtility.UrlEncode(patientName)}&DoctorName={HttpUtility.UrlEncode(doctorName)}&PatientId={HttpUtility.UrlEncode(patientId)}&DoctorId={HttpUtility.UrlEncode(doctorId)}";
+                Response.Redirect(url);
+            }
+            else
+            {
+                Response.Write("<script>alert('No details found for the selected appointment.');</script>");
+            }
         }
 
     }

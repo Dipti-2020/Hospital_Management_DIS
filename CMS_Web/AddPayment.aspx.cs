@@ -1,5 +1,9 @@
-﻿using System;
+﻿using CMS_BusinessLogic;
+using CMS_EntityLayer;
+using System;
 using System.Collections.Generic;
+using System.Data;
+using System.IO;
 using System.Linq;
 using System.Web;
 using System.Web.UI;
@@ -11,7 +15,200 @@ namespace CMS_Web
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (!IsPostBack)
+            {
+                string appointmentID = Request.QueryString["AppointmentID"];
+                string patientName = Request.QueryString["PatientName"];
+                string doctorName = Request.QueryString["DoctorName"];
+                string patientId = Request.QueryString["PatientId"];
+                string doctorId = Request.QueryString["DoctorId"];
+                string totalCharges = Request.QueryString["TotalCharges"];
+                txtAId.Text = string.IsNullOrEmpty(appointmentID) ? "N/A" : appointmentID;
+                txtPName.Text = string.IsNullOrEmpty(patientName) ? "N/A" : patientName;
+                txtDName.Text = string.IsNullOrEmpty(doctorName) ? "N/A" : doctorName;
+                txtAmount.Text = string.IsNullOrEmpty(totalCharges) ? "0.00" : totalCharges;
+                if (int.TryParse(patientId, out int pId))
+                {
+                    ViewState["PatientId"] = pId;
+                }
+                else
+                {
+                    ViewState["PatientId"] = null;
+                }
 
+                if (int.TryParse(doctorId, out int dId))
+                {
+                    ViewState["DoctorId"] = dId;
+                }
+                else
+                {
+                    ViewState["DoctorId"] = null;
+                }
+                BindPaymentMethodDropdown();
+                BindInstallmentPlanDropdown();
+                ShowGridViewDetails();
+            }
         }
+
+        protected void ddPType_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            UpdateVisibilityBasedOn_PaymentType();
+        }
+        /// <summary>
+        /// Thsi function is used to show the paymenttype visibility as per the user selection
+        /// Created By:Diptimayee
+        /// Created On:06/08/2024
+        /// </summary>
+        private void UpdateVisibilityBasedOn_PaymentType()
+        {
+            if (ddPType.SelectedValue == "Installment")
+            {
+                lblPlanName.Visible = true;
+                ddPlanName.Visible = true;
+                lblInstallmentAmount.Visible = true;
+                txtInstallmentAmount.Visible = true;
+            }
+            else
+            {
+                lblPlanName.Visible = false;
+                ddPlanName.Visible = false;
+                lblInstallmentAmount.Visible = false;
+                txtInstallmentAmount.Visible = false;
+            }
+        }
+        /// <summary>
+        /// This function is used to bind the payment method dropdown
+        /// Created By:Diptimayee
+        /// Created On:06/08/2024
+        /// </summary>
+        public void BindPaymentMethodDropdown()
+        {
+            DataSet ds_method = new DataSet();
+            Add_PaymentBL paymentBL = new Add_PaymentBL();
+            try
+            {
+                ds_method = paymentBL.BindPaymentMethodDropdownBL();
+                ddPMethod.DataSource = ds_method;
+                ddPMethod.DataTextField = "MethodName";
+                ddPMethod.DataValueField = "PaymentID";
+                ddPMethod.DataBind();
+                ddPMethod.Items.Insert(0, new ListItem("Select Payment Method", ""));
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            finally
+            {
+                ds_method.Dispose();
+            }
+        }
+        /// <summary>
+        /// This function is used to bind the installment plan dropdown
+        /// Created By:Diptimayee
+        /// Created On:06/08/2024
+        /// </summary>
+        public void BindInstallmentPlanDropdown()
+        {
+            DataSet ds_plan = new DataSet();
+            Add_PaymentBL planBL = new Add_PaymentBL();
+            try
+            {
+                ds_plan = planBL.BindInstallmentPlanDropdownBL();
+                ddPlanName.DataSource = ds_plan;
+                ddPlanName.DataTextField = "Installment_type";
+                ddPlanName.DataValueField = "Installment_id";
+                ddPlanName.DataBind();
+                ddPlanName.Items.Insert(0, new ListItem("Select Plan", ""));
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            finally
+            {
+                ds_plan.Dispose();
+            }
+        }
+
+        /// <summary>
+        /// This function is used to save payment record of the patient
+        /// Created By:Diptimayee
+        /// Created On:06/08/2024
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        protected void btnSave_Click(object sender, EventArgs e)
+        {
+            Add_Payment_Entity entity = new Add_Payment_Entity();
+            Add_PaymentBL payBL = new Add_PaymentBL();
+            try
+            {
+                entity.AppointmentID = Convert.ToInt32(txtAId.Text);
+                entity.PatientID = ViewState["PatientId"] != null ? (int)ViewState["PatientId"] : 0;
+                entity.DoctorID = ViewState["DoctorId"] != null ? (int)ViewState["DoctorId"] : 0;
+                entity.PaymentType = ddPType.SelectedValue;
+                if (entity.PaymentType == "Full Payment")
+                {
+                    entity.InstallmentPlanID = null;
+                    entity.AmountPaid = null;
+                }
+                else
+                {
+                    entity.InstallmentPlanID = Convert.ToInt32(ddPlanName.SelectedValue);
+                    entity.AmountPaid = Convert.ToDecimal(txtInstallmentAmount.Text);
+                }
+                entity.PaymentMethodID = Convert.ToInt32(ddPMethod.SelectedValue);
+                entity.PaymentDate = Convert.ToDateTime(txtDate.Text);
+                entity.TotalAmountToPay = Convert.ToDecimal(txtAmount.Text);
+                entity.Remark = txtRemarks.Text;
+                entity.CreatedBy = "Admin";
+                entity.CreatedOn = DateTime.Now;
+                entity.BalanceAmountToPay = entity.TotalAmountToPay - (entity.AmountPaid ?? 0);
+                payBL.SavePaymentDetailsBL(entity);
+                ShowGridViewDetails();
+                Response.Write("<script>alert('Payment Details added succsessfully !!');</script>");
+            }
+            catch (Exception ex)
+            {
+                Response.Write("<script>alert('" + ex.Message + "');</script>");
+            }
+        }
+        /// <summary>
+        /// This function is used to cancel the details
+        /// Created By:Diptimayee
+        /// Created On:07/08/2024
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        protected void btnCancel_Click(object sender, EventArgs e)
+        {
+            txtAId.Text = "";
+            txtAmount.Text = "";
+            txtDate.Text = "";
+            txtDName.Text = "";
+            txtInstallmentAmount.Text = "";
+            txtPName.Text = "";
+            ddPlanName.SelectedIndex = -1;
+            ddPMethod.SelectedIndex = -1;
+            ddPType.SelectedIndex = -1;
+            ddPMethod.SelectedIndex = -1;
+        }
+        /// <summary>
+        /// This function is used to show the grid view details
+        /// Craeted By:Diptimayee
+        /// Created On:06/08/2024
+        /// </summary>
+        public void ShowGridViewDetails()
+        {
+            DataSet ds_grid = new DataSet();
+            Add_PaymentBL paymentBL = new Add_PaymentBL();
+            ds_grid = paymentBL.ShowGridViewDetailsBL();
+            PaymentGridView.DataSource = ds_grid;
+            PaymentGridView.DataBind();
+            PaymentGridView.UseAccessibleHeader = true;
+        }
+
+
     }
 }
