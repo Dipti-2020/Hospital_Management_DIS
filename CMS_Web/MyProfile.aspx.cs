@@ -16,7 +16,7 @@ namespace CMS_Web
         {
             if (!IsPostBack)
             {
-                string email = "dipti@gmail.com"; 
+                string email = "admin@gmail.com"; 
                 show_Doctorprofile_data(email);
                 lblGridView.Text = $"Appointment Today - {DateTime.Now.ToString("MMMM d, yyyy")}";
                 BindDentistDropdown();

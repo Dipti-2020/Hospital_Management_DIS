@@ -21,7 +21,8 @@
 }
 
 .card {
-    width:100%;
+    margin-left: 0px;
+    width: 100%;
 }
 
 .label {
@@ -29,9 +30,9 @@
 }
 
 .sub-heading {
-    /*margin-left: 5px;*/
+    margin-left:0px;
     color: #157ede;
-    font-size: 20px;
+    font-size: 18px;
     font-weight: bold;
     /* text-align:center;*/
 }
