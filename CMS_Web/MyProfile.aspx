@@ -162,6 +162,7 @@
             </div>
             <div class="row overflow-auto">
                 <asp:GridView ID="ProfileGridView" runat="server" CssClass="table table-bordered table-striped table-hover" DataKeyNames="AppointmentID" AutoGenerateColumns="false">
+                    
                     <Columns>
                         <asp:TemplateField HeaderText="Appointment ID">
                             <EditItemTemplate>
@@ -205,6 +206,7 @@
                         </asp:TemplateField>
                     </Columns>
                 </asp:GridView>
+                <asp:Label ID="lblMessage" runat="server" ForeColor="Red" Visible="False"></asp:Label>
             </div>
         </div>
     </div>
