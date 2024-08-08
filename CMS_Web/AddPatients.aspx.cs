@@ -145,6 +145,10 @@ namespace CMS_Web
                 ds_About.Dispose();
             }
         }
+        /// <summary>
+        /// This function used to bind the country dropdown
+        /// Craeted By:Diptimayee
+        /// </summary>
         public void BindCountryDropdown()
         {
             DataSet CountryDD = new DataSet();
@@ -285,9 +289,11 @@ namespace CMS_Web
                 int rowIndex = e.RowIndex;
                 patient_Entity.PatientID = Convert.ToInt32(PatientGridView.DataKeys[rowIndex].Value);
                 patient_Entity.FirstName = ((TextBox)PatientGridView.Rows[rowIndex].FindControl("txtGridFName")).Text;
-                //patient_Entity.LastName = ((TextBox)PatientGridView.Rows[rowIndex].FindControl("txtGridLName")).Text;
+                patient_Entity.LastName = ((TextBox)PatientGridView.Rows[rowIndex].FindControl("txtGridLName")).Text;
+                patient_Entity.Age=Convert.ToInt32(((TextBox)PatientGridView.Rows[rowIndex].FindControl("txtGridAge")).Text);
                 patient_Entity.ContactNumber = ((TextBox)PatientGridView.Rows[rowIndex].FindControl("txtGridNumber")).Text;
                 patient_Entity.Email = ((TextBox)PatientGridView.Rows[rowIndex].FindControl("txtGridEmail")).Text;
+                patient_Entity.Address = ((TextBox)PatientGridView.Rows[rowIndex].FindControl("txtGridAddress")).Text;
                 patient_Entity.UpdatedDate = DateTime.Now;
                 patient_BL.UpdatePatientDetailsBL(patient_Entity);
                 PatientGridView.EditIndex = -1;

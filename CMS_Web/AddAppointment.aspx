@@ -68,8 +68,8 @@
                         <asp:Label ID="lblNumber" runat="server" Text="Contact No."></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:TextBox ID="txtNumber" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
-                        <asp:RegularExpressionValidator ID="RegularExpressionValidator1" runat="server" ControlToValidate="txtNumber" ErrorMessage="Please enter a valid 10-digit mobile number." ValidationExpression="^\d{10}$" Display="Dynamic"></asp:RegularExpressionValidator>
+                        <asp:TextBox ID="txtNumber" runat="server" CssClass="form-control textboxCss" MaxLength="10"></asp:TextBox>
+                        <asp:RegularExpressionValidator ID="RegularExpressionValidator1" runat="server" ControlToValidate="txtNumber" ErrorMessage="Please enter a valid 10-digit mobile number." ValidationExpression="^\d{10}$" Display="Dynamic" ForeColor="Red"></asp:RegularExpressionValidator>
                     </div>
                 </div>
                 <div class="row mb-2">
@@ -110,7 +110,7 @@
                     <div class="col-lg-4">
                         <asp:DropDownList ID="ddBName" CssClass="form-control form-select textboxCss" data-toggle="dropdown" runat="server">
                         </asp:DropDownList>
-                    </div>
+                                           </div>
 
                 </div>
                 <div class="row mb-2">
@@ -127,7 +127,7 @@
                     </div>
                     <div class="col-lg-4">
                         <asp:DropDownList ID="ddDoctor" runat="server" data-toggle="dropdown" CssClass="form-select"></asp:DropDownList>
-                    </div>
+                     </div>
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-8 offset-lg-2 text-center">
@@ -137,7 +137,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    
     <div class="row overflow-auto">
         <asp:Label ID="lblGridView" runat="server" Text="VIEW DETAILS" CssClass="HeadingLabel"></asp:Label>
 
@@ -201,6 +201,7 @@
             <HeaderStyle BackColor="#CCCCCC" />
 
         </asp:GridView>
+    </div>
     </div>
 
 </asp:Content>

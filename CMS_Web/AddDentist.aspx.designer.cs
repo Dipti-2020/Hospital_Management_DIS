@@ -159,15 +159,6 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.TextBox txtPswd;
 
         /// <summary>
-        /// rfvPswd control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvPswd;
-
-        /// <summary>
         /// revPswd control.
         /// </summary>
         /// <remarks>
@@ -247,6 +238,15 @@ namespace CMS_Web
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtNumber;
+
+        /// <summary>
+        /// revNumber control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RegularExpressionValidator revNumber;
 
         /// <summary>
         /// lblPhoto control.

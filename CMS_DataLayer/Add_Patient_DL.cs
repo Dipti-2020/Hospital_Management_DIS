@@ -115,8 +115,10 @@ namespace CMS_DataLayer
                         cmd.Parameters.AddWithValue("@p_PatientID", patient_Entity.PatientID);
                         cmd.Parameters.AddWithValue("@p_FirstName", patient_Entity.FirstName);
                         cmd.Parameters.AddWithValue("@p_LastName", patient_Entity.LastName);
+                        cmd.Parameters.AddWithValue("@p_Age", patient_Entity.Age);
                         cmd.Parameters.AddWithValue("@p_Email", patient_Entity.Email);
                         cmd.Parameters.AddWithValue("@p_ContactNumber", patient_Entity.ContactNumber);
+                        cmd.Parameters.AddWithValue("@p_Address", patient_Entity.Address);
                         cmd.Parameters.AddWithValue("@p_UpdatedDate", patient_Entity.UpdatedDate);
                         cmd.ExecuteNonQuery();
                     }

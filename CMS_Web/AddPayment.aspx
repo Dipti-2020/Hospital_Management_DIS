@@ -40,9 +40,6 @@
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtPName" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
-
-                </div>
-                <div class="row mb-2">
                     <div class="col-lg-2">
                         <asp:Label ID="lblPType" runat="server" Text="Payment Type:"></asp:Label>
                     </div>
@@ -64,26 +61,10 @@
                         </asp:DropDownList>
                     </div>
                     <div class="col-lg-2">
-                        <asp:Label ID="lblPlanName" runat="server" Text="Installment Plan:"></asp:Label>
-                    </div>
-                    <div class="col-lg-4">
-                        <asp:DropDownList ID="ddPlanName" CssClass="form-control form-select textboxCss" data-toggle="dropdown" runat="server">
-                            <asp:ListItem Text="Select Plan Name"></asp:ListItem>
-                        </asp:DropDownList>
-                    </div>
-                </div>
-                <div class="row mb-2">
-                    <div class="col-lg-2">
                         <asp:Label ID="lblDate" runat="server" Text="Date of Payment:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtDate" runat="server" CssClass="form-control textboxCss" TextMode="Date"></asp:TextBox>
-                    </div>
-                    <div class="col-lg-2">
-                        <asp:Label ID="lblInstallmentAmount" runat="server" Text="Amount to be paid:"></asp:Label>
-                    </div>
-                    <div class="col-lg-4">
-                        <asp:TextBox ID="txtInstallmentAmount" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
                 </div>
                 <div class="row mb-2">
@@ -93,13 +74,27 @@
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtAmount" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
-                </div>
-                <div class="row mb-2">
                     <div class="col-lg-2">
                         <asp:Label ID="lblRemarks" runat="server" Text="Remarks:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtRemarks" runat="server" CssClass="form-control textboxCss" TextMode="MultiLine" Rows="5" Columns="30"></asp:TextBox>
+                    </div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-lg-2">
+                        <asp:Label ID="lblPlanName" runat="server" Text="Installment Plan:"></asp:Label>
+                    </div>
+                    <div class="col-lg-4">
+                        <asp:DropDownList ID="ddPlanName" CssClass="form-control form-select textboxCss" data-toggle="dropdown" runat="server">
+                            <asp:ListItem Text="Select Plan Name"></asp:ListItem>
+                        </asp:DropDownList>
+                    </div>
+                    <div class="col-lg-2">
+                        <asp:Label ID="lblInstallmentAmount" runat="server" Text="Amount to be paid:"></asp:Label>
+                    </div>
+                    <div class="col-lg-4">
+                        <asp:TextBox ID="txtInstallmentAmount" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
                 </div>
                 <div class="row mb-2">
@@ -116,7 +111,7 @@
         <asp:Label ID="lblGridView" runat="server" Text="VIEW DETAILS" CssClass="HeadingLabel"></asp:Label>
 
         <asp:GridView ID="PaymentGridView" runat="server" CssClass="p-5 table table-bordered table-striped" DataKeyNames="PaymentID"
-            AutoGenerateColumns="False" Width="100%" >
+            AutoGenerateColumns="False" Width="100%">
             <Columns>
                 <asp:TemplateField HeaderText="Appointment ID">
                     <EditItemTemplate>

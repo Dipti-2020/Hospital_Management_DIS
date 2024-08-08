@@ -224,11 +224,12 @@ namespace CMS_Web
             {
                 int rowIndex = e.RowIndex;
                 dentist_Entity.DentistID = Convert.ToInt32(DentistGridView.DataKeys[rowIndex].Value);
-                dentist_Entity.NameInPrescription = ((TextBox)DentistGridView.Rows[rowIndex].FindControl("txtGridDName")).Text;
-                //dentist_Entity.LastName = ((TextBox)DentistGridView.Rows[rowIndex].FindControl("txtGridLName")).Text;
+                dentist_Entity.BranchLocation = ((TextBox)DentistGridView.Rows[rowIndex].FindControl("txtGridBranch")).Text;
+                dentist_Entity.FirstName = ((TextBox)DentistGridView.Rows[rowIndex].FindControl("txtGridFName")).Text;
+                dentist_Entity.LastName = ((TextBox)DentistGridView.Rows[rowIndex].FindControl("txtGridLName")).Text;
                 dentist_Entity.Email = ((TextBox)DentistGridView.Rows[rowIndex].FindControl("txtGridEmail")).Text;
                 dentist_Entity.ContactNumber = ((TextBox)DentistGridView.Rows[rowIndex].FindControl("txtGridNumber")).Text;
-                //dentist_Entity.LicenseNo = ((TextBox)DentistGridView.Rows[rowIndex].FindControl("txtGridLicense")).Text;
+                
                 dentist_Entity.UpdatedDate = DateTime.Now;
                 dentist_BL.UpdateDentistDetailsBL(dentist_Entity);
 
@@ -278,11 +279,7 @@ namespace CMS_Web
             DataSet ds_grid = new DataSet();
             Add_Dentist_BL dentist_BL = new Add_Dentist_BL();
             ds_grid = dentist_BL.ShowGridViewDetailsBL();
-            DataTable dt = ds_grid.Tables[0];
-            DataView dv = dt.DefaultView;
-            dv.Sort = "CreatedDate DESC";
-            DataTable sortedDT = dv.ToTable();
-            DentistGridView.DataSource = sortedDT;
+            DentistGridView.DataSource = ds_grid;
             DentistGridView.DataBind();
             DentistGridView.UseAccessibleHeader = true;
         }
