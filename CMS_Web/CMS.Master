@@ -40,7 +40,7 @@
                 <asp:Label ID="lblname" runat="server" Text=""></asp:Label>
             </div>
             <div class="header-container">
-                <asp:Image ID="UserImage" runat="server" CssClass="user-image"  />
+                <asp:Image ID="UserImage" runat="server" CssClass="user-image" />
             </div>
         </header>
         <div class="container-fluid">
@@ -85,10 +85,15 @@
                                     </li>
                                 </ul>
                             </li>
-
-
-
                         </ul>
+                    </div>
+
+                    <div class="flex-grow-1">
+                        <!-- Add your other content here -->
+                    </div>
+
+                    <div class="logout-button text-center mt-auto mb-3">
+                        <asp:Button ID="btnLogout" runat="server" CssClass="btnlogout" Text="Logout" OnClick="btnLogout_Click" />
                     </div>
                 </div>
                 <div class="right_part justify-content-between container-content">

@@ -20,5 +20,11 @@ namespace CMS_Web
             //    UserImage.ImageUrl = "~/Images/nature.jpg"; // Default image
             //}
         }
+
+        protected void btnLogout_Click(object sender, EventArgs e)
+        {
+            Session.Abandon();
+            Response.Redirect("~/Login.aspx");
+        }
     }
 }

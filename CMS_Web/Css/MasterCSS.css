@@ -78,6 +78,23 @@ img {
     width: 100%;
     /*margin: 0 auto;*/
 }
+
+.btnlogout {
+    padding: 5px;
+    background-color: #157ede;
+    /*background-color: #dd449b;*/
+    color: white;
+    font-weight: bold;
+    border-radius: 5px;
+    border-color:navy;
+    width: 80px;
+}
+
+    .btnlogout:hover {
+        background-color:navy;
+        color: white;
+     }
+
 .social-icons a:hover {
     color: #077d7f;
 }
