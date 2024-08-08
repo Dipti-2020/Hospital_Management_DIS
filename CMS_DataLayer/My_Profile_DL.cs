@@ -117,20 +117,7 @@ namespace CMS_DataLayer
                 }
             }
         }
-        public DataSet GetAppointmentDetailsBL(int appointmentID)
-        {
-            DataSet appointmentDetails = new DataSet();
-            Add_AppointmentDL appointmentDL = new Add_AppointmentDL();
-            try
-            {
-                appointmentDetails = appointmentDL.GetAppointmentDetails(appointmentID);
-            }
-            catch (Exception ex)
-            {
-                ex.ToString();
-            }
-            return appointmentDetails;
-        }
+       
         public DataSet GetAppointmentDetails(int appointmentID)
         {
             BaseRepository baserepo = new BaseRepository();

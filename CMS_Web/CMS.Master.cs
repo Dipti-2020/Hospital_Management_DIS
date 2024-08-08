@@ -11,14 +11,14 @@ namespace CMS_Web
 	{
 		protected void Page_Load(object sender, EventArgs e)
 		{
-            //if (!string.IsNullOrEmpty(Session["UserImagePath"].ToString()))
-            //{
-            //    UserImage.ImageUrl = Session["UserImagePath"].ToString();
-            //}
-            //else
-            //{
-            //    UserImage.ImageUrl = "~/Images/nature.jpg"; // Default image
-            //}
+            if (!string.IsNullOrEmpty(Session["UserImagePath"].ToString()))
+            {
+                UserImage.ImageUrl = Session["UserImagePath"].ToString();
+            }
+            else
+            {
+                UserImage.ImageUrl = "~/Images/nature.jpg"; // Default image
+            }
         }
 
         protected void btnLogout_Click(object sender, EventArgs e)
