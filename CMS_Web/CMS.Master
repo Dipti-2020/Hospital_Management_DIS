@@ -40,7 +40,7 @@
                 <asp:Label ID="lblname" runat="server" Text=""></asp:Label>
             </div>
             <div class="header-container">
-                <asp:Image ID="UserImage" runat="server" CssClass="user-image" />
+                <asp:Image ID="UserImage" runat="server" CssClass="user-image"  />
             </div>
         </header>
         <div class="container-fluid">
@@ -72,7 +72,7 @@
                                         <a class="nav-link ms-4 py-0" href="AddClinic.aspx">- Add Clinic</a>
                                     </li>
                                     <li class="nav-item">
-                                        <a class="nav-link ms-4 py-0" href="AddDentist.aspx">- Add Dentist</a>
+                                        <a class="nav-link ms-4 py-0" href="AddDentist.aspx">- Add Doctor</a>
                                     </li>
                                     <li class="nav-item">
                                         <a class="nav-link ms-4 py-0" href="AddPatients.aspx">- Add Patients</a>
@@ -85,6 +85,8 @@
                                     </li>
                                 </ul>
                             </li>
+
+
 
                         </ul>
                     </div>
