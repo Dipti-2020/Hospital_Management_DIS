@@ -103,11 +103,13 @@ namespace CMS_DataLayer
                 try
                 {
                     connection.Open();
-                    using (MySqlCommand cmd = new MySqlCommand("Update_Doctort", connection))
+                    using (MySqlCommand cmd = new MySqlCommand("Update_Doctor", connection))
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.AddWithValue("@pDoctorID", dentist_Entity.DentistID);
-                        cmd.Parameters.AddWithValue("@pPrescName", dentist_Entity.NameInPrescription);
+                        cmd.Parameters.AddWithValue("@pBranchLoc", dentist_Entity.BranchLocation);
+                        cmd.Parameters.AddWithValue("@pFirstName", dentist_Entity.FirstName);
+                        cmd.Parameters.AddWithValue("@pLastName", dentist_Entity.LastName);
                         cmd.Parameters.AddWithValue("@pEmail", dentist_Entity.Email);
                         cmd.Parameters.AddWithValue("@pContactNumber", dentist_Entity.ContactNumber);
                         cmd.Parameters.AddWithValue("@pUpdatedDate", dentist_Entity.UpdatedDate);

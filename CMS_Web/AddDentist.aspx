@@ -4,7 +4,7 @@
     <link href="Content/bootstrap.min.css" rel="stylesheet" />
     <link href="Css/CommonCss.css" rel="stylesheet" />
 
-    <%--<link href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css" rel="stylesheet">--%>
+    <link href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css" rel="stylesheet">
     <link href="Content/DataTables/css/dataTables.bootstrap.min.css" rel="stylesheet" />
     <script src="Scripts/DataTables/jquery.dataTables.min.js"></script>
     <script src="Scripts/jquery-3.4.1.min.js"></script>
@@ -38,7 +38,7 @@
                     <div class="col-lg-4">
                         <asp:DropDownList ID="ddBName" CssClass="form-control form-select textboxCss" data-toggle="dropdown" runat="server">
                         </asp:DropDownList>
-                        <asp:RequiredFieldValidator ID="rfvBranchLocation" runat="server" ControlToValidate="ddBName" InitialValue="" 
+                        <asp:RequiredFieldValidator ID="rfvBranchLocation" runat="server" ControlToValidate="ddBName" InitialValue=""
                             ErrorMessage="Branch Location is required." ForeColor="Red" Display="Dynamic"></asp:RequiredFieldValidator>
                     </div>
                 </div>
@@ -63,14 +63,14 @@
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtEmail" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
-                        <asp:RegularExpressionValidator ID="revEmail" runat="server" ControlToValidate="txtEmail" ValidationExpression="^\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*$" ErrorMessage="Please enter a valid email address." Display="Dynamic"> </asp:RegularExpressionValidator>
+                        <asp:RegularExpressionValidator ID="revEmail" runat="server" ControlToValidate="txtEmail" ValidationExpression="^\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*$" ErrorMessage="Please enter a valid email address." Display="Dynamic" ForeColor="Red"> </asp:RegularExpressionValidator>
                     </div>
                     <div class="col-lg-2">
                         <asp:Label ID="lblPswd" runat="server" Text="Password:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtPswd" runat="server" TextMode="Password" CssClass="form-control textboxCss"></asp:TextBox>
-                        <asp:RequiredFieldValidator ID="rfvPswd" runat="server" ControlToValidate="txtPswd" ErrorMessage="Password is required." ForeColor="Red" Display="Dynamic"></asp:RequiredFieldValidator>
+                        <%--<asp:RequiredFieldValidator ID="rfvPswd" runat="server" ControlToValidate="txtPswd" ErrorMessage="Password is required." ForeColor="Red" Display="Dynamic"></asp:RequiredFieldValidator>--%>
                         <asp:RegularExpressionValidator ID="revPswd" runat="server" ControlToValidate="txtPswd" ErrorMessage="Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, and one number." ForeColor="Red" Display="Dynamic" ValidationExpression="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{8,}$"></asp:RegularExpressionValidator>
                         <span class="position-absolute top-50 end-0 translate-middle-y" style="right: 10px; border: none">
                             <%--<i id="showPassword" class="fas fa-eye" style="color: #1F5EC5; margin-right: 10px; font-size: 18px; cursor: pointer;"></i>--%>
@@ -104,8 +104,8 @@
                         <asp:Label ID="lblNumber" runat="server" Text="Contact No:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:TextBox ID="txtNumber" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
-
+                        <asp:TextBox ID="txtNumber" runat="server" CssClass="form-control textboxCss" MaxLength="10"></asp:TextBox>
+                        <asp:RegularExpressionValidator ID="revNumber" runat="server" ControlToValidate="txtNumber" ErrorMessage="Please enter a valid 10-digit mobile number." ValidationExpression="^\d{10}$" Display="Dynamic" ForeColor="Red"></asp:RegularExpressionValidator>
                     </div>
                 </div>
                 <div class="row mb-2">
@@ -144,22 +144,31 @@
             <asp:GridView ID="DentistGridView" runat="server" CssClass="p-5 table table-bordered table-striped" DataKeyNames="DoctorID"
                 OnRowEditing="DentistGridView_RowEditing" OnRowCancelingEdit="DentistGridView_RowCancelingEdit" OnRowDeleting="DentistGridView_RowDeleting" OnRowUpdating="DentistGridView_RowUpdating" AutoGenerateColumns="False" Width="100%">
                 <Columns>
-                    <asp:TemplateField HeaderText="Doctor Name">
+                    <asp:TemplateField HeaderText="Branch">
                         <EditItemTemplate>
-                            <asp:TextBox ID="txtGridDName" runat="server" Text='<%# Bind("NameInPrescription") %>'></asp:TextBox>
+                            <asp:TextBox ID="txtGridBranch" runat="server" Text='<%# Bind("BranchLocation") %>'></asp:TextBox>
                         </EditItemTemplate>
                         <ItemTemplate>
-                            <asp:Label ID="lblGridDName" runat="server" Text='<%# Bind("NameInPrescription") %>'></asp:Label>
+                            <asp:Label ID="lblGridBranch" runat="server" Text='<%# Bind("BranchLocation") %>'></asp:Label>
+                        </ItemTemplate>
+                        <ItemStyle HorizontalAlign="Center" />
+                    </asp:TemplateField>
+                    <asp:TemplateField HeaderText="First Name">
+                        <EditItemTemplate>
+                            <asp:TextBox ID="txtGridFName" runat="server" Text='<%# Bind("FirstName") %>'></asp:TextBox>
+                        </EditItemTemplate>
+                        <ItemTemplate>
+                            <asp:Label ID="lblGridFName" runat="server" Text='<%# Bind("FirstName") %>'></asp:Label>
                         </ItemTemplate>
                     </asp:TemplateField>
-                    <%--<asp:TemplateField HeaderText="Last Name">
+                    <asp:TemplateField HeaderText="Last Name">
                         <EditItemTemplate>
                             <asp:TextBox ID="txtGridLName" runat="server" Text='<%# Bind("LastName") %>'></asp:TextBox>
                         </EditItemTemplate>
                         <ItemTemplate>
                             <asp:Label ID="lblGridLName" runat="server" Text='<%# Bind("LastName") %>'></asp:Label>
                         </ItemTemplate>
-                    </asp:TemplateField>--%>
+                    </asp:TemplateField>
                     <asp:TemplateField HeaderText="Email">
                         <EditItemTemplate>
                             <asp:TextBox ID="txtGridEmail" runat="server" Text='<%# Bind("Email") %>'></asp:TextBox>
@@ -178,41 +187,6 @@
                             <asp:Label ID="lblGridNumber" runat="server" Text='<%# Bind("ContactNumber") %>'></asp:Label>
                         </ItemTemplate>
                         <ItemStyle HorizontalAlign="Center" />
-                    </asp:TemplateField>
-                    <%-- <asp:TemplateField HeaderText="License No.">
-                        <EditItemTemplate>
-                            <asp:TextBox ID="txtGridLicense" runat="server" Text='<%# Bind("LicenseNo") %>'></asp:TextBox>
-                        </EditItemTemplate>
-                        <ItemTemplate>
-                            <asp:Label ID="lblGridLicense" runat="server" Text='<%# Bind("LicenseNo") %>'></asp:Label>
-                        </ItemTemplate>
-                        <ItemStyle HorizontalAlign="Center" />
-                    </asp:TemplateField>--%>
-                    <asp:TemplateField HeaderText="Created by">
-                        <EditItemTemplate>
-                            <asp:TextBox ID="txtCreated" runat="server" Text='<%# Bind("CreatedBy") %>' Enabled="False"></asp:TextBox>
-                        </EditItemTemplate>
-                        <ItemTemplate>
-                            <asp:Label ID="lblcreated" runat="server" Text='<%# Bind("CreatedBy") %>'></asp:Label>
-                        </ItemTemplate>
-                        <ItemStyle HorizontalAlign="Center" />
-                    </asp:TemplateField>
-                    <asp:TemplateField HeaderText="Created Date">
-                        <EditItemTemplate>
-                            <asp:TextBox ID="txtcreatedDate" runat="server" Text='<%# Bind("CreatedDate") %>' Enabled="False"></asp:TextBox>
-                        </EditItemTemplate>
-                        <ItemTemplate>
-                            <asp:Label ID="lblCreatedDate" runat="server" Text='<%# Bind("CreatedDate") %>'></asp:Label>
-                        </ItemTemplate>
-                        <ItemStyle HorizontalAlign="Center" />
-                    </asp:TemplateField>
-                    <asp:TemplateField HeaderText="UpdatedDate">
-                        <EditItemTemplate>
-                            <asp:TextBox runat="server" ID="txtGridUdate" Text='<%#Bind("UpdatedDate") %>'></asp:TextBox>
-                        </EditItemTemplate>
-                        <ItemTemplate>
-                            <asp:Label runat="server" ID="lblGridUdate" Text='<%#Bind("UpdatedDate") %>'></asp:Label>
-                        </ItemTemplate>
                     </asp:TemplateField>
                     <asp:TemplateField HeaderText="Status">
                         <EditItemTemplate>

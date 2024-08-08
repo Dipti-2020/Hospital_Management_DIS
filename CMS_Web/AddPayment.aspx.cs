@@ -27,6 +27,7 @@ namespace CMS_Web
                 txtPName.Text = string.IsNullOrEmpty(patientName) ? "N/A" : patientName;
                 txtDName.Text = string.IsNullOrEmpty(doctorName) ? "N/A" : doctorName;
                 txtAmount.Text = string.IsNullOrEmpty(totalCharges) ? "0.00" : totalCharges;
+                txtAmount.ReadOnly = true;
                 if (int.TryParse(patientId, out int pId))
                 {
                     ViewState["PatientId"] = pId;
@@ -47,6 +48,7 @@ namespace CMS_Web
                 BindPaymentMethodDropdown();
                 BindInstallmentPlanDropdown();
                 ShowGridViewDetails();
+                UpdateVisibilityBasedOn_PaymentType();
             }
         }
 

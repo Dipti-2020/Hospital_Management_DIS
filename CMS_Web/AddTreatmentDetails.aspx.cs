@@ -51,28 +51,18 @@ namespace CMS_Web
             {
                 try
                 {
-                    string[] allowedExtensions = { ".pdf", ".txt", ".doc", ".png" };
-                    string fileExtension = Path.GetExtension(fileUpload.FileName).ToLower();
-
-                    if (allowedExtensions.Contains(fileExtension))
+                    string folderPath = @"D:\CLINIC PROJECT\Patient__Medical_Documents";
+                    if (!Directory.Exists(folderPath))
                     {
-                        string folderPath = @"D:\CLINIC PROJECT\AttchedDocument";
-
-                        if (!Directory.Exists(folderPath))
-                        {
-                            Directory.CreateDirectory(folderPath);
-                        }
-                        string fileName = Path.GetFileName(fileUpload.FileName);
-                        string filePath = Path.Combine(folderPath, fileName);
-                        fileUpload.SaveAs(filePath);
-                        lblUpload.Text = "File uploaded successfully!";
-
+                        Directory.CreateDirectory(folderPath);
                     }
-                    else
-                    {
-
-                    }
-                }
+                    string fileName = Path.GetFileName(fileUpload.FileName);
+                    string filePath = Path.Combine(folderPath, fileName);
+                    fileUpload.SaveAs(filePath);
+                    string relativePath = @"UploadedFiles\" + fileName;
+                    txtAttached.Text = relativePath;
+                    lblUpload.Text = "File uploaded successfully!";
+                   }
                 catch (Exception ex)
                 {
                     Response.Write("<script>alert('Error uploading document: " + ex.Message + "');</script>");
