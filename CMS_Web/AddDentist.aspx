@@ -144,15 +144,7 @@
             <asp:GridView ID="DentistGridView" runat="server" CssClass="p-5 table table-bordered table-striped" DataKeyNames="DoctorID"
                 OnRowEditing="DentistGridView_RowEditing" OnRowCancelingEdit="DentistGridView_RowCancelingEdit" OnRowDeleting="DentistGridView_RowDeleting" OnRowUpdating="DentistGridView_RowUpdating" AutoGenerateColumns="False" Width="100%">
                 <Columns>
-                    <asp:TemplateField HeaderText="Branch">
-                        <EditItemTemplate>
-                            <asp:TextBox ID="txtGridBranch" runat="server" Text='<%# Bind("BranchLocation") %>'></asp:TextBox>
-                        </EditItemTemplate>
-                        <ItemTemplate>
-                            <asp:Label ID="lblGridBranch" runat="server" Text='<%# Bind("BranchLocation") %>'></asp:Label>
-                        </ItemTemplate>
-                        <ItemStyle HorizontalAlign="Center" />
-                    </asp:TemplateField>
+
                     <asp:TemplateField HeaderText="First Name">
                         <EditItemTemplate>
                             <asp:TextBox ID="txtGridFName" runat="server" Text='<%# Bind("FirstName") %>'></asp:TextBox>
@@ -185,6 +177,15 @@
                         </EditItemTemplate>
                         <ItemTemplate>
                             <asp:Label ID="lblGridNumber" runat="server" Text='<%# Bind("ContactNumber") %>'></asp:Label>
+                        </ItemTemplate>
+                        <ItemStyle HorizontalAlign="Center" />
+                    </asp:TemplateField>
+                    <asp:TemplateField HeaderText="Branch">
+                        <EditItemTemplate>
+                            <asp:TextBox ID="txtGridBranch" runat="server" Text='<%# Bind("BranchLocation") %>'></asp:TextBox>
+                        </EditItemTemplate>
+                        <ItemTemplate>
+                            <asp:Label ID="lblGridBranch" runat="server" Text='<%# Bind("BranchLocation") %>'></asp:Label>
                         </ItemTemplate>
                         <ItemStyle HorizontalAlign="Center" />
                     </asp:TemplateField>

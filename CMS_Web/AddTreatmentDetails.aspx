@@ -118,7 +118,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    
     <div class="row overflow-auto">
         <asp:Label ID="lblGridView" runat="server" Text="VIEW DETAILS" CssClass="HeadingLabel"></asp:Label>
 
@@ -171,4 +171,5 @@
             </Columns>
         </asp:GridView>
     </div>
+        </div>
 </asp:Content>
