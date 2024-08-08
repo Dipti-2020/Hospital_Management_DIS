@@ -10,6 +10,7 @@
     <link href="../Content/bootstrap.min.css" rel="stylesheet" />
     <link href="../Content/all.css" rel="stylesheet" />
     <link href="../Css/MasterCSS.css" rel="stylesheet" />
+    <link href="../Content/fontawesome.min.css" rel="stylesheet" />
     <link href="https://cdn.datatables.net/1.10.20/css/jquery.dataTables.css" rel="stylesheet" type="text/css" />
     <style>
         .header-container {
@@ -19,6 +20,7 @@
             /*background-color: #f8f8f8;*/
             border-bottom: 1px solid #ddd;
         }
+
         .user-image {
             border-radius: 50%;
             width: 60px;
@@ -38,94 +40,52 @@
                 <asp:Label ID="lblname" runat="server" Text=""></asp:Label>
             </div>
             <div class="header-container">
-                <asp:Image ID="UserImage" runat="server" CssClass="user-image"/>
+                <asp:Image ID="UserImage" runat="server" CssClass="user-image" />
             </div>
         </header>
         <div class="container-fluid">
             <div class="row w-100">
-                <div class="left_part d-flex flex-column justify-content-between col-auto">
+                <div class="left_part col-2 d-flex flex-column justify-content-between">
                     <div>
                         <ul class="nav nav-pills flex-column pt-5 mt-sm-0" id="menu">
-
-                            <li class="nav-item disabled">
-                                <a href="MyProfile.aspx" class="nav-link text-center text-sm-start">
-                                    <i class="fa fa-home"></i>
+                            <li class="nav-item">
+                                <a href="#sidemenu" class="nav-link text-center text-sm-start" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="sidemenu">
+                                    <i class="fas fa-tachometer-alt"></i>
                                     <span class="ms-3 d-none d-sm-inline">My Dashboard</span>
-                                    <i class="fa fa-caret-down "></i>
-
+                                    <i class="fa fa-caret-down"></i>
                                 </a>
-                                <ul class="nav collapse ms-1 flex-column" id="s1idemenu" data-bs-parent="#menu">
-                                    <li class="nav-item ">
-                                        <a class="nav-link ms-4 py-0" href="MyProfile.aspx">- Profile </a></li>
+                                <ul class="nav collapse ms-1 flex-column" id="sidemenu" data-bs-parent="#menu">
+                                    <li class="nav-item">
+                                        <a class="nav-link ms-4 py-0" href="MyProfile.aspx">- My Profile</a>
+                                    </li>
                                 </ul>
                             </li>
-                            <li class="nav-item disabled">
-                                <a href="#smenu" data-bs-toggle="collapse" class="nav-link text-center text-sm-start ">
-                                    <i class="fa fa-home "></i><span class=" ms-3 d-none d-sm-inline">Clinic Management</span>
-                                    <i class="fa fa-caret-down "></i>
+
+                            <li class="nav-item">
+                                <a href="#smenu" data-bs-toggle="collapse" class="nav-link text-center text-sm-start" role="button" aria-expanded="false" aria-controls="smenu">
+                                    <i class="fas fa-clinic-medical"></i>
+                                    <span class="ms-3 d-none d-sm-inline">Clinic Management</span>
+                                    <i class="fa fa-caret-down"></i>
                                 </a>
                                 <ul class="nav collapse ms-1 flex-column" id="smenu" data-bs-parent="#menu">
-                                    <li class="nav-item ">
-                                        <a class="nav-link ms-4 py-0" href="AddClinic.aspx">- Add Clinic </a></li>
-                                    <li class="nav-item ">
-                                        <a class="nav-link ms-4 py-0" href="AddDentist.aspx">- Add Dentist </a></li>
-                                    <li class="nav-item ">
-                                        <a class="nav-link ms-4 py-0" href="AddPatients.aspx">- Add Patients </a></li>
-                                    <li class="nav-item ">
-                                        <a class="nav-link ms-4 py-0" href="AddAppointment.aspx">- Add Appointment </a></li>
-                                    <li class="nav-item ">
-                                        <a class="nav-link ms-4 py-0" href="AddTreatmentPlan.aspx">- Add Treatment Plan </a></li>
+                                    <li class="nav-item">
+                                        <a class="nav-link ms-4 py-0" href="AddClinic.aspx">- Add Clinic</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link ms-4 py-0" href="AddDentist.aspx">- Add Dentist</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link ms-4 py-0" href="AddPatients.aspx">- Add Patients</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link ms-4 py-0" href="AddAppointment.aspx">- Add Appointment</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link ms-4 py-0" href="AddTreatmentPlan.aspx">- Add Treatment Plan</a>
+                                    </li>
                                 </ul>
                             </li>
-                            <li class="nav-item disabled">
-                                <a href="#sidemenu1" data-bs-toggle="collapse" class="nav-link text-center text-sm-start ">
-                                    <i class="fa fa-home "></i><span class=" ms-3 d-none d-sm-inline">My Clinic </span>
-                                    <i class="fa fa-caret-down "></i>
-                                </a>
 
-                            </li>
-                            <li class="nav-item disabled">
-                                <a href="#sidemenu2" data-bs-toggle="collapse" class="nav-link">
-                                    <i class="fas fa-handshake "></i><span class="ms-3 me-5 d-none d-sm-inline">My Appointments</span>
-                                    <i class="fa fa-caret-down "></i>
-                                </a>
-                            </li>
-                            <li class="nav-item disabled">
-                                <a href="#sidemenu3" data-bs-toggle="collapse" class="nav-link">
-                                    <i class="fas fa-money-check-alt"></i><span class="ms-3 me-5 d-none d-sm-inline">My Patients </span>
-                                    <i class="fa fa-caret-down "></i>
-                                </a>
-                                <ul class="nav collapse ms-1 flex-column" id="sidemenu3" data-bs-parent="#menu">
-                                </ul>
-                            </li>
-                            <li class="nav-item disabled">
-                                <a href="#sidemenu4" data-bs-toggle="collapse" class="nav-link">
-                                    <i class="fas fa-tasks"></i><span class="ms-3 me-5 d-none d-sm-inline">Finance </span>
-                                    <i class="fa fa-caret-down "></i>
-                                </a>
-                            </li>
-                            <li class="nav-item disabled">
-                                <a href="#sidemenu5" data-bs-toggle="collapse" class="nav-link">
-                                    <i class="fas fa-edit"></i><span class="ms-3 me-5 d-none d-sm-inline">Manage Users </span>
-                                    <i class="fa fa-caret-down "></i>
-                                </a>
-                            </li>
-                            <li class="nav-item disabled">
-                                <a href="#sidemenu6" data-bs-toggle="collapse" class="nav-link">
-                                    <i class="far fa-calendar-check"></i><span class="ms-3 me-5 d-none d-sm-inline">Download Data </span>
-                                    <i class="fa fa-caret-down "></i>
-                                </a>
-                                <ul class="nav collapse ms-1 flex-column" id="sidemenu6" data-bs-parent="#menu">
-                                </ul>
-                            </li>
-                            <li class="nav-item disabled">
-                                <a href="#sidemenu7" data-bs-toggle="collapse" class="nav-link">
-                                    <i class="fas fa-clipboard-list"></i><span class="ms-3 me-5 d-none d-sm-inline">Settings </span>
-                                    <i class="fa fa-caret-down "></i>
-                                </a>
-                                <ul class="nav collapse ms-1 flex-column" id="sidemenu7" data-bs-parent="#menu">
-                                </ul>
-                            </li>
                         </ul>
                     </div>
                 </div>
