@@ -105,11 +105,6 @@ namespace CMS_DataLayer
                     MySqlDataAdapter da = new MySqlDataAdapter(cmd);
                     DataSet doctor = new DataSet();
                     da.Fill(doctor);
-                    //if (doctor.Tables.Count == 0 || doctor.Tables[0].Rows.Count == 0)
-                    //{
-                    //    Console.WriteLine("No appointments available for today.");
-                    //}
-
                     return doctor;
                 }
                 catch (Exception ex)

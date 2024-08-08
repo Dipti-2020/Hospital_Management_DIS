@@ -138,20 +138,15 @@ namespace CMS_Web
             {
                 DataSet ds = my_Profile_BL.GetAppointmentsByDoctorBL(doctorID);
 
-                //ProfileGridView.DataSource = ds;
-                //ProfileGridView.DataBind();
                 if (ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
                 {
-                    // Bind the DataSet to the GridView
                     ProfileGridView.DataSource = ds.Tables[0];
                     ProfileGridView.DataBind();
-
-                    // Hide the message label if appointments are present
                     lblMessage.Visible = false;
                 }
                 else
                 {
-                    // Clear the GridView and show a message if no appointments are present
+                    
                     ProfileGridView.DataSource = null;
                     ProfileGridView.DataBind();
 
