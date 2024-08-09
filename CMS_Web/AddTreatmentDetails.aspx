@@ -118,58 +118,54 @@
                 </div>
             </div>
         </div>
-    
-    <div class="row overflow-auto">
-        <asp:Label ID="lblGridView" runat="server" Text="VIEW DETAILS" CssClass="HeadingLabel"></asp:Label>
 
-        <asp:GridView ID="TreatmentDetailsGridView" runat="server" CssClass="p-5 table table-bordered table-striped" DataKeyNames="TreatmentDetailsID"
-            Width="100%" AutoGenerateColumns="false">
-            <Columns>
-                <asp:TemplateField HeaderText="Patient Name">
-                    <EditItemTemplate>
-                        <asp:TextBox ID="txtGridPName" runat="server" Text='<%# Bind("PatientName") %>'></asp:TextBox>
-                    </EditItemTemplate>
-                    <ItemTemplate>
-                        <asp:Label ID="lblGridPName" runat="server" Text='<%# Bind("PatientName") %>'></asp:Label>
-                    </ItemTemplate>
-                </asp:TemplateField>
-                <asp:TemplateField HeaderText="Treatment Plan">
-                    <EditItemTemplate>
-                        <asp:TextBox ID="txtGridTPlan" runat="server" Text='<%# Bind("TreatmentPlan") %>'></asp:TextBox>
+        <div class="row overflow-auto">
+            <asp:Label ID="lblGridView" runat="server" Text="VIEW DETAILS" CssClass="HeadingLabel"></asp:Label>
 
-                    </EditItemTemplate>
-                    <ItemTemplate>
-                        <asp:Label ID="lblGridTPlan" runat="server" Text='<%# Bind("TreatmentPlan") %>'></asp:Label>
-                    </ItemTemplate>
-                </asp:TemplateField>
-                <asp:TemplateField HeaderText="Attached Document">
-                    <EditItemTemplate>
-                        <asp:TextBox ID="txtGridDoc" runat="server" Text='<%# Bind("DocumentLink") %>'></asp:TextBox>
-                    </EditItemTemplate>
-                    <ItemTemplate>
-                        <asp:Label ID="lblGridDoc" runat="server" Text='<%# Bind("DocumentLink") %>'></asp:Label>
-                    </ItemTemplate>
-                    <ItemStyle HorizontalAlign="Center" />
-                </asp:TemplateField>
-                <asp:TemplateField HeaderText="Total Charges">
-                    <EditItemTemplate>
-                        <asp:TextBox ID="txtGridCharges" runat="server" Text='<%# Bind("TotalCharges") %>'></asp:TextBox>
-                    </EditItemTemplate>
-                    <ItemTemplate>
-                        <asp:Label ID="lblGridCharges" runat="server" Text='<%# Bind("TotalCharges") %>'></asp:Label>
-                    </ItemTemplate>
-                    <ItemStyle HorizontalAlign="Center" />
-                </asp:TemplateField>
-                <asp:TemplateField HeaderText="Go to Payment Screen">
-                    <ItemTemplate>
-                        <asp:LinkButton ID="btnPaymentDetails" runat="server"
-                            CommandName="PaymentStatus"
-                            CommandArgument='<%# Eval("TreatmentDetailsID") %>'
-                            OnClick="btnPaymentDetails_Click">Payment Status</asp:LinkButton>
-                    </ItemTemplate>
-                </asp:TemplateField>
-            </Columns>
-        </asp:GridView>
-    </div>
+            <asp:GridView ID="TreatmentDetailsGridView" runat="server" CssClass="p-5 table table-bordered table-striped" DataKeyNames="TreatmentDetailsID"
+                Width="100%" AutoGenerateColumns="false" OnRowCommand="GridView1_RowCommand">
+                <Columns>
+                    <asp:TemplateField HeaderText="Patient Name">
+                        <EditItemTemplate>
+                            <asp:TextBox ID="txtGridPName" runat="server" Text='<%# Bind("PatientName") %>'></asp:TextBox>
+                        </EditItemTemplate>
+                        <ItemTemplate>
+                            <asp:Label ID="lblGridPName" runat="server" Text='<%# Bind("PatientName") %>'></asp:Label>
+                        </ItemTemplate>
+                    </asp:TemplateField>
+                    <asp:TemplateField HeaderText="Treatment Plan">
+                        <EditItemTemplate>
+                            <asp:TextBox ID="txtGridTPlan" runat="server" Text='<%# Bind("TreatmentPlan") %>'></asp:TextBox>
+
+                        </EditItemTemplate>
+                        <ItemTemplate>
+                            <asp:Label ID="lblGridTPlan" runat="server" Text='<%# Bind("TreatmentPlan") %>'></asp:Label>
+                        </ItemTemplate>
+                    </asp:TemplateField>
+                    <asp:TemplateField HeaderText="Attached Document">
+                        <ItemTemplate>
+                            <asp:LinkButton ID="lnkDownload" runat="server" CommandName="Download" CommandArgument='<%# Eval("DocumentLink") %>' Text="Download" />
+                        </ItemTemplate>
+                    </asp:TemplateField>
+                    <asp:TemplateField HeaderText="Total Charges">
+                        <EditItemTemplate>
+                            <asp:TextBox ID="txtGridCharges" runat="server" Text='<%# Bind("TotalCharges") %>'></asp:TextBox>
+                        </EditItemTemplate>
+                        <ItemTemplate>
+                            <asp:Label ID="lblGridCharges" runat="server" Text='<%# Bind("TotalCharges") %>'></asp:Label>
+                        </ItemTemplate>
+                        <ItemStyle HorizontalAlign="Center" />
+                    </asp:TemplateField>
+                    <asp:TemplateField HeaderText="Go to Payment Screen">
+                        <ItemTemplate>
+                            <asp:LinkButton ID="btnPaymentDetails" runat="server"
+                                CommandName="PaymentStatus"
+                                CommandArgument='<%# Eval("TreatmentDetailsID") %>'
+                                OnClick="btnPaymentDetails_Click">Payment Status</asp:LinkButton>
+                        </ItemTemplate>
+                    </asp:TemplateField>
+                </Columns>
+            </asp:GridView>
         </div>
+    </div>
 </asp:Content>

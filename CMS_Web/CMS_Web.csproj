@@ -425,6 +425,7 @@
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Images\ProfilePhoto\" />
+    <Folder Include="PatientReports\" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

@@ -51,18 +51,13 @@ namespace CMS_Web
             {
                 try
                 {
-                    string folderPath = @"D:\CLINIC PROJECT\Patient__Medical_Documents";
-                    if (!Directory.Exists(folderPath))
-                    {
-                        Directory.CreateDirectory(folderPath);
-                    }
                     string fileName = Path.GetFileName(fileUpload.FileName);
-                    string filePath = Path.Combine(folderPath, fileName);
+                    string relativePath = "~/PatientReports/" + fileName;
+                    string filePath = Server.MapPath(relativePath);
                     fileUpload.SaveAs(filePath);
-                    string relativePath = @"UploadedFiles\" + fileName;
                     txtAttached.Text = relativePath;
                     lblUpload.Text = "File uploaded successfully!";
-                   }
+                 }
                 catch (Exception ex)
                 {
                     Response.Write("<script>alert('Error uploading document: " + ex.Message + "');</script>");
@@ -237,7 +232,35 @@ namespace CMS_Web
             TreatmentDetailsGridView.DataSource = ds_grid;
             TreatmentDetailsGridView.DataBind();
             TreatmentDetailsGridView.UseAccessibleHeader = true;
+           
         }
+        protected void GridView1_RowCommand(object sender, GridViewCommandEventArgs e)
+        {
+            if (e.CommandName == "Download")
+            {
+                string filePath = e.CommandArgument.ToString();
+                DownloadFile(filePath);
+            }
+        }
+        private void DownloadFile(string filePath)
+        {
+            string absolutePath = Server.MapPath(filePath);
 
+            if (File.Exists(absolutePath))
+            {
+                FileInfo fileInfo = new FileInfo(absolutePath);
+
+                Response.Clear();
+                Response.ContentType = "application/octet-stream";
+                Response.AddHeader("Content-Disposition", "attachment; filename=" + fileInfo.Name);
+                Response.AddHeader("Content-Length", fileInfo.Length.ToString());
+                Response.WriteFile(absolutePath);
+                Response.End();
+            }
+            else
+            {
+                Response.Write("<script>alert('File not found.');</script>");
+            }
+        }
     }
 }

@@ -8,7 +8,6 @@
     <link href="Content/DataTables/css/dataTables.bootstrap.min.css" rel="stylesheet" />
     <script src="Scripts/DataTables/jquery.dataTables.min.js"></script>
     <script src="Scripts/jquery-3.4.1.min.js"></script>
-
     <script>
         $(document).ready(function () {
 
@@ -33,24 +32,22 @@
                         <asp:TextBox ID="txtCName" runat="server" CssClass="form-control textboxCss" ReadOnly="True"></asp:TextBox>
                     </div>
                     <div class="col-lg-2">
-                        <asp:Label ID="lblBName" runat="server" Text="Branch Location:"></asp:Label>
+                        <asp:Label ID="lblBName" runat="server" Text="Branch Location:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:DropDownList ID="ddBName" CssClass="form-control form-select textboxCss" data-toggle="dropdown" runat="server">
                         </asp:DropDownList>
-                        <asp:RequiredFieldValidator ID="rfvBranchLocation" runat="server" ControlToValidate="ddBName" InitialValue=""
-                            ErrorMessage="Branch Location is required." ForeColor="Red" Display="Dynamic"></asp:RequiredFieldValidator>
                     </div>
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
-                        <asp:Label ID="lblFName" runat="server" Text="First Name:"></asp:Label>
+                        <asp:Label ID="lblFName" runat="server" Text="First Name:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtFName" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
                     <div class="col-lg-2">
-                        <asp:Label ID="lblLName" runat="server" Text="Last Name:"></asp:Label>
+                        <asp:Label ID="lblLName" runat="server" Text="Last Name:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtLName" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
@@ -59,14 +56,14 @@
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
-                        <asp:Label ID="lblEmail" runat="server" Text="Email:"></asp:Label>
+                        <asp:Label ID="lblEmail" runat="server" Text="Email:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtEmail" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                         <asp:RegularExpressionValidator ID="revEmail" runat="server" ControlToValidate="txtEmail" ValidationExpression="^\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*$" ErrorMessage="Please enter a valid email address." Display="Dynamic" ForeColor="Red"> </asp:RegularExpressionValidator>
                     </div>
                     <div class="col-lg-2">
-                        <asp:Label ID="lblPswd" runat="server" Text="Password:"></asp:Label>
+                        <asp:Label ID="lblPswd" runat="server" Text="Password:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtPswd" runat="server" TextMode="Password" CssClass="form-control textboxCss"></asp:TextBox>
@@ -80,7 +77,7 @@
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
-                        <asp:Label ID="lblRole" runat="server" Text="Role:"></asp:Label>
+                        <asp:Label ID="lblRole" runat="server" Text="Role:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:DropDownList ID="ddRole" CssClass="form-control form-select textboxCss" data-toggle="dropdown" runat="server">
@@ -101,7 +98,7 @@
                         <asp:TextBox ID="txtDegree" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
                     <div class="col-lg-2">
-                        <asp:Label ID="lblNumber" runat="server" Text="Contact No:"></asp:Label>
+                        <asp:Label ID="lblNumber" runat="server" Text="Contact No:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtNumber" runat="server" CssClass="form-control textboxCss" MaxLength="10"></asp:TextBox>

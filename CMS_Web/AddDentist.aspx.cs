@@ -292,39 +292,9 @@ namespace CMS_Web
                     string fileName = Path.GetFileName(fileUpload.FileName);
                     string relativePath = "~/Images/" + fileName;
                     string filePath = Server.MapPath(relativePath);
-
-                    // Save the file to the server
                     fileUpload.SaveAs(filePath);
                     lblPhotoFilePath.Text = relativePath;
                     lblUploadStatus.Text = "File uploaded successfully!";
-
-                    //// Save the relative path in the database
-                    //UserData userData = new UserData();
-                    //int userId = 1; // Replace with the actual user's ID
-                    //userData.SaveUserImagePath(userId, relativePath);
-
-                    // Update the displayed image
-                    //UserImage.ImageUrl = relativePath;
-
-
-                    //string[] allowedExtensions = { ".jpg", ".jpeg", ".png", ".gif" };
-                    //string fileExtension = Path.GetExtension(fileUpload.FileName).ToLower();
-
-                    //if (allowedExtensions.Contains(fileExtension))
-                    //{
-                    //    string folderPath = @"D:\CLINIC PROJECT\ClinicManagement_CMS\CMS_Web\Images";
-
-                    //    if (!Directory.Exists(folderPath))
-                    //    {
-                    //        Directory.CreateDirectory(folderPath);
-                    //    }
-                    //    string fileName = Path.GetFileName(fileUpload.FileName);
-                    //    string filePath = Path.Combine(folderPath, fileName);
-                    //    fileUpload.SaveAs(filePath);
-                    //    lblPhotoFilePath.Text=filePath;
-                    //    lblUploadStatus.Text = "File uploaded successfully!";
-
-                    //}
 
                 }
                 catch (Exception ex)
