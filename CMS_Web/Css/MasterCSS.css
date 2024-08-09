@@ -89,11 +89,10 @@ img {
     border-color:navy;
     width: 80px;
 }
-
     .btnlogout:hover {
         background-color:navy;
         color: white;
-     }
+    }
 
 .social-icons a:hover {
     color: #077d7f;
