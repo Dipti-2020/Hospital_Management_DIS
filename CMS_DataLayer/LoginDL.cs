@@ -28,7 +28,7 @@ namespace CMS_DataLayer
                 try
                 {
                     connection.Open();
-                    MySqlCommand cmd = new MySqlCommand("SELECT user_email FROM login_master where user_email = @useremail and password = @password", connection);
+                    MySqlCommand cmd = new MySqlCommand("SELECT user_email,first_name FROM login_master where user_email = @useremail and password = @password", connection);
                     cmd.Parameters.AddWithValue("@useremail", logent.UserEmail);
                     cmd.Parameters.AddWithValue("@password", logent.Password);
                     MySqlDataAdapter sda = new MySqlDataAdapter(cmd);
