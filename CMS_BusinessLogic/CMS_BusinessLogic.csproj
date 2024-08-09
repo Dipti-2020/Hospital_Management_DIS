@@ -102,7 +102,6 @@
     <Compile Include="Add_Treatment_Plan_BL.cs" />
     <Compile Include="Class1.cs" />
     <Compile Include="LoginBL.cs" />
-    <Compile Include="My_DashBoard_BL.cs" />
     <Compile Include="My_Profile_BL.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
