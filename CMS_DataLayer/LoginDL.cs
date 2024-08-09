@@ -50,7 +50,7 @@ namespace CMS_DataLayer
         public string GetUserImagePath(string userEmail)
         {
             BaseRepository baserepo = new BaseRepository();
-            string Email="";
+            string path="";
 
             using (var connection = baserepo.GetDBConnection())
             {
@@ -65,10 +65,10 @@ namespace CMS_DataLayer
                     {
                         if (reader.Read())
                         {
-                           Email = reader.GetString(0);
+                            path = reader.GetString(0);
                         }
                     }
-                    return Email;
+                    return path;
                 }
                 catch (Exception ex)
                 {

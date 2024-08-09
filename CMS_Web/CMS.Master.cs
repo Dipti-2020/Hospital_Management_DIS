@@ -11,11 +11,19 @@ namespace CMS_Web
 	{
 		protected void Page_Load(object sender, EventArgs e)
 		{
-            if (!string.IsNullOrEmpty(Session["UserImagePath"].ToString()))
+            if (Session["UserImagePath"] != null)
             {
-                UserImage.ImageUrl = Session["UserImagePath"].ToString();
+
+                if (!string.IsNullOrEmpty(Session["UserImagePath"].ToString()))
+                {
+                    UserImage.ImageUrl = Session["UserImagePath"].ToString();
+                }
+                else
+                {
+                    UserImage.ImageUrl = "~/Images/nature.jpg"; // Default image
+                }
             }
-            else
+            else 
             {
                 UserImage.ImageUrl = "~/Images/nature.jpg"; // Default image
             }

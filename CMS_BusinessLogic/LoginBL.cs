@@ -31,8 +31,8 @@ namespace CMS_BusinessLogic
         {
             DataSet dspath = new DataSet();
             LoginDL loginDL = new LoginDL();
-            string email = loginDL.GetUserImagePath(userEmail);
-            return email;
+            string path = loginDL.GetUserImagePath(userEmail);
+            return path;
         }
 
     }
