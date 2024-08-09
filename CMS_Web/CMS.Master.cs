@@ -11,9 +11,17 @@ namespace CMS_Web
 	{
 		protected void Page_Load(object sender, EventArgs e)
 		{
+            if (Session["username"] != null)
+            {
+                UserName.InnerText = "Dr." + Session["username"].ToString();
+            }
+            else
+            {
+                UserName.InnerText = "Welcome, User";
+            }
+
             if (Session["UserImagePath"] != null)
             {
-
                 if (!string.IsNullOrEmpty(Session["UserImagePath"].ToString()))
                 {
                     UserImage.ImageUrl = Session["UserImagePath"].ToString();

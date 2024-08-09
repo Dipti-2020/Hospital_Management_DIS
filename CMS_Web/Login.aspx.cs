@@ -42,19 +42,29 @@ namespace CMS_Web
                 string userEmail=txtEmailID.Text;
 
                 DataSet ds = objLogin.getMyLogin(login);
-                if (ds.Tables[0].Rows.Count == 0)
-                {
-                    Response.Write("<script>alert('Invalid Credentials !!');</script>");
-                }
-                else
-                {
-                    Response.Write("<script>alert('Login Successfull !!');</script>");
-                    LoginBL objLoginBL = new LoginBL();
-                    string imagePath = objLoginBL.GetUserImagePath(userEmail);
-                    Session["UserImagePath"] = imagePath;
-                    Response.Redirect("MyProfile.aspx", false);
-                    Context.ApplicationInstance.CompleteRequest();
-                }
+                
+                    if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
+                    {
+                        // Access the first DataTable
+                        DataTable dt = ds.Tables[0];
+
+                        // Access the first DataRow
+                        DataRow row = dt.Rows[0];
+                       
+                        userEmail = row["user_email"].ToString();
+                        string userName = row["first_name"].ToString();
+                        Session["username"]=userName;
+                        Response.Write("<script>alert('Login Successfull !!');</script>");
+                        LoginBL objLoginBL = new LoginBL();
+                        string imagePath = objLoginBL.GetUserImagePath(userEmail);
+                        Session["UserImagePath"] = imagePath;
+                        Response.Redirect("MyProfile.aspx", false);
+                        Context.ApplicationInstance.CompleteRequest();
+                    }
+                    else
+                    {
+                        Response.Write("<script>alert('Invalid Credentials !!');</script>");
+                    }
             }
             catch (Exception ex)
             {
