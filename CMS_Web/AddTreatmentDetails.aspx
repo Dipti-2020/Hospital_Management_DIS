@@ -109,14 +109,77 @@
                         <asp:Button ID="btnUpload" class="form-group btnStyle mb-2" runat="server" Text="Upload" BorderColor="#028E8E" OnClick="btnUpload_Click" />
                         <asp:Label ID="lblUpload" runat="server" Text=""></asp:Label>
                     </div>
+                </div>
+                <div class="row overflow-auto">
+                    <%--<div class="col-lg-2">
+                        <asp:Label ID="lblAdd" runat="server" Text="Attached more report"></asp:Label>
+                    </div>--%>
+                    <%--<div class="col-lg-6 text-center">
+                        <button type="button" class="form-group btnStyle mb-2" data-bs-toggle="modal" data-bs-target="#report" style="width: 200px">Attached more report</button>
+                    </div>--%>
+                    <div class="col-lg-12 text-end">
+                        <button type="button" class="form-group btnStyle mb-2 me-2" data-bs-toggle="modal" data-bs-target="#report" style="width: 200px">Attached more report</button>
+                        <asp:Button ID="btnSubmit" runat="server" Text="Save" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnSubmit_Click" />
+                        &nbsp;&nbsp;
+                        <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="90px" OnClick="btnCancel_Click" />
+                    </div>
+                    <div class="modal fade" id="report" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-lg">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="staticBackdropLabel">ADD MEDICAL REPORT</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="row mb-2">
+                                        <div class="col-lg-2">
+                                            <asp:Label ID="lblDocName" runat="server" Text="Medical Document Name:"></asp:Label>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <asp:TextBox ID="txtDocName" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
+                                        </div>
+                                        <div class="col-lg-2">
+                                            <asp:Label ID="lblDocDate" runat="server" Text="Document Date:"></asp:Label>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <asp:TextBox ID="txtDocDate" runat="server" CssClass="form-control textboxCss" TextMode="Date"></asp:TextBox>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-lg-2">
+                                            <asp:Label ID="lblAttachedReport" runat="server" Text="Attached Report:"></asp:Label>
+                                        </div>
+                                        <div class="col-lg-2">
+                                            <asp:TextBox ID="txtAttachedReport" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
+                                        </div>
+                                        <div class="col-lg-3">
+                                            <%-- <asp:FileUpload ID="fileUplaodAttached" runat="server" CssClass="form-control" AllowMultiple="true" />--%>
+                                            <input type="file" id="fileUploadAttached" name="fileUploadAttached" multiple />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <div class="row mb-2">
+                                        <div class="col-lg text-end">
+                                            <asp:Button ID="btnSaveModal" runat="server" Text="Save" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnSaveModal_Click" />
+                                            &nbsp;&nbsp;
+                                            <asp:Button ID="btnCancelModal" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="90px" OnClick="btnCancelModal_Click" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
+            </div>
+            <%-- <div class="row mb-2">
                     <div class="col-lg-6 text-end">
                         <asp:Button ID="btnSubmit" runat="server" Text="Save" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnSubmit_Click" />
                         &nbsp;&nbsp;
                         <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="90px" OnClick="btnCancel_Click" />
                     </div>
-                </div>
-            </div>
+                </div>--%>
         </div>
 
         <div class="row overflow-auto">
@@ -156,6 +219,7 @@
                         </ItemTemplate>
                         <ItemStyle HorizontalAlign="Center" />
                     </asp:TemplateField>
+
                     <asp:TemplateField HeaderText="Go to Payment Screen">
                         <ItemTemplate>
                             <asp:LinkButton ID="btnPaymentDetails" runat="server"

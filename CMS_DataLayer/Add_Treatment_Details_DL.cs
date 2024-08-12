@@ -124,6 +124,10 @@ namespace CMS_DataLayer
                 }
             }
         }
+        //public DataSet SaveMedicalHistoryDocDL(List<MedicalDocument> documents)
+        //{
+            
+        //}
         public DataSet ShowGridViewDetailsDL(int appointmentID)
         {
             BaseRepository baserepo = new BaseRepository();

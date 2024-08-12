@@ -269,5 +269,46 @@ namespace CMS_Web
                 Response.Write("<script>alert('File not found.');</script>");
             }
         }
+        protected void btnSaveModal_Click(object sender, EventArgs e)
+        {
+            if (Request.Files.Count > 0)
+            {
+                string patientId = ViewState["PatientId"]?.ToString() ?? "UnknownPatient";
+                string folderPath = Server.MapPath("~/PatientDocuments/" + patientId);
+                if (!Directory.Exists(folderPath))
+                {
+                    Directory.CreateDirectory(folderPath);
+                }
+                List<string> savedFiles = new List<string>();
+                for (int i = 0; i < Request.Files.Count; i++)
+                {
+                    HttpPostedFile file = Request.Files[i];
+                    if (file != null && file.ContentLength > 0)
+                    {
+                        string fileName = Path.GetFileName(file.FileName);
+                        string filePath = Path.Combine(folderPath, fileName);
+
+                        // Save the file
+                        file.SaveAs(filePath);
+
+                        // Track saved files
+                        savedFiles.Add(filePath);
+                    }
+                }
+                lblUpload.Text = "Files uploaded successfully!";
+                txtAttached.Text = string.Join(", ", savedFiles);
+            }
+            else
+            {
+                lblUpload.Text = "No files selected.";
+            }
+        }
+
+        protected void btnCancelModal_Click(object sender, EventArgs e)
+        {
+
+        }
+
+       
     }
 }
