@@ -36,7 +36,14 @@ namespace CMS_Web
                 }
                 BindTreatmentStatusDropdown();
                 BindTreatmentPlanDropdown();
-                ShowGridViewDetails();
+                if (int.TryParse(appointmentID, out int appointId))
+                {
+                    ShowGridViewDetails(appointId);
+                }
+                else
+                {
+                    Response.Write("<script>alert('Invalid Appointment ID.');</script>");
+                }
             }
         }
         /// <summary>
@@ -108,7 +115,7 @@ namespace CMS_Web
                 details_Entity.AttachedReport = txtAttached.Text;
 
                 details_BL.SaveTreatmentDetailsBL(details_Entity);
-                ShowGridViewDetails();
+                ShowGridViewDetails(details_Entity.AppointmentID);
                 Response.Write("<script>alert('TreatmentDetails added succsessfully !!');</script>");
             }
             catch (Exception ex)
@@ -224,11 +231,11 @@ namespace CMS_Web
         /// This function used to show the grid view details
         /// Craeted By:Diptimayee
         /// </summary>
-        public void ShowGridViewDetails()
+        public void ShowGridViewDetails(int appointmentID)
         {
             DataSet ds_grid = new DataSet();
             Add_Treatment_Details_BL details_BL = new Add_Treatment_Details_BL();
-            ds_grid = details_BL.ShowGridViewDetailsBL();
+            ds_grid = details_BL.ShowGridViewDetailsBL(appointmentID);
             TreatmentDetailsGridView.DataSource = ds_grid;
             TreatmentDetailsGridView.DataBind();
             TreatmentDetailsGridView.UseAccessibleHeader = true;

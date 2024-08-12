@@ -124,7 +124,7 @@ namespace CMS_DataLayer
                 }
             }
         }
-        public DataSet ShowGridViewDetailsDL()
+        public DataSet ShowGridViewDetailsDL(int appointmentID)
         {
             BaseRepository baserepo = new BaseRepository();
             using (var connection = baserepo.GetDBConnection())
@@ -134,6 +134,7 @@ namespace CMS_DataLayer
                     connection.Open();
                     MySqlCommand cmd = new MySqlCommand("Show_GridView_TreatmentDetails", connection);
                     cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("p_AppointmentID", appointmentID);
                     MySqlDataAdapter da = new MySqlDataAdapter(cmd);
                     DataSet ds_grid = new DataSet();
                     da.Fill(ds_grid);

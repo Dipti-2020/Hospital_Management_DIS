@@ -161,6 +161,7 @@
     <Content Include="AddPayment.aspx" />
     <Content Include="AddTreatmentDetails.aspx" />
     <Content Include="AddTreatmentPlan.aspx" />
+    <Content Include="Add_Documents.aspx" />
     <Content Include="Contact.aspx" />
     <Content Include="Content\all.css" />
     <Content Include="Content\all.min.css" />
@@ -351,6 +352,13 @@
     </Compile>
     <Compile Include="AddTreatmentPlan.aspx.designer.cs">
       <DependentUpon>AddTreatmentPlan.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Add_Documents.aspx.cs">
+      <DependentUpon>Add_Documents.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Add_Documents.aspx.designer.cs">
+      <DependentUpon>Add_Documents.aspx</DependentUpon>
     </Compile>
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="About.aspx.cs">

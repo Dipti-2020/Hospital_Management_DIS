@@ -67,11 +67,11 @@ namespace CMS_BusinessLogic
             }
             return dropdown;
         }
-        public DataSet ShowGridViewDetailsBL()
+        public DataSet ShowGridViewDetailsBL(int appointmentID)
         {
             DataSet ds_grid = new DataSet();
             Add_Treatment_Details_DL add_Treatment = new Add_Treatment_Details_DL();
-            ds_grid = add_Treatment.ShowGridViewDetailsDL();
+            ds_grid = add_Treatment.ShowGridViewDetailsDL(appointmentID);
             return ds_grid;
         }
     }
