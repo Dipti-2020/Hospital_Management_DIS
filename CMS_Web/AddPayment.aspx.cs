@@ -47,8 +47,14 @@ namespace CMS_Web
                 }
                 BindPaymentMethodDropdown();
                 BindInstallmentPlanDropdown();
-                ShowGridViewDetails();
-                UpdateVisibilityBasedOn_PaymentType();
+                if (int.TryParse(appointmentID, out int appointmentId))
+                {
+                    ShowGridViewDetails(appointmentId);
+                }
+                else
+                {
+                }
+                    UpdateVisibilityBasedOn_PaymentType();
             }
         }
 
@@ -169,7 +175,7 @@ namespace CMS_Web
                 entity.CreatedOn = DateTime.Now;
                 entity.BalanceAmountToPay = entity.TotalAmountToPay - (entity.AmountPaid ?? 0);
                 payBL.SavePaymentDetailsBL(entity);
-                ShowGridViewDetails();
+                ShowGridViewDetails(entity.AppointmentID);
                 Response.Write("<script>alert('Payment Details added succsessfully !!');</script>");
             }
             catch (Exception ex)
@@ -202,11 +208,11 @@ namespace CMS_Web
         /// Craeted By:Diptimayee
         /// Created On:06/08/2024
         /// </summary>
-        public void ShowGridViewDetails()
+        public void ShowGridViewDetails(int AppointmentId)
         {
             DataSet ds_grid = new DataSet();
             Add_PaymentBL paymentBL = new Add_PaymentBL();
-            ds_grid = paymentBL.ShowGridViewDetailsBL();
+            ds_grid = paymentBL.ShowGridViewDetailsBL(AppointmentId);
             PaymentGridView.DataSource = ds_grid;
             PaymentGridView.DataBind();
             PaymentGridView.UseAccessibleHeader = true;

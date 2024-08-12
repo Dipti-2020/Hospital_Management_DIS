@@ -149,10 +149,10 @@
                                         <div class="col-lg-2">
                                             <asp:Label ID="lblAttachedReport" runat="server" Text="Attached Report:"></asp:Label>
                                         </div>
-                                        <div class="col-lg-2">
+                                        <%--<div class="col-lg-2">
                                             <asp:TextBox ID="txtAttachedReport" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
-                                        </div>
-                                        <div class="col-lg-3">
+                                        </div>--%>
+                                        <div class="col-lg-4">
                                             <%-- <asp:FileUpload ID="fileUplaodAttached" runat="server" CssClass="form-control" AllowMultiple="true" />--%>
                                             <input type="file" id="fileUploadAttached" name="fileUploadAttached" multiple />
                                         </div>

@@ -287,11 +287,7 @@ namespace CMS_Web
                     {
                         string fileName = Path.GetFileName(file.FileName);
                         string filePath = Path.Combine(folderPath, fileName);
-
-                        // Save the file
                         file.SaveAs(filePath);
-
-                        // Track saved files
                         savedFiles.Add(filePath);
                     }
                 }
@@ -306,7 +302,9 @@ namespace CMS_Web
 
         protected void btnCancelModal_Click(object sender, EventArgs e)
         {
-
+            txtAttached.Text = "";
+            txtDocDate.Text = "";
+            txtDocName.Text = "";
         }
 
        
