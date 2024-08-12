@@ -104,13 +104,10 @@ namespace CMS_DataLayer
                     using (MySqlCommand cmd = new MySqlCommand("Update_Appointment", connection))
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
-                        cmd.Parameters.AddWithValue("@pAppointmentID", appointment_Entity.AppointmentID);
-                        cmd.Parameters.AddWithValue("@p_DoctorId", appointment_Entity.DoctorInChargeID);
-                        cmd.Parameters.AddWithValue("@pFirstName", appointment_Entity.FirstName);
-                        cmd.Parameters.AddWithValue("@pContactNumber", appointment_Entity.ContactNumber);
-                        DateTime appointmentDateTime = appointment_Entity.AppointmentDate.Date + appointment_Entity.StartTime;
-                        cmd.Parameters.AddWithValue("@pAppointmentDateTime", appointmentDateTime);
-
+                        cmd.Parameters.AddWithValue("@p_AppointmentID", appointment_Entity.AppointmentID);
+                        cmd.Parameters.AddWithValue("@p_ContactNumber", appointment_Entity.ContactNumber);
+                        cmd.Parameters.AddWithValue("@p_AppointmentDate", appointment_Entity.AppointmentDate);
+                        cmd.Parameters.AddWithValue("@p_StartTime", appointment_Entity.StartTime);
                         cmd.Parameters.AddWithValue("@pUpdatedDate", appointment_Entity.UpdatedDate);
                         cmd.ExecuteNonQuery();
                     }

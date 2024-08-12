@@ -207,12 +207,10 @@ namespace CMS_Web
             {
                 int rowIndex = e.RowIndex;
                 appointment_Entity.AppointmentID = Convert.ToInt32(AppointmentGridView.DataKeys[rowIndex].Value);
-                appointment_Entity.DoctorInChargeID = Convert.ToInt32(((TextBox)AppointmentGridView.Rows[rowIndex].FindControl("txtGridDName")).Text);
-                appointment_Entity.FirstName = ((TextBox)AppointmentGridView.Rows[rowIndex].FindControl("txtGridFName")).Text;
                 appointment_Entity.ContactNumber = ((TextBox)AppointmentGridView.Rows[rowIndex].FindControl("txtGridNumber")).Text;
                 appointment_Entity.AppointmentDate = Convert.ToDateTime(((TextBox)AppointmentGridView.Rows[rowIndex].FindControl("txtGridDate")).Text);
-                //appointment_Entity.StartTime = TimeSpan.Parse(((TextBox)AppointmentGridView.Rows[rowIndex].FindControl("txtGridDate")).Text);
-                //appointment_Entity.UpdatedDate = DateTime.Now;
+                appointment_Entity.StartTime = TimeSpan.Parse(((TextBox)AppointmentGridView.Rows[rowIndex].FindControl("txtGridTime")).Text);
+                appointment_Entity.UpdatedDate = DateTime.Now;
                 appointment_BL.UpdateAppointmentDetailsBL(appointment_Entity);
 
                 AppointmentGridView.EditIndex = -1;
