@@ -89,7 +89,7 @@
             <asp:Label ID="lblGridView" runat="server" Text="VIEW DETAILS" CssClass="HeadingLabel"></asp:Label>
             <asp:GridView ID="ClinicGridView" runat="server" CssClass="p-5 table table-bordered table-striped table-hover" DataKeyNames="ClinicID"
                 OnRowEditing="ClinicGridView_RowEditing" OnRowCancelingEdit="ClinicGridView_RowCancelingEdit" OnRowDeleting="ClinicGridView_RowDeleting" OnRowUpdating="ClinicGridView_RowUpdating"
-                AutoGenerateColumns="False" Width="100%">
+                AutoGenerateColumns="False" Width="100%" OnSelectedIndexChanged="ClinicGridView_SelectedIndexChanged">
                 <Columns>
                     <asp:TemplateField HeaderText="Clinic Name">
                         <EditItemTemplate>

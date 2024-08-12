@@ -161,6 +161,7 @@ namespace CMS_Web
                     entity.AmountPaid = Convert.ToDecimal(txtInstallmentAmount.Text);
                 }
                 entity.PaymentMethodID = Convert.ToInt32(ddPMethod.SelectedValue);
+                entity.TransactionNumber=txtTransactionNo.Text;
                 entity.PaymentDate = Convert.ToDateTime(txtDate.Text);
                 entity.TotalAmountToPay = Convert.ToDecimal(txtAmount.Text);
                 entity.Remark = txtRemarks.Text;
@@ -211,6 +212,20 @@ namespace CMS_Web
             PaymentGridView.UseAccessibleHeader = true;
         }
 
+        protected void PaymentGridView_RowCancelingEdit(object sender, GridViewCancelEditEventArgs e)
+        {
 
+        }
+
+        protected void PaymentGridView_RowDeleting(object sender, GridViewDeleteEventArgs e)
+        {
+
+        }
+
+        protected void PaymentGridView_RowUpdating(object sender, GridViewUpdateEventArgs e)
+        {
+
+        }
+        
     }
 }

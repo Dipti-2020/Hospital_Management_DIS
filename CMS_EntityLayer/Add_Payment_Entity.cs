@@ -14,6 +14,7 @@ namespace CMS_EntityLayer
         public int PaymentDetailsID { get; set; }
         public int? InstallmentPlanID { get; set; }
         public int PaymentMethodID { get; set; }
+        public string TransactionNumber { get; set; }
         public decimal TotalAmountToPay { get; set; }
         public decimal? BalanceAmountToPay { get; set; }
         public decimal? AmountPaid { get; set; }

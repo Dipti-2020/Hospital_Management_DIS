@@ -39,6 +39,7 @@ namespace CMS_DataLayer
                         cmd.Parameters.AddWithValue("@p_PaymentType", entity.PaymentType);
                         cmd.Parameters.AddWithValue("@p_InstallmentPlanID", entity.InstallmentPlanID);
                         cmd.Parameters.AddWithValue("@p_PaymentMethodID", entity.PaymentMethodID);
+                        cmd.Parameters.AddWithValue("@p_TransactionNumber", entity.TransactionNumber);
                         cmd.Parameters.AddWithValue("@p_Remarks", entity.Remark);
                         cmd.Parameters.AddWithValue("@p_PaymentDate", entity.PaymentDate);
                         cmd.Parameters.AddWithValue("@p_CreatedBy", entity.CreatedBy);

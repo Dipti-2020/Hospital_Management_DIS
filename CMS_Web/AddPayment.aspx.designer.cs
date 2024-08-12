@@ -150,6 +150,24 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.TextBox txtAmount;
 
         /// <summary>
+        /// lblTransactionNo control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblTransactionNo;
+
+        /// <summary>
+        /// txtTransactionNo control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtTransactionNo;
+
+        /// <summary>
         /// lblRemarks control.
         /// </summary>
         /// <remarks>
