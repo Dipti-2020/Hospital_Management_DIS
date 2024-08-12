@@ -13,7 +13,7 @@ namespace CMS_Web
 		{
             if (Session["username"] != null)
             {
-                UserName.InnerText = "Dr." + Session["username"].ToString();
+                UserName.InnerText = Session["username"].ToString();
             }
             else
             {
