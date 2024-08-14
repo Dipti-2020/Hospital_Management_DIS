@@ -15,6 +15,7 @@ namespace CMS_Web
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            
             if (!IsPostBack)
             {
                 string appointmentID = Request.QueryString["AppointmentID"];
@@ -44,7 +45,9 @@ namespace CMS_Web
                 {
                     Response.Write("<script>alert('Invalid Appointment ID.');</script>");
                 }
+
             }
+
         }
         /// <summary>
         /// This function is used to save the treatment details
@@ -210,34 +213,7 @@ namespace CMS_Web
             TreatmentDetailsGridView.UseAccessibleHeader = true;
            
         }
-        protected void GridView1_RowCommand(object sender, GridViewCommandEventArgs e)
-        {
-            if (e.CommandName == "Download")
-            {
-                string filePath = e.CommandArgument.ToString();
-                DownloadFile(filePath);
-            }
-        }
-        private void DownloadFile(string filePath)
-        {
-            string absolutePath = Server.MapPath(filePath);
-
-            if (File.Exists(absolutePath))
-            {
-                FileInfo fileInfo = new FileInfo(absolutePath);
-
-                Response.Clear();
-                Response.ContentType = "application/octet-stream";
-                Response.AddHeader("Content-Disposition", "attachment; filename=" + fileInfo.Name);
-                Response.AddHeader("Content-Length", fileInfo.Length.ToString());
-                Response.WriteFile(absolutePath);
-                Response.End();
-            }
-            else
-            {
-                Response.Write("<script>alert('File not found.');</script>");
-            }
-        }
+        
         protected void btnSaveModal_Click(object sender, EventArgs e)
         {
             if (fileUplaodAttached.HasFiles)
@@ -279,26 +255,118 @@ namespace CMS_Web
                                 string fileUrl = ResolveUrl(relativePath);
 
                                 fileLinks.Add($"<div><strong>{fileName}</strong><br/>" +
-                                $"<a href='#' class='btn btn-info btn-sm' data-bs-toggle='modal' data-bs-target='#docModal' data-url='{fileUrl}'>View</a></div");
-                             }
-                            else
-                            {
+                                    $"<a href='#' class='btn btn-info btn-sm' data-bs-toggle='modal' data-bs-target='#docModal' data-url='{fileUrl}'>View</a>" +
+
+                                    $" <a href='AddTreatmentDetails.aspx?action=delete&fileName={HttpUtility.UrlEncode(fileName)}' class='btn btn-danger btn-sm'>Delete</a></div>");
                             }
                         }
                     }
-                   litFileLinks.Text = string.Join("<br/><br/>", fileLinks);
+
+                    litFileLinks.Text = string.Join("<br/><br/>", fileLinks);
                     ScriptManager.RegisterStartupScript(this, GetType(), "ShowViewReportModal", "$('#viewreport').modal('show');", true);
                 }
                 catch (Exception ex)
                 {
+                    Response.Write("<script>alert('Error: " + ex.Message + "');</script>");
                 }
             }
         }
+
 
         protected void btnCancelModal_Click(object sender, EventArgs e)
         {
             txtDocDate.Text = "";
             txtDocName.Text = "";
         }
-}
+        private void DeleteFile(string fileName)
+        {
+            try
+            {
+                //string patientId = ViewState["PatientId"]?.ToString() ?? "UnknownPatient";
+                string patientId = ViewState["PatientId"]?.ToString();
+
+                if (patientId == "UnknownPatient")
+                {
+                    Response.Write("<script>alert('Patient ID is unknown. Cannot delete file.');</script>");
+                    return;
+                }
+                string folderPath = Server.MapPath("~/PatientDocuments/" + patientId);
+                string filePath = Path.Combine(folderPath, fileName);
+
+                if (File.Exists(filePath))
+                {
+                    File.Delete(filePath);
+                   
+                }
+            }
+            catch (Exception ex)
+            {
+                Response.Write("<script>alert('Error deleting file: " + ex.Message + "');</script>");
+            }
+        }
+
+        protected void TreatmentDetailsGridView_RowCommand(object sender, GridViewCommandEventArgs e)
+        {
+            if (e.CommandName == "View")
+            {
+                int treatmentDetailsId = Convert.ToInt32(e.CommandArgument);
+                PopulateDetailsSection(treatmentDetailsId);
+                SetFieldsReadOnly(true);
+            }
+        }
+        private void PopulateDetailsSection(int treatmentDetailsId)
+        {
+            try
+            {
+                Add_Treatment_Details_BL details_BL = new Add_Treatment_Details_BL();
+                DataSet ds = details_BL.ViewTreatmentDetailsBL(treatmentDetailsId);
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
+                {
+                    DataRow row = ds.Tables[0].Rows[0];
+                    if (row["AppointmentID"] != DBNull.Value)
+                        txtAId.Text = row["AppointmentID"].ToString();
+                    if (row["DoctorName"] != DBNull.Value)
+                        txtDName.Text = row["DoctorName"].ToString();
+                    if (row["PatientName"] != DBNull.Value)
+                        txtPName.Text = row["PatientName"].ToString();
+                    //if (row["TreatmentPlanName"] != DBNull.Value)
+                    //    ddTreatment.SelectedValue = row["TreatmentPlanName"].ToString(); 
+                    if (row["Notes"] != DBNull.Value)
+                        txtNotes.Text = row["Notes"].ToString();
+                    if (row["DoctorCharges"] != DBNull.Value)
+                        txtDCharge.Text = row["DoctorCharges"].ToString();
+                    if (row["TreatmentCharges"] != DBNull.Value)
+                        txtTCharges.Text = row["TreatmentCharges"].ToString();
+                    //if (row["TreatmentStatusName"] != DBNull.Value)
+                    //    ddStatus.SelectedValue = row["TreatmentStatusName"].ToString();
+                    if (row["VisitDate"] != DBNull.Value)
+                        txtDates.Text = row["VisitDate"].ToString();
+                    if (row["MedicationNotes"] != DBNull.Value)
+                        txtMNotes.Text = row["MedicationNotes"].ToString();
+                    SetFieldsReadOnly(true);
+                }
+                else
+                {
+                    
+                }
+            }
+            catch (Exception ex)
+            {
+                
+            }
+        }
+        private void SetFieldsReadOnly(bool isReadOnly)
+        {
+            txtAId.ReadOnly = isReadOnly;
+            txtDName.ReadOnly = isReadOnly;
+            txtPName.ReadOnly = isReadOnly;
+            txtNotes.ReadOnly = isReadOnly;
+            txtDCharge.ReadOnly = isReadOnly;
+            txtMNotes.ReadOnly = isReadOnly;
+            txtDates.ReadOnly = isReadOnly;
+            txtTCharges.ReadOnly = isReadOnly;
+            ddTreatment.Enabled = !isReadOnly;
+            ddStatus.Enabled = !isReadOnly;
+        }
+    }
 }

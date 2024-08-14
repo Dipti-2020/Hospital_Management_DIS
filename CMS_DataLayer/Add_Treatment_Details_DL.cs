@@ -31,7 +31,6 @@ namespace CMS_DataLayer
                         cmd.Parameters.AddWithValue("@p_TreatmentCharges", entity.TreatmentCost);
                         cmd.Parameters.AddWithValue("@p_Notes", entity.Notes);
                         cmd.Parameters.AddWithValue("@p_TreatmentStatusID", entity.TreatementStatusID);
-                        cmd.Parameters.AddWithValue("@p_AttachedReport", entity.AttachedReport);
                         cmd.Parameters.AddWithValue("@p_VisitDate", entity.VisitDate);
                         cmd.Parameters.AddWithValue("@p_MedicationNotes", entity.MedicationNotes);
                         cmd.ExecuteNonQuery();
@@ -124,10 +123,32 @@ namespace CMS_DataLayer
                 }
             }
         }
-        //public DataSet SaveMedicalHistoryDocDL(List<MedicalDocument> documents)
-        //{
-            
-        //}
+        public DataSet ViewTreatmentDetails(int treatmentDetailsID)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("View_Patient_TreatmentDetails", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@p_treatmentDetailsid", treatmentDetailsID); 
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                    DataSet ds = new DataSet();
+                    da.Fill(ds);
+                    return ds;
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
         public DataSet ShowGridViewDetailsDL(int appointmentID)
         {
             BaseRepository baserepo = new BaseRepository();

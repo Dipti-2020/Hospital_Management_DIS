@@ -14,7 +14,7 @@
 
     </script>
 
-      <script type="text/javascript">
+    <script type="text/javascript">
         document.addEventListener("DOMContentLoaded", function () {
             var docModal = document.getElementById('docModal');
             docModal.addEventListener('show.bs.modal', function (event) {
@@ -185,6 +185,7 @@
                             </div>
                         </div>
                     </div>
+                    
                 </div>
             </div>
         </div>
@@ -192,7 +193,7 @@
             <asp:Label ID="lblGridView" runat="server" Text="VIEW DETAILS" CssClass="HeadingLabel"></asp:Label>
 
             <asp:GridView ID="TreatmentDetailsGridView" runat="server" CssClass="p-5 table table-bordered table-striped" DataKeyNames="TreatmentDetailsID"
-                Width="100%" AutoGenerateColumns="false" OnRowCommand="GridView1_RowCommand">
+                Width="100%" AutoGenerateColumns="false" OnRowCommand="TreatmentDetailsGridView_RowCommand">
                 <Columns>
                     <asp:TemplateField HeaderText="Patient Name">
                         <EditItemTemplate>
@@ -202,14 +203,14 @@
                             <asp:Label ID="lblGridPName" runat="server" Text='<%# Bind("PatientName") %>'></asp:Label>
                         </ItemTemplate>
                     </asp:TemplateField>
-                    <%--<asp:TemplateField HeaderText="Doctor Name">
+                    <asp:TemplateField HeaderText="Doctor Name">
                         <EditItemTemplate>
                             <asp:TextBox ID="txtGridDName" runat="server" Text='<%# Bind("DoctorName") %>'></asp:TextBox>
                         </EditItemTemplate>
                         <ItemTemplate>
                             <asp:Label ID="lblGridDName" runat="server" Text='<%# Bind("DoctorName") %>'></asp:Label>
                         </ItemTemplate>
-                    </asp:TemplateField>--%>
+                    </asp:TemplateField>
                     <asp:TemplateField HeaderText="Treatment Plan">
                         <EditItemTemplate>
                             <asp:TextBox ID="txtGridTPlan" runat="server" Text='<%# Bind("TreatmentPlan") %>'></asp:TextBox>
@@ -218,19 +219,14 @@
                             <asp:Label ID="lblGridTPlan" runat="server" Text='<%# Bind("TreatmentPlan") %>'></asp:Label>
                         </ItemTemplate>
                     </asp:TemplateField>
-                    <asp:TemplateField HeaderText="Attached Document">
-                        <ItemTemplate>
-                            <asp:LinkButton ID="lnkDownload" runat="server" CommandName="Download" CommandArgument='<%# Eval("DocumentLink") %>' Text="Download" />
-                        </ItemTemplate>
-                    </asp:TemplateField>
-                    <%--<asp:TemplateField HeaderText="Notes">
+                    <asp:TemplateField HeaderText="Notes">
                         <EditItemTemplate>
                             <asp:TextBox ID="txtGridNotes" runat="server" Text='<%# Bind("Notes") %>'></asp:TextBox>
                         </EditItemTemplate>
                         <ItemTemplate>
                             <asp:Label ID="lblGridNotes" runat="server" Text='<%# Bind("Notes") %>'></asp:Label>
                         </ItemTemplate>
-                    </asp:TemplateField>--%>
+                    </asp:TemplateField>
                     <asp:TemplateField HeaderText="Total Charges">
                         <EditItemTemplate>
                             <asp:TextBox ID="txtGridCharges" runat="server" Text='<%# Bind("TotalCharges") %>'></asp:TextBox>
@@ -246,6 +242,8 @@
                             &nbsp;|&nbsp;<asp:LinkButton ID="btnCan" runat="server" CommandName="cancel">Cancel</asp:LinkButton>
                         </EditItemTemplate>
                         <ItemTemplate>
+                           <asp:LinkButton ID="btnView" runat="server" CommandName="View" CommandArgument='<%# Eval("TreatmentDetailsID") %>'>View</asp:LinkButton>
+                            &nbsp;|&nbsp;
                             <asp:LinkButton ID="btnEdit" runat="server" CommandName="Edit">Edit</asp:LinkButton>
                             &nbsp;|&nbsp;
                         <asp:LinkButton ID="btnDelete" runat="server" CommandName="Delete">Delete</asp:LinkButton>
@@ -263,7 +261,7 @@
                     </asp:TemplateField>
                 </Columns>
             </asp:GridView>
-                       <div class="modal fade" id="docModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="docModalLabel" aria-hidden="true">
+            <div class="modal fade" id="docModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="docModalLabel" aria-hidden="true">
                 <div class="modal-dialog modal-lg">
                     <div class="modal-content">
                         <div class="modal-header">
