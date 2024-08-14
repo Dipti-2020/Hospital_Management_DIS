@@ -47,35 +47,6 @@ namespace CMS_Web
             }
         }
         /// <summary>
-        /// This function is used to upload the document
-        /// Created By:Diptimayee
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        protected void btnUpload_Click(object sender, EventArgs e)
-        {
-            if (fileUpload.HasFile)
-            {
-                try
-                {
-                    string fileName = Path.GetFileName(fileUpload.FileName);
-                    string relativePath = "~/PatientReports/" + fileName;
-                    string filePath = Server.MapPath(relativePath);
-                    fileUpload.SaveAs(filePath);
-                    txtAttached.Text = relativePath;
-                    lblUpload.Text = "File uploaded successfully!";
-                 }
-                catch (Exception ex)
-                {
-                    Response.Write("<script>alert('Error uploading document: " + ex.Message + "');</script>");
-                }
-            }
-            else
-            {
-                Response.Write("<script>alert('Please select a file to upload.');</script>");
-            }
-        }
-        /// <summary>
         /// This function is used to save the treatment details
         /// Created By:Diptimayee
         /// </summary>
@@ -112,8 +83,6 @@ namespace CMS_Web
                 details_Entity.Notes = txtNotes.Text;
                 details_Entity.TreatmentPlanID = Convert.ToInt32(ddTreatment.SelectedValue);
                 details_Entity.VisitDate = DateTime.Parse(txtDates.Text);
-                details_Entity.AttachedReport = txtAttached.Text;
-
                 details_BL.SaveTreatmentDetailsBL(details_Entity);
                 ShowGridViewDetails(details_Entity.AppointmentID);
                 Response.Write("<script>alert('TreatmentDetails added succsessfully !!');</script>");
@@ -137,7 +106,7 @@ namespace CMS_Web
             txtMNotes.Text = "";
             txtDates.Text = "";
             txtAId.Text = "";
-            txtAttached.Text = "";
+            //txtAttached.Text = "";
             txtDCharge.Text = "";
             ddStatus.SelectedIndex = -1;
             ddTreatment.SelectedIndex = -1;
@@ -271,42 +240,65 @@ namespace CMS_Web
         }
         protected void btnSaveModal_Click(object sender, EventArgs e)
         {
-            if (Request.Files.Count > 0)
+            if (fileUplaodAttached.HasFiles)
             {
-                string patientId = ViewState["PatientId"]?.ToString() ?? "UnknownPatient";
-                string folderPath = Server.MapPath("~/PatientDocuments/" + patientId);
-                if (!Directory.Exists(folderPath))
+                try
                 {
-                    Directory.CreateDirectory(folderPath);
-                }
-                List<string> savedFiles = new List<string>();
-                for (int i = 0; i < Request.Files.Count; i++)
-                {
-                    HttpPostedFile file = Request.Files[i];
-                    if (file != null && file.ContentLength > 0)
+                    string patientId = ViewState["PatientId"]?.ToString() ?? "UnknownPatient";
+                    string folderPath = Server.MapPath("~/PatientDocuments/" + patientId);
+
+                    if (!Directory.Exists(folderPath))
                     {
-                        string fileName = Path.GetFileName(file.FileName);
-                        string filePath = Path.Combine(folderPath, fileName);
-                        file.SaveAs(filePath);
-                        savedFiles.Add(filePath);
+                        Directory.CreateDirectory(folderPath);
                     }
+
+                    List<string> fileLinks = new List<string>();
+
+                    foreach (HttpPostedFile file in fileUplaodAttached.PostedFiles)
+                    {
+                        if (file != null && file.ContentLength > 0)
+                        {
+                            string fileExtension = Path.GetExtension(file.FileName).ToLower();
+                            string[] allowedExtensions = { ".pdf", ".doc", ".docx", ".jpg", ".jpeg", ".png" };
+
+                            if (allowedExtensions.Contains(fileExtension))
+                            {
+                                string fileName = Path.GetFileName(file.FileName);
+                                string filePath = Path.Combine(folderPath, fileName);
+
+                                int counter = 1;
+                                while (File.Exists(filePath))
+                                {
+                                    filePath = Path.Combine(folderPath, Path.GetFileNameWithoutExtension(file.FileName) + "_" + counter + fileExtension);
+                                    counter++;
+                                }
+
+                                file.SaveAs(filePath);
+
+                                string relativePath = "~/PatientDocuments/" + patientId + "/" + Path.GetFileName(filePath);
+                                string fileUrl = ResolveUrl(relativePath);
+
+                                fileLinks.Add($"<div><strong>{fileName}</strong><br/>" +
+                                $"<a href='#' class='btn btn-info btn-sm' data-bs-toggle='modal' data-bs-target='#docModal' data-url='{fileUrl}'>View</a></div");
+                             }
+                            else
+                            {
+                            }
+                        }
+                    }
+                   litFileLinks.Text = string.Join("<br/><br/>", fileLinks);
+                    ScriptManager.RegisterStartupScript(this, GetType(), "ShowViewReportModal", "$('#viewreport').modal('show');", true);
                 }
-                lblUpload.Text = "Files uploaded successfully!";
-                txtAttached.Text = string.Join(", ", savedFiles);
-            }
-            else
-            {
-                lblUpload.Text = "No files selected.";
+                catch (Exception ex)
+                {
+                }
             }
         }
 
         protected void btnCancelModal_Click(object sender, EventArgs e)
         {
-            txtAttached.Text = "";
             txtDocDate.Text = "";
             txtDocName.Text = "";
         }
-
-       
-    }
+}
 }
