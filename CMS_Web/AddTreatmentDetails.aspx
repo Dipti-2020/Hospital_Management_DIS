@@ -257,7 +257,7 @@
                     </div>
                 </div>
                 <div class="row mb-2">
-                    <asp:Label ID="lblViewFolder" runat="server" Text="View Folder Details:-" CssClass="sub-heading"></asp:Label>
+                    <asp:Label ID="lblViewFolder" runat="server" Text="VIEW FOLDER DETAILS:-" CssClass="sub-heading"></asp:Label>
                 </div>
                 <div class="row mb-2 align-items-center">
                     <div class="col-lg-2">
@@ -284,11 +284,11 @@
             <asp:Label ID="lblGridView" runat="server" Text="VIEW DETAILS" CssClass="HeadingLabel"></asp:Label>
 
             <asp:GridView ID="TreatmentDetailsGridView" runat="server" CssClass="p-5 table table-bordered table-striped" DataKeyNames="TreatmentDetailsID"
-                Width="100%" AutoGenerateColumns="false" OnRowCommand="TreatmentDetailsGridView_RowCommand" OnRowEditing="TreatmentDetailsGridView_RowEditing" OnRowUpdating="TreatmentDetailsGridView_RowUpdating">
+                Width="100%" AutoGenerateColumns="false" OnRowCommand="TreatmentDetailsGridView_RowCommand" OnRowEditing="TreatmentDetailsGridView_RowEditing" OnRowUpdating="TreatmentDetailsGridView_RowUpdating" OnRowDeleting="TreatmentDetailsGridView_RowDeleting">
                 <Columns>
                     <asp:TemplateField HeaderText="Patient Name">
                         <EditItemTemplate>
-                            <asp:TextBox ID="txtGridPName" runat="server" Text='<%# Bind("PatientName") %>'></asp:TextBox>
+                            <asp:TextBox ID="txtGridPName" runat="server" Text='<%# Bind("PatientName") %>' ReadOnly="true"></asp:TextBox>
                         </EditItemTemplate>
                         <ItemTemplate>
                             <asp:Label ID="lblGridPName" runat="server" Text='<%# Bind("PatientName") %>'></asp:Label>
@@ -327,7 +327,6 @@
                             <asp:Label ID="lblGridNotes" runat="server" Text='<%# Bind("Notes") %>'></asp:Label>
                         </ItemTemplate>
                     </asp:TemplateField>
-
                     <asp:TemplateField HeaderText="Action">
                         <EditItemTemplate>
                             <asp:LinkButton ID="btnUpdate" runat="server" CommandName="Update">Update</asp:LinkButton>

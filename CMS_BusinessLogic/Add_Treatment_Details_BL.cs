@@ -193,6 +193,22 @@ namespace CMS_BusinessLogic
             }
         }
         /// <summary>
+        /// This function used to delete the row
+        /// </summary>
+        /// <param name="Appointment_ID"></param>
+        public void DeleteATreatmentDetailsBL(int Appointment_ID)
+        {
+            try
+            {
+                Add_Treatment_Details_DL add_Treatment = new Add_Treatment_Details_DL();
+                add_Treatment.DeleteTreatmentDetailsDL(Appointment_ID);
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+        }
+        /// <summary>
         /// This function used to show the grid view
         /// </summary>
         /// <param name="appointmentID"></param>

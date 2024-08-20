@@ -43,6 +43,7 @@ namespace CMS_Web
                 BindExistingFolderDropdown();
                 if (int.TryParse(appointmentID, out int appointId))
                 {
+                    ViewState["AppointmentID"] = appointId;
                     ShowGridViewDetails(appointId);
                 }
                 else
@@ -557,9 +558,9 @@ namespace CMS_Web
             try
             {
                 TreatmentDetailsGridView.EditIndex = e.NewEditIndex;
-                if (ViewState["CurrentAppointmentID"] != null)
+                if (ViewState["AppointmentID"] != null)
                 {
-                    int appointmentId = Convert.ToInt32(ViewState["CurrentAppointmentID"]);
+                    int appointmentId = Convert.ToInt32(ViewState["AppointmentID"]);
                     ShowGridViewDetails(appointmentId);
                 }
                 else
@@ -591,9 +592,9 @@ namespace CMS_Web
                 details_BL.UpdateTreatmentDetailsBL(details_Entity);
 
                 TreatmentDetailsGridView.EditIndex = -1;
-                if (ViewState["CurrentAppointmentID"] != null)
+                if (ViewState["AppointmentID"] != null)
                 {
-                    int appointmentID = Convert.ToInt32(ViewState["CurrentAppointmentID"]);
+                    int appointmentID = Convert.ToInt32(ViewState["AppointmentID"]);
                     ShowGridViewDetails(appointmentID);
                 }
                 else
@@ -604,6 +605,33 @@ namespace CMS_Web
             catch (Exception ex)
             {
                 Response.Write("<script>alert('Error: " + ex.Message + "');</script>");
+            }
+        }
+
+        protected void TreatmentDetailsGridView_RowDeleting(object sender, GridViewDeleteEventArgs e)
+        {
+            Add_Treatment_Details_BL treatmentDetails_BL = new Add_Treatment_Details_BL();
+            try
+            {
+                int rowIndex = e.RowIndex;
+                int appointmentID = Convert.ToInt32(TreatmentDetailsGridView.DataKeys[rowIndex].Value);
+                treatmentDetails_BL.DeleteATreatmentDetailsBL(appointmentID);
+                if (ViewState["AppointmentID"] != null)
+                {
+                    int appointId = Convert.ToInt32(ViewState["AppointmentID"]);
+                    ShowGridViewDetails(appointId);
+                }
+                else
+                {
+                    Response.Write("<script>alert('Appointment ID is not available.');</script>");
+                }
+            }
+            catch (Exception ex)
+            {
+                Response.Write("<script>alert('Error: " + ex.Message + "');</script>");
+            }
+            finally
+            {
             }
         }
     }

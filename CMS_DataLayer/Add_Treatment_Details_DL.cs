@@ -389,7 +389,7 @@ namespace CMS_DataLayer
                 try
                 {
                     connection.Open();
-                    using (MySqlCommand cmd = new MySqlCommand("Update_TreatmentDetails", connection))
+                    using (MySqlCommand cmd = new MySqlCommand("Update_Treatment_Details", connection))
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.AddWithValue("@p_TreatmentDetailsID", treatmentDetails_Entity.TreatmentDetailsID);
@@ -402,6 +402,35 @@ namespace CMS_DataLayer
                 catch (Exception ex)
                 {
                     throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+        /// <summary>
+        /// This function used to delete the row
+        /// </summary>
+        /// <param name="Appointment_ID"></param>
+        public void DeleteTreatmentDetailsDL(int Appointment_ID)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    using (MySqlCommand cmd = new MySqlCommand("Delete_Treatment_Details", connection))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.AddWithValue("@p_appointmentID", Appointment_ID);
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw (ex);
                 }
                 finally
                 {
