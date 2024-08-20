@@ -222,6 +222,42 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.Button btnCancel;
 
         /// <summary>
+        /// lblDType control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblDType;
+
+        /// <summary>
+        /// ddDType control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.DropDownList ddDType;
+
+        /// <summary>
+        /// rbExistingFolder control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RadioButton rbExistingFolder;
+
+        /// <summary>
+        /// rbNewFolder control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RadioButton rbNewFolder;
+
+        /// <summary>
         /// lblDocName control.
         /// </summary>
         /// <remarks>
@@ -240,22 +276,22 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.TextBox txtDocName;
 
         /// <summary>
-        /// lblDocDate control.
+        /// lblExistingFolder control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblDocDate;
+        protected global::System.Web.UI.WebControls.Label lblExistingFolder;
 
         /// <summary>
-        /// txtDocDate control.
+        /// ddExistingFolder control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtDocDate;
+        protected global::System.Web.UI.WebControls.DropDownList ddExistingFolder;
 
         /// <summary>
         /// lblAttachedReport control.
@@ -274,6 +310,42 @@ namespace CMS_Web
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.FileUpload fileUplaodAttached;
+
+        /// <summary>
+        /// lblNewFolder control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblNewFolder;
+
+        /// <summary>
+        /// txtNewFolder control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtNewFolder;
+
+        /// <summary>
+        /// lblDocDate control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblDocDate;
+
+        /// <summary>
+        /// txtDocDate control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtDocDate;
 
         /// <summary>
         /// btnSaveModal control.
@@ -301,6 +373,51 @@ namespace CMS_Web
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litFileLinks;
+
+        /// <summary>
+        /// lblViewFolder control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblViewFolder;
+
+        /// <summary>
+        /// lblVDocType control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblVDocType;
+
+        /// <summary>
+        /// ddVDocType control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.DropDownList ddVDocType;
+
+        /// <summary>
+        /// lblVFolder control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblVFolder;
+
+        /// <summary>
+        /// ddVFolder control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.DropDownList ddVFolder;
 
         /// <summary>
         /// lblGridView control.

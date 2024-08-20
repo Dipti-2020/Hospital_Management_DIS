@@ -6,6 +6,10 @@
     <link href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css" rel="stylesheet">
     <script src="Scripts/DataTables/jquery.dataTables.min.js"></script>
     <script src="Scripts/jquery-3.4.1.min.js"></script>
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/5.1.3/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         $(document).ready(function () {
 
@@ -13,19 +17,43 @@
         });
 
     </script>
-
-    <script type="text/javascript">
-        document.addEventListener("DOMContentLoaded", function () {
-            var docModal = document.getElementById('docModal');
-            docModal.addEventListener('show.bs.modal', function (event) {
-                var button = event.relatedTarget;
-                var fileUrl = button.getAttribute('data-url');
-                var iframe = docModal.querySelector('#docFrame');
-                iframe.src = fileUrl;
+    <script>
+        $(document).ready(function () {
+            $(document).on('click', '.btn-view', function (e) {
+                e.preventDefault();
+                var fileUrl = $(this).data('url');
+                $('#docIframe').attr('src', fileUrl);
+                $('#docModal').modal('show');
             });
         });
+      </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const rbExistingFolder = document.getElementById('<%= rbExistingFolder.ClientID %>');
+            const rbNewFolder = document.getElementById('<%= rbNewFolder.ClientID %>');
+            const lblExistingFolder = document.getElementById('<%= lblExistingFolder.ClientID %>');
+            const ddExistingFolder = document.getElementById('<%= ddExistingFolder.ClientID %>');
+            const lblNewFolder = document.getElementById('<%= lblNewFolder.ClientID %>');
+            const txtNewFolder = document.getElementById('<%= txtNewFolder.ClientID %>');
 
-        </script>
+            function toggleFolderFields() {
+                if (rbExistingFolder.checked) {
+                    lblExistingFolder.style.display = 'block';
+                    ddExistingFolder.style.display = 'block';
+                    lblNewFolder.style.display = 'none';
+                    txtNewFolder.style.display = 'none';
+                } else if (rbNewFolder.checked) {
+                    lblExistingFolder.style.display = 'none';
+                    ddExistingFolder.style.display = 'none';
+                    lblNewFolder.style.display = 'block';
+                    txtNewFolder.style.display = 'block';
+                }
+            }
+            toggleFolderFields();
+            rbExistingFolder.addEventListener('change', toggleFolderFields);
+            rbNewFolder.addEventListener('change', toggleFolderFields);
+        });
+    </script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="container p-3">
@@ -109,15 +137,10 @@
                         <asp:TextBox ID="txtDates" runat="server" CssClass="form-control textboxCss" TextMode="Date"></asp:TextBox>
                     </div>
                 </div>
-                <%--<div class="row mb-2">
-                    <div class="col-lg-12">
-                        <asp:Literal ID="litFileLinks" runat="server"></asp:Literal>
-                    </div>
-                </div>--%>
+
                 <div class="row overflow-auto">
                     <div class="col-lg-12 text-end">
                         <button type="button" class="form-group btnStyle mb-2 me-2" data-bs-toggle="modal" data-bs-target="#report" style="width: 150px">Upload Document</button>
-                        <button type="button" class="form-group btnStyle mb-2 me-2" data-bs-toggle="modal" data-bs-target="#viewreport" style="width: 150px">View Document</button>
                         <asp:Button ID="btnSubmit" runat="server" Text="Save" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnSubmit_Click" />
                         &nbsp;&nbsp;
                         <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="90px" OnClick="btnCancel_Click" />
@@ -132,28 +155,54 @@
                                 <div class="modal-body">
                                     <div class="row mb-2">
                                         <div class="col-lg-2">
+                                            <asp:Label ID="lblDType" runat="server" Text="Document Type:"></asp:Label>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <asp:DropDownList ID="ddDType" CssClass="form-control form-select textboxCss" data-toggle="dropdown" runat="server">
+                                            </asp:DropDownList>
+                                        </div>
+                                        <div class="col-lg-3">
+                                            <asp:RadioButton ID="rbExistingFolder" GroupName="folderOption" Text="Existing Folder" Checked="true" runat="server" AutoPostBack="false" />
+                                        </div>
+                                        <div class="col-lg-3">
+                                            <asp:RadioButton ID="rbNewFolder" GroupName="folderOption" Text="New Folder Name" runat="server" AutoPostBack="false" />
+                                        </div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-lg-2">
                                             <asp:Label ID="lblDocName" runat="server" Text="Medical Document Name:"></asp:Label>
                                         </div>
                                         <div class="col-lg-4">
                                             <asp:TextBox ID="txtDocName" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                                         </div>
                                         <div class="col-lg-2">
-                                            <asp:Label ID="lblDocDate" runat="server" Text="Document Date:"></asp:Label>
+                                            <asp:Label ID="lblExistingFolder" runat="server" Text="Existing Folder:"></asp:Label>
                                         </div>
                                         <div class="col-lg-4">
-                                            <asp:TextBox ID="txtDocDate" runat="server" CssClass="form-control textboxCss" TextMode="Date"></asp:TextBox>
+                                            <asp:DropDownList ID="ddExistingFolder" CssClass="form-control form-select textboxCss" runat="server">
+                                            </asp:DropDownList>
                                         </div>
                                     </div>
                                     <div class="row mb-2">
                                         <div class="col-lg-2">
                                             <asp:Label ID="lblAttachedReport" runat="server" Text="Attached Report:"></asp:Label>
                                         </div>
-                                        <%--<div class="col-lg-2">
-                                            <asp:TextBox ID="txtAttachedReport" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
-                                        </div>--%>
                                         <div class="col-lg-4">
                                             <asp:FileUpload ID="fileUplaodAttached" runat="server" CssClass="form-control" AllowMultiple="true" />
-                                            <%--<input type="file" id="fileUploadAttached" name="fileUploadAttached" multiple />--%>
+                                        </div>
+                                        <div class="col-lg-2">
+                                            <asp:Label ID="lblNewFolder" runat="server" Text="New Folder Name:"></asp:Label>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <asp:TextBox ID="txtNewFolder" CssClass="form-control textboxCss" runat="server"></asp:TextBox>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-lg-2">
+                                            <asp:Label ID="lblDocDate" runat="server" Text="Document Date:"></asp:Label>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <asp:TextBox ID="txtDocDate" runat="server" CssClass="form-control textboxCss" TextMode="Date"></asp:TextBox>
                                         </div>
                                     </div>
                                 </div>
@@ -177,6 +226,8 @@
                                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                 </div>
                                 <div class="modal-body">
+                                    <div class="row mb-2">
+                                    </div>
                                     <asp:Literal ID="litFileLinks" runat="server"></asp:Literal>
                                 </div>
                                 <div class="modal-footer">
@@ -185,7 +236,47 @@
                             </div>
                         </div>
                     </div>
-                    
+                    <div class="modal fade" id="docModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="docModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-lg">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="docModalLabel">Document View</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+
+                                    <iframe id="docIframe" src="" style="width: 100%; height: 600px;" frameborder="0"></iframe>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-2">
+                    <asp:Label ID="lblViewFolder" runat="server" Text="View Folder Details:-" CssClass="sub-heading"></asp:Label>
+                </div>
+                <div class="row mb-2 align-items-center">
+                    <div class="col-lg-2">
+                        <asp:Label ID="lblVDocType" runat="server" Text="Document Type:"></asp:Label>
+                    </div>
+                    <div class="col-lg-3">
+                        <asp:DropDownList ID="ddVDocType" CssClass="form-control form-select textboxCss" runat="server" AutoPostBack="true" OnSelectedIndexChanged="ddVDocType_SelectedIndexChanged">
+                        </asp:DropDownList>
+                    </div>
+                    <div class="col-lg-2">
+                        <asp:Label ID="lblVFolder" runat="server" Text="Folder Name:"></asp:Label>
+                    </div>
+                    <div class="col-lg-3">
+                        <asp:DropDownList ID="ddVFolder" CssClass="form-control form-select textboxCss" runat="server" AutoPostBack="true" OnSelectedIndexChanged="ddVFolder_SelectedIndexChanged">
+                        </asp:DropDownList>
+                    </div>
+                    <div class="col-lg-2">
+                        <button type="button" class="form-group btnStyle mb-2 me-2" data-bs-toggle="modal" data-bs-target="#viewreport" style="width: 150px">View Document</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -242,7 +333,7 @@
                             &nbsp;|&nbsp;<asp:LinkButton ID="btnCan" runat="server" CommandName="cancel">Cancel</asp:LinkButton>
                         </EditItemTemplate>
                         <ItemTemplate>
-                           <asp:LinkButton ID="btnView" runat="server" CommandName="View" CommandArgument='<%# Eval("TreatmentDetailsID") %>'>View</asp:LinkButton>
+                            <asp:LinkButton ID="btnView" runat="server" CommandName="View" CommandArgument='<%# Eval("TreatmentDetailsID") %>'>View</asp:LinkButton>
                             &nbsp;|&nbsp;
                             <asp:LinkButton ID="btnEdit" runat="server" CommandName="Edit">Edit</asp:LinkButton>
                             &nbsp;|&nbsp;
@@ -261,23 +352,6 @@
                     </asp:TemplateField>
                 </Columns>
             </asp:GridView>
-            <div class="modal fade" id="docModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="docModalLabel" aria-hidden="true">
-                <div class="modal-dialog modal-lg">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5 class="modal-title" id="docModalLabel">Document View</h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                        </div>
-                        <div class="modal-body">
-                            <iframe id="docFrame" src="" style="width: 100%; height: 600px;" frameborder="0"></iframe>
-                        </div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
         </div>
     </div>
-
 </asp:Content>

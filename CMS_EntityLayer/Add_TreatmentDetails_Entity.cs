@@ -13,6 +13,12 @@ namespace CMS_EntityLayer
         public string PatientName { get; set; }
         public int DoctorID { get; set; }
         public string DoctorName { get; set; }
+        public string DocumentType { get; set; }
+        public int DocumentTypeID { get; set; }
+        public string FolderName { get; set; }
+        public int FolderNameID { get; set; }  
+        public string MedicalDocumentName { get; set; }
+        public DateTime DocumentDate { get; set; }
         public int TreatmentPlanID { get; set; }
         public int TreatementStatusID { get; set; }
         public decimal TreatmentCost { get; set; }
@@ -21,5 +27,7 @@ namespace CMS_EntityLayer
         public string MedicationNotes { get; set; }
         public string Notes { get; set; }
         public DateTime VisitDate { get; set; }
+        public string CreatedBy { get; set; }
+        public DateTime CreatedDate { get; set; }
     }
 }
