@@ -159,24 +159,11 @@ namespace CMS_BusinessLogic
             return ds;
         }
         /// <summary>
-        /// This function used to delete teh file
+        /// Thuis function used to insert the folder into folder master
         /// </summary>
-        /// <param name="DocumentLink"></param>
+        /// <param name="newfolderName"></param>
         /// <returns></returns>
-        public DataSet DeleteFileFromFolderBL(string DocumentLink)
-        {
-            DataSet ds = new DataSet();
-            Add_Treatment_Details_DL add_Treatment = new Add_Treatment_Details_DL();
-            try
-            {
-                ds = add_Treatment.DeleteFileFromFolderDL(DocumentLink);
-            }
-            catch (Exception ex)
-            {
-                ex.ToString();
-            }
-            return ds;
-        }
+        /// <exception cref="Exception"></exception>
         public int InsertNewFolderBL(string newfolderName)
         {
             Add_Treatment_Details_DL add_Treatment = new Add_Treatment_Details_DL();
@@ -187,6 +174,22 @@ namespace CMS_BusinessLogic
             catch (Exception ex)
             {
                 throw new Exception("An error occurred while inserting a new folder.", ex);
+            }
+        }
+        /// <summary>
+        /// This function used to get update the grid view
+        /// </summary>
+        /// <param name="appointment_Entity"></param>
+        public void UpdateTreatmentDetailsBL(Add_TreatmentDetails_Entity treatmentDetails_Entity)
+        {
+            try
+            {
+                Add_Treatment_Details_DL add_Treatment = new Add_Treatment_Details_DL();
+                add_Treatment.UpdateTreatmentDetailsDL(treatmentDetails_Entity);
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
             }
         }
         /// <summary>

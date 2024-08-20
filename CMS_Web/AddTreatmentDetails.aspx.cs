@@ -9,6 +9,7 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using MySqlX.XDevAPI.Relational;
 
 namespace CMS_Web
 {
@@ -407,6 +408,10 @@ namespace CMS_Web
                 SetFieldsReadOnly(true);
             }
         }
+        /// <summary>
+        /// This function used to populate the textbox an dropdown value.
+        /// </summary>
+        /// <param name="treatmentDetailsId"></param>
         private void PopulateDetailsSection(int treatmentDetailsId)
         {
             try
@@ -422,20 +427,23 @@ namespace CMS_Web
                         txtDName.Text = row["DoctorName"].ToString();
                     if (row["PatientName"] != DBNull.Value)
                         txtPName.Text = row["PatientName"].ToString();
-                    //if (row["TreatmentPlanName"] != DBNull.Value)
-                    //    ddTreatment.SelectedValue = row["TreatmentPlanName"].ToString(); 
                     if (row["Notes"] != DBNull.Value)
                         txtNotes.Text = row["Notes"].ToString();
                     if (row["DoctorCharges"] != DBNull.Value)
                         txtDCharge.Text = row["DoctorCharges"].ToString();
                     if (row["TreatmentCharges"] != DBNull.Value)
                         txtTCharges.Text = row["TreatmentCharges"].ToString();
-                    //if (row["TreatmentStatusName"] != DBNull.Value)
-                    //    ddStatus.SelectedValue = row["TreatmentStatusName"].ToString();
                     if (row["VisitDate"] != DBNull.Value)
-                        txtDates.Text = row["VisitDate"].ToString();
+                        txtDates.Text = Convert.ToDateTime(row["VisitDate"]).ToString("dd-mm-yyyy");
                     if (row["MedicationNotes"] != DBNull.Value)
                         txtMNotes.Text = row["MedicationNotes"].ToString();
+
+                    BindTreatmentStatusDropdown();
+                    BindTreatmentPlanDropdown();
+                    if (row["TreatmentPlanID"] != DBNull.Value)
+                        ddTreatment.SelectedValue = row["TreatmentPlanID"].ToString();
+                    if (row["TreatmentStatusID"] != DBNull.Value)
+                        ddStatus.SelectedValue = row["TreatmentStatusID"].ToString();
                     SetFieldsReadOnly(true);
                 }
                 else
@@ -448,6 +456,10 @@ namespace CMS_Web
 
             }
         }
+        /// <summary>
+        /// This function used to show the detaisl view readonly option
+        /// </summary>
+        /// <param name="isReadOnly"></param>
         private void SetFieldsReadOnly(bool isReadOnly)
         {
             txtAId.ReadOnly = isReadOnly;
@@ -461,6 +473,11 @@ namespace CMS_Web
             ddTreatment.Enabled = !isReadOnly;
             ddStatus.Enabled = !isReadOnly;
         }
+        /// <summary>
+        /// This function used to bind the existing folder name
+        /// </summary>
+        /// <param name="patientId"></param>
+        /// <param name="documentTypeId"></param>
         private void BindViewExistingFolderDropdown(int patientId, int documentTypeId)
         {
             DataSet ds_Details = new DataSet();
@@ -483,7 +500,11 @@ namespace CMS_Web
                 ds_Details.Dispose();
             }
         }
-
+        /// <summary>
+        /// Thus function used to show the folder details by selecting the docuemnttype
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         protected void ddVDocType_SelectedIndexChanged(object sender, EventArgs e)
         {
             int documentTypeID;
@@ -501,7 +522,11 @@ namespace CMS_Web
                 ddVFolder.Items.Add(new ListItem("Select Folder", ""));
             }
         }
-   
+   /// <summary>
+   /// This function used to bind all the files inside the folder
+   /// </summary>
+   /// <param name="sender"></param>
+   /// <param name="e"></param>
         protected void ddVFolder_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (IsPostBack)
@@ -525,6 +550,61 @@ namespace CMS_Web
                 }
                 litFileLinks.Text = sb.ToString();
             }
-        }   
+        }
+
+        protected void TreatmentDetailsGridView_RowEditing(object sender, GridViewEditEventArgs e)
+        {
+            try
+            {
+                TreatmentDetailsGridView.EditIndex = e.NewEditIndex;
+                if (ViewState["CurrentAppointmentID"] != null)
+                {
+                    int appointmentId = Convert.ToInt32(ViewState["CurrentAppointmentID"]);
+                    ShowGridViewDetails(appointmentId);
+                }
+                else
+                {
+                    Response.Write("<script>alert('Appointment ID is not available.');</script>");
+                }
             }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+        }
+        /// <summary>
+        /// This function used to update the gridview data
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        protected void TreatmentDetailsGridView_RowUpdating(object sender, GridViewUpdateEventArgs e)
+        {
+            Add_Treatment_Details_BL details_BL = new Add_Treatment_Details_BL();
+            Add_TreatmentDetails_Entity details_Entity = new Add_TreatmentDetails_Entity();
+            try
+            {
+                int rowIndex = e.RowIndex;
+                details_Entity.TreatmentDetailsID = Convert.ToInt32(TreatmentDetailsGridView.DataKeys[rowIndex].Value);
+                details_Entity.DoctorCharges = Convert.ToDecimal(((TextBox)TreatmentDetailsGridView.Rows[rowIndex].FindControl("txtGridDCharge")).Text);
+                details_Entity.TreatmentCost = Convert.ToDecimal(((TextBox)TreatmentDetailsGridView.Rows[rowIndex].FindControl("txtGridTCharges")).Text);
+                details_Entity.Notes = ((TextBox)TreatmentDetailsGridView.Rows[rowIndex].FindControl("txtGridNotes")).Text;
+                details_BL.UpdateTreatmentDetailsBL(details_Entity);
+
+                TreatmentDetailsGridView.EditIndex = -1;
+                if (ViewState["CurrentAppointmentID"] != null)
+                {
+                    int appointmentID = Convert.ToInt32(ViewState["CurrentAppointmentID"]);
+                    ShowGridViewDetails(appointmentID);
+                }
+                else
+                {
+                    Response.Write("<script>alert('Appointment ID is not available.');</script>");
+                }
+            }
+            catch (Exception ex)
+            {
+                Response.Write("<script>alert('Error: " + ex.Message + "');</script>");
+            }
+        }
+    }
     }

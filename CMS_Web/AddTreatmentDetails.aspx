@@ -284,7 +284,7 @@
             <asp:Label ID="lblGridView" runat="server" Text="VIEW DETAILS" CssClass="HeadingLabel"></asp:Label>
 
             <asp:GridView ID="TreatmentDetailsGridView" runat="server" CssClass="p-5 table table-bordered table-striped" DataKeyNames="TreatmentDetailsID"
-                Width="100%" AutoGenerateColumns="false" OnRowCommand="TreatmentDetailsGridView_RowCommand">
+                Width="100%" AutoGenerateColumns="false" OnRowCommand="TreatmentDetailsGridView_RowCommand" OnRowEditing="TreatmentDetailsGridView_RowEditing" OnRowUpdating="TreatmentDetailsGridView_RowUpdating">
                 <Columns>
                     <asp:TemplateField HeaderText="Patient Name">
                         <EditItemTemplate>
@@ -294,28 +294,20 @@
                             <asp:Label ID="lblGridPName" runat="server" Text='<%# Bind("PatientName") %>'></asp:Label>
                         </ItemTemplate>
                     </asp:TemplateField>
-                    <asp:TemplateField HeaderText="Doctor Name">
+                    <asp:TemplateField HeaderText="Doctor Charges">
                         <EditItemTemplate>
-                            <asp:TextBox ID="txtGridDName" runat="server" Text='<%# Bind("DoctorName") %>'></asp:TextBox>
+                            <asp:TextBox ID="txtGridDCharge" runat="server" Text='<%# Bind("DoctorCharges") %>'></asp:TextBox>
                         </EditItemTemplate>
                         <ItemTemplate>
-                            <asp:Label ID="lblGridDName" runat="server" Text='<%# Bind("DoctorName") %>'></asp:Label>
+                            <asp:Label ID="lblGridDCharge" runat="server" Text='<%# Bind("DoctorCharges") %>'></asp:Label>
                         </ItemTemplate>
                     </asp:TemplateField>
-                    <asp:TemplateField HeaderText="Treatment Plan">
+                    <asp:TemplateField HeaderText="Treatment Charges">
                         <EditItemTemplate>
-                            <asp:TextBox ID="txtGridTPlan" runat="server" Text='<%# Bind("TreatmentPlan") %>'></asp:TextBox>
+                            <asp:TextBox ID="txtGridTCharges" runat="server" Text='<%# Bind("TreatmentCharges") %>'></asp:TextBox>
                         </EditItemTemplate>
                         <ItemTemplate>
-                            <asp:Label ID="lblGridTPlan" runat="server" Text='<%# Bind("TreatmentPlan") %>'></asp:Label>
-                        </ItemTemplate>
-                    </asp:TemplateField>
-                    <asp:TemplateField HeaderText="Notes">
-                        <EditItemTemplate>
-                            <asp:TextBox ID="txtGridNotes" runat="server" Text='<%# Bind("Notes") %>'></asp:TextBox>
-                        </EditItemTemplate>
-                        <ItemTemplate>
-                            <asp:Label ID="lblGridNotes" runat="server" Text='<%# Bind("Notes") %>'></asp:Label>
+                            <asp:Label ID="lblGridTCharges" runat="server" Text='<%# Bind("TreatmentCharges") %>'></asp:Label>
                         </ItemTemplate>
                     </asp:TemplateField>
                     <asp:TemplateField HeaderText="Total Charges">
@@ -327,6 +319,15 @@
                         </ItemTemplate>
                         <ItemStyle HorizontalAlign="Center" />
                     </asp:TemplateField>
+                    <asp:TemplateField HeaderText="Notes">
+                        <EditItemTemplate>
+                            <asp:TextBox ID="txtGridNotes" runat="server" Text='<%# Bind("Notes") %>'></asp:TextBox>
+                        </EditItemTemplate>
+                        <ItemTemplate>
+                            <asp:Label ID="lblGridNotes" runat="server" Text='<%# Bind("Notes") %>'></asp:Label>
+                        </ItemTemplate>
+                    </asp:TemplateField>
+
                     <asp:TemplateField HeaderText="Action">
                         <EditItemTemplate>
                             <asp:LinkButton ID="btnUpdate" runat="server" CommandName="Update">Update</asp:LinkButton>

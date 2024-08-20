@@ -9,6 +9,7 @@ namespace CMS_EntityLayer
     public class Add_TreatmentDetails_Entity
     {
         public int AppointmentID { get; set; }
+        public int TreatmentDetailsID { get; set; }
         public int PatientID { get; set; }
         public string PatientName { get; set; }
         public int DoctorID { get; set; }

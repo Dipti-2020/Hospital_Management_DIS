@@ -344,40 +344,7 @@ namespace CMS_DataLayer
                 }
             }
         }
-        /// <summary>
-        /// This function used to delete the file
-        /// </summary>
-        /// <param name="documentLink"></param>
-        /// <returns></returns>
-        /// <exception cref="Exception"></exception>
-        public DataSet DeleteFileFromFolderDL(string documentLink)
-        {
-            BaseRepository baserepo = new BaseRepository();
-            using (var connection = baserepo.GetDBConnection())
-            {
-                try
-                {
-                    connection.Open();
-                    using (MySqlCommand cmd = new MySqlCommand("Delete_File_FromFolder", connection))
-                    {
-                        cmd.CommandType = CommandType.StoredProcedure;
-                        cmd.Parameters.AddWithValue("@p_AttachDocumentLink", documentLink);
-                        MySqlDataAdapter da = new MySqlDataAdapter(cmd);
-                        DataSet ds = new DataSet();
-                        da.Fill(ds);
-                        return ds;
-                    }
-                }
-                catch (Exception ex)
-                {
-                    throw new Exception("An error occurred while retrieving file details.", ex);
-                }
-                finally
-                {
-                    connection.Dispose();
-                }
-            }
-        }
+        
         public int InsertNewFolderDL(string newfolderName)
         {
             BaseRepository baserepo = new BaseRepository();
@@ -403,6 +370,38 @@ namespace CMS_DataLayer
                 catch (Exception ex)
                 {
                     throw new Exception("An error occurred while inserting the new folder.", ex);
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+        /// <summary>
+        /// This function used to update teh gridview
+        /// </summary>
+        /// <param name="treatmentDetails_Entity"></param>
+        public void UpdateTreatmentDetailsDL(Add_TreatmentDetails_Entity treatmentDetails_Entity)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    using (MySqlCommand cmd = new MySqlCommand("Update_TreatmentDetails", connection))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.AddWithValue("@p_TreatmentDetailsID", treatmentDetails_Entity.TreatmentDetailsID);
+                        cmd.Parameters.AddWithValue("@p_DoctorCharges", treatmentDetails_Entity.DoctorCharges);
+                        cmd.Parameters.AddWithValue("@p_TreatmentCharges", treatmentDetails_Entity.TreatmentCost);
+                        cmd.Parameters.AddWithValue("@p_Notes", treatmentDetails_Entity.Notes);
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
                 }
                 finally
                 {
