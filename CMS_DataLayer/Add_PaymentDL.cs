@@ -30,6 +30,7 @@ namespace CMS_DataLayer
                     using (MySqlCommand cmd = new MySqlCommand("Add_Payment", connection))
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.AddWithValue("@p_TreatmentDetailsID", entity.TreatmentDetailslID);
                         cmd.Parameters.AddWithValue("@p_AppointmentId", entity.AppointmentID);
                         cmd.Parameters.AddWithValue("@p_PatientId", entity.PatientID);
                         cmd.Parameters.AddWithValue("@p_DoctorId", entity.DoctorID);
@@ -109,6 +110,32 @@ namespace CMS_DataLayer
                     DataSet Installment = new DataSet();
                     da.Fill(Installment);
                     return Installment;
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+        public DataSet GetGenerateReceiptDL(int PaymentID)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Generate_Receipt", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@p_PaymentID", PaymentID);
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                    DataSet receipt = new DataSet();
+                    da.Fill(receipt);
+                    return receipt;
                 }
                 catch (Exception ex)
                 {

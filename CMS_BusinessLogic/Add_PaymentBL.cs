@@ -69,6 +69,20 @@ namespace CMS_BusinessLogic
             }
             return dropdown;
         }
+        public DataSet GetGenerateReceiptBL(int PaymentID)
+        {
+            DataSet dropdown = new DataSet();
+            Add_PaymentDL planDL = new Add_PaymentDL();
+            try
+            {
+                dropdown = planDL.GetGenerateReceiptDL(PaymentID);
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            return dropdown;
+        }
         /// <summary>
         /// This function is used to show the grid view
         /// Created On:Diptimayee

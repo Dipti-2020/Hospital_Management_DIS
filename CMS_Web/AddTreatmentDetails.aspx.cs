@@ -246,12 +246,11 @@ namespace CMS_Web
                 int appointmentId = Convert.ToInt32(row["AppointmentID"]);
                 string patientName = row.Table.Columns.Contains("PatientName") ? row["PatientName"].ToString() : "N/A";
                 string doctorName = row.Table.Columns.Contains("DoctorName") ? row["DoctorName"].ToString() : "N/A";
-                decimal doctorCharges = row.Table.Columns.Contains("DoctorCharges") ? Convert.ToDecimal(row["DoctorCharges"]) : 0;
-                decimal treatmentCharges = row.Table.Columns.Contains("TreatmentCharges") ? Convert.ToDecimal(row["TreatmentCharges"]) : 0;
-                decimal totalCharges = doctorCharges + treatmentCharges;
                 string patientId = row.Table.Columns.Contains("PatientId") ? row["PatientId"].ToString() : "0";
                 string doctorId = row.Table.Columns.Contains("DoctorId") ? row["DoctorId"].ToString() : "0";
-                string url = $"AddPayment.aspx?AppointmentID={appointmentId}&PatientName={HttpUtility.UrlEncode(patientName)}&DoctorName={HttpUtility.UrlEncode(doctorName)}&TotalCharges={totalCharges}&PatientId={HttpUtility.UrlEncode(patientId)}&DoctorId={HttpUtility.UrlEncode(doctorId)}";
+                int treatmentDetailsId = row.Table.Columns.Contains("TreatmentDetailsID") ? Convert.ToInt32(row["TreatmentDetailsID"]) : 0;
+                decimal totalCharges = details_BL.GetTotalPaymentAmountBL(Convert.ToInt32(patientId));
+                string url = $"AddPayment.aspx?AppointmentID={appointmentId}&PatientName={HttpUtility.UrlEncode(patientName)}&DoctorName={HttpUtility.UrlEncode(doctorName)}&TotalCharges={totalCharges}&PatientId={HttpUtility.UrlEncode(patientId)}&DoctorId={HttpUtility.UrlEncode(doctorId)}&TreatmentDetailsID={treatmentDetailsId}";
                 Response.Redirect(url);
             }
             else
@@ -421,30 +420,20 @@ namespace CMS_Web
                 DataSet ds = details_BL.ViewTreatmentDetailsBL(treatmentDetailsId);
                 if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
                 {
-                    DataRow row = ds.Tables[0].Rows[0];
-                    if (row["AppointmentID"] != DBNull.Value)
+                        DataRow row = ds.Tables[0].Rows[0];
                         txtAId.Text = row["AppointmentID"].ToString();
-                    if (row["DoctorName"] != DBNull.Value)
                         txtDName.Text = row["DoctorName"].ToString();
-                    if (row["PatientName"] != DBNull.Value)
                         txtPName.Text = row["PatientName"].ToString();
-                    if (row["Notes"] != DBNull.Value)
                         txtNotes.Text = row["Notes"].ToString();
-                    if (row["DoctorCharges"] != DBNull.Value)
                         txtDCharge.Text = row["DoctorCharges"].ToString();
-                    if (row["TreatmentCharges"] != DBNull.Value)
                         txtTCharges.Text = row["TreatmentCharges"].ToString();
-                    if (row["VisitDate"] != DBNull.Value)
-                        txtDates.Text = Convert.ToDateTime(row["VisitDate"]).ToString("dd-mm-yyyy");
-                    if (row["MedicationNotes"] != DBNull.Value)
+                        txtDates.Text = row["VisitDate"].ToString();
                         txtMNotes.Text = row["MedicationNotes"].ToString();
 
                     BindTreatmentStatusDropdown();
                     BindTreatmentPlanDropdown();
-                    if (row["TreatmentPlanID"] != DBNull.Value)
-                        ddTreatment.SelectedValue = row["TreatmentPlanID"].ToString();
-                    if (row["TreatmentStatusID"] != DBNull.Value)
-                        ddStatus.SelectedValue = row["TreatmentStatusID"].ToString();
+                    ddTreatment.SelectedValue = row["TreatmentPlanID"].ToString();
+                    ddStatus.SelectedValue = row["TreatmentStatusID"].ToString();
                     SetFieldsReadOnly(true);
                 }
                 else
@@ -607,7 +596,11 @@ namespace CMS_Web
                 Response.Write("<script>alert('Error: " + ex.Message + "');</script>");
             }
         }
-
+        /// <summary>
+        /// This function used to delete the row
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         protected void TreatmentDetailsGridView_RowDeleting(object sender, GridViewDeleteEventArgs e)
         {
             Add_Treatment_Details_BL treatmentDetails_BL = new Add_Treatment_Details_BL();

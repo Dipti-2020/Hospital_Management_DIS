@@ -56,6 +56,13 @@
             margin: 0;
         }
 
+        .patient-name,
+        .patient-address {
+            display: block; /* Ensures labels are on separate lines */
+            margin: 0;
+            padding: 0;
+        }
+
         .header-right {
             flex: 1;
             text-align: right;
@@ -155,16 +162,21 @@
                     <img src="Images/LogoofAura.png" alt="Clinic Logo" class="clinic-logo" />
                 </div>
                 <div class="patient-info">
+                    <p>Sarjapur Road, Bengaluru, Karnataka-560040</p>
+                </div>
+                <div class="patient-info">
                     <p><strong>Billing To:</strong></p>
-                    <p><%# Eval("PatientName") %></p>
-                    <p><%# Eval("PatientAddress") %></p>
+                    <asp:Label ID="lblPatientName" runat="server" CssClass="patient-name">></asp:Label>
+                    <asp:Label ID="lblPatientAddress" runat="server" CssClass="patient-address"></asp:Label>
                 </div>
             </div>
             <div class="header-right">
                 <h1>Invoice</h1>
                 <div class="invoice-details">
-                    <p><strong>Invoice No:</strong> #<%# Eval("InvoiceNumber") %></p>
-                    <p><strong>Dated Issued:</strong> <%# DateTime.Now.ToString("MM/dd/yyyy") %></p>
+                    <p><strong>Invoice No:</strong>
+                        <asp:Label ID="lblInvoiceNumber" runat="server"></asp:Label></p>
+                    <p><strong>Dated Issued:</strong>
+                        <asp:Label ID="lblDateIssued" runat="server"></asp:Label></p>
                 </div>
             </div>
         </header>
@@ -173,20 +185,20 @@
             <table>
                 <thead>
                     <tr>
-                        <th>Description</th>
-                        <th>Quantity</th>
-                        <th>Price</th>
-                        <th>Total</th>
+                        <th>Treatment Plan</th>
+                        <th>Payment Mode</th>
+                        <th>Total Amount</th>
+                        <th>Amount Paid</th>
                     </tr>
                 </thead>
                 <tbody>
                     <asp:Repeater ID="rptInvoiceDetails" runat="server">
                         <ItemTemplate>
                             <tr>
-                                <td><%# Eval("Description") %></td>
-                                <td><%# Eval("Quantity") %></td>
-                                <td><%# Eval("Price", "{0:C}") %></td>
-                                <td><%# Eval("Total", "{0:C}") %></td>
+                                <td><%# Eval("TreatmentPlan") %></td>
+                                <td><%# Eval("PaymentMode") %></td>
+                                <td><%# Eval("TotalAmount", "{0:C}") %></td>
+                                <td><%# Eval("PaidAmount", "{0:C}") %></td>
                             </tr>
                         </ItemTemplate>
                     </asp:Repeater>
@@ -195,9 +207,9 @@
         </div>
         <footer class="receipt-footer">
             <div class="footer-content">
-                <div class="footer-left">
+                <%--<div class="footer-left">
                     <p>Aura Dental Clinic, Bengaluru, Karnataka-560040</p>
-                </div>
+                </div>--%>
                 <div class="footer-right">
                     <p>Signature: ________________________</p>
                 </div>

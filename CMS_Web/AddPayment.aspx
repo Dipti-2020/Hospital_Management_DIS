@@ -21,16 +21,16 @@
             <div class="card p-3 border-0">
                 <div class="row mb-2">
                     <div class="col-lg-2">
+                        <asp:Label ID="lblTreatment" runat="server" Text="TreatmentDetails ID:"></asp:Label>
+                    </div>
+                    <div class="col-lg-4">
+                        <asp:TextBox ID="txtTreatment" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
+                    </div>
+                    <div class="col-lg-2">
                         <asp:Label ID="lblAId" runat="server" Text="Appointment ID:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtAId" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
-                    </div>
-                    <div class="col-lg-2">
-                        <asp:Label ID="lblDName" runat="server" Text="Doctor Name:"></asp:Label>
-                    </div>
-                    <div class="col-lg-4">
-                        <asp:TextBox ID="txtDName" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
                 </div>
                 <div class="row mb-2">
@@ -41,6 +41,14 @@
                         <asp:TextBox ID="txtPName" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
                     <div class="col-lg-2">
+                        <asp:Label ID="lblDName" runat="server" Text="Doctor Name:"></asp:Label>
+                    </div>
+                    <div class="col-lg-4">
+                        <asp:TextBox ID="txtDName" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
+                    </div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-lg-2">
                         <asp:Label ID="lblPType" runat="server" Text="Payment Type:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
@@ -50,8 +58,6 @@
                             <asp:ListItem Text="Installment"></asp:ListItem>
                         </asp:DropDownList>
                     </div>
-                </div>
-                <div class="row mb-2">
                     <div class="col-lg-2">
                         <asp:Label ID="lblPMethod" runat="server" Text="Payment Method:"></asp:Label>
                     </div>
@@ -59,12 +65,6 @@
                         <asp:DropDownList ID="ddPMethod" CssClass="form-control form-select textboxCss" data-toggle="dropdown" runat="server">
                             <asp:ListItem Text="Select Payment Method"></asp:ListItem>
                         </asp:DropDownList>
-                    </div>
-                    <div class="col-lg-2">
-                        <asp:Label ID="lblDate" runat="server" Text="Date of Payment:"></asp:Label>
-                    </div>
-                    <div class="col-lg-4">
-                        <asp:TextBox ID="txtDate" runat="server" CssClass="form-control textboxCss" TextMode="Date"></asp:TextBox>
                     </div>
                 </div>
                 <div class="row mb-2">
@@ -82,6 +82,12 @@
                     </div>
                 </div>
                 <div class="row mb-2">
+                    <div class="col-lg-2">
+                        <asp:Label ID="lblDate" runat="server" Text="Date of Payment:"></asp:Label>
+                    </div>
+                    <div class="col-lg-4">
+                        <asp:TextBox ID="txtDate" runat="server" CssClass="form-control textboxCss" TextMode="Date"></asp:TextBox>
+                    </div>
                     <div class="col-lg-2">
                         <asp:Label ID="lblRemarks" runat="server" Text="Remarks:"></asp:Label>
                     </div>
@@ -119,8 +125,7 @@
             <asp:Label ID="lblGridView" runat="server" Text="VIEW DETAILS" CssClass="HeadingLabel"></asp:Label>
 
             <asp:GridView ID="PaymentGridView" runat="server" CssClass="p-5 table table-bordered table-striped" DataKeyNames="PaymentID"
-                AutoGenerateColumns="False" 
-                OnRowCancelingEdit="PaymentGridView_RowCancelingEdit" OnRowDeleting="PaymentGridView_RowDeleting" OnRowUpdating="PaymentGridView_RowUpdating" Width="100%">
+                AutoGenerateColumns="False" Width="100%">
                 <Columns>
                     <asp:TemplateField HeaderText="Appointment ID">
                         <EditItemTemplate>
@@ -168,10 +173,13 @@
                     </asp:TemplateField>
                     <asp:TemplateField HeaderText="Generate Receipt">
                         <ItemTemplate>
-                            <asp:LinkButton ID="lnkGenerateReceipt" runat="server" Text="Generate Receipt" CommandName="GenerateReceipt" CommandArgument='<%# Bind("PaymentID") %>' />
+                            <asp:LinkButton ID="btnGenerateReceipt" runat="server"
+                                CommandName="GenerateReceipt"
+                                CommandArgument='<%# Eval("PaymentID") %>'
+                                 OnClick="btnGenerateReceipt_Click">Generate Receipt</asp:LinkButton>
                         </ItemTemplate>
                     </asp:TemplateField>
-                   <%-- <asp:TemplateField HeaderText="Status">
+                    <%-- <asp:TemplateField HeaderText="Status">
                         <EditItemTemplate>
                             <asp:LinkButton ID="btnUpdate" runat="server" CommandName="Update">Update</asp:LinkButton>
                             &nbsp;|&nbsp;<asp:LinkButton ID="btnCan" runat="server" CommandName="cancel">Cancel</asp:LinkButton>

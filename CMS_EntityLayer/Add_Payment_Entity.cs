@@ -8,6 +8,7 @@ namespace CMS_EntityLayer
 {
     public class Add_Payment_Entity
     {
+        public int TreatmentDetailslID { get; set; }
         public int AppointmentID { get; set; }
         public int PatientID { get; set; }
         public int DoctorID { get; set; }

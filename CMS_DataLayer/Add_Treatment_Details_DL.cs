@@ -47,31 +47,7 @@ namespace CMS_DataLayer
                 }
             }
         }
-        //public void DeleteTreatmentDetailsDL(int TreatmentDetails_ID)
-        //{
-        //    BaseRepository baserepo = new BaseRepository();
-        //    using (var connection = baserepo.GetDBConnection())
-        //    {
-        //        try
-        //        {
-        //            connection.Open();
-        //            using (MySqlCommand cmd = new MySqlCommand("Delete_Appointment", connection))
-        //            {
-        //                cmd.CommandType = CommandType.StoredProcedure;
-        //                cmd.Parameters.AddWithValue("@pAppointmentID", Appointment_ID);
-        //                cmd.ExecuteNonQuery();
-        //            }
-        //        }
-        //        catch (Exception ex)
-        //        {
-        //            throw (ex);
-        //        }
-        //        finally
-        //        {
-        //            connection.Dispose();
-        //        }
-        //    }
-        //}
+        
         public DataSet BindTreatmentPlanDropdownDL()
         {
             BaseRepository baserepo = new BaseRepository();
@@ -438,12 +414,45 @@ namespace CMS_DataLayer
                 }
             }
         }
-        /// <summary>
-        /// This function is used to show the grid view details
-        /// </summary>
-        /// <param name="appointmentID"></param>
-        /// <returns></returns>
-        public DataSet ShowGridViewDetailsDL(int appointmentID)
+        public decimal GetTotalPaymentAmountDL(int patientId)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    using (MySqlCommand cmd = new MySqlCommand("Get_TotalPayment_Amount", connection))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.AddWithValue("@p_PatientID", patientId);
+                        var result = cmd.ExecuteScalar();
+                        if (result != DBNull.Value)
+                        {
+                            return Convert.ToDecimal(result);
+                        }
+                        else
+                        {
+                            return 0.00m; 
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+            /// <summary>
+            /// This function is used to show the grid view details
+            /// </summary>
+            /// <param name="appointmentID"></param>
+            /// <returns></returns>
+            public DataSet ShowGridViewDetailsDL(int appointmentID)
             {
             BaseRepository baserepo = new BaseRepository();
             using (var connection = baserepo.GetDBConnection())

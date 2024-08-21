@@ -209,6 +209,26 @@ namespace CMS_BusinessLogic
             }
         }
         /// <summary>
+        /// This function used to get the total amount
+        /// </summary>
+        /// <param name="patientId"></param>
+        /// <param name="TreatmentdetailsId"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
+        public decimal GetTotalPaymentAmountBL(int patientId)
+        {
+            Add_Treatment_Details_DL add_Treatment = new Add_Treatment_Details_DL();
+            try
+            {
+                return add_Treatment.GetTotalPaymentAmountDL(patientId);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("An error occurred while retrieving the total payment amount.", ex);
+            }
+ 
+        }
+        /// <summary>
         /// This function used to show the grid view
         /// </summary>
         /// <param name="appointmentID"></param>

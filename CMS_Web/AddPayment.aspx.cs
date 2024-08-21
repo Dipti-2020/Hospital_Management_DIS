@@ -17,12 +17,14 @@ namespace CMS_Web
         {
             if (!IsPostBack)
             {
+                string treatmentdetailsID = Request.QueryString["TreatmentDetailsID"];
                 string appointmentID = Request.QueryString["AppointmentID"];
                 string patientName = Request.QueryString["PatientName"];
                 string doctorName = Request.QueryString["DoctorName"];
                 string patientId = Request.QueryString["PatientId"];
                 string doctorId = Request.QueryString["DoctorId"];
                 string totalCharges = Request.QueryString["TotalCharges"];
+                txtTreatment.Text = string.IsNullOrEmpty(treatmentdetailsID) ? "N/A" : treatmentdetailsID;
                 txtAId.Text = string.IsNullOrEmpty(appointmentID) ? "N/A" : appointmentID;
                 txtPName.Text = string.IsNullOrEmpty(patientName) ? "N/A" : patientName;
                 txtDName.Text = string.IsNullOrEmpty(doctorName) ? "N/A" : doctorName;
@@ -152,6 +154,7 @@ namespace CMS_Web
             Add_PaymentBL payBL = new Add_PaymentBL();
             try
             {
+                entity.TreatmentDetailslID = Convert.ToInt32(txtTreatment.Text);
                 entity.AppointmentID = Convert.ToInt32(txtAId.Text);
                 entity.PatientID = ViewState["PatientId"] != null ? (int)ViewState["PatientId"] : 0;
                 entity.DoctorID = ViewState["DoctorId"] != null ? (int)ViewState["DoctorId"] : 0;
@@ -218,20 +221,35 @@ namespace CMS_Web
             PaymentGridView.UseAccessibleHeader = true;
         }
 
-        protected void PaymentGridView_RowCancelingEdit(object sender, GridViewCancelEditEventArgs e)
+        /// <summary>
+        /// This btn function is used to redirect to Generate receipt screen
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        protected void btnGenerateReceipt_Click(object sender, EventArgs e)
         {
+            Add_PaymentBL payBL = new Add_PaymentBL();
+            LinkButton btn = (LinkButton)sender;
+            int paymentID = Convert.ToInt32(btn.CommandArgument);
+            var paymentDetails = payBL.GetGenerateReceiptBL(paymentID);
+            if (paymentDetails != null && paymentDetails.Tables.Count > 0 && paymentDetails.Tables[0].Rows.Count > 0)
+            {
+                DataRow row = paymentDetails.Tables[0].Rows[0];
+                string patientName = row.Table.Columns.Contains("PatientName") ? row["PatientName"].ToString() : "N/A";
+                string address = row.Table.Columns.Contains("Address") ? row["Address"].ToString() : "N/A";
+                string treatmentPlanName = row.Table.Columns.Contains("TreatmentPlanName") ? row["TreatmentPlanName"].ToString() : "N/A";
+                decimal totalAmountToPay = row.Table.Columns.Contains("TotalAmountToPay") ? Convert.ToDecimal(row["TotalAmountToPay"]) : 0;
+                decimal amountPaid = row.Table.Columns.Contains("AmountPaid") ? Convert.ToDecimal(row["AmountPaid"]) : 0;
+                decimal balanceAmount = row.Table.Columns.Contains("BalanceAmount") ? Convert.ToDecimal(row["BalanceAmount"]) : 0;
+                string paymentMode = row.Table.Columns.Contains("PaymentMode") ? row["PaymentMode"].ToString() : "N/A";
 
+                string url = $"paymentreceipt.aspx?PaymentID={paymentID}&PatientName={HttpUtility.UrlEncode(patientName)}&Address={HttpUtility.UrlEncode(address)}&TreatmentPlanName={HttpUtility.UrlEncode(treatmentPlanName)}&TotalAmountToPay={totalAmountToPay}&AmountPaid={amountPaid}&BalanceAmount={balanceAmount}&PaymentMode={HttpUtility.UrlEncode(paymentMode)}";
+                Response.Redirect(url);
+            }
+            else
+            {
+                Response.Write("<script>alert('No details found for the selected payment.');</script>");
+            }
         }
-
-        protected void PaymentGridView_RowDeleting(object sender, GridViewDeleteEventArgs e)
-        {
-
-        }
-
-        protected void PaymentGridView_RowUpdating(object sender, GridViewUpdateEventArgs e)
-        {
-
-        }
-        
     }
 }
