@@ -389,7 +389,7 @@ namespace CMS_DataLayer
         /// This function used to delete the row
         /// </summary>
         /// <param name="Appointment_ID"></param>
-        public void DeleteTreatmentDetailsDL(int Appointment_ID)
+        public void DeleteTreatmentDetailsDL(int treatmentId)
         {
             BaseRepository baserepo = new BaseRepository();
             using (var connection = baserepo.GetDBConnection())
@@ -400,7 +400,7 @@ namespace CMS_DataLayer
                     using (MySqlCommand cmd = new MySqlCommand("Delete_Treatment_Details", connection))
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
-                        cmd.Parameters.AddWithValue("@p_appointmentID", Appointment_ID);
+                        cmd.Parameters.AddWithValue("@p_treatmentdetailsid", treatmentId);
                         cmd.ExecuteNonQuery();
                     }
                 }
@@ -414,7 +414,7 @@ namespace CMS_DataLayer
                 }
             }
         }
-        public decimal GetTotalPaymentAmountDL(int patientId)
+        public decimal GetTotalPaymentAmountDL(int patientId, int Treatmentid)
         {
             BaseRepository baserepo = new BaseRepository();
             using (var connection = baserepo.GetDBConnection())
@@ -426,6 +426,7 @@ namespace CMS_DataLayer
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.AddWithValue("@p_PatientID", patientId);
+                        cmd.Parameters.AddWithValue("@p_TreatmentID", Treatmentid);
                         var result = cmd.ExecuteScalar();
                         if (result != DBNull.Value)
                         {

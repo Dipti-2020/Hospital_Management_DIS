@@ -62,9 +62,9 @@
                 <div class="col-8">
                     <asp:Label ID="Label3" runat="server" class="sub-heading" Text="Basic Information"></asp:Label>
                 </div>
-                <div class="col-lg-4">
+                <%--<div class="col-lg-4">
                     <asp:Button ID="btnSave" class="form-group btnStyle" runat="server" Text="EDIT" BorderColor="#028E8E" />
-                </div>
+                </div>--%>
             </div>
 
             <div class="card border-0 mb-5 ">
@@ -161,7 +161,7 @@
             </div>
             <div class="row overflow-auto">
                 <asp:GridView ID="ProfileGridView" runat="server" CssClass="table table-bordered table-striped table-hover" DataKeyNames="AppointmentID" AutoGenerateColumns="false">
-                    
+
                     <Columns>
                         <asp:TemplateField HeaderText="Appointment ID">
                             <EditItemTemplate>
@@ -186,6 +186,17 @@
                             <ItemTemplate>
                                 <asp:Label ID="Label83" runat="server" Text='<%# Bind("DoctorName") %>'></asp:Label>
                             </ItemTemplate>
+                        </asp:TemplateField>
+                        <asp:TemplateField HeaderText="Contact No.">
+                            <EditItemTemplate>
+                                <asp:TextBox ID="txtGridNumber" runat="server" Text='<%# Bind("ContactNumber") %>'></asp:TextBox>
+                                <asp:RegularExpressionValidator ID="revContactNumber" runat="server" ControlToValidate="txtGridNumber" ErrorMessage="Contact Number must be numeric and up to 10 digits only."
+                                    ValidationExpression="^\d{1,10}$" ForeColor="Red" Display="Dynamic" />
+                            </EditItemTemplate>
+                            <ItemTemplate>
+                                <asp:Label ID="lblGridNumber" runat="server" Text='<%# Bind("ContactNumber") %>'></asp:Label>
+                            </ItemTemplate>
+                            <ItemStyle HorizontalAlign="Center" />
                         </asp:TemplateField>
                         <asp:TemplateField HeaderText="Time">
                             <EditItemTemplate>

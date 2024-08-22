@@ -99,10 +99,14 @@
                 border: 1px solid #ddd; /* Border for table cells */
                 padding: 8px; /* Add padding inside cells for better spacing */
                 text-align: right;
+                font-family: Arial, sans-serif; /* Consistent font family */
+                font-size: 15px; /* Consistent font size */
+                color: #333; /* Consistent text color */
             }
 
+
             .invoice-details-section th {
-                background-color: #dd449b; /* Light background for table headers */
+                background-color: #007bff; /* Light background for table headers */
                 text-align: center; /* Center-align text in headers */
                 font-weight: bold; /* Make header text bold */
             }
@@ -150,7 +154,19 @@
             padding-top: 5px; /* Padding above the line */
         }
 
+        .invoice-summary {
+            margin: 20px 0;
+            text-align: center; /* Center-align text */
+            font-size: 12px; /* Match font size with table */
+            font-family: Arial, sans-serif; /* Match font category with table */
+            color: #5bc0de; /* Match text color with table */
         }
+
+            .invoice-summary p {
+                margin: 5px 0; /* Margin for spacing between lines */
+                /*color: #5bc0de;*/ /* Light blue text color */
+                font-weight: bold; /* Make text bold */
+            }
     </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -161,9 +177,9 @@
                 <div class="logo-container">
                     <img src="Images/LogoofAura.png" alt="Clinic Logo" class="clinic-logo" />
                 </div>
-                <div class="patient-info">
+                <%-- <div class="patient-info">
                     <p>Sarjapur Road, Bengaluru, Karnataka-560040</p>
-                </div>
+                </div>--%>
                 <div class="patient-info">
                     <p><strong>Billing To:</strong></p>
                     <asp:Label ID="lblPatientName" runat="server" CssClass="patient-name">></asp:Label>
@@ -173,10 +189,14 @@
             <div class="header-right">
                 <h1>Invoice</h1>
                 <div class="invoice-details">
-                    <p><strong>Invoice No:</strong>
-                        <asp:Label ID="lblInvoiceNumber" runat="server"></asp:Label></p>
-                    <p><strong>Dated Issued:</strong>
-                        <asp:Label ID="lblDateIssued" runat="server"></asp:Label></p>
+                    <p>
+                        <strong>Invoice No:</strong>
+                        <asp:Label ID="lblInvoiceNumber" runat="server"></asp:Label>
+                    </p>
+                    <p>
+                        <strong>Dated Issued:</strong>
+                        <asp:Label ID="lblDateIssued" runat="server"></asp:Label>
+                    </p>
                 </div>
             </div>
         </header>
@@ -205,15 +225,50 @@
                 </tbody>
             </table>
         </div>
+        <div class="invoice-summary">
+            <p>
+                SUBTOTAL:
+                <asp:Label ID="lblSubtotal" runat="server"></asp:Label>
+            </p>
+            <p>
+                TAX:
+                <asp:Label ID="lblTax" runat="server"></asp:Label>
+            </p>
+            <p>
+                TOTAL PRICE:
+                <asp:Label ID="lblTotalPrice" runat="server"></asp:Label>
+            </p>
+        </div>
+        <div class="print-button">
+            <button type="button" onclick="printReceipt()">Print</button>
+        </div>
         <footer class="receipt-footer">
             <div class="footer-content">
-                <%--<div class="footer-left">
+                <div class="footer-left">
                     <p>Aura Dental Clinic, Bengaluru, Karnataka-560040</p>
-                </div>--%>
+                </div>
                 <div class="footer-right">
                     <p>Signature: ________________________</p>
                 </div>
             </div>
         </footer>
     </div>
+    <script>
+        function printReceipt() {
+            var printWindow = window.open('', '', 'height=300,width=400');
+            printWindow.document.write('<html><head><title>Print Receipt</title>');
+            printWindow.document.write('<link href="Content/bootstrap.min.css" rel="stylesheet" />'); // Include any necessary CSS
+            printWindow.document.write('<style>');
+            printWindow.document.write('body { font-family: Arial, sans-serif; }');
+            printWindow.document.write('.receipt-container { width: 100%; margin: 0; padding: 20px; border: none; box-shadow: none; }');
+            printWindow.document.write('.invoice-summary { text-align: right; font-size: 12px; color: #5bc0de; font-weight: bold; }');
+            printWindow.document.write('</style>');
+            printWindow.document.write('</head><body >');
+            printWindow.document.write(document.querySelector('.receipt-container').innerHTML);
+            printWindow.document.write('</body></html>');
+            printWindow.document.close();
+            printWindow.focus();
+            printWindow.print();
+        }
+    </script>
 </asp:Content>

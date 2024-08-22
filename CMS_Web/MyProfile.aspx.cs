@@ -73,7 +73,7 @@ namespace CMS_Web
                     ddDoctor.DataTextField = "DoctorName";
                     ddDoctor.DataValueField = "DoctorID";
                     ddDoctor.DataBind();
-                    ddDoctor.Items.Insert(0, new ListItem("- All Doctor -", ""));
+                    ddDoctor.Items.Insert(0, new ListItem("Select Doctor", ""));
                 }
                 else
                 {
@@ -95,7 +95,7 @@ namespace CMS_Web
         {
             DataSet ds_grid = new DataSet();
             My_Profile_BL profile_BL=new My_Profile_BL();
-            ds_grid = profile_BL.GetAppointmentsForDateBL(DateTime.Now.Date);
+            ds_grid = profile_BL.GetAppointmentsForDateBL();
             if (ds_grid.Tables.Count > 0)
             {
                 ProfileGridView.DataSource = ds_grid.Tables[0]; 
@@ -127,11 +127,7 @@ namespace CMS_Web
             Response.Redirect("AddAppointment.aspx");
         }
 
-        protected void btnAddPayment_Click(object sender, EventArgs e)
-        {
-            Response.Redirect("AddPayment.aspx");
-        }
-        private void BindAppointmentsGridView(int doctorID)
+       private void BindAppointmentsGridView(int doctorID)
         {
             My_Profile_BL my_Profile_BL = new My_Profile_BL();  
             try
@@ -164,11 +160,21 @@ namespace CMS_Web
             LinkButton btn = (LinkButton)sender;
             int appointmentID = Convert.ToInt32(btn.CommandArgument);
             var appointmentDetails = my_Profile_BL.GetAppointmentDetailsBL(appointmentID);
+            if (appointmentDetails != null && appointmentDetails.Tables.Count > 0 && appointmentDetails.Tables[0].Rows.Count > 0)
+            {
+                DataRow row = appointmentDetails.Tables[0].Rows[0];
+                string patientName = row["PatientName"].ToString();
+                string doctorName = row["DoctorName"].ToString();
+                string patientId = row["PatientId"].ToString();
+                string doctorId = row["DoctorId"].ToString();
 
-            string patientName = appointmentDetails.Tables[0].Rows[0]["PatientName"].ToString();
-            string doctorName = appointmentDetails.Tables[0].Rows[0]["DoctorName"].ToString();
-            string url = $"AddTreatmentDetails.aspx?AppointmentID={appointmentID}&PatientName={HttpUtility.UrlEncode(patientName)}&DoctorName={HttpUtility.UrlEncode(doctorName)}";
-            Response.Redirect(url);
+                string url = $"AddTreatmentDetails.aspx?AppointmentID={appointmentID}&PatientName={HttpUtility.UrlEncode(patientName)}&DoctorName={HttpUtility.UrlEncode(doctorName)}&PatientId={HttpUtility.UrlEncode(patientId)}&DoctorId={HttpUtility.UrlEncode(doctorId)}";
+                Response.Redirect(url);
+            }
+            else
+            {
+                Response.Write("<script>alert('No details found for the selected appointment.');</script>");
+            }
         }
 
     }

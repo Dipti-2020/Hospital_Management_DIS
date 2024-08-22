@@ -83,6 +83,25 @@ namespace CMS_BusinessLogic
             }
             return dropdown;
         }
+        public DataSet ViewPaymentDetailsBL(int PaymentID)
+        {
+            DataSet ds_grid = new DataSet();
+            Add_PaymentDL paymentDL = new Add_PaymentDL();
+            ds_grid = paymentDL.ViewPaymentDetailsDL(PaymentID);
+            return ds_grid;
+        }
+        public void DeletePaymentDetailsBL(int PaymentId)
+        {
+            try
+            {
+                Add_PaymentDL paymentDL = new Add_PaymentDL();
+                paymentDL.DeletePaymentDetailsDL(PaymentId);
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+        }
         /// <summary>
         /// This function is used to show the grid view
         /// Created On:Diptimayee

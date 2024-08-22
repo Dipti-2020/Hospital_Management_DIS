@@ -125,7 +125,7 @@
             <asp:Label ID="lblGridView" runat="server" Text="VIEW DETAILS" CssClass="HeadingLabel"></asp:Label>
 
             <asp:GridView ID="PaymentGridView" runat="server" CssClass="p-5 table table-bordered table-striped" DataKeyNames="PaymentID"
-                AutoGenerateColumns="False" Width="100%">
+                AutoGenerateColumns="False" OnRowCommand="PaymentGridView_RowCommand" OnRowDeleting="PaymentGridView_RowDeleting" Width="100%">
                 <Columns>
                     <asp:TemplateField HeaderText="Appointment ID">
                         <EditItemTemplate>
@@ -171,29 +171,30 @@
                         </ItemTemplate>
                         <ItemStyle HorizontalAlign="Center" />
                     </asp:TemplateField>
-                    <asp:TemplateField HeaderText="Generate Receipt">
-                        <ItemTemplate>
-                            <asp:LinkButton ID="btnGenerateReceipt" runat="server"
-                                CommandName="GenerateReceipt"
-                                CommandArgument='<%# Eval("PaymentID") %>'
-                                 OnClick="btnGenerateReceipt_Click">Generate Receipt</asp:LinkButton>
-                        </ItemTemplate>
-                    </asp:TemplateField>
-                    <%-- <asp:TemplateField HeaderText="Status">
+                    <asp:TemplateField HeaderText="Action">
                         <EditItemTemplate>
                             <asp:LinkButton ID="btnUpdate" runat="server" CommandName="Update">Update</asp:LinkButton>
                             &nbsp;|&nbsp;<asp:LinkButton ID="btnCan" runat="server" CommandName="cancel">Cancel</asp:LinkButton>
                         </EditItemTemplate>
                         <ItemTemplate>
-                            <asp:LinkButton ID="btnView" runat="server" CommandName="View">View</asp:LinkButton>
-
-                            <asp:LinkButton ID="btnEdit" runat="server" CommandName="Edit">Edit</asp:LinkButton>
+                            <asp:LinkButton ID="btnView" runat="server" CommandName="View" CommandArgument='<%# Eval("PaymentID") %>'>View</asp:LinkButton>
+                            &nbsp;|&nbsp;
+                            <asp:LinkButton ID="btnEdit" runat="server" CommandName="Change" CommandArgument='<%# Eval("PaymentID") %>'>Edit</asp:LinkButton>
                             &nbsp;|&nbsp;
                             <asp:LinkButton ID="btnDelete" runat="server" CommandName="Delete">Delete</asp:LinkButton>
                             &nbsp;&nbsp;
                         </ItemTemplate>
                         <ItemStyle HorizontalAlign="Center" />
-                    </asp:TemplateField>--%>
+                    </asp:TemplateField>
+                    <asp:TemplateField HeaderText="Generate Receipt">
+                        <ItemTemplate>
+                            <asp:LinkButton ID="btnGenerateReceipt" runat="server"
+                                CommandName="GenerateReceipt"
+                                CommandArgument='<%# Eval("PaymentID") %>'
+                                OnClick="btnGenerateReceipt_Click">Generate Receipt</asp:LinkButton>
+                        </ItemTemplate>
+                    </asp:TemplateField>
+
                 </Columns>
                 <HeaderStyle BackColor="#CCCCCC" />
 

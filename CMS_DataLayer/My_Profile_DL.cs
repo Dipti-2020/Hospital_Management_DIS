@@ -40,7 +40,7 @@ namespace CMS_DataLayer
 
             }
         }
-        public DataSet GetAppointmentsForDateDL(DateTime date)
+        public DataSet GetAppointmentsForDateDL()
         {
             BaseRepository baserepo = new BaseRepository();
             using (var connection = baserepo.GetDBConnection())
@@ -50,7 +50,7 @@ namespace CMS_DataLayer
                     connection.Open();
                     MySqlCommand cmd = new MySqlCommand("Get_AppointmentDetails_By_Date", connection);
                     cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.Parameters.AddWithValue("p_date", date.Date);
+                    //cmd.Parameters.AddWithValue("p_date", date.Date);
                     MySqlDataAdapter da = new MySqlDataAdapter(cmd);
                     DataSet patient = new DataSet();
                     da.Fill(patient);

@@ -51,7 +51,6 @@ namespace CMS_Web
                     Response.Write("<script>alert('Invalid Appointment ID.');</script>");
                 }
             }
-
         }
         /// <summary>
         /// This function is used to save the treatment details
@@ -249,7 +248,7 @@ namespace CMS_Web
                 string patientId = row.Table.Columns.Contains("PatientId") ? row["PatientId"].ToString() : "0";
                 string doctorId = row.Table.Columns.Contains("DoctorId") ? row["DoctorId"].ToString() : "0";
                 int treatmentDetailsId = row.Table.Columns.Contains("TreatmentDetailsID") ? Convert.ToInt32(row["TreatmentDetailsID"]) : 0;
-                decimal totalCharges = details_BL.GetTotalPaymentAmountBL(Convert.ToInt32(patientId));
+                decimal totalCharges = details_BL.GetTotalPaymentAmountBL(Convert.ToInt32(patientId), treatmentDetailsId);
                 string url = $"AddPayment.aspx?AppointmentID={appointmentId}&PatientName={HttpUtility.UrlEncode(patientName)}&DoctorName={HttpUtility.UrlEncode(doctorName)}&TotalCharges={totalCharges}&PatientId={HttpUtility.UrlEncode(patientId)}&DoctorId={HttpUtility.UrlEncode(doctorId)}&TreatmentDetailsID={treatmentDetailsId}";
                 Response.Redirect(url);
             }
@@ -427,8 +426,8 @@ namespace CMS_Web
                         txtNotes.Text = row["Notes"].ToString();
                         txtDCharge.Text = row["DoctorCharges"].ToString();
                         txtTCharges.Text = row["TreatmentCharges"].ToString();
-                        txtDates.Text = row["VisitDate"].ToString();
-                        txtMNotes.Text = row["MedicationNotes"].ToString();
+                        txtDates.Text = Convert.ToDateTime(row["VisitDate"]).ToString("yyyy-MM-dd");
+                        txtMNotes.Text = row["MedicationNotes"].ToString(); 
 
                     BindTreatmentStatusDropdown();
                     BindTreatmentPlanDropdown();
@@ -533,10 +532,10 @@ namespace CMS_Web
                 foreach (DataRow row in fileTable.Rows)
                 {
                     string fileName = row["FileName"].ToString();
-                   string fileUrl = ResolveUrl("~/PatientDocuments/" + patientId + "/" + documentTypeName + "/" + folderName + "/" + fileName);
+                    string fileUrl = ResolveUrl("~/PatientDocuments/" + patientId + "/" + documentTypeName + "/" + folderName + "/" + fileName);
                     sb.AppendFormat("<div><strong>{0}</strong><br/>", fileName);
                     sb.AppendFormat("<a href='#' class='btn btn-info btn-sm btn-view' data-url='{0}'>View</a>", ResolveUrl(fileUrl));
-                    sb.AppendFormat("<a href='AddTreatmentDetails.aspx?action=delete&fileLink={0}' class='btn btn-danger btn-sm'>Delete</a></div><br/>", HttpUtility.UrlEncode(fileUrl));
+                    sb.AppendFormat("<a href='AddTreatmentDetails.aspx?action=delete&fileName={0}' class='btn btn-danger btn-sm'>Delete</a></div><br/>", HttpUtility.UrlEncode(fileName));
                 }
                 litFileLinks.Text = sb.ToString();
             }
@@ -607,8 +606,8 @@ namespace CMS_Web
             try
             {
                 int rowIndex = e.RowIndex;
-                int appointmentID = Convert.ToInt32(TreatmentDetailsGridView.DataKeys[rowIndex].Value);
-                treatmentDetails_BL.DeleteATreatmentDetailsBL(appointmentID);
+                int treatmentdetailsID = Convert.ToInt32(TreatmentDetailsGridView.DataKeys[rowIndex].Value);
+                treatmentDetails_BL.DeleteATreatmentDetailsBL(treatmentdetailsID);
                 if (ViewState["AppointmentID"] != null)
                 {
                     int appointId = Convert.ToInt32(ViewState["AppointmentID"]);
@@ -627,5 +626,32 @@ namespace CMS_Web
             {
             }
         }
+        private void DeleteFile(string fileName)
+        {
+            try
+            {
+                //string patientId = ViewState["PatientId"]?.ToString() ?? "UnknownPatient";
+                string patientId = ViewState["PatientId"]?.ToString();
+
+                if (patientId == "UnknownPatient")
+                {
+                    Response.Write("<script>alert('Patient ID is unknown. Cannot delete file.');</script>");
+                    return;
+                }
+                string folderPath = Server.MapPath("~/PatientDocuments/" + patientId);
+                string filePath = Path.Combine(folderPath, fileName);
+
+                if (File.Exists(filePath))
+                {
+                    File.Delete(filePath);
+
+                }
+            }
+            catch (Exception ex)
+            {
+                Response.Write("<script>alert('Error deleting file: " + ex.Message + "');</script>");
+            }
+        }
+
     }
-    }
+}

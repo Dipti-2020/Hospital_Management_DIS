@@ -196,12 +196,12 @@ namespace CMS_BusinessLogic
         /// This function used to delete the row
         /// </summary>
         /// <param name="Appointment_ID"></param>
-        public void DeleteATreatmentDetailsBL(int Appointment_ID)
+        public void DeleteATreatmentDetailsBL(int treatmentId)
         {
             try
             {
                 Add_Treatment_Details_DL add_Treatment = new Add_Treatment_Details_DL();
-                add_Treatment.DeleteTreatmentDetailsDL(Appointment_ID);
+                add_Treatment.DeleteTreatmentDetailsDL(treatmentId);
             }
             catch (Exception ex)
             {
@@ -215,12 +215,12 @@ namespace CMS_BusinessLogic
         /// <param name="TreatmentdetailsId"></param>
         /// <returns></returns>
         /// <exception cref="Exception"></exception>
-        public decimal GetTotalPaymentAmountBL(int patientId)
+        public decimal GetTotalPaymentAmountBL(int patientId, int Treatmentid)
         {
             Add_Treatment_Details_DL add_Treatment = new Add_Treatment_Details_DL();
             try
             {
-                return add_Treatment.GetTotalPaymentAmountDL(patientId);
+                return add_Treatment.GetTotalPaymentAmountDL(patientId, Treatmentid);
             }
             catch (Exception ex)
             {
