@@ -240,7 +240,7 @@
             </p>
         </div>
         <div class="print-button">
-            <button type="button" onclick="printReceipt()">Print</button>
+            <button type="button" <%--onclick="printReceipt()"--%>>Print</button>
         </div>
         <footer class="receipt-footer">
             <div class="footer-content">
@@ -253,7 +253,7 @@
             </div>
         </footer>
     </div>
-    <script>
+   <%-- <script>
         function printReceipt() {
             var printWindow = window.open('', '', 'height=300,width=400');
             printWindow.document.write('<html><head><title>Print Receipt</title>');
@@ -270,5 +270,5 @@
             printWindow.focus();
             printWindow.print();
         }
-    </script>
+    </script>--%>
 </asp:Content>
