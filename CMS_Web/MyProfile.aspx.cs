@@ -177,5 +177,32 @@ namespace CMS_Web
             }
         }
 
+        protected void btnPendingAppointments_Click(object sender, EventArgs e)
+        {
+            My_Profile_BL my_Profile = new My_Profile_BL();
+            try
+            {
+                DataSet ds = my_Profile.GetPendingAppointmentBL();
+
+                if (ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
+                {
+                    ProfileGridView.DataSource = ds.Tables[0];
+                    ProfileGridView.DataBind();
+                    lblMessage.Visible = false;
+                }
+                else
+                {
+
+                    ProfileGridView.DataSource = null;
+                    ProfileGridView.DataBind();
+
+                    lblMessage.Text = "No appointments available for today.";
+                    lblMessage.Visible = true;
+                }
+            }
+            catch (Exception ex)
+            {
+            }
+        }
     }
 }

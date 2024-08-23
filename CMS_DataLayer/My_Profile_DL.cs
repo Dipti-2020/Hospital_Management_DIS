@@ -144,5 +144,30 @@ namespace CMS_DataLayer
                 }
             }
         }
+        public DataSet GetPendingAppointmentDL()
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Get_Pending_Appointments", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                    DataSet appointmentDetails = new DataSet();
+                    da.Fill(appointmentDetails);
+                    return appointmentDetails;
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
     }
 }

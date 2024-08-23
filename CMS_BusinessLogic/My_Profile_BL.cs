@@ -32,7 +32,13 @@ namespace CMS_BusinessLogic
             return ds_data;
         }
 
-
+        public DataSet GetPendingAppointmentBL()
+        {
+            DataSet ds_data = new DataSet();
+            My_Profile_DL profile_DL = new My_Profile_DL();
+            ds_data = profile_DL.GetPendingAppointmentDL();
+            return ds_data;
+        }
         public DataSet GetAppointmentsByDoctorBL(int doctorID)
         {
             DataSet ds_data = new DataSet();

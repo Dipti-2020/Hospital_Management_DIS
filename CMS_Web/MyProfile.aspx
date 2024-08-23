@@ -156,7 +156,7 @@
                 </div>
                 <div class="col-8">
                     <asp:Button ID="btnAllAppointments" runat="server" class="form-group btnStyle" Text="All" />
-                    <asp:Button ID="btnPendingAppointments" runat="server" class="form-group btnStyle" Text="Pending" />
+                    <asp:Button ID="btnPendingAppointments" runat="server" class="form-group btnStyle" Text="Pending" OnClick="btnPendingAppointments_Click" />
                 </div>
             </div>
             <div class="row overflow-auto">
