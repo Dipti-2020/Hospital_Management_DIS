@@ -284,7 +284,7 @@
             <asp:Label ID="lblGridView" runat="server" Text="VIEW DETAILS" CssClass="HeadingLabel"></asp:Label>
 
             <asp:GridView ID="TreatmentDetailsGridView" runat="server" CssClass="p-5 table table-bordered table-striped" DataKeyNames="TreatmentDetailsID"
-                Width="100%" AutoGenerateColumns="false" OnRowCommand="TreatmentDetailsGridView_RowCommand" OnRowEditing="TreatmentDetailsGridView_RowEditing" OnRowUpdating="TreatmentDetailsGridView_RowUpdating" OnRowDeleting="TreatmentDetailsGridView_RowDeleting">
+                Width="100%" AutoGenerateColumns="false" OnRowCommand="TreatmentDetailsGridView_RowCommand" OnRowEditing="TreatmentDetailsGridView_RowEditing" OnRowCancelingEdit="TreatmentDetailsGridView_RowCancelingEdit" OnRowUpdating="TreatmentDetailsGridView_RowUpdating" OnRowDeleting="TreatmentDetailsGridView_RowDeleting">
                 <Columns>
                     <asp:TemplateField HeaderText="Patient Name">
                         <EditItemTemplate>
