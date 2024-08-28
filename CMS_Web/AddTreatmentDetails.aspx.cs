@@ -653,5 +653,25 @@ namespace CMS_Web
             }
         }
 
+        protected void TreatmentDetailsGridView_RowCancelingEdit(object sender, GridViewCancelEditEventArgs e)
+        {
+            try
+            {
+                TreatmentDetailsGridView.EditIndex = -1;
+                if (ViewState["AppointmentID"] != null)
+                {
+                    int appointId = Convert.ToInt32(ViewState["AppointmentID"]);
+                    ShowGridViewDetails(appointId);
+                }
+                else
+                {
+                    Response.Write("<script>alert('Appointment ID is not available.');</script>");
+                }
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+        }
     }
 }

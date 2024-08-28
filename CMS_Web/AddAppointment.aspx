@@ -169,9 +169,7 @@
                     <asp:TemplateField HeaderText="Contact No.">
                         <EditItemTemplate>
                             <asp:Label ID="lblGridNumber" runat="server" Text='<%# Bind("ContactNumber") %>'></asp:Label>
-                            <asp:RegularExpressionValidator ID="revContactNumber" runat="server" ControlToValidate="txtGridNumber" ErrorMessage="Contact Number must be numeric and up to 10 digits only."
-                                ValidationExpression="^\d{1,10}$" ForeColor="Red" Display="Dynamic" />
-                        </EditItemTemplate>
+                          </EditItemTemplate>
                         <ItemTemplate>
                             <asp:Label ID="lblGridNumber" runat="server" Text='<%# Bind("ContactNumber") %>'></asp:Label>
                         </ItemTemplate>
