@@ -90,6 +90,7 @@ namespace CMS_Web
                 details_Entity.TreatmentPlanID = Convert.ToInt32(ddTreatment.SelectedValue);
                 details_Entity.VisitDate = DateTime.Parse(txtDates.Text);
                 details_BL.SaveTreatmentDetailsBL(details_Entity);
+
                 ShowGridViewDetails(details_Entity.AppointmentID);
                 Response.Write("<script>alert('TreatmentDetails added succsessfully !!');</script>");
             }

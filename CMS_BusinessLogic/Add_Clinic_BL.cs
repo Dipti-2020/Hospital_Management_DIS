@@ -36,18 +36,18 @@ namespace CMS_BusinessLogic
         /// Created On:22/07/2024
         /// </summary>
         /// <param name="Clinic_ID"></param>
-        public void DeleteClinicDetailsBL(int Clinic_ID)
-        {
-            try
-            {
-                Add_Clinic_DL clinic_DL = new Add_Clinic_DL();
-                clinic_DL.DeleteClinicDetailsDL(Clinic_ID);
-            }
-            catch (Exception ex)
-            {
-                ex.ToString();
-            }
-        }
+        //public void DeleteClinicDetailsBL(int Clinic_ID)
+        //{
+        //    try
+        //    {
+        //        Add_Clinic_DL clinic_DL = new Add_Clinic_DL();
+        //        clinic_DL.DeleteClinicDetailsDL(Clinic_ID);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        ex.ToString();
+        //    }
+        //}
         /// <summary>
         /// This function is used to bind the country dropdown
         /// Created By:Diptimayee
@@ -127,7 +127,13 @@ namespace CMS_BusinessLogic
                 ex.ToString();
             }
         }
-
+        public DataSet ViewClinicInfoBL(int clinicId)
+        {
+            DataSet ds_grid = new DataSet();
+            Add_Clinic_DL clinic_DL = new Add_Clinic_DL();
+            ds_grid = clinic_DL.ViewClinicinfoDL(clinicId);
+            return ds_grid;
+        }
         /// <summary>
         /// This function is used to show the grid view
         /// Created On:Diptimayee

@@ -89,8 +89,7 @@
         <div class="row overflow-auto">
             <asp:Label ID="lblGridView" runat="server" Text="VIEW DETAILS" CssClass="HeadingLabel"></asp:Label>
             <asp:GridView ID="ClinicGridView" runat="server" CssClass="p-5 table table-bordered table-striped table-hover" DataKeyNames="ClinicID"
-                OnRowEditing="ClinicGridView_RowEditing" OnRowCancelingEdit="ClinicGridView_RowCancelingEdit" OnRowDeleting="ClinicGridView_RowDeleting" OnRowUpdating="ClinicGridView_RowUpdating"
-                AutoGenerateColumns="False" Width="100%">
+                 AutoGenerateColumns="False" OnRowCommand="ClinicGridView_RowCommand" Width="100%">
                 <Columns>
                     <asp:TemplateField HeaderText="Clinic Name">
                         <EditItemTemplate>
@@ -130,14 +129,15 @@
                     </asp:TemplateField>
                     <asp:TemplateField HeaderText="Status">
                         <EditItemTemplate>
-                            <asp:LinkButton ID="btnUpdate" runat="server" CommandName="Update">Update</asp:LinkButton>
-                            &nbsp;|&nbsp;<asp:LinkButton ID="btnCan" runat="server" CommandName="cancel">Cancel</asp:LinkButton>
+                           <%-- <asp:LinkButton ID="btnUpdate" runat="server" CommandName="Update">Update</asp:LinkButton>
+                            &nbsp;|&nbsp;<asp:LinkButton ID="btnCan" runat="server" CommandName="cancel">Cancel</asp:LinkButton>--%>
                         </EditItemTemplate>
                         <ItemTemplate>
-                            <asp:LinkButton ID="btnEdit" runat="server" CommandName="Edit">Edit</asp:LinkButton>
+                            <asp:LinkButton ID="btnView" runat="server" CommandName="View" CommandArgument='<%# Eval("ClinicID") %>'>View</asp:LinkButton>
                             &nbsp;|&nbsp;
-                    <asp:LinkButton ID="btnDelete" runat="server" CommandName="Delete">Delete</asp:LinkButton>
-                            &nbsp;&nbsp;
+                            <asp:LinkButton ID="btnEdit" runat="server" CommandName="EditInfo" CommandArgument='<%# Eval("ClinicID") %>'>Edit</asp:LinkButton>
+                           
+                    
                         </ItemTemplate>
                         <ItemStyle HorizontalAlign="Center" />
                     </asp:TemplateField>
