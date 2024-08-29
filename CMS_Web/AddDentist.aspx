@@ -48,14 +48,14 @@
                         <asp:TextBox ID="txtFName" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
                     <div class="col-lg-2">
-                        <asp:Label ID="lblLName" runat="server" Text="Last Name:<span style='color:red'>*</span>"></asp:Label>
+                        <asp:Label ID="lblLName" runat="server" Text="Last Name:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtLName" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
 
                     </div>
                 </div>
-
+                
                 <div class="row mb-2">
                     <div class="col-lg-2">
                         <asp:Label ID="lblEmail" runat="server" Text="Email:<span style='color:red'>*</span>"></asp:Label>
@@ -70,10 +70,11 @@
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtPswd" runat="server" TextMode="Password" CssClass="form-control textboxCss"></asp:TextBox>
                         <%--<asp:RequiredFieldValidator ID="rfvPswd" runat="server" ControlToValidate="txtPswd" ErrorMessage="Password is required." ForeColor="Red" Display="Dynamic"></asp:RequiredFieldValidator>--%>
-                        <asp:RegularExpressionValidator ID="revPswd" runat="server" ControlToValidate="txtPswd" ErrorMessage="Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter,one special character and one number." ForeColor="Red" Display="Dynamic" ValidationExpression="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$"></asp:RegularExpressionValidator>
-                        <span class="position-absolute top-50 end-0 translate-middle-y" style="right: 10px; border: none">
+                        <asp:RegularExpressionValidator ID="revPswd" runat="server" ControlToValidate="txtPswd" ErrorMessage="Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter,one special character and one number." ForeColor="Red" Display="Dynamic" ValidationExpression="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&.]{8,}$"></asp:RegularExpressionValidator>
+                        <%--<span id="passwordFeedback" style="color: red; display: none;"></span>--%>
+                        <%--<span class="position-absolute top-50 end-0 translate-middle-y" style="right: 10px; border: none">--%>
                             <%--<i id="showPassword" class="fas fa-eye" style="color: #1F5EC5; margin-right: 10px; font-size: 18px; cursor: pointer;"></i>--%>
-                        </span>
+                       <%-- </span>--%>
                     </div>
 
                 </div>
@@ -126,7 +127,9 @@
                         <asp:TextBox ID="txtNameAppear" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
                 </div>
+                
                 <div class="row text-end mb-2">
+                    <asp:Label ID="lblError" runat="server" ForeColor="Red" Visible="False"></asp:Label>
                     <div class="col-lg">
                         <asp:Button ID="btnSubmit" runat="server" Text="Save" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnSubmit_Click" />
                         &nbsp;&nbsp;
@@ -208,4 +211,5 @@
             </asp:GridView>
         </div>
     </div>
+     
 </asp:Content>
