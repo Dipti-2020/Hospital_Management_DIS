@@ -30,6 +30,62 @@ namespace CMS_Web
         /// <param name="e"></param>
         protected void btnSave_Click(object sender, EventArgs e)
         {
+            bool isValid = true;
+
+            if (string.IsNullOrWhiteSpace(txtFName.Text))
+            {
+                isValid = false;
+                lblError.Text += "First Name is required.<br/>";
+            }
+            if (string.IsNullOrWhiteSpace(txtNumber.Text))
+            {
+                isValid = false;
+                lblError.Text += "Contact number is required.<br/>";
+            }
+            if (string.IsNullOrWhiteSpace(lblGender.Text))
+            {
+                isValid = false;
+                lblError.Text += "Gender is required.<br/>";
+            }
+            if (string.IsNullOrWhiteSpace(txtENumber.Text))
+            {
+                isValid = false;
+                lblError.Text += "Emergency contact number is required.<br/>";
+            }
+            if (string.IsNullOrWhiteSpace(txtIdentification.Text))
+            {
+                isValid = false;
+                lblError.Text += "Identification no is required.<br/>";
+            }
+            if (ddCountry.SelectedIndex <= 0)
+            {
+                isValid = false;
+                lblError.Text += "Please select Country dropdown.<br/>";
+            }
+            if (ddState.SelectedIndex <= 0)
+            {
+                isValid = false;
+                lblError.Text += "Please select state dropdown.<br/>";
+            }
+            if (ddCity.SelectedIndex <= 0)
+            {
+                isValid = false;
+                lblError.Text += "Please select city dropdown.<br/>";
+            }
+            if (ddAbout.SelectedIndex <= 0)
+            {
+                isValid = false;
+                lblError.Text += "Please select how did you hear about us dropdown.<br/>";
+            }
+            if (!isValid)
+            {
+                lblError.Visible = true;
+                return;
+            }
+            else
+            {
+                lblError.Visible = false;
+            }
             Add_Patient_Entity patient_Entity = new Add_Patient_Entity();
             Add_Patient_BL patient_BL = new Add_Patient_BL();
             try
@@ -421,7 +477,7 @@ namespace CMS_Web
                     txtProfession.Text = row["Profession"].ToString();
                     txtEmail.Text = row["Email"].ToString();
                     txtAge.Text = row["Age"].ToString();
-                    txtBirthDate.Text = row["DOB"].ToString();
+                    txtBirthDate.Text = Convert.ToDateTime(row["DOB"]).ToString("yyyy-MM-dd");
                     txtName.Text= row["EmergencyContactName"].ToString();
                     txtENumber.Text= row["EmergencyContactNumber"].ToString();
                     txtAddress.Text = row["Address"].ToString();

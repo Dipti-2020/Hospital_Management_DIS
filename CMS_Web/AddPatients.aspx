@@ -60,7 +60,7 @@
                         <asp:RegularExpressionValidator ID="revEmail" runat="server" ControlToValidate="txtEmail" ValidationExpression="^\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*$" ErrorMessage="Please enter a valid email address." Display="Dynamic" ForeColor="Red"> </asp:RegularExpressionValidator>
                     </div>
                     <div class="col-lg-2">
-                        <asp:Label ID="lblNumber" runat="server" Text="Contact Number:"></asp:Label>
+                        <asp:Label ID="lblNumber" runat="server" Text="Contact Number:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtNumber" runat="server" CssClass="form-control textboxCss" MaxLength="10"></asp:TextBox>
@@ -101,7 +101,7 @@
                         <asp:TextBox ID="txtProfession" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
                     <div class="col-lg-2">
-                        <asp:Label ID="lblIdentification" runat="server" Text="Identification No:"></asp:Label>
+                        <asp:Label ID="lblIdentification" runat="server" Text="Identification No:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtIdentification" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
@@ -110,14 +110,14 @@
                 <div class="row mb-2">
 
                     <div class="col-lg-2">
-                        <asp:Label ID="lblCountry" runat="server" Text="Country"></asp:Label>
+                        <asp:Label ID="lblCountry" runat="server" Text="Country:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:DropDownList ID="ddCountry" CssClass="form-control form-select textboxCss" data-toggle="dropdown" runat="server" AutoPostBack="true" OnSelectedIndexChanged="ddCountry_SelectedIndexChanged">
                         </asp:DropDownList>
                     </div>
                     <div class="col-lg-2">
-                        <asp:Label ID="lblState" runat="server" Text="State:"></asp:Label>
+                        <asp:Label ID="lblState" runat="server" Text="State:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:DropDownList ID="ddState" CssClass="form-control form-select textboxCss" data-toggle="dropdown" runat="server" AutoPostBack="true" OnSelectedIndexChanged="ddState_SelectedIndexChanged">
@@ -126,7 +126,7 @@
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
-                        <asp:Label ID="lblCity" runat="server" Text="City:"></asp:Label>
+                        <asp:Label ID="lblCity" runat="server" Text="City:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:DropDownList ID="ddCity" CssClass="form-control form-select textboxCss" data-toggle="dropdown" runat="server">
@@ -154,7 +154,7 @@
                         <asp:TextBox ID="txtName" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
                     <div class="col-lg-2">
-                        <asp:Label ID="lblENumber" runat="server" Text="Contact Number:"></asp:Label>
+                        <asp:Label ID="lblENumber" runat="server" Text="Contact Number:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtENumber" runat="server" CssClass="form-control textboxCss" MaxLength="10"></asp:TextBox>
@@ -170,6 +170,7 @@
                     </div>
                 </div>
                 <div class="row text-end mb-2">
+                    <asp:Label ID="lblError" runat="server" ForeColor="Red" Visible="False"></asp:Label>
                     <div class="col-lg">
 
                         <asp:Button ID="btnSave" runat="server" Text="Save" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnSave_Click" />
