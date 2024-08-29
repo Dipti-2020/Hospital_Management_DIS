@@ -55,6 +55,48 @@ namespace CMS_Web
         /// <param name="e"></param>
         protected void btnSubmit_Click(object sender, EventArgs e)
         {
+            bool isValid = true;
+
+            if (string.IsNullOrWhiteSpace(txtFName.Text))
+            {
+                isValid = false;
+                lblError.Text += "First Name is required.<br/>";
+            }
+            if (string.IsNullOrWhiteSpace(txtEmail.Text))
+            {
+                isValid = false;
+                lblError.Text += "Email is required.<br/>";
+            }
+            if (string.IsNullOrWhiteSpace(txtPswd.Text))
+            {
+                isValid = false;
+                lblError.Text += "Password is required.<br/>";
+            }
+            if (string.IsNullOrWhiteSpace(txtNumber.Text))
+            {
+                isValid = false;
+                lblError.Text += "Contact Number is required.<br/>";
+            }
+            if (ddBName.SelectedIndex <= 0)
+            {
+                isValid = false;
+                lblError.Text += "Please select branch dropdown.<br/>";
+            }
+            if (ddRole.SelectedIndex <= 0)
+            {
+                isValid = false;
+                lblError.Text += "Please select role dropdown.<br/>";
+            }
+            if (!isValid)
+            {
+                lblError.Visible = true;
+                return; 
+            }
+            else
+            {
+                lblError.Visible = false;
+            }
+            
             Add_Dentist_Entity dentist_Entity = new Add_Dentist_Entity();
             Add_Dentist_BL dentist_BL = new Add_Dentist_BL();
             try
@@ -310,7 +352,79 @@ namespace CMS_Web
 
         protected void DentistGridView_RowCommand(object sender, GridViewCommandEventArgs e)
         {
+            if (e.CommandName == "View")
+            {
+                int DoctorId = Convert.ToInt32(e.CommandArgument);
+                View_DoctorInfo(DoctorId);
+                SetFieldsReadOnly(true);
 
+            }
+            if (e.CommandName == "EditInfo")
+            {
+                int DoctorId = Convert.ToInt32(e.CommandArgument);
+
+
+            }
+        }
+        private void View_DoctorInfo(int DoctorId)
+        {
+            try
+            {
+                Add_Dentist_BL dentist_BL = new Add_Dentist_BL();
+                DataSet ds = dentist_BL.ViewDoctorInfoBL(DoctorId);
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
+                {
+                    DataRow row = ds.Tables[0].Rows[0];
+                    txtCName.Text = row["ClinicName"].ToString();
+                    txtDegree.Text = row["Degree"].ToString();
+                    txtEmail.Text = row["Email"].ToString();
+                    txtFName.Text = row["FirstName"].ToString();
+                    txtLName.Text = row["LastName"].ToString();
+                    txtNameAppear.Text = row["NameInPrescription"].ToString();
+                    txtNumber.Text = row["ContactNumber"].ToString();
+                    txtPswd.Text = row["Password"].ToString();
+                    txtLicense.Text = row["LicenseNo"].ToString();
+                    BindBranchDropdown();
+                    GetRoleDetailsDropdown();
+                    ddBName.SelectedValue = row["BranchLocation"].ToString();
+                    ddRole.SelectedValue = row["RoleID"].ToString();
+                    SetFieldsReadOnly(true);
+                }
+                //else
+                //{
+
+                //}
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+        }
+        private void SetFieldsReadOnly(bool isReadOnly)
+        {
+            txtCName.ReadOnly = isReadOnly;
+            txtFName.ReadOnly = isReadOnly;
+            txtLName.ReadOnly = isReadOnly;
+            txtLicense.ReadOnly = isReadOnly;
+            txtEmail.ReadOnly = isReadOnly;
+            txtNumber.ReadOnly = isReadOnly;
+            txtPswd.ReadOnly = isReadOnly;
+            txtDegree.ReadOnly = isReadOnly;
+            txtNameAppear.ReadOnly = isReadOnly;
+
+            ddRole.Enabled = !isReadOnly;
+            ddBName.Enabled = !isReadOnly;
+        }
+        private bool IsValidPassword(string password)
+        {
+            // Example password validation logic
+            var hasUppercase = password.Any(char.IsUpper);
+            var hasLowercase = password.Any(char.IsLower);
+            var hasNumber = password.Any(char.IsDigit);
+            var hasSpecialChar = password.Any(ch => !char.IsLetterOrDigit(ch));
+            var isLengthValid = password.Length >= 8;
+
+            return hasUppercase && hasLowercase && hasNumber && hasSpecialChar && isLengthValid;
         }
     }
 }

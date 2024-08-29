@@ -114,6 +114,18 @@ namespace CMS_BusinessLogic
 
         }
         /// <summary>
+        /// This fucntion used to view the doctor information
+        /// </summary>
+        /// <param name="clinicId"></param>
+        /// <returns></returns>
+        public DataSet ViewDoctorInfoBL(int DoctorId)
+        {
+            DataSet ds_grid = new DataSet();
+            Add_Dentist_DL dentist_DL = new Add_Dentist_DL();
+            ds_grid = dentist_DL.ViewDoctornfoDL(DoctorId);
+            return ds_grid;
+        }
+        /// <summary>
         /// This function is used to show the grid details
         /// Created By:Diptimayee
         /// Created On:22/07/2024
