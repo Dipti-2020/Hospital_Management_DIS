@@ -35,36 +35,36 @@ namespace CMS_BusinessLogic
         /// Craeted On:24/07/2024
         /// </summary>
         /// <param name="Patient_ID"></param>
-        public void DeletePatientDetailsBL(int Patient_ID)
-        {
-            try
-            {
-                Add_Patient_DL patient_DL = new Add_Patient_DL();
-                patient_DL.DeletePatientDetailsDL(Patient_ID);
-            }
-            catch (Exception ex)
-            {
-                ex.ToString();
-            }
-        }
+        //public void DeletePatientDetailsBL(int Patient_ID)
+        //{
+        //    try
+        //    {
+        //        Add_Patient_DL patient_DL = new Add_Patient_DL();
+        //        patient_DL.DeletePatientDetailsDL(Patient_ID);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        ex.ToString();
+        //    }
+        //}
         /// <summary>
         /// This function is used to update the patient details
         /// Created By:Diptimayee
         /// Created On:24/07/2024
         /// </summary>
         /// <param name="patient_Entity"></param>
-        public void UpdatePatientDetailsBL(Add_Patient_Entity patient_Entity)
-        {
-            try
-            {
-                Add_Patient_DL patient_DL = new Add_Patient_DL();
-                patient_DL.UpdatePatientDetailsDL(patient_Entity);
-            }
-            catch (Exception ex)
-            {
-                ex.ToString();
-            }
-        }
+        //public void UpdatePatientDetailsBL(Add_Patient_Entity patient_Entity)
+        //{
+        //    try
+        //    {
+        //        Add_Patient_DL patient_DL = new Add_Patient_DL();
+        //        patient_DL.UpdatePatientDetailsDL(patient_Entity);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        ex.ToString();
+        //    }
+        //}
         /// <summary>
         /// This function is used to bind the about us dropdown
         /// Created By:Diptimaye
@@ -140,6 +140,13 @@ namespace CMS_BusinessLogic
                 ex.ToString();
             }
             return dropdown;
+        }
+        public DataSet ViewPatientInfoBL(int PatientId)
+        {
+            DataSet ds_grid = new DataSet();
+            Add_Patient_DL patient_DL = new Add_Patient_DL();
+            ds_grid = patient_DL.ViewPatientInfoDL(PatientId);
+            return ds_grid;
         }
         /// <summary>
         /// This function is used to show the grid view details

@@ -38,7 +38,7 @@
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
-                        <asp:Label ID="lblLName" runat="server" Text="Last Name:<span style='color:red'>*</span>"></asp:Label>
+                        <asp:Label ID="lblLName" runat="server" Text="Last Name:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtLName" runat="server" CssClass="form-control textboxCss" placeholder="Enter Last name"></asp:TextBox>
@@ -184,7 +184,7 @@
             <asp:Label ID="lblGridView" runat="server" Text="VIEW DETAILS" CssClass="HeadingLabel"></asp:Label>
 
             <asp:GridView ID="PatientGridView" runat="server" CssClass="p-5 table table-bordered table-striped" DataKeyNames="PatientID"
-                OnRowEditing="PatientGridView_RowEditing" OnRowCancelingEdit="PatientGridView_RowCancelingEdit" OnRowDeleting="PatientGridView_RowDeleting" OnRowUpdating="PatientGridView_RowUpdating" AutoGenerateColumns="False" Width="100%">
+                AutoGenerateColumns="False" OnRowCommand="PatientGridView_RowCommand" Width="100%">
                 <Columns>
                     <asp:TemplateField HeaderText="First Name">
                         <EditItemTemplate>
@@ -240,14 +240,15 @@
 
                     <asp:TemplateField HeaderText="Status">
                         <EditItemTemplate>
-                            <asp:LinkButton ID="btnUpdate" runat="server" CommandName="Update">Update</asp:LinkButton>
-                            &nbsp;|&nbsp;<asp:LinkButton ID="btnCan" runat="server" CommandName="cancel">Cancel</asp:LinkButton>
+                            <%--<asp:LinkButton ID="btnUpdate" runat="server" CommandName="Update">Update</asp:LinkButton>
+                            &nbsp;|&nbsp;<asp:LinkButton ID="btnCan" runat="server" CommandName="cancel">Cancel</asp:LinkButton>--%>
                         </EditItemTemplate>
                         <ItemTemplate>
-                            <asp:LinkButton ID="btnEdit" runat="server" CommandName="Edit">Edit</asp:LinkButton>
+                            <asp:LinkButton ID="btnView" runat="server" CommandName="View" CommandArgument='<%# Eval("PatientID") %>'>View</asp:LinkButton>
                             &nbsp;|&nbsp;
-    <asp:LinkButton ID="btnDelete" runat="server" CommandName="Delete">Delete</asp:LinkButton>
-                            &nbsp;&nbsp;
+                            <asp:LinkButton ID="btnEdit" runat="server" CommandName="EditInfo" CommandArgument='<%# Eval("PatientID") %>'>Edit</asp:LinkButton>
+
+
                         </ItemTemplate>
                         <ItemStyle HorizontalAlign="Center" />
                     </asp:TemplateField>

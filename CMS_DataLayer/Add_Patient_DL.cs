@@ -70,69 +70,69 @@ namespace CMS_DataLayer
         /// Created On:24/07/2024
         /// </summary>
         /// <param name="Patient_ID"></param>
-        public void DeletePatientDetailsDL(int Patient_ID)
-        {
-            BaseRepository baserepo = new BaseRepository();
-            using (var connection = baserepo.GetDBConnection())
-            {
-                try
-                {
-                    connection.Open();
-                    using (MySqlCommand cmd = new MySqlCommand("Delete_Patient", connection))
-                    {
-                        cmd.CommandType = CommandType.StoredProcedure;
-                        cmd.Parameters.AddWithValue("@p_PatientID", Patient_ID);
-                        cmd.ExecuteNonQuery();
-                    }
-                }
-                catch (Exception ex)
-                {
-                    throw (ex);
-                }
-                finally
-                {
-                    connection.Dispose();
-                }
-            }
-        }
+        //public void DeletePatientDetailsDL(int Patient_ID)
+        //{
+        //    BaseRepository baserepo = new BaseRepository();
+        //    using (var connection = baserepo.GetDBConnection())
+        //    {
+        //        try
+        //        {
+        //            connection.Open();
+        //            using (MySqlCommand cmd = new MySqlCommand("Delete_Patient", connection))
+        //            {
+        //                cmd.CommandType = CommandType.StoredProcedure;
+        //                cmd.Parameters.AddWithValue("@p_PatientID", Patient_ID);
+        //                cmd.ExecuteNonQuery();
+        //            }
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            throw (ex);
+        //        }
+        //        finally
+        //        {
+        //            connection.Dispose();
+        //        }
+        //    }
+        //}
         /// <summary>
         /// This function is used to update the patient details
         /// Created By:Diptimayee
         /// Created On:24/07/2024
         /// </summary>
         /// <param name="patient_Entity"></param>
-        public void UpdatePatientDetailsDL(Add_Patient_Entity patient_Entity)
-        {
-            BaseRepository baserepo = new BaseRepository();
-            using (var connection = baserepo.GetDBConnection())
-            {
-                try
-                {
-                    connection.Open();
-                    using (MySqlCommand cmd = new MySqlCommand("Update_Patient", connection))
-                    {
-                        cmd.CommandType = CommandType.StoredProcedure;
-                        cmd.Parameters.AddWithValue("@p_PatientID", patient_Entity.PatientID);
-                        cmd.Parameters.AddWithValue("@p_FirstName", patient_Entity.FirstName);
-                        cmd.Parameters.AddWithValue("@p_LastName", patient_Entity.LastName);
-                        cmd.Parameters.AddWithValue("@p_Age", patient_Entity.Age);
-                        cmd.Parameters.AddWithValue("@p_Email", patient_Entity.Email);
-                        cmd.Parameters.AddWithValue("@p_ContactNumber", patient_Entity.ContactNumber);
-                        cmd.Parameters.AddWithValue("@p_Address", patient_Entity.Address);
-                        cmd.Parameters.AddWithValue("@p_UpdatedDate", patient_Entity.UpdatedDate);
-                        cmd.ExecuteNonQuery();
-                    }
-                }
-                catch (Exception ex)
-                {
-                    throw ex;
-                }
-                finally
-                {
-                    connection.Dispose();
-                }
-            }
-        }
+        //public void UpdatePatientDetailsDL(Add_Patient_Entity patient_Entity)
+        //{
+        //    BaseRepository baserepo = new BaseRepository();
+        //    using (var connection = baserepo.GetDBConnection())
+        //    {
+        //        try
+        //        {
+        //            connection.Open();
+        //            using (MySqlCommand cmd = new MySqlCommand("Update_Patient", connection))
+        //            {
+        //                cmd.CommandType = CommandType.StoredProcedure;
+        //                cmd.Parameters.AddWithValue("@p_PatientID", patient_Entity.PatientID);
+        //                cmd.Parameters.AddWithValue("@p_FirstName", patient_Entity.FirstName);
+        //                cmd.Parameters.AddWithValue("@p_LastName", patient_Entity.LastName);
+        //                cmd.Parameters.AddWithValue("@p_Age", patient_Entity.Age);
+        //                cmd.Parameters.AddWithValue("@p_Email", patient_Entity.Email);
+        //                cmd.Parameters.AddWithValue("@p_ContactNumber", patient_Entity.ContactNumber);
+        //                cmd.Parameters.AddWithValue("@p_Address", patient_Entity.Address);
+        //                cmd.Parameters.AddWithValue("@p_UpdatedDate", patient_Entity.UpdatedDate);
+        //                cmd.ExecuteNonQuery();
+        //            }
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            throw ex;
+        //        }
+        //        finally
+        //        {
+        //            connection.Dispose();
+        //        }
+        //    }
+        //}
         /// <summary>
         /// This function is used to bind the about us dropdown
         /// Created By:Diptimayee
@@ -243,6 +243,32 @@ namespace CMS_DataLayer
                     da.Fill(ds_cities);
 
                     return ds_cities;
+                }
+                catch (Exception ex)
+                {
+                    throw (ex);
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+        public DataSet ViewPatientInfoDL(int PatientId)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("View_Patient_Info", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@p_PatientId", PatientId);
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                    DataSet ds_grid = new DataSet();
+                    da.Fill(ds_grid);
+                    return ds_grid;
                 }
                 catch (Exception ex)
                 {

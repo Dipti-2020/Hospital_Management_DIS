@@ -242,18 +242,18 @@ namespace CMS_Web
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        protected void PatientGridView_RowEditing(object sender, GridViewEditEventArgs e)
-        {
-            try
-            {
-                PatientGridView.EditIndex = e.NewEditIndex;
-                ShowGridViewDetails();
-            }
-            catch (Exception ex)
-            {
-                ex.ToString();
-            }
-        }
+        //protected void PatientGridView_RowEditing(object sender, GridViewEditEventArgs e)
+        //{
+        //    try
+        //    {
+        //        PatientGridView.EditIndex = e.NewEditIndex;
+        //        ShowGridViewDetails();
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        ex.ToString();
+        //    }
+        //}
         /// <summary>
         /// This function is used to cancel the edit row
         /// Created By:Diptimayee
@@ -261,18 +261,18 @@ namespace CMS_Web
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        protected void PatientGridView_RowCancelingEdit(object sender, GridViewCancelEditEventArgs e)
-        {
-            try
-            {
-                PatientGridView.EditIndex = -1;
-                ShowGridViewDetails();
-            }
-            catch (Exception ex)
-            {
-                ex.ToString();
-            }
-        }
+        //protected void PatientGridView_RowCancelingEdit(object sender, GridViewCancelEditEventArgs e)
+        //{
+        //    try
+        //    {
+        //        PatientGridView.EditIndex = -1;
+        //        ShowGridViewDetails();
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        ex.ToString();
+        //    }
+        //}
         /// <summary>
         /// This function is used to update the grid view details
         /// Created By:Diptimayee
@@ -280,33 +280,33 @@ namespace CMS_Web
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        protected void PatientGridView_RowUpdating(object sender, GridViewUpdateEventArgs e)
-        {
-            Add_Patient_BL patient_BL = new Add_Patient_BL();
-            Add_Patient_Entity patient_Entity = new Add_Patient_Entity();
-            try
-            {
-                int rowIndex = e.RowIndex;
-                patient_Entity.PatientID = Convert.ToInt32(PatientGridView.DataKeys[rowIndex].Value);
-                patient_Entity.FirstName = ((TextBox)PatientGridView.Rows[rowIndex].FindControl("txtGridFName")).Text;
-                patient_Entity.LastName = ((TextBox)PatientGridView.Rows[rowIndex].FindControl("txtGridLName")).Text;
-                patient_Entity.Age=Convert.ToInt32(((TextBox)PatientGridView.Rows[rowIndex].FindControl("txtGridAge")).Text);
-                patient_Entity.ContactNumber = ((TextBox)PatientGridView.Rows[rowIndex].FindControl("txtGridNumber")).Text;
-                patient_Entity.Email = ((TextBox)PatientGridView.Rows[rowIndex].FindControl("txtGridEmail")).Text;
-                patient_Entity.Address = ((TextBox)PatientGridView.Rows[rowIndex].FindControl("txtGridAddress")).Text;
-                patient_Entity.UpdatedDate = DateTime.Now;
-                patient_BL.UpdatePatientDetailsBL(patient_Entity);
-                PatientGridView.EditIndex = -1;
-                ShowGridViewDetails();
-            }
-            catch (Exception ex)
-            {
-                ex.ToString();
-            }
-            finally
-            {
-            }
-        }
+        //protected void PatientGridView_RowUpdating(object sender, GridViewUpdateEventArgs e)
+        //{
+        //    Add_Patient_BL patient_BL = new Add_Patient_BL();
+        //    Add_Patient_Entity patient_Entity = new Add_Patient_Entity();
+        //    try
+        //    {
+        //        int rowIndex = e.RowIndex;
+        //        patient_Entity.PatientID = Convert.ToInt32(PatientGridView.DataKeys[rowIndex].Value);
+        //        patient_Entity.FirstName = ((TextBox)PatientGridView.Rows[rowIndex].FindControl("txtGridFName")).Text;
+        //        patient_Entity.LastName = ((TextBox)PatientGridView.Rows[rowIndex].FindControl("txtGridLName")).Text;
+        //        patient_Entity.Age=Convert.ToInt32(((TextBox)PatientGridView.Rows[rowIndex].FindControl("txtGridAge")).Text);
+        //        patient_Entity.ContactNumber = ((TextBox)PatientGridView.Rows[rowIndex].FindControl("txtGridNumber")).Text;
+        //        patient_Entity.Email = ((TextBox)PatientGridView.Rows[rowIndex].FindControl("txtGridEmail")).Text;
+        //        patient_Entity.Address = ((TextBox)PatientGridView.Rows[rowIndex].FindControl("txtGridAddress")).Text;
+        //        patient_Entity.UpdatedDate = DateTime.Now;
+        //        patient_BL.UpdatePatientDetailsBL(patient_Entity);
+        //        PatientGridView.EditIndex = -1;
+        //        ShowGridViewDetails();
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        ex.ToString();
+        //    }
+        //    finally
+        //    {
+        //    }
+        //}
         /// <summary>
         /// This function is used to delete the row
         /// Created By:Diptimayee
@@ -314,24 +314,24 @@ namespace CMS_Web
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        protected void PatientGridView_RowDeleting(object sender, GridViewDeleteEventArgs e)
-        {
-            Add_Patient_BL patient_BL = new Add_Patient_BL();
-            try
-            {
-                int rowIndex = e.RowIndex;
-                int id = Convert.ToInt32(PatientGridView.DataKeys[rowIndex].Value);
-                patient_BL.DeletePatientDetailsBL(id);
-                ShowGridViewDetails();
-            }
-            catch (Exception ex)
-            {
-                ex.ToString();
-            }
-            finally
-            {
-            }
-        }
+        //protected void PatientGridView_RowDeleting(object sender, GridViewDeleteEventArgs e)
+        //{
+        //    Add_Patient_BL patient_BL = new Add_Patient_BL();
+        //    try
+        //    {
+        //        int rowIndex = e.RowIndex;
+        //        int id = Convert.ToInt32(PatientGridView.DataKeys[rowIndex].Value);
+        //        patient_BL.DeletePatientDetailsBL(id);
+        //        ShowGridViewDetails();
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        ex.ToString();
+        //    }
+        //    finally
+        //    {
+        //    }
+        //}
         /// <summary>
         /// This function is used to show the grid view details
         /// Craeted By:Diptimayee
@@ -374,10 +374,98 @@ namespace CMS_Web
             ddCountry.SelectedIndex = -1;
             ddState.SelectedIndex = -1;
             txtFName.Text = "";
+            txtMName.Text = "";
+            txtLName.Text = "";
+            rbFemale.Text = "";
+            rbMale.Text = "";
+            txtNumber.Text = "";
+            txtBirthDate.Text = "";
+            txtENumber.Text = "";
+            txtName.Text = "";
             txtIdentification.Text = "";
             txtNotes.Text = "";
             txtMName.Text = "";
         }
 
+        protected void PatientGridView_RowCommand(object sender, GridViewCommandEventArgs e)
+        {
+            if (e.CommandName == "View")
+            {
+                int PatientId = Convert.ToInt32(e.CommandArgument);
+                View_PatientInfo(PatientId);
+                SetFieldsReadOnly(true);
+
+            }
+            if (e.CommandName == "EditInfo")
+            {
+                int PatientId = Convert.ToInt32(e.CommandArgument);
+
+
+            }
+        }
+        private void View_PatientInfo(int PatientId)
+        {
+            try
+            {
+                Add_Patient_BL patient_BL = new Add_Patient_BL();
+                DataSet ds = patient_BL.ViewPatientInfoBL(PatientId);
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
+                {
+                    DataRow row = ds.Tables[0].Rows[0];
+                    txtFName.Text = row["FirstName"].ToString();
+                    txtMName.Text = row["MiddleName"].ToString();
+                    txtLName.Text = row["LastName"].ToString();
+                    txtIdentification.Text = row["IdentificationNumber"].ToString();
+                    txtNotes.Text = row["Notes"].ToString();
+                    txtNumber.Text = row["ContactNumber"].ToString();
+                    txtProfession.Text = row["Profession"].ToString();
+                    txtEmail.Text = row["Email"].ToString();
+                    txtAge.Text = row["Age"].ToString();
+                    txtBirthDate.Text = row["DOB"].ToString();
+                    txtName.Text= row["EmergencyContactName"].ToString();
+                    txtENumber.Text= row["EmergencyContactNumber"].ToString();
+                    txtAddress.Text = row["Address"].ToString();
+                    
+                    BindKnowAboutUsDropdDown();
+                    ddCountry.SelectedValue = row["CountryID"].ToString();
+                    int countryid = Convert.ToInt32(ddCountry.SelectedValue);
+                    BindStateDropdDown(countryid);
+                    ddState.SelectedValue = row["StateID"].ToString();
+                    int StateId = Convert.ToInt32(ddState.SelectedValue);
+                    BindCitiesDropDown(StateId);
+                    ddCity.Text = row["CityName"].ToString();
+                    
+                    ddAbout.SelectedValue = row["HowYouKnowAboutUsID"].ToString();
+                    
+                    SetFieldsReadOnly(true);
+                }
+                
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+        }
+        private void SetFieldsReadOnly(bool isReadOnly)
+        {
+            txtName.ReadOnly = isReadOnly;
+            txtFName.ReadOnly = isReadOnly;
+            txtLName.ReadOnly = isReadOnly;
+            txtIdentification.ReadOnly = isReadOnly;
+            txtEmail.ReadOnly = isReadOnly;
+            txtNumber.ReadOnly = isReadOnly;
+            txtMName.ReadOnly = isReadOnly;
+            txtNotes.ReadOnly = isReadOnly;
+            txtProfession.ReadOnly = isReadOnly;
+            txtAddress.ReadOnly = isReadOnly;
+            txtAge.ReadOnly = isReadOnly;
+            txtBirthDate.ReadOnly = isReadOnly;
+            txtENumber.ReadOnly = isReadOnly;
+
+            ddAbout.Enabled = !isReadOnly;
+            ddCity.Enabled = !isReadOnly;
+            ddCountry.Enabled = !isReadOnly;
+            ddState.Enabled = !isReadOnly;
+        }
     }
 }
