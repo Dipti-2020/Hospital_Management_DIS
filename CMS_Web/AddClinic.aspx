@@ -51,7 +51,7 @@
                         <asp:Label ID="lblCountry" runat="server" Text="Country:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                       <asp:DropDownList ID="ddCountry" runat="server" data-toggle="dropdown" CssClass="form-select" AutoPostBack="true" OnSelectedIndexChanged="ddCountry_SelectedIndexChanged1"></asp:DropDownList>
+                       <asp:DropDownList ID="ddCountry" runat="server" data-toggle="dropdown" CssClass="form-select ddStyle" AutoPostBack="true" OnSelectedIndexChanged="ddCountry_SelectedIndexChanged1"></asp:DropDownList>
                     </div>
 
                 </div>
@@ -61,13 +61,13 @@
                         <asp:Label ID="lblState" runat="server" Text="State"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:DropDownList ID="ddState" runat="server" data-toggle="dropdown" CssClass="form-select" AutoPostBack="true" OnSelectedIndexChanged="ddState_SelectedIndexChanged"></asp:DropDownList>
+                        <asp:DropDownList ID="ddState" runat="server" data-toggle="dropdown" CssClass="form-select ddStyle" AutoPostBack="true" OnSelectedIndexChanged="ddState_SelectedIndexChanged"></asp:DropDownList>
                     </div>
                     <div class="col-lg-2">
                         <asp:Label ID="lblCity" runat="server" Text="City"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:DropDownList ID="ddCity" runat="server" data-toggle="dropdown" CssClass="form-select"></asp:DropDownList>
+                        <asp:DropDownList ID="ddCity" runat="server" data-toggle="dropdown" CssClass="form-select ddStyle"></asp:DropDownList>
                     </div>
                 </div>
                 <div class="row mb-2">
@@ -87,7 +87,7 @@
         </div>
         <div class="row overflow-auto">
             <asp:Label ID="lblGridView" runat="server" Text="VIEW DETAILS" CssClass="HeadingLabel"></asp:Label>
-            <asp:GridView ID="ClinicGridView" runat="server" CssClass="p-5 table table-bordered table-striped table-hover" DataKeyNames="ClinicID"
+            <asp:GridView ID="ClinicGridView" runat="server" CssClass=" gridStyle p-5 table table-bordered table-striped table-hover" DataKeyNames="ClinicID"
                  AutoGenerateColumns="False" OnRowCommand="ClinicGridView_RowCommand" Width="100%">
                 <Columns>
                     <asp:TemplateField HeaderText="Clinic Name">

@@ -368,7 +368,6 @@ namespace CMS_Web
                     ddCity.Text = row["CityName"].ToString();
                     SetFieldsReadOnly(true);
                 }
-                else { }
             }
             catch (Exception ex)
             {
