@@ -209,6 +209,7 @@
     <Content Include="Login.aspx" />
     <Content Include="CMS.Master" />
     <Content Include="MyProfile.aspx" />
+    <Content Include="PatientRecord.aspx" />
     <Content Include="PaymentReceipt.aspx" />
     <Content Include="Scripts\bootstrap.bundle.js" />
     <Content Include="Scripts\bootstrap.bundle.min.js" />
@@ -407,6 +408,13 @@
     </Compile>
     <Compile Include="MyProfile.aspx.designer.cs">
       <DependentUpon>MyProfile.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PatientRecord.aspx.cs">
+      <DependentUpon>PatientRecord.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PatientRecord.aspx.designer.cs">
+      <DependentUpon>PatientRecord.aspx</DependentUpon>
     </Compile>
     <Compile Include="PaymentReceipt.aspx.cs">
       <DependentUpon>PaymentReceipt.aspx</DependentUpon>

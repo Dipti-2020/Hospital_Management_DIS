@@ -155,7 +155,7 @@
                     <asp:DropDownList ID="ddDoctor" runat="server" data-toggle="dropdown" CssClass="form-select" AutoPostBack="true" OnSelectedIndexChanged="ddDoctor_SelectedIndexChanged"></asp:DropDownList>
                 </div>
                 <div class="col-8">
-                    <asp:Button ID="btnAllAppointments" runat="server" class="form-group btnStyle" Text="All" />
+                    <asp:Button ID="btnAllAppointments" runat="server" class="form-group btnStyle" Text="All" OnClick="btnAllAppointments_Click" />
                     <asp:Button ID="btnPendingAppointments" runat="server" class="form-group btnStyle" Text="Pending" OnClick="btnPendingAppointments_Click" />
                 </div>
             </div>

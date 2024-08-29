@@ -204,5 +204,10 @@ namespace CMS_Web
             {
             }
         }
+
+        protected void btnAllAppointments_Click(object sender, EventArgs e)
+        {
+            ShowGridViewDetails();
+        }
     }
 }

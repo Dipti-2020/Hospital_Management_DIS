@@ -64,31 +64,31 @@ namespace CMS_DataLayer
         /// Created Date:22/07/2024
         /// </summary>
         /// <param name="Dentist_ID"></param>
-        public void DeleteDentistDetailsDL(int Doctor_ID)
-        {
-            BaseRepository baserepo = new BaseRepository();
-            using (var connection = baserepo.GetDBConnection())
-            {
-                try
-                {
-                    connection.Open();
-                    using (MySqlCommand cmd = new MySqlCommand("Delete_Doctor", connection))
-                    {
-                        cmd.CommandType = CommandType.StoredProcedure;
-                        cmd.Parameters.AddWithValue("@p_DoctorID", Doctor_ID);
-                        cmd.ExecuteNonQuery();
-                    }
-                }
-                catch (Exception ex)
-                {
-                    throw (ex);
-                }
-                finally
-                {
-                    connection.Dispose();
-                }
-            }
-        }
+        //public void DeleteDentistDetailsDL(int Doctor_ID)
+        //{
+        //    BaseRepository baserepo = new BaseRepository();
+        //    using (var connection = baserepo.GetDBConnection())
+        //    {
+        //        try
+        //        {
+        //            connection.Open();
+        //            using (MySqlCommand cmd = new MySqlCommand("Delete_Doctor", connection))
+        //            {
+        //                cmd.CommandType = CommandType.StoredProcedure;
+        //                cmd.Parameters.AddWithValue("@p_DoctorID", Doctor_ID);
+        //                cmd.ExecuteNonQuery();
+        //            }
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            throw (ex);
+        //        }
+        //        finally
+        //        {
+        //            connection.Dispose();
+        //        }
+        //    }
+        //}
         /// <summary>
         /// Thia function is used to update the dentist details
         /// Created By:Diptimayee
