@@ -70,14 +70,14 @@
                         <asp:DropDownList ID="ddCity" runat="server" data-toggle="dropdown" CssClass="form-select ddStyle"></asp:DropDownList>
                     </div>
                 </div>
-                <div class="row mb-2">
-                    <div class="col-lg-2">
+                <div class="row mb-2 align-items-end justify-content-end">
+                    <div class="col-lg-2 d-flex align-items-start">
                         <asp:Label ID="lblAddress" runat="server" Text="Address:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtAddress" runat="server" CssClass="form-control textboxCss" TextMode="MultiLine" Rows="5" Columns="30" Height="51px"></asp:TextBox>
                     </div>
-                    <div class="col-lg text-end justify-content-end">
+                    <div class="col-lg text-end">
                         <asp:Label ID="lblError" runat="server" ForeColor="Red" Visible="False"></asp:Label>
                         <asp:Button ID="btnSubmit" runat="server" Text="Save" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnSubmit_Click" />
                         &nbsp;&nbsp;

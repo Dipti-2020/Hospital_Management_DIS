@@ -12,44 +12,7 @@
         });
     </script>
     <style>
-        .action-container {
-            display: flex;
-            align-items: center;
-            justify-content: left;
-            /*background-color: #cce3f8; */ /* Light green background */
-            padding: 0px;
-            border-radius: 5px;
-        }
-
-        .icon-label {
-            /*margin-right: 10px;*/
-            font-size: 18px; /* Adjust size as needed */
-            color: white; /* Icon color */
-            background-color: #157ede; /* Blue background */
-            padding: 10px;
-            /*border-radius: 5px;*/
-            text-align: right;
-            width: 50px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .action-button {
-            background-color: #157ede; /* Blue button */
-            color: white; /* White text */
-            border: none;
-            padding: 10px 10px;
-            /*border-radius: 5px;*/
-            cursor: pointer;
-            text-decoration: none;
-        }
-
-            .action-button:hover {
-                background-color: #0056b3; /* Darker blue on hover */
-                color: white;
-            }
+        
     </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -126,16 +89,16 @@
                 </div>
             </div>
             <div class="row action-container mb-2">
-                <div class="col-2 d-flex">
+                <div class="col d-flex">
                     <asp:Label ID="Label82" runat="server" CssClass="icon-label" Text='<i class="fas fa-user-plus"></i>'></asp:Label>
-                    <asp:LinkButton ID="btnAddPatient" runat="server" CssClass="action-button" Width="135px" OnClick="btnAddPatient_Click">
+                    <asp:LinkButton ID="btnAddPatient" runat="server" CssClass="action-button me-2" Width="135px" OnClick="btnAddPatient_Click">
                             Add Patient
                     </asp:LinkButton>
-                </div>
+               <%-- </div>
 
-                <div class="col-2 d-flex">
+                <div class="col d-flex">--%>
                     <asp:Label ID="Label1" runat="server" CssClass="icon-label" Text='<i class="fas fa-calendar-plus"></i>'></asp:Label>
-                    <asp:LinkButton ID="btnAddAppointment" runat="server" CssClass="action-button" Width="135px" OnClick="btnAddAppointment_Click">
+                    <asp:LinkButton ID="btnAddAppointment" runat="server" CssClass=" action-button" Width="135px" OnClick="btnAddAppointment_Click">
                             Add Appointment
                     </asp:LinkButton>
                 </div>

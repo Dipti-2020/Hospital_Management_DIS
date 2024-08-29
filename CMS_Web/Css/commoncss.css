@@ -53,7 +53,7 @@
     background-color: #157ede;
     color: white;
     font-family: OpenSans-Regular 400;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: bold;
     border-radius: 5px;
     border-color: #157ede;
@@ -64,6 +64,49 @@
         background-color: navy;
         color: white;
     }
+
+.action-container {
+    display: flex;
+    /*align-items: center;*/
+    justify-content: left;
+    /*background-color: #cce3f8;*/  /* Light green background */
+    padding: 0px;
+    border-radius: 5px;
+}
+
+.icon-label {
+    /*margin-right: 10px;*/
+    font-size: 18px; /* Adjust size as needed */
+    color: white; /* Icon color */
+    background-color: #157ede; /* Blue background */
+    padding: 10px;
+    /*border-radius: 5px;*/
+    text-align: right;
+    width: 50px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.action-button {
+    background-color: #157ede; /* Blue button */
+    font-family: OpenSans-Regular 400;
+    font-size: 13px;
+    font-weight:bold;
+    color: white; /* White text */
+    border: none;
+    padding: 10px 10px;
+    /*border-radius: 5px;*/
+    cursor: pointer;
+    text-decoration: none;
+}
+
+    .action-button:hover {
+        background-color: #0056b3; /* Darker blue on hover */
+        color: white;
+    }
+
 
 .ddStyle {
     font-family: OpenSans-Regular 400;

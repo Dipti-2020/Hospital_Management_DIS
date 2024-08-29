@@ -70,11 +70,6 @@ namespace CMS_Web
                 try
                 {
                     clinic_Entity.BranchLocation = txtBranchName.Text.Trim();
-                    if (BranchLocationExists(clinic_Entity.BranchLocation))
-                    {
-                        ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Branch name already exists. Please choose a different name.');", true);
-                        return;
-                    }
                     clinic_Entity.ClinicName = txtCName.Text.Trim();
                     clinic_Entity.ContactNo = txtNumber.Text.Trim();
                     clinic_Entity.BranchLocation = txtBranchName.Text.Trim();
@@ -83,10 +78,26 @@ namespace CMS_Web
                     clinic_Entity.StateID = Convert.ToInt32(ddState.SelectedValue);
                     clinic_Entity.CityName = ddCity.SelectedValue;
                     clinic_Entity.CreatedBy = "admin";
-                    clinic_Entity.CreatedDate = DateTime.Now;
-                    clinic_BL.SaveClinicDetailsBL(clinic_Entity);
+                    if (btnSubmit.Text=="Save") 
+                    {
+                        if (BranchLocationExists(clinic_Entity.BranchLocation))
+                        {
+                            ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Branch name already exists. Please choose a different name.');", true);
+                            return;
+                        }
+                        clinic_Entity.CreatedDate = DateTime.Now;
+                        clinic_BL.SaveClinicDetailsBL(clinic_Entity);
+                        ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Clinic added successfully!');", true);
+                    } 
+                    else 
+                    {
+                        clinic_Entity.ClinicID =Convert.ToInt32(ViewState["ClinicId"]);
+                        clinic_Entity.UpdatedDate = DateTime.Now;
+                        clinic_BL.UpdateClinicDetailsBL(clinic_Entity);
+                        ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Clinic updated successfully!');", true);
+                        btnSubmit.Text = "Save";
+                    }
                     ShowGridViewDetails();
-                    ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Clinic added successfully!');", true);
                 }
                 catch (Exception ex)
                 {
@@ -114,51 +125,44 @@ namespace CMS_Web
         public bool ValidateInput() 
         {
             bool isValid = true;
-            lblError.Text = ""; // Clear previous errors
+            lblError.Text = ""; 
 
-            // Validate clinic name
             if (string.IsNullOrWhiteSpace(txtCName.Text))
             {
                 isValid = false;
                 lblError.Text += "Please enter Clinic Name.<br/>";
             }
 
-            // Validate contact number
             if (string.IsNullOrWhiteSpace(txtNumber.Text))
             {
                 isValid = false;
                 lblError.Text += "Please enter Contact Number.<br/>";
             }
 
-            // Validate branch name
             if (string.IsNullOrWhiteSpace(txtBranchName.Text))
             {
                 isValid = false;
                 lblError.Text += "Please enter Branch Name.<br/>";
             }
 
-            // Validate country selection
             if (ddCountry.SelectedIndex <= 0)
             {
                 isValid = false;
                 lblError.Text += "Please select a Country.<br/>";
             }
 
-            // Validate state selection
             if (ddState.SelectedIndex <= 0)
             {
                 isValid = false;
                 lblError.Text += "Please select a State.<br/>";
             }
 
-            // Validate city selection
             if (ddCity.SelectedIndex <= 0)
             {
                 isValid = false;
                 lblError.Text += "Please select a City.<br/>";
             }
 
-            // Show the error label if validation failed
             lblError.Visible = !isValid;
 
             return isValid;
@@ -395,6 +399,7 @@ namespace CMS_Web
             if (e.CommandName == "EditInfo")
             {
                 int clinicId = Convert.ToInt32(e.CommandArgument);
+                ViewState["ClinicId"]= clinicId;
                 ViewClinicInfo(clinicId);
                 SetFieldsReadOnly(false);
                 btnSubmit.Text = "Update";

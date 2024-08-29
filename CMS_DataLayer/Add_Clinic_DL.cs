@@ -39,13 +39,52 @@ namespace CMS_DataLayer
                         cmd.Parameters.AddWithValue("@pCityName", clinic_Entity.CityName);
                         cmd.Parameters.AddWithValue("@pCreatedBy", clinic_Entity.CreatedBy);
                         cmd.Parameters.AddWithValue("@pCreatedDate", clinic_Entity.CreatedDate);
-                         cmd.ExecuteNonQuery();
+                        cmd.ExecuteNonQuery();
                     }
-                  
                 }
                 catch (Exception ex)
                 {
                     throw (ex);
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+        /// <summary>
+        /// Thia function is used to update the clinic details
+        /// Created By:Diptimayee
+        /// Created On:23/07/2024
+        /// </summary>
+        /// <param name="clinic_Entity"></param>
+
+        public void UpdateClinicDetailsDL(Add_Clinic_Entity clinic_Entity)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    using (MySqlCommand cmd = new MySqlCommand("Update_Clinic", connection))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.AddWithValue("@pClinicID", clinic_Entity.ClinicID);
+                        cmd.Parameters.AddWithValue("@pClinicName", clinic_Entity.ClinicName);
+                        cmd.Parameters.AddWithValue("@pContactNumber", clinic_Entity.ContactNo);
+                        cmd.Parameters.AddWithValue("@pAddress", clinic_Entity.Address);
+                        cmd.Parameters.AddWithValue("@pBranchName", clinic_Entity.BranchLocation);
+                        cmd.Parameters.AddWithValue("@pCountryId", clinic_Entity.CountryID);
+                        cmd.Parameters.AddWithValue("@pStateId", clinic_Entity.StateID);
+                        cmd.Parameters.AddWithValue("@pCityName", clinic_Entity.CityName);
+                        cmd.Parameters.AddWithValue("@pUpdatedDate", clinic_Entity.UpdatedDate);
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
                 }
                 finally
                 {
@@ -84,7 +123,7 @@ namespace CMS_DataLayer
         //        }
         //    }
         //}
-        
+
         /// <summary>
         /// This function is used to bind the country dropdown
         /// Created By:Diptimayee
@@ -186,44 +225,7 @@ namespace CMS_DataLayer
                 }
             }
         }
-        /// <summary>
-        /// Thia function is used to update the clinic details
-        /// Created By:Diptimayee
-        /// Created On:23/07/2024
-        /// </summary>
-        /// <param name="clinic_Entity"></param>
-        public void UpdateClinicDetailsDL(Add_Clinic_Entity clinic_Entity)
-        {
-            BaseRepository baserepo = new BaseRepository();
-            using (var connection = baserepo.GetDBConnection())
-            {
-                try
-                {
-                    connection.Open();
-                    using (MySqlCommand cmd = new MySqlCommand("Update_Clinic", connection))
-                    {
-                        cmd.Parameters.AddWithValue("@pClinicName", clinic_Entity.ClinicName);
-                        cmd.Parameters.AddWithValue("@pBranch", clinic_Entity.BranchLocation);
-                        cmd.Parameters.AddWithValue("@pContactNumber", clinic_Entity.ContactNo);
-                        cmd.Parameters.AddWithValue("@pCountry", clinic_Entity.CountryID);
-                        cmd.Parameters.AddWithValue("@pStateID", clinic_Entity.StateID);
-                        cmd.Parameters.AddWithValue("@pCityName", clinic_Entity.CityName);
-                        cmd.Parameters.AddWithValue("@pAddress", clinic_Entity.Address);
-                        
-                        cmd.Parameters.AddWithValue("@pUpdatedDate", clinic_Entity.UpdatedDate);
-                        cmd.ExecuteNonQuery();
-                    }
-                }
-                catch (Exception ex)
-                {
-                    throw ex;
-                }
-                finally
-                {
-                    connection.Dispose();
-                }
-            }
-        }
+                
         public DataSet ViewClinicinfoDL(int clinicId)
         {
             BaseRepository baserepo = new BaseRepository();
