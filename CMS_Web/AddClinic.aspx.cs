@@ -63,34 +63,35 @@ namespace CMS_Web
         /// <param name="e"></param>
         protected void btnSubmit_Click(object sender, EventArgs e)
         {
-            Add_Clinic_Entity clinic_Entity = new Add_Clinic_Entity();
-            Add_Clinic_BL clinic_BL = new Add_Clinic_BL();
-            try
+            if (ValidateInput())
             {
-                clinic_Entity.BranchLocation = txtBranchName.Text.Trim();
-
-                if (BranchLocationExists(clinic_Entity.BranchLocation))
+                Add_Clinic_Entity clinic_Entity = new Add_Clinic_Entity();
+                Add_Clinic_BL clinic_BL = new Add_Clinic_BL();
+                try
                 {
-                    Response.Write("<script>alert('Branch name already exists. Please choose a different name.');</script>");
-                    return; 
+                    clinic_Entity.BranchLocation = txtBranchName.Text.Trim();
+                    if (BranchLocationExists(clinic_Entity.BranchLocation))
+                    {
+                        ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Branch name already exists. Please choose a different name.');", true);
+                        return;
+                    }
+                    clinic_Entity.ClinicName = txtCName.Text.Trim();
+                    clinic_Entity.ContactNo = txtNumber.Text.Trim();
+                    clinic_Entity.BranchLocation = txtBranchName.Text.Trim();
+                    clinic_Entity.Address = txtAddress.Text.Trim();
+                    clinic_Entity.CountryID = Convert.ToInt32(ddCountry.SelectedValue);
+                    clinic_Entity.StateID = Convert.ToInt32(ddState.SelectedValue);
+                    clinic_Entity.CityName = ddCity.SelectedValue;
+                    clinic_Entity.CreatedBy = "admin";
+                    clinic_Entity.CreatedDate = DateTime.Now;
+                    clinic_BL.SaveClinicDetailsBL(clinic_Entity);
+                    ShowGridViewDetails();
+                    ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Clinic added successfully!');", true);
                 }
-                clinic_Entity.ClinicName = txtCName.Text;
-                clinic_Entity.ContactNo = txtNumber.Text;
-                clinic_Entity.BranchLocation = txtBranchName.Text;
-                clinic_Entity.Address = txtAddress.Text;
-                clinic_Entity.CountryID = Convert.ToInt32(ddCountry.SelectedValue);
-                clinic_Entity.StateID = Convert.ToInt32(ddState.SelectedValue);
-                clinic_Entity.CityName=ddCity.SelectedValue;
-                clinic_Entity.CreatedBy = "admin";
-                clinic_Entity.CreatedDate = DateTime.Now;
-
-                clinic_BL.SaveClinicDetailsBL(clinic_Entity);
-                ShowGridViewDetails();
-                Response.Write("<script>alert('Clinic added succsessfully !!');</script>");
-            }
-            catch (Exception ex)
-            {
-                Response.Write("<script>alert('" + ex.Message + "');</script>");
+                catch (Exception ex)
+                {
+                    ScriptManager.RegisterStartupScript(this, GetType(), "alert", $"alert('Error: {ex.Message}');", true);
+                }
             }
         }
         /// <summary>
@@ -110,7 +111,59 @@ namespace CMS_Web
             ddState.SelectedIndex = -1;
             ddCity.SelectedIndex = -1;
         }
-        
+        public bool ValidateInput() 
+        {
+            bool isValid = true;
+            lblError.Text = ""; // Clear previous errors
+
+            // Validate clinic name
+            if (string.IsNullOrWhiteSpace(txtCName.Text))
+            {
+                isValid = false;
+                lblError.Text += "Please enter Clinic Name.<br/>";
+            }
+
+            // Validate contact number
+            if (string.IsNullOrWhiteSpace(txtNumber.Text))
+            {
+                isValid = false;
+                lblError.Text += "Please enter Contact Number.<br/>";
+            }
+
+            // Validate branch name
+            if (string.IsNullOrWhiteSpace(txtBranchName.Text))
+            {
+                isValid = false;
+                lblError.Text += "Please enter Branch Name.<br/>";
+            }
+
+            // Validate country selection
+            if (ddCountry.SelectedIndex <= 0)
+            {
+                isValid = false;
+                lblError.Text += "Please select a Country.<br/>";
+            }
+
+            // Validate state selection
+            if (ddState.SelectedIndex <= 0)
+            {
+                isValid = false;
+                lblError.Text += "Please select a State.<br/>";
+            }
+
+            // Validate city selection
+            if (ddCity.SelectedIndex <= 0)
+            {
+                isValid = false;
+                lblError.Text += "Please select a City.<br/>";
+            }
+
+            // Show the error label if validation failed
+            lblError.Visible = !isValid;
+
+            return isValid;
+        }
+
         /// <summary>
         /// This function is used to get the Country Dropdown
         /// Created By:Diptimayee
@@ -342,8 +395,9 @@ namespace CMS_Web
             if (e.CommandName == "EditInfo")
             {
                 int clinicId = Convert.ToInt32(e.CommandArgument);
-                
-                
+                ViewClinicInfo(clinicId);
+                SetFieldsReadOnly(false);
+                btnSubmit.Text = "Update";
             }
         }
         private void ViewClinicInfo(int ClinicId)
