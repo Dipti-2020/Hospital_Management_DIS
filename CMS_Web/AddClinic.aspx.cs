@@ -339,7 +339,7 @@ namespace CMS_Web
                 SetFieldsReadOnly(true);
                 
             }
-            else if (e.CommandName == "EditInfo")
+            if (e.CommandName == "EditInfo")
             {
                 int clinicId = Convert.ToInt32(e.CommandArgument);
                 
@@ -352,26 +352,23 @@ namespace CMS_Web
             {
                 Add_Clinic_BL add_Clinic = new Add_Clinic_BL();
                 DataSet ds = add_Clinic.ViewClinicInfoBL(ClinicId);
-                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
+                if (ds.Tables.Count > 0)
                 {
                     DataRow row = ds.Tables[0].Rows[0];
                     txtCName.Text = row["ClinicName"].ToString();
                     txtNumber.Text = row["ContactNumber"].ToString();
                     txtBranchName.Text = row["BranchLocation"].ToString();
-                   
-                    ddCountry.DataTextField = row["CountryName"].ToString();
-                    ddState.DataTextField = row["StateName"].ToString();
-                    ddCity.DataTextField = row["CityName"].ToString();
-
                     txtAddress.Text = row["Address"].ToString();
-
-
+                    ddCountry.SelectedValue = row["CountryID"].ToString();
+                    int countryid = Convert.ToInt32(ddCountry.SelectedValue);
+                    BindStateDropdDown(countryid);
+                    ddState.SelectedValue = row["StateID"].ToString();
+                    int StateId = Convert.ToInt32(ddState.SelectedValue);
+                    BindCitiesDropDown(StateId);
+                    ddCity.Text = row["CityName"].ToString();
                     SetFieldsReadOnly(true);
                 }
-                else
-                {
-
-                }
+                else { }
             }
             catch (Exception ex)
             {
@@ -385,7 +382,7 @@ namespace CMS_Web
             txtAddress.ReadOnly = isReadOnly;
             txtNumber.ReadOnly = isReadOnly;
             ddCountry.Enabled = !isReadOnly;
-            .ddState.Enabled = !isReadOnly;
+            ddState.Enabled = !isReadOnly;
             ddCity.Enabled = !isReadOnly;
         }
         //private void PopulateFieldsForEditing(int PaymentId)

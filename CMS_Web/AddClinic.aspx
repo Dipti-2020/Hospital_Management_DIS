@@ -51,8 +51,7 @@
                         <asp:Label ID="lblCountry" runat="server" Text="Country:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        
-                        <asp:DropDownList ID="ddCountry" runat="server" data-toggle="dropdown" CssClass="form-select" AutoPostBack="true" OnSelectedIndexChanged="ddCountry_SelectedIndexChanged1"></asp:DropDownList>
+                       <asp:DropDownList ID="ddCountry" runat="server" data-toggle="dropdown" CssClass="form-select" AutoPostBack="true" OnSelectedIndexChanged="ddCountry_SelectedIndexChanged1"></asp:DropDownList>
                     </div>
 
                 </div>
