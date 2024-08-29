@@ -11,6 +11,7 @@
     <link href="../Content/all.css" rel="stylesheet" />
     <link href="../Css/MasterCSS.css" rel="stylesheet" />
     <link href="../Content/fontawesome.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400&display=swap" rel="stylesheet">
     <link href="https://cdn.datatables.net/1.10.20/css/jquery.dataTables.css" rel="stylesheet" type="text/css" />
     <asp:ContentPlaceHolder ID="head" runat="server">
     </asp:ContentPlaceHolder>
