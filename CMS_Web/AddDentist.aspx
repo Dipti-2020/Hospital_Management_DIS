@@ -18,6 +18,7 @@
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="container p-3">
+
         <div class="row">
             <asp:Label ID="lblDentist" runat="server" Text="ADD DOCTOR" CssClass="HeadingLabel"></asp:Label>
             <div class="card p-3 border-0">
@@ -54,6 +55,7 @@
 
                     </div>
                 </div>
+
                 <div class="row mb-2">
                     <div class="col-lg-2">
                         <asp:Label ID="lblEmail" runat="server" Text="Email:<span style='color:red'>*</span>"></asp:Label>
@@ -68,7 +70,7 @@
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtPswd" runat="server" TextMode="Password" CssClass="form-control textboxCss"></asp:TextBox>
                         <%--<asp:RequiredFieldValidator ID="rfvPswd" runat="server" ControlToValidate="txtPswd" ErrorMessage="Password is required." ForeColor="Red" Display="Dynamic"></asp:RequiredFieldValidator>--%>
-                        <asp:RegularExpressionValidator ID="revPswd" runat="server" ControlToValidate="txtPswd" ErrorMessage="Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, and one number." ForeColor="Red" Display="Dynamic" ValidationExpression="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{8,}$"></asp:RegularExpressionValidator>
+                        <asp:RegularExpressionValidator ID="revPswd" runat="server" ControlToValidate="txtPswd" ErrorMessage="Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter,one special character and one number." ForeColor="Red" Display="Dynamic" ValidationExpression="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$"></asp:RegularExpressionValidator>
                         <span class="position-absolute top-50 end-0 translate-middle-y" style="right: 10px; border: none">
                             <%--<i id="showPassword" class="fas fa-eye" style="color: #1F5EC5; margin-right: 10px; font-size: 18px; cursor: pointer;"></i>--%>
                         </span>
@@ -132,14 +134,13 @@
 
                     </div>
                 </div>
-
             </div>
         </div>
         <div class="row overflow-auto">
             <asp:Label ID="lblGridView" runat="server" Text="VIEW DETAILS" CssClass="HeadingLabel"></asp:Label>
 
             <asp:GridView ID="DentistGridView" runat="server" CssClass="p-5 table table-bordered table-striped" DataKeyNames="DoctorID"
-                OnRowEditing="DentistGridView_RowEditing" OnRowCancelingEdit="DentistGridView_RowCancelingEdit" OnRowDeleting="DentistGridView_RowDeleting" OnRowUpdating="DentistGridView_RowUpdating" AutoGenerateColumns="False" Width="100%">
+ AutoGenerateColumns="False" OnRowCommand="DentistGridView_RowCommand"  Width="100%">
                 <Columns>
 
                     <asp:TemplateField HeaderText="First Name">
@@ -171,7 +172,7 @@
                     <asp:TemplateField HeaderText="Contact No.">
                         <EditItemTemplate>
                             <asp:TextBox ID="txtGridNumber" runat="server" Text='<%# Bind("ContactNumber") %>'></asp:TextBox>
-                        <asp:RegularExpressionValidator ID="revGridNumber" runat="server" ControlToValidate="txtGridNumber" ErrorMessage="Please enter a valid 10-digit mobile number." ValidationExpression="^\d{10}$" Display="Dynamic" ForeColor="Red"></asp:RegularExpressionValidator>
+                            <asp:RegularExpressionValidator ID="revGridNumber" runat="server" ControlToValidate="txtGridNumber" ErrorMessage="Please enter a valid 10-digit mobile number." ValidationExpression="^\d{10}$" Display="Dynamic" ForeColor="Red"></asp:RegularExpressionValidator>
                         </EditItemTemplate>
                         <ItemTemplate>
                             <asp:Label ID="lblGridNumber" runat="server" Text='<%# Bind("ContactNumber") %>'></asp:Label>
@@ -189,14 +190,15 @@
                     </asp:TemplateField>
                     <asp:TemplateField HeaderText="Status">
                         <EditItemTemplate>
-                            <asp:LinkButton ID="btnUpdate" runat="server" CommandName="Update">Update</asp:LinkButton>
-                            &nbsp;|&nbsp;<asp:LinkButton ID="btnCan" runat="server" CommandName="cancel">Cancel</asp:LinkButton>
+                            <%--<asp:LinkButton ID="btnUpdate" runat="server" CommandName="Update">Update</asp:LinkButton>
+                            &nbsp;|&nbsp;<asp:LinkButton ID="btnCan" runat="server" CommandName="cancel">Cancel</asp:LinkButton>--%>
                         </EditItemTemplate>
                         <ItemTemplate>
-                            <asp:LinkButton ID="btnEdit" runat="server" CommandName="Edit">Edit</asp:LinkButton>
+                            <asp:LinkButton ID="btnView" runat="server" CommandName="View" CommandArgument='<%# Eval("DoctorID") %>'>View</asp:LinkButton>
                             &nbsp;|&nbsp;
-                    <asp:LinkButton ID="btnDelete" runat="server" CommandName="Delete">Delete</asp:LinkButton>
-                            &nbsp;&nbsp;
+    <asp:LinkButton ID="btnEdit" runat="server" CommandName="EditInfo" CommandArgument='<%# Eval("DoctorID") %>'>Edit</asp:LinkButton>
+
+
                         </ItemTemplate>
                         <ItemStyle HorizontalAlign="Center" />
                     </asp:TemplateField>

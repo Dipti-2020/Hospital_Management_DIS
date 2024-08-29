@@ -178,18 +178,18 @@ namespace CMS_Web
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        protected void DentistGridView_RowEditing(object sender, GridViewEditEventArgs e)
-        {
-            try
-            {
-                DentistGridView.EditIndex = e.NewEditIndex;
-                ShowGridViewDetails();
-            }
-            catch (Exception ex)
-            {
-                ex.ToString();
-            }
-        }
+        //protected void DentistGridView_RowEditing(object sender, GridViewEditEventArgs e)
+        //{
+        //    try
+        //    {
+        //        DentistGridView.EditIndex = e.NewEditIndex;
+        //        ShowGridViewDetails();
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        ex.ToString();
+        //    }
+        //}
         /// <summary>
         /// This function is used to cancel the edit row
         /// Created By:Diptimayee
@@ -197,18 +197,18 @@ namespace CMS_Web
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        protected void DentistGridView_RowCancelingEdit(object sender, GridViewCancelEditEventArgs e)
-        {
-            try
-            {
-                DentistGridView.EditIndex = -1;
-                ShowGridViewDetails();
-            }
-            catch (Exception ex)
-            {
-                ex.ToString();
-            }
-        }
+        //protected void DentistGridView_RowCancelingEdit(object sender, GridViewCancelEditEventArgs e)
+        //{
+        //    try
+        //    {
+        //        DentistGridView.EditIndex = -1;
+        //        ShowGridViewDetails();
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        ex.ToString();
+        //    }
+        //}
         /// <summary>
         /// This function is used to update the grid view details
         /// Created By:Diptimayee
@@ -216,34 +216,34 @@ namespace CMS_Web
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        protected void DentistGridView_RowUpdating(object sender, GridViewUpdateEventArgs e)
-        {
-            Add_Dentist_BL dentist_BL = new Add_Dentist_BL();
-            Add_Dentist_Entity dentist_Entity = new Add_Dentist_Entity();
-            try
-            {
-                int rowIndex = e.RowIndex;
-                dentist_Entity.DentistID = Convert.ToInt32(DentistGridView.DataKeys[rowIndex].Value);
-                dentist_Entity.BranchLocation = ((TextBox)DentistGridView.Rows[rowIndex].FindControl("txtGridBranch")).Text;
-                dentist_Entity.FirstName = ((TextBox)DentistGridView.Rows[rowIndex].FindControl("txtGridFName")).Text;
-                dentist_Entity.LastName = ((TextBox)DentistGridView.Rows[rowIndex].FindControl("txtGridLName")).Text;
-                dentist_Entity.Email = ((TextBox)DentistGridView.Rows[rowIndex].FindControl("txtGridEmail")).Text;
-                dentist_Entity.ContactNumber = ((TextBox)DentistGridView.Rows[rowIndex].FindControl("txtGridNumber")).Text;
+        //protected void DentistGridView_RowUpdating(object sender, GridViewUpdateEventArgs e)
+        //{
+        //    Add_Dentist_BL dentist_BL = new Add_Dentist_BL();
+        //    Add_Dentist_Entity dentist_Entity = new Add_Dentist_Entity();
+        //    try
+        //    {
+        //        int rowIndex = e.RowIndex;
+        //        dentist_Entity.DentistID = Convert.ToInt32(DentistGridView.DataKeys[rowIndex].Value);
+        //        dentist_Entity.BranchLocation = ((TextBox)DentistGridView.Rows[rowIndex].FindControl("txtGridBranch")).Text;
+        //        dentist_Entity.FirstName = ((TextBox)DentistGridView.Rows[rowIndex].FindControl("txtGridFName")).Text;
+        //        dentist_Entity.LastName = ((TextBox)DentistGridView.Rows[rowIndex].FindControl("txtGridLName")).Text;
+        //        dentist_Entity.Email = ((TextBox)DentistGridView.Rows[rowIndex].FindControl("txtGridEmail")).Text;
+        //        dentist_Entity.ContactNumber = ((TextBox)DentistGridView.Rows[rowIndex].FindControl("txtGridNumber")).Text;
                 
-                dentist_Entity.UpdatedDate = DateTime.Now;
-                dentist_BL.UpdateDentistDetailsBL(dentist_Entity);
+        //        dentist_Entity.UpdatedDate = DateTime.Now;
+        //        dentist_BL.UpdateDentistDetailsBL(dentist_Entity);
 
-                DentistGridView.EditIndex = -1;
-                ShowGridViewDetails();
-            }
-            catch (Exception ex)
-            {
-                ex.ToString();
-            }
-            finally
-            {
-            }
-        }
+        //        DentistGridView.EditIndex = -1;
+        //        ShowGridViewDetails();
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        ex.ToString();
+        //    }
+        //    finally
+        //    {
+        //    }
+        //}
         /// <summary>
         /// This function is used to delete the row
         /// Created By:Diptimayee
@@ -251,24 +251,24 @@ namespace CMS_Web
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        protected void DentistGridView_RowDeleting(object sender, GridViewDeleteEventArgs e)
-        {
-            Add_Dentist_BL dentist_BL = new Add_Dentist_BL();
-            try
-            {
-                int rowIndex = e.RowIndex;
-                int id = Convert.ToInt32(DentistGridView.DataKeys[rowIndex].Value);
-                dentist_BL.DeleteDentistDetailsBL(id);
-                ShowGridViewDetails();
-            }
-            catch (Exception ex)
-            {
-                ex.ToString();
-            }
-            finally
-            {
-            }
-        }
+        //protected void DentistGridView_RowDeleting(object sender, GridViewDeleteEventArgs e)
+        //{
+        //    Add_Dentist_BL dentist_BL = new Add_Dentist_BL();
+        //    try
+        //    {
+        //        int rowIndex = e.RowIndex;
+        //        int id = Convert.ToInt32(DentistGridView.DataKeys[rowIndex].Value);
+        //        dentist_BL.DeleteDentistDetailsBL(id);
+        //        ShowGridViewDetails();
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        ex.ToString();
+        //    }
+        //    finally
+        //    {
+        //    }
+        //}
         /// <summary>
         /// This function is used to show the grid view
         /// Created By:Diptimayee
@@ -306,6 +306,11 @@ namespace CMS_Web
             {
                 Response.Write("<script>alert('Please select a file to upload.');</script>");
             }
+        }
+
+        protected void DentistGridView_RowCommand(object sender, GridViewCommandEventArgs e)
+        {
+
         }
     }
 }

@@ -35,18 +35,18 @@ namespace CMS_BusinessLogic
         /// Creaed On:22/07/2024
         /// </summary>
         /// <param name="Dentist_ID"></param>
-        public void DeleteDentistDetailsBL(int Dentist_ID)
-        {
-            try
-            {
-                Add_Dentist_DL dentist_DL = new Add_Dentist_DL();
-                dentist_DL.DeleteDentistDetailsDL(Dentist_ID);
-            }
-            catch (Exception ex)
-            {
-                ex.ToString();
-            }
-        }
+        //public void DeleteDentistDetailsBL(int Dentist_ID)
+        //{
+        //    try
+        //    {
+        //        Add_Dentist_DL dentist_DL = new Add_Dentist_DL();
+        //        dentist_DL.DeleteDentistDetailsDL(Dentist_ID);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        ex.ToString();
+        //    }
+        //}
         /// <summary>
         /// This function is used to Update the dentist details
         /// Created By:Diptimayee
