@@ -128,14 +128,14 @@
             <div class="row action-container mb-2">
                 <div class="col-2 d-flex">
                     <asp:Label ID="Label82" runat="server" CssClass="icon-label" Text='<i class="fas fa-user-plus"></i>'></asp:Label>
-                    <asp:LinkButton ID="btnAddPatient" runat="server" CssClass="action-button" Width="120px" OnClick="btnAddPatient_Click">
+                    <asp:LinkButton ID="btnAddPatient" runat="server" CssClass="action-button" Width="135px" OnClick="btnAddPatient_Click">
                             Add Patient
                     </asp:LinkButton>
                 </div>
 
                 <div class="col-2 d-flex">
                     <asp:Label ID="Label1" runat="server" CssClass="icon-label" Text='<i class="fas fa-calendar-plus"></i>'></asp:Label>
-                    <asp:LinkButton ID="btnAddAppointment" runat="server" CssClass="action-button" Width="130px" OnClick="btnAddAppointment_Click">
+                    <asp:LinkButton ID="btnAddAppointment" runat="server" CssClass="action-button" Width="135px" OnClick="btnAddAppointment_Click">
                             Add Appointment
                     </asp:LinkButton>
                 </div>
