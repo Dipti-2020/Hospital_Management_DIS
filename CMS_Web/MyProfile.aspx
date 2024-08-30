@@ -21,7 +21,7 @@
             <div class="row">
                 <asp:Label ID="lblProfile" runat="server" Text="MY PROFILE" CssClass="HeadingLabel"></asp:Label>
             </div>
-            <div class="row mt-3 align-items-baseline">
+            <div class="row mt-3 align-items-baseline mb-2">
                 <div class="col-8">
                     <asp:Label ID="Label3" runat="server" class="sub-heading" Text="Basic Information"></asp:Label>
                 </div>
@@ -115,7 +115,7 @@
             </div>
             <div class="row mt-1 mb-2">
                 <div class="col-4">
-                    <asp:DropDownList ID="ddDoctor" runat="server" data-toggle="dropdown" CssClass="form-select" AutoPostBack="true" OnSelectedIndexChanged="ddDoctor_SelectedIndexChanged"></asp:DropDownList>
+                    <asp:DropDownList ID="ddDoctor" runat="server" data-toggle="dropdown" CssClass="form-select ddStyle" AutoPostBack="true" OnSelectedIndexChanged="ddDoctor_SelectedIndexChanged"></asp:DropDownList>
                 </div>
                 <div class="col-8">
                     <asp:Button ID="btnAllAppointments" runat="server" class="form-group btnStyle" Text="All" OnClick="btnAllAppointments_Click" />
