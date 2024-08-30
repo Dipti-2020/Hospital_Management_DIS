@@ -55,6 +55,50 @@ namespace CMS_Web
         /// <param name="e"></param>
         protected void btnSubmit_Click(object sender, EventArgs e)
         {
+            if (ValidateInput())
+            {
+
+                Add_Dentist_Entity dentist_Entity = new Add_Dentist_Entity();
+                Add_Dentist_BL dentist_BL = new Add_Dentist_BL();
+                try
+                {
+                    dentist_Entity.ClinicName = txtCName.Text;
+                    dentist_Entity.BranchLocation = ddBName.SelectedValue;
+                    dentist_Entity.FirstName = txtFName.Text;
+                    dentist_Entity.LastName = txtLName.Text;
+                    dentist_Entity.ContactNumber = txtNumber.Text;
+                    dentist_Entity.PhotoFilePath = lblPhotoFilePath.Text;
+                    dentist_Entity.Email = txtEmail.Text;
+                    dentist_Entity.Password = txtPswd.Text;
+                    dentist_Entity.RoleID = Convert.ToInt32(ddRole.SelectedValue);
+                    dentist_Entity.NameInPrescription = txtNameAppear.Text;
+                    dentist_Entity.LicenseNo = txtLicense.Text;
+                    dentist_Entity.Degree = txtDegree.Text;
+                    dentist_Entity.CreatedBy = "admin";
+                    dentist_Entity.CreatedDate = DateTime.Now;
+                    if (btnSubmit.Text == "Save")
+                    {
+                        dentist_BL.SaveDentistDetailsBL(dentist_Entity);
+                        ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Doctor added successfully!');", true);
+                    }
+                    else
+                    {
+                        dentist_Entity.DentistID = Convert.ToInt32(ViewState["DoctorID"]);
+                        dentist_Entity.UpdatedDate = DateTime.Now;
+                        dentist_BL.UpdateDentistDetailsBL(dentist_Entity);
+                        ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Doctor updated successfully!');", true);
+                        btnSubmit.Text = "Save";
+                    }
+                    ShowGridViewDetails();
+                }
+                catch (Exception ex)
+                {
+                    Response.Write("<script>alert('" + ex.Message + "');</script>");
+                }
+            }
+        }
+        public bool ValidateInput()
+        {
             bool isValid = true;
 
             if (string.IsNullOrWhiteSpace(txtFName.Text))
@@ -87,44 +131,9 @@ namespace CMS_Web
                 isValid = false;
                 lblError.Text += "Please select role dropdown.<br/>";
             }
-            if (!isValid)
-            {
-                lblError.Visible = true;
-                return; 
-            }
-            else
-            {
-                lblError.Visible = false;
-            }
-            
-            Add_Dentist_Entity dentist_Entity = new Add_Dentist_Entity();
-            Add_Dentist_BL dentist_BL = new Add_Dentist_BL();
-            try
-            {
-                dentist_Entity.ClinicName=txtCName.Text;
-                dentist_Entity.BranchLocation = ddBName.SelectedValue;
-                dentist_Entity.FirstName = txtFName.Text;
-                dentist_Entity.LastName = txtLName.Text;
-                dentist_Entity.ContactNumber = txtNumber.Text;
-                dentist_Entity.PhotoFilePath = lblPhotoFilePath.Text;
-                dentist_Entity.Email = txtEmail.Text;
-                dentist_Entity.Password = txtPswd.Text;
-                dentist_Entity.RoleID = Convert.ToInt32(ddRole.SelectedValue);
-                dentist_Entity.NameInPrescription = txtNameAppear.Text;
-                dentist_Entity.LicenseNo = txtLicense.Text;
-                dentist_Entity.Degree = txtDegree.Text;
-                dentist_Entity.CreatedBy = "admin";
-                dentist_Entity.CreatedDate = DateTime.Now;
-                //int roleId = 2;
-                dentist_BL.SaveDentistDetailsBL(dentist_Entity);
+            lblError.Visible = !isValid;
 
-                ShowGridViewDetails();
-                Response.Write("<script>alert('Doctor added succsessfully !!');</script>");
-            }
-            catch (Exception ex)
-            {
-                Response.Write("<script>alert('" + ex.Message + "');</script>");
-            }
+            return isValid;
         }
         /// <summary>
         /// This function is used to cancel the dentist information
@@ -362,7 +371,10 @@ namespace CMS_Web
             if (e.CommandName == "EditInfo")
             {
                 int DoctorId = Convert.ToInt32(e.CommandArgument);
-
+                ViewState["DoctorID"] = DoctorId;
+                View_DoctorInfo(DoctorId);
+                SetFieldsReadOnly(false);
+                btnSubmit.Text = "Update";
 
             }
         }

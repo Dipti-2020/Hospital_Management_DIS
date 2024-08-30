@@ -98,6 +98,7 @@
     <Compile Include="Add_Dentist_BL.cs" />
     <Compile Include="Add_Documents_BL.cs" />
     <Compile Include="Add_Patient_BL.cs" />
+    <Compile Include="Add_Patient_DentalHistory_BL.cs" />
     <Compile Include="Add_PaymentBL.cs" />
     <Compile Include="Add_Treatment_Details_BL.cs" />
     <Compile Include="Add_Treatment_Plan_BL.cs" />

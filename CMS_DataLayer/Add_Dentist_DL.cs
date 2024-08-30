@@ -105,14 +105,19 @@ namespace CMS_DataLayer
                     connection.Open();
                     using (MySqlCommand cmd = new MySqlCommand("Update_Doctor", connection))
                     {
-                        cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.AddWithValue("@pDoctorID", dentist_Entity.DentistID);
+                        cmd.Parameters.AddWithValue("@pRoleID", dentist_Entity.RoleID);  
                         cmd.Parameters.AddWithValue("@pBranchLoc", dentist_Entity.BranchLocation);
                         cmd.Parameters.AddWithValue("@pFirstName", dentist_Entity.FirstName);
                         cmd.Parameters.AddWithValue("@pLastName", dentist_Entity.LastName);
                         cmd.Parameters.AddWithValue("@pEmail", dentist_Entity.Email);
+                        cmd.Parameters.AddWithValue("@pPassword", dentist_Entity.Password);  
                         cmd.Parameters.AddWithValue("@pContactNumber", dentist_Entity.ContactNumber);
-                        cmd.Parameters.AddWithValue("@pUpdatedDate", dentist_Entity.UpdatedDate);
+                        cmd.Parameters.AddWithValue("@pPhotoFilePath", dentist_Entity.PhotoFilePath);
+                        cmd.Parameters.AddWithValue("@pNameInPrescription", dentist_Entity.NameInPrescription);
+                        cmd.Parameters.AddWithValue("@pLicenseNo", dentist_Entity.LicenseNo);
+                        cmd.Parameters.AddWithValue("@pDegree", dentist_Entity.Degree);
+                        cmd.Parameters.AddWithValue("@pUpdatedDate", dentist_Entity.UpdatedDate); 
                         cmd.ExecuteNonQuery();
                     }
                 }

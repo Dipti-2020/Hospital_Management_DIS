@@ -60,6 +60,15 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.Button btnAddPatient;
 
         /// <summary>
+        /// btnAddDentalHistory control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnAddDentalHistory;
+
+        /// <summary>
         /// lblNewPatientInfo control.
         /// </summary>
         /// <remarks>
@@ -283,6 +292,15 @@ namespace CMS_Web
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnSave;
+
+        /// <summary>
+        /// btnCancel control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnCancel;
 
         /// <summary>
         /// lblGridView control.

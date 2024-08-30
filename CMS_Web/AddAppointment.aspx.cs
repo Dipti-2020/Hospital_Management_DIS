@@ -333,5 +333,14 @@ namespace CMS_Web
             }
         }
 
+        protected void btnCancel_Click(object sender, EventArgs e)
+        {
+            
+        }
+
+        protected void btnAddDentalHistory_Click(object sender, EventArgs e)
+        {
+            Response.Redirect("Add_Patient_DentalHistory.aspx");
+        }
     }
 }

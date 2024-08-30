@@ -1,0 +1,172 @@
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/CMS.Master" AutoEventWireup="true" CodeBehind="Add_Patient_DentalHistory.aspx.cs" Inherits="CMS_Web.Add_Patient_DentalHistory" %>
+
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+    <link href="Content/bootstrap.min.css" rel="stylesheet" />
+    <link href="Css/CommonCss.css" rel="stylesheet" />
+
+    <link href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css" rel="stylesheet">
+    <link href="Content/DataTables/css/dataTables.bootstrap.min.css" rel="stylesheet" />
+    <script src="Scripts/DataTables/jquery.dataTables.min.js"></script>
+    <script src="Scripts/jquery-3.4.1.min.js"></script>
+</asp:Content>
+<asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+    <div class="container p-3">
+        <div class="row">
+            <asp:Label ID="lblHistory" runat="server" Text="ADD PATIENT DENTAL HISTORY" CssClass="HeadingLabel"></asp:Label>
+        </div>
+        <div class="card p-3 border-0">
+            <%--<div class="row">
+                <div class="col-4">
+                    <asp:Label ID="lblPatient" runat="server" Text="PatientID"></asp:Label>
+                </div>
+                <div class="col-8">
+                    <asp:TextBox ID="txtPatient" runat="server" CssClass="form-control textboxCss" Width="80%"></asp:TextBox>
+                </div>
+            </div>--%>
+            <div class="row">
+                <asp:Label ID="lblDental" runat="server" Text="Dental History" CssClass="sub-heading"></asp:Label>
+                <div class="row mb-2">
+                    <div class="col-4">
+                        <asp:Label ID="lblvisited" runat="server" Text="Have you visited a dentist before"></asp:Label>
+                    </div>
+                    <div class="col-8">
+                        <asp:TextBox ID="txtvisited" runat="server" CssClass="form-control textboxCss" Width="80%"></asp:TextBox>
+                    </div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-4">
+                        <asp:Label ID="lblYes" runat="server" Text="If yes,for what?"></asp:Label>
+                    </div>
+                    <div class="col-8">
+                        <asp:TextBox ID="txtYes" runat="server" CssClass="form-control textboxCss" Width="80%"></asp:TextBox>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <asp:Label ID="lblMedical" runat="server" Text="Medical History" CssClass="sub-heading"></asp:Label>
+                <div class="row mb-2">
+                    <div class="col-2">
+                        <asp:Label ID="lblDiabetes" CssClass="me-3" runat="server" Text="Diabetes"></asp:Label>
+                    </div>
+                    <div class="col-1">
+                        <asp:CheckBox ID="chkDiabetes" runat="server" />
+                    </div>
+                    <div class="col-2">
+                        <asp:Label ID="lblAlleries" CssClass="me-3" runat="server" Text="Allergies"></asp:Label>
+                    </div>
+                    <div class="col-1">
+                        <asp:CheckBox ID="chkAlleries" runat="server" />
+                    </div>
+                    <div class="col-2">
+                        <asp:Label ID="lblAsthma" CssClass="me-3" runat="server" Text="Asthma"></asp:Label>
+                    </div>
+                    <div class="col-1">
+                        <asp:CheckBox ID="chkAsthma" runat="server" />
+                    </div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-2">
+                        <asp:Label ID="lblHypertension" CssClass="me-3" runat="server" Text="Hypertension "></asp:Label>
+                    </div>
+                    <div class="col-1">
+                        <asp:CheckBox ID="chkHypertension" runat="server" />
+                    </div>
+                    <div class="col-2">
+                        <asp:Label ID="lblPregnancy" CssClass="me-3" runat="server" Text="Pregnancy"></asp:Label>
+                    </div>
+                    <div class="col-1">
+                        <asp:CheckBox ID="chkPregnancy" runat="server" />
+                    </div>
+                    <div class="col-2">
+                        <asp:Label ID="lblOthers" CssClass="me-3" runat="server" Text="Others"></asp:Label>
+                    </div>
+                    <div class="col-1">
+                        <asp:CheckBox ID="chkOthers" runat="server" />
+                    </div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-2">
+                        <asp:Label ID="lblCardiac" CssClass="me-3" runat="server" Text="Cardiac Problem"></asp:Label>
+                    </div>
+                    <div class="col-1">
+                        <asp:CheckBox ID="chkCardiac" runat="server" />
+                    </div>
+                    <div class="col-2">
+                        <asp:Label ID="lblThyroid" CssClass="me-3" runat="server" Text="Thyroid"></asp:Label>
+                    </div>
+                    <div class="col-1">
+                        <asp:CheckBox ID="chkThyroid" runat="server" />
+                    </div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-4">
+                        <asp:Label ID="lblHospitalize" runat="server" Text="Have you been hospitalized?"></asp:Label>
+                    </div>
+                    <div class="col-4">
+                        <asp:CheckBox ID="chkYes" Text="Yes" runat="server" />
+                        <asp:CheckBox ID="chkNo" Text="No" runat="server" />
+                    </div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-4">
+                        <asp:Label ID="lblIfYes" runat="server" Text="If yes, please give details"></asp:Label>
+                    </div>
+                    <div class="col-8">
+                        <asp:TextBox ID="txtIfYes" runat="server" CssClass="form-control textboxCss" Width="80%"></asp:TextBox>
+                    </div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-4">
+                        <asp:Label ID="lblAbnormal" runat="server" Text="Do you have history of abnormal 
+                                    bleeding with trauma? "></asp:Label>
+                    </div>
+                    <div class="col-4">
+                        <asp:CheckBox ID="chkAbnormalYes" Text="Yes" runat="server" />
+                        <asp:CheckBox ID="chkAbnormalNo" Text="No" runat="server" />
+                    </div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-4">
+                        <asp:Label ID="lblIfYesAbnormal" runat="server" Text="If yes, please give details"></asp:Label>
+                    </div>
+                    <div class="col-8">
+                        <asp:TextBox ID="txtIfYesAbnormal" runat="server" CssClass="form-control textboxCss" Width="80%"></asp:TextBox>
+                    </div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-4">
+                        <asp:Label ID="lblMedication" runat="server" Text="Are you on any medication"></asp:Label>
+                    </div>
+                    <div class="col-4">
+                        <asp:CheckBox ID="chkMedicationYes" Text="Yes" runat="server" />
+                        <asp:CheckBox ID="chkMedicationNo" Text="No" runat="server" />
+                    </div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-4">
+                        <asp:Label ID="lblIfYesMedication" runat="server" Text="If yes, please give details"></asp:Label>
+                    </div>
+                    <div class="col-8">
+                        <asp:TextBox ID="txtIfYesMedication" runat="server" CssClass="form-control textboxCss" Width="80%"></asp:TextBox>
+                    </div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-4">
+                        <asp:Label ID="lblFollowing" runat="server" Text="Do you have any of the following have"></asp:Label>
+                    </div>
+                    <div class="col-8">
+                        <asp:TextBox ID="txtFollowing" runat="server" CssClass="form-control textboxCss" Width="80%"></asp:TextBox>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row text-end mb-2">
+            <div class="col-lg">
+                <asp:Button ID="btnSubmit" runat="server" Text="Save" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnSubmit_Click" />
+                &nbsp;&nbsp;
+   <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="90px" OnClick="btnCancel_Click" />
+
+            </div>
+        </div>
+    </div>
+</asp:Content>
