@@ -6,6 +6,34 @@
     <link href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css" rel="stylesheet">
     <script src="Scripts/DataTables/jquery.dataTables.min.js"></script>
     <script src="Scripts/jquery-3.4.1.min.js"></script>
+    <style>
+         .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table-bordered {
+            border: 1px solid #dee2e6;
+        }
+
+        .table-bordered th, .table-bordered td {
+            border: 1px solid #dee2e6;
+            padding: 0.75rem;
+            vertical-align: middle;
+        }
+
+        .table td {
+            vertical-align: middle;
+        }
+
+        .table .w-25 {
+            width: 25%;
+        }
+
+        .table .w-75 {
+            width: 75%;
+        }
+    </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="container p-3">
@@ -16,83 +44,79 @@
             <div class="col-lg-4">
                 <asp:Label ID="lblDetails" runat="server" Text="PATIENT DETAILS:" CssClass="sub-heading"></asp:Label>
             </div>
-        </div>
-        <asp:Table ID="Table1" runat="server">
 
+            <div class="row mb-2">
+                <div class="col-lg-12">
+                    <table class="table table-bordered">
+                        <tr>
+                            <td>
+                                <asp:Label ID="lblPanme" runat="server" Text="Patient Name:"></asp:Label></td>
+                            <td>
+                                <asp:Label ID="lblPnameValue" runat="server"></asp:Label></td>
+                        </tr>
 
-        </asp:Table>
+                        <tr>
+                            <td>
+                                <asp:Label ID="lblAge" runat="server" Text="Age/Sex:"></asp:Label></td>
+                            <td>
+                                <asp:Label ID="lblAgeValue" runat="server"></asp:Label></td>
+                            <td>
+                                <asp:Label ID="lblMarital" runat="server" Text="Marital Status:"></asp:Label></td>
+                            <td>
+                                <asp:Label ID="lblMaritalValue" runat="server"></asp:Label></td>
+                        </tr>
 
+                        <tr>
+                            <td>
+                                <asp:Label ID="lblOccupation" runat="server" Text="Occupation:"></asp:Label></td>
+                            <td>
+                                <asp:Label ID="lblOccupationValue" runat="server"></asp:Label></td>
+                        </tr>
 
-              <div class="row mb-2">
-            <div class="col-lg-2">
-                <asp:Label ID="lblName" runat="server" Text="Patient Name:"></asp:Label>
+                        <tr>
+                            <td>
+                                <asp:Label ID="lblAddress" runat="server" Text="Address:"></asp:Label></td>
+                            <td>
+                                <asp:Label ID="lblAddressValue" runat="server"></asp:Label></td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <asp:Label ID="lblPhoneNumber" runat="server" Text="Phone Number:"></asp:Label></td>
+                            <td>
+                                <asp:Label ID="lblPhoneNumberValue" runat="server"></asp:Label></td>
+                            <td>
+                                <asp:Label ID="lblEmail" runat="server" Text="Email ID:"></asp:Label></td>
+                            <td>
+                                <asp:Label ID="lblEmailValue" runat="server"></asp:Label></td>
+                        </tr>
+                    </table>
+                </div>
             </div>
-            <div class="col-lg-4">
-                <asp:TextBox ID="txtName" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
-            </div>
-            <div class="col-lg-2">
-                <asp:Label ID="lblAge" runat="server" Text="Age/Sex:"></asp:Label>
-            </div>
-            <div class="col-lg-4">
-                <asp:TextBox ID="txtAge" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
-            </div>
+
         </div>
         <div class="row mb-2">
-            <div class="col-lg-2">
-                <asp:Label ID="lblMarital" runat="server" Text="Marital Status:"></asp:Label>
-            </div>
-            <div class="col-lg-4">
-                <asp:TextBox ID="txtMarital" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
-            </div>
-            <div class="col-lg-2">
-                <asp:Label ID="lblOccupation" runat="server" Text="Occupation:"></asp:Label>
-            </div>
-            <div class="col-lg-4">
-                <asp:TextBox ID="txtOccupation" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
-            </div>
-        </div>
-        <div class="row mb-2">
-            <div class="col-lg-2">
-                <asp:Label ID="lblAddress" runat="server" Text="Address:"></asp:Label>
-            </div>
-            <div class="col-lg-4">
-                <asp:TextBox ID="txtAddress" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
-            </div>
-            <div class="col-lg-2">
-                <asp:Label ID="lblPhNo" runat="server" Text="Phone Number:"></asp:Label>
-            </div>
-            <div class="col-lg-4">
-                <asp:TextBox ID="txtPhNo" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
-            </div>
-        </div>
-        <div class="row mb-2">
-            <div class="col-lg-2">
-                <asp:Label ID="lblEmail" runat="server" Text="Email ID:"></asp:Label>
-            </div>
-            <div class="col-lg-4">
-                <asp:TextBox ID="txtEmail" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
-            </div>
-        </div>
-
-        <div class="row mb-2">
-            <div class="col-lg-4">
+            <div class="col-lg-8">
                 <asp:Label ID="lblDHistory" runat="server" Text="DENTAL HISTORY: " CssClass="sub-heading"></asp:Label>
             </div>
         </div>
         <div class="row mb-2">
-            <div class="col-lg-2">
-                <asp:Label ID="lblDentistBefore" runat="server" Text="Have you visited  a doctor before:"></asp:Label>
-            </div>
-            <div class="col-lg-4">
-                <asp:TextBox ID="txtDentistBefore" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
-            </div>
-        </div>
-        <div class="row mb-2">
-            <div class="col-lg-2">
-                <asp:Label ID="lblIfYes" runat="server" Text="If yes, for what?"></asp:Label>
-            </div>
-            <div class="col-lg-4">
-                <asp:TextBox ID="txtIfYes" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
+            <div class="col-lg-12">
+                <table class="table table-bordered">
+                    <tr>
+                        <td>
+                            <asp:Label ID="lblDentistBefore" runat="server" Text="Have you visited  a doctor before:"></asp:Label></td>
+                        <td>
+                            <asp:Label ID="lblDentistBeforeValue" runat="server"></asp:Label></td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <asp:Label ID="lblIfYes" runat="server" Text="If yes, for what?"></asp:Label></td>
+                        <td>
+                            <asp:Label ID="lblIfYesValue" runat="server"></asp:Label></td>
+                    </tr>
+                </table>
             </div>
         </div>
         <div class="row mb-2">
@@ -100,6 +124,97 @@
                 <asp:Label ID="lblMedical" runat="server" Text="MEDICAL HISTORY: " CssClass="sub-heading"></asp:Label>
             </div>
         </div>
+        <div class="row mb-2">
+            <div class="col-lg-12">
+                <table class="table table-bordered">
+                    <tr>
+                        <td class="w-10">
+                            <asp:Label ID="lblDibetes" runat="server" Text="Diabetes:"></asp:Label></td>
+                        <td class="w-10">
+                            <asp:Label ID="lblDibetesValue" runat="server"></asp:Label></td>
+                        <td class="w-10">
+                            <asp:Label ID="lblAllergies" runat="server" Text="Allergies:"></asp:Label></td>
+                        <td class="w-10">
+                            <asp:Label ID="lblAllergiesValue" runat="server"></asp:Label></td>
+                        <td class="w-10">
+                            <asp:Label ID="lblAsthma" runat="server" Text="Asthma:"></asp:Label></td>
+                        <td class="w-10">
+                            <asp:Label ID="lblAsthmaValue" runat="server"></asp:Label></td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <asp:Label ID="lblHypertension" runat="server" Text="Hypertension:"></asp:Label></td>
+                        <td>
+                            <asp:Label ID="lblHypertensionValue" runat="server"></asp:Label></td>
+                        <td>
+                            <asp:Label ID="lblPregnancy" runat="server" Text="Pregnancy:"></asp:Label></td>
+                        <td>
+                            <asp:Label ID="lblPregnancyValue" runat="server"></asp:Label></td>
+                        <td>
+                            <asp:Label ID="lblOthers" runat="server" Text="Others:"></asp:Label></td>
+                        <td>
+                            <asp:Label ID="lblOthersValue" runat="server"></asp:Label></td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <asp:Label ID="lblCardiac" runat="server" Text="Cardiac Problem:"></asp:Label></td>
+                        <td>
+                            <asp:Label ID="lblCardiacValue" runat="server"></asp:Label></td>
+                        <td>
+                            <asp:Label ID="lblThyroid" runat="server" Text="Thyroid:"></asp:Label></td>
+                        <td>
+                            <asp:Label ID="lblThyroidValue" runat="server"></asp:Label></td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <asp:Label ID="lblHospital" runat="server" Text="Have you been hospitalized?"></asp:Label></td>
+                        <td>
+                            <asp:Label ID="lblHospitalValue" runat="server"></asp:Label></td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <asp:Label ID="lblYes" runat="server" Text="If yes, please give details"></asp:Label></td>
+                        <td>
+                            <asp:Label ID="lblYesValue" runat="server"></asp:Label></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <asp:Label ID="lblTrauma" runat="server" Text="Do you have history of abnormal bleeding with trauma? "></asp:Label></td>
+                        <td>
+                            <asp:Label ID="lblTraumaValue" runat="server"></asp:Label></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <asp:Label ID="lblTraumaYes" runat="server" Text="If yes, please give details "></asp:Label></td>
+                        <td>
+                            <asp:Label ID="lblTraumaYesValue" runat="server"></asp:Label></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <asp:Label ID="lblMedication" runat="server" Text="Are you on any medication"></asp:Label></td>
+                        <td>
+                            <asp:Label ID="lblMedicationValue" runat="server"></asp:Label></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <asp:Label ID="lblMedicationYes" runat="server" Text="If yes, please give details "></asp:Label></td>
+                        <td>
+                            <asp:Label ID="lblMedicationYesValue" runat="server"></asp:Label></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <asp:Label ID="lblfollowing" runat="server" Text="Do you have any of the following have"></asp:Label></td>
+                        <td>
+                            <asp:Label ID="lblfollowingValue" runat="server"></asp:Label></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
 
     </div>
 </asp:Content>
