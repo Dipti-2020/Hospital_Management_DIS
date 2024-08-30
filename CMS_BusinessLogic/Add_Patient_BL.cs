@@ -53,18 +53,18 @@ namespace CMS_BusinessLogic
         /// Created On:24/07/2024
         /// </summary>
         /// <param name="patient_Entity"></param>
-        //public void UpdatePatientDetailsBL(Add_Patient_Entity patient_Entity)
-        //{
-        //    try
-        //    {
-        //        Add_Patient_DL patient_DL = new Add_Patient_DL();
-        //        patient_DL.UpdatePatientDetailsDL(patient_Entity);
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        ex.ToString();
-        //    }
-        //}
+        public void UpdatePatientDetailsBL(Add_Patient_Entity patient_Entity)
+        {
+            try
+            {
+                Add_Patient_DL patient_DL = new Add_Patient_DL();
+                patient_DL.UpdatePatientDetailsDL(patient_Entity);
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+        }
         /// <summary>
         /// This function is used to bind the about us dropdown
         /// Created By:Diptimaye

@@ -35,7 +35,7 @@ namespace CMS_Web
             Add_Appointment_BL appointment_BL = new Add_Appointment_BL();
             try
             {
-                if (ViewState["PatientID"] == null)
+                if (Session["PatientID"] == null)
                 {
                     Response.Write("<script>alert('Patient ID not found. Please search for a patient first.');</script>");
                     return;
@@ -283,6 +283,7 @@ namespace CMS_Web
                     txtFName.Text = patientRow["FirstName"].ToString();
                     txtLName.Text = patientRow["LastName"].ToString();
                     int patientId = Convert.ToInt32(patientRow["PatientID"]);
+
                     txtNumber.Text = patientRow["ContactNumber"].ToString();
                     string gender = patientRow["Gender"].ToString();
                     if (gender == "Male")
@@ -293,7 +294,8 @@ namespace CMS_Web
                     {
                         rbFemale.Checked = true;
                     }
-                    ViewState["PatientID"] = patientId;
+                    //ViewState["PatientID"] = patientId;
+                    Session["PatientID"]=patientId;
                 }
                 else
                 {
@@ -340,7 +342,16 @@ namespace CMS_Web
 
         protected void btnAddDentalHistory_Click(object sender, EventArgs e)
         {
-            Response.Redirect("Add_Patient_DentalHistory.aspx");
+            if (Session["PatientID"] != null)
+            {
+                Response.Redirect("Add_Patient_DentalHistory.aspx");
+            }
+            else
+            {
+                Response.Write("<script>alert('PatientID not found.');</script>");
+            }
+
+            
         }
     }
 }

@@ -30,6 +30,84 @@ namespace CMS_Web
         /// <param name="e"></param>
         protected void btnSave_Click(object sender, EventArgs e)
         {
+            if (ValidateInput())
+            {
+
+                Add_Patient_Entity patient_Entity = new Add_Patient_Entity();
+                Add_Patient_BL patient_BL = new Add_Patient_BL();
+                try
+                {
+                    patient_Entity.FirstName = txtFName.Text;
+                    patient_Entity.MiddleName = txtMName.Text;
+                    patient_Entity.LastName = txtLName.Text;
+                    if (DateTime.TryParse(txtBirthDate.Text, out DateTime dob))
+                    {
+                        if (dob.Date == DateTime.Today)
+                        {
+                            Response.Write("<script>alert('Date of Birth cannot be the current date.');</script>");
+                            return;
+                        }
+                        patient_Entity.DOB = dob;
+                    }
+                    else if (string.IsNullOrEmpty(txtBirthDate.Text))
+                    {
+                        patient_Entity.DOB = null;
+                    }
+                    else
+                    {
+                        Response.Write("<script>alert('Invalid Date of Birth format.');</script>");
+                        return;
+                    }
+                    if (int.TryParse(txtAge.Text, out int age))
+                    {
+                        patient_Entity.Age = age;
+                    }
+                    else
+                    {
+                        patient_Entity.Age = null;
+                    }
+                    patient_Entity.Email = txtEmail.Text;
+                    patient_Entity.ContactNumber = txtNumber.Text;
+                    patient_Entity.Profession = txtProfession.Text;
+                    patient_Entity.Notes = txtNotes.Text;
+                    patient_Entity.Gender = rbMale.Checked ? "Male" : "Female";
+                    patient_Entity.IdentificationNumber = txtIdentification.Text;
+                    patient_Entity.Address = txtAddress.Text;
+                    patient_Entity.CityName = ddCity.SelectedValue;
+                    patient_Entity.StateID = Convert.ToInt32(ddState.SelectedValue);
+                    patient_Entity.CountryID = Convert.ToInt32(ddCountry.SelectedValue);
+                    patient_Entity.EmerContactName = txtName.Text;
+                    patient_Entity.EmerContactNo = txtENumber.Text;
+                    patient_Entity.KnowAboutUsID = Convert.ToInt32(ddAbout.SelectedValue);
+                    patient_Entity.CreatedBy = "Admin";
+                    patient_Entity.CreatedDate = DateTime.Now;
+                    patient_Entity.Allergies = cbAllergies.Checked ? "Yes" : "No";
+                    if (btnSave.Text == "Save")
+                    {
+                        patient_BL.SavePatientDetailsBL(patient_Entity);
+                        ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Patient added successfully!');", true);
+                    }
+                    else
+                    {
+                        patient_Entity.PatientID = Convert.ToInt32(ViewState["PatientID"]);
+                        patient_Entity.UpdatedDate = DateTime.Now;
+                        patient_BL.UpdatePatientDetailsBL(patient_Entity);
+                        ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Patient updated successfully!');", true);
+
+                        btnSave.Text = "Save";
+                    }
+                    ShowGridViewDetails();
+                }
+                catch (Exception ex)
+                {
+                    Response.Write("<script>alert('" + ex.Message + "');</script>");
+
+                }
+            }
+
+        }
+        public bool ValidateInput()
+        {
             bool isValid = true;
 
             if (string.IsNullOrWhiteSpace(txtFName.Text))
@@ -77,83 +155,18 @@ namespace CMS_Web
                 isValid = false;
                 lblError.Text += "Please select how did you hear about us dropdown.<br/>";
             }
-            if (!isValid)
-            {
-                lblError.Visible = true;
-                return;
-            }
-            else
-            {
-                lblError.Visible = false;
-            }
-            Add_Patient_Entity patient_Entity = new Add_Patient_Entity();
-            Add_Patient_BL patient_BL = new Add_Patient_BL();
-            try
-            {
-                patient_Entity.FirstName = txtFName.Text;
-                patient_Entity.MiddleName = txtMName.Text;
-                patient_Entity.LastName = txtLName.Text;
-                if (DateTime.TryParse(txtBirthDate.Text, out DateTime dob))
-                {
-                    if (dob.Date == DateTime.Today)
-                    {
-                        Response.Write("<script>alert('Date of Birth cannot be the current date.');</script>");
-                        return;
-                    }
-                    patient_Entity.DOB = dob;
-                }
-                else if (string.IsNullOrEmpty(txtBirthDate.Text))
-                {
-                    patient_Entity.DOB = null; 
-                }
-                else
-                {
-                    Response.Write("<script>alert('Invalid Date of Birth format.');</script>");
-                    return;
-                }
-                if (int.TryParse(txtAge.Text, out int age))
-                {
-                    patient_Entity.Age = age;
-                }
-                else
-                {
-                    patient_Entity.Age = null; 
-                }
-                patient_Entity.Email = txtEmail.Text;
-                patient_Entity.ContactNumber = txtNumber.Text;
-                patient_Entity.Profession = txtProfession.Text;
-                patient_Entity.Notes = txtNotes.Text;
-                patient_Entity.Gender = rbMale.Checked ? "Male" : "Female";
-                patient_Entity.IdentificationNumber = txtIdentification.Text;
-                patient_Entity.Address = txtAddress.Text;
-                patient_Entity.CityName = ddCity.SelectedValue;
-                patient_Entity.StateID = Convert.ToInt32(ddState.SelectedValue);
-                patient_Entity.CountryID = Convert.ToInt32(ddCountry.SelectedValue);
-                patient_Entity.EmerContactName = txtName.Text;
-                patient_Entity.EmerContactNo = txtENumber.Text;
-                patient_Entity.KnowAboutUsID = Convert.ToInt32(ddAbout.SelectedValue);
-                patient_Entity.CreatedBy = "Admin";
-                patient_Entity.CreatedDate = DateTime.Now;
-                patient_Entity.Allergies = cbAllergies.Checked ? "Yes" : "No";
-                patient_BL.SavePatientDetailsBL(patient_Entity);
-                ShowGridViewDetails();
-                Response.Write("<script>alert('Patient added succsessfully !!');</script>");
-            }
-            catch (Exception ex)
-            {
-                Response.Write("<script>alert('" + ex.Message + "');</script>");
+            lblError.Visible = !isValid;
 
-            }
-
+            return isValid;
         }
-        /// <summary>
-        /// This function is used to calculate the age 
-        /// Craeted By:Diptimayee
-        /// Craeted On:25/07/2024
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        protected void txtBirthDate_TextChanged(object sender, EventArgs e)
+            /// <summary>
+            /// This function is used to calculate the age 
+            /// Craeted By:Diptimayee
+            /// Craeted On:25/07/2024
+            /// </summary>
+            /// <param name="sender"></param>
+            /// <param name="e"></param>
+            protected void txtBirthDate_TextChanged(object sender, EventArgs e)
         {
             if (!string.IsNullOrEmpty(txtBirthDate.Text))
             {
@@ -455,7 +468,11 @@ namespace CMS_Web
             if (e.CommandName == "EditInfo")
             {
                 int PatientId = Convert.ToInt32(e.CommandArgument);
-
+             
+                ViewState["PatientID"] = PatientId;
+                View_PatientInfo(PatientId);
+                SetFieldsReadOnly(false);
+                btnSave.Text = "Update";
 
             }
         }

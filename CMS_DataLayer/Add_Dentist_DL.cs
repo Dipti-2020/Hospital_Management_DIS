@@ -105,6 +105,7 @@ namespace CMS_DataLayer
                     connection.Open();
                     using (MySqlCommand cmd = new MySqlCommand("Update_Doctor", connection))
                     {
+                        cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.AddWithValue("@pDoctorID", dentist_Entity.DentistID);
                         cmd.Parameters.AddWithValue("@pRoleID", dentist_Entity.RoleID);  
                         cmd.Parameters.AddWithValue("@pBranchLoc", dentist_Entity.BranchLocation);
