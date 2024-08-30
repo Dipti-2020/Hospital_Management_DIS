@@ -15,14 +15,6 @@
             <asp:Label ID="lblHistory" runat="server" Text="ADD PATIENT DENTAL HISTORY" CssClass="HeadingLabel"></asp:Label>
         </div>
         <div class="card p-3 border-0">
-            <%--<div class="row">
-                <div class="col-4">
-                    <asp:Label ID="lblPatient" runat="server" Text="PatientID"></asp:Label>
-                </div>
-                <div class="col-8">
-                    <asp:TextBox ID="txtPatient" runat="server" CssClass="form-control textboxCss" Width="80%"></asp:TextBox>
-                </div>
-            </div>--%>
             <div class="row">
                 <asp:Label ID="lblDental" runat="server" Text="Dental History" CssClass="sub-heading"></asp:Label>
                 <div class="row mb-2">
@@ -103,7 +95,7 @@
                         <asp:Label ID="lblHospitalize" runat="server" Text="Have you been hospitalized?"></asp:Label>
                     </div>
                     <div class="col-4">
-                        <asp:CheckBox ID="chkYes" Text="Yes" runat="server" />
+                        <asp:CheckBox ID="chkYes" Text="Yes" runat="server"/>
                         <asp:CheckBox ID="chkNo" Text="No" runat="server" />
                     </div>
                 </div>
@@ -112,7 +104,7 @@
                         <asp:Label ID="lblIfYes" runat="server" Text="If yes, please give details"></asp:Label>
                     </div>
                     <div class="col-8">
-                        <asp:TextBox ID="txtIfYes" runat="server" CssClass="form-control textboxCss" Width="80%"></asp:TextBox>
+                        <asp:TextBox ID="txtIfYes" runat="server" Enabled="false" CssClass="form-control textboxCss" Width="80%"></asp:TextBox>
                     </div>
                 </div>
                 <div class="row mb-2">
@@ -164,7 +156,9 @@
             <div class="col-lg">
                 <asp:Button ID="btnSubmit" runat="server" Text="Save" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnSubmit_Click" />
                 &nbsp;&nbsp;
-   <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="90px" OnClick="btnCancel_Click" />
+                <asp:Button ID="btnEdit" runat="server" Text="Edit" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnEdit_Click" />
+   &nbsp;&nbsp;
+                <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="90px" OnClick="btnCancel_Click" />
 
             </div>
         </div>

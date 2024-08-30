@@ -33,9 +33,7 @@
                     <div class="col text-end">
                         <asp:Button ID="btnAddPatient" runat="server" Text="Add New Patient" class="form-group btnStyle" Width="150px" OnClick="btnAddPatient_Click" />
                     </div>
-                    <div class="col text-end">
-                        <asp:Button ID="btnAddDentalHistory" runat="server" Text="Add Dental History" class="form-group btnStyle" Width="150px" OnClick="btnAddDentalHistory_Click" />
-                    </div>
+
                 </div>
                 <div class="row mb-2">
                     <asp:Label ID="lblNewPatientInfo" runat="server" Text="Patient Information" CssClass="sub-heading"></asp:Label>
@@ -132,7 +130,8 @@
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-8 offset-lg-2 text-center">
-                        <asp:Button ID="btnSave" runat="server" Text="Save Appointment" class="form-group btnStyle" BorderColor="#028E8E" Width="150px" OnClick="btnSave_Click" />
+                        <asp:Button ID="btnAddDentalHistory" runat="server" Text="Add Dental History" class="form-group btnStyle" Width="150px" OnClick="btnAddDentalHistory_Click" />
+                        <asp:Button ID="btnSave" runat="server" Text="Save" class="form-group btnStyle" BorderColor="#028E8E" Width="150px" OnClick="btnSave_Click" />
                         <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="90px" OnClick="btnCancel_Click" />
                     </div>
 

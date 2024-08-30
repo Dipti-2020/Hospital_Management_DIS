@@ -101,38 +101,50 @@ namespace CMS_DataLayer
         /// Created On:24/07/2024
         /// </summary>
         /// <param name="patient_Entity"></param>
-        //public void UpdatePatientDetailsDL(Add_Patient_Entity patient_Entity)
-        //{
-        //    BaseRepository baserepo = new BaseRepository();
-        //    using (var connection = baserepo.GetDBConnection())
-        //    {
-        //        try
-        //        {
-        //            connection.Open();
-        //            using (MySqlCommand cmd = new MySqlCommand("Update_Patient", connection))
-        //            {
-        //                cmd.CommandType = CommandType.StoredProcedure;
-        //                cmd.Parameters.AddWithValue("@p_PatientID", patient_Entity.PatientID);
-        //                cmd.Parameters.AddWithValue("@p_FirstName", patient_Entity.FirstName);
-        //                cmd.Parameters.AddWithValue("@p_LastName", patient_Entity.LastName);
-        //                cmd.Parameters.AddWithValue("@p_Age", patient_Entity.Age);
-        //                cmd.Parameters.AddWithValue("@p_Email", patient_Entity.Email);
-        //                cmd.Parameters.AddWithValue("@p_ContactNumber", patient_Entity.ContactNumber);
-        //                cmd.Parameters.AddWithValue("@p_Address", patient_Entity.Address);
-        //                cmd.Parameters.AddWithValue("@p_UpdatedDate", patient_Entity.UpdatedDate);
-        //                cmd.ExecuteNonQuery();
-        //            }
-        //        }
-        //        catch (Exception ex)
-        //        {
-        //            throw ex;
-        //        }
-        //        finally
-        //        {
-        //            connection.Dispose();
-        //        }
-        //    }
-        //}
+        public void UpdatePatientDetailsDL(Add_Patient_Entity patient_Entity)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    using (MySqlCommand cmd = new MySqlCommand("Update_Patient", connection))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.AddWithValue("@p_PatientID", patient_Entity.PatientID);
+                        cmd.Parameters.AddWithValue("@p_FirstName", patient_Entity.FirstName);
+                        cmd.Parameters.AddWithValue("@p_LastName", patient_Entity.LastName);
+                        cmd.Parameters.AddWithValue("@p_DOB", patient_Entity.DOB); 
+                        cmd.Parameters.AddWithValue("@p_Age", patient_Entity.Age);
+                        cmd.Parameters.AddWithValue("@p_Email", patient_Entity.Email);
+                        cmd.Parameters.AddWithValue("@p_ContactNumber", patient_Entity.ContactNumber);
+                        cmd.Parameters.AddWithValue("@p_Profession", patient_Entity.Profession);
+                        cmd.Parameters.AddWithValue("@p_Notes", patient_Entity.Notes);
+                        cmd.Parameters.AddWithValue("@p_Gender", patient_Entity.Gender);
+                        cmd.Parameters.AddWithValue("@p_IdentificationNumber", patient_Entity.IdentificationNumber);
+                        cmd.Parameters.AddWithValue("@p_EmergencyContactName", patient_Entity.EmerContactName);
+                        cmd.Parameters.AddWithValue("@p_EmergencyContactNumber", patient_Entity.EmerContactNo);
+                        cmd.Parameters.AddWithValue("@p_Address", patient_Entity.Address);
+                        cmd.Parameters.AddWithValue("@p_CityName", patient_Entity.CityName);
+                        cmd.Parameters.AddWithValue("@p_CountryID", patient_Entity.CountryID);
+                        cmd.Parameters.AddWithValue("@p_StateID", patient_Entity.StateID);
+                        cmd.Parameters.AddWithValue("@p_Allergies", patient_Entity.Allergies);
+                        cmd.Parameters.AddWithValue("@p_HowYouKnowAboutUsID", patient_Entity.KnowAboutUsID);
+                        cmd.Parameters.AddWithValue("@p_UpdatedDate", patient_Entity.UpdatedDate);
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
         /// <summary>
         /// This function is used to bind the about us dropdown
         /// Created By:Diptimayee

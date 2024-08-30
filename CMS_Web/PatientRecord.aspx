@@ -17,7 +17,13 @@
                 <asp:Label ID="lblDetails" runat="server" Text="PATIENT DETAILS:" CssClass="sub-heading"></asp:Label>
             </div>
         </div>
-        <div class="row mb-2">
+        <asp:Table ID="Table1" runat="server">
+
+
+        </asp:Table>
+
+
+              <div class="row mb-2">
             <div class="col-lg-2">
                 <asp:Label ID="lblName" runat="server" Text="Patient Name:"></asp:Label>
             </div>
