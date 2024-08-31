@@ -17,7 +17,7 @@
     </asp:ContentPlaceHolder>
 </head>
 <body>
-    <form id="form1" runat="server" onsubmit="restorePasswordValue()">
+    <form id="form1" runat="server">
         <header>
             <img src="Images/LogoofAura.png" />
             <div class="header-icon">

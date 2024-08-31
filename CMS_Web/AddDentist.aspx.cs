@@ -13,8 +13,6 @@ namespace CMS_Web
 {
     public partial class AddDentist : System.Web.UI.Page
     {
-        string password=string.Empty;
-
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!this.IsPostBack)
@@ -61,7 +59,7 @@ namespace CMS_Web
         {
             if (ValidateInput())
             {
-                password = hiddenPassword.Value;
+                
                 Add_Dentist_Entity dentist_Entity = new Add_Dentist_Entity();
                 Add_Dentist_BL dentist_BL = new Add_Dentist_BL();
                 try
@@ -73,7 +71,7 @@ namespace CMS_Web
                     dentist_Entity.ContactNumber = txtNumber.Text;
                     dentist_Entity.PhotoFilePath = lblPhotoFilePath.Text;
                     dentist_Entity.Email = txtEmail.Text;
-                    dentist_Entity.Password = password;
+                    dentist_Entity.Password = txtPass.Text;
                     dentist_Entity.RoleID = Convert.ToInt32(ddRole.SelectedValue);
                     dentist_Entity.NameInPrescription = txtNameAppear.Text;
                     dentist_Entity.LicenseNo = txtLicense.Text;
@@ -338,11 +336,6 @@ namespace CMS_Web
             DentistGridView.DataSource = ds_grid;
             DentistGridView.DataBind();
             DentistGridView.UseAccessibleHeader = true;
-            if (txtPass.Text == string.Empty)
-            {
-                txtPass.Text = password;
-            }
-
         }
         protected void btnUpload_Click(object sender, EventArgs e)
         {
@@ -367,7 +360,6 @@ namespace CMS_Web
             {
                 Response.Write("<script>alert('Please select a file to upload.');</script>");
             }
-            password = hiddenPassword.Value;
         }
 
         protected void DentistGridView_RowCommand(object sender, GridViewCommandEventArgs e)
@@ -386,14 +378,7 @@ namespace CMS_Web
                 View_DoctorInfo(DoctorId);
                 SetFieldsReadOnly(false);
                 btnSubmit.Text = "Update";
-
             }
-            if (txtPass.Text == string.Empty)
-            {
-                txtPass.Text = password;
-            }
-
-
         }
         private void View_DoctorInfo(int DoctorId)
         {
@@ -439,28 +424,5 @@ namespace CMS_Web
             ddRole.Enabled = !isReadOnly;
             ddBName.Enabled = !isReadOnly;
         }
-        private bool IsValidPassword(string password)
-        {
-            // Example password validation logic
-            var hasUppercase = password.Any(char.IsUpper);
-            var hasLowercase = password.Any(char.IsLower);
-            var hasNumber = password.Any(char.IsDigit);
-            var hasSpecialChar = password.Any(ch => !char.IsLetterOrDigit(ch));
-            var isLengthValid = password.Length >= 8;
-
-            return hasUppercase && hasLowercase && hasNumber && hasSpecialChar && isLengthValid;
-        }
-
-        //protected void txtPswd_TextChanged(object sender, EventArgs e)
-        //{
-        //    //MaskPassword(txtPass.Text);
-        //}
-        ////private string MaskPassword(string value)
-        //{
-        //    // Replace each character with an asterisk (*).
-        //    return new string('*', value.Length);
-        //}
-
-
     }
 }

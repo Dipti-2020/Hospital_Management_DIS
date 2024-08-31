@@ -15,38 +15,6 @@
         });
 
     </script>
-            <script type="text/javascript">
-                // Function to mask the password input and store the real password
-                function maskPassword(txtBox) {
-                    var actualValue = txtBox.getAttribute('data-value') || ''; // Get the actual value
-                    var typedValue = txtBox.value; // Get the currently typed value
-
-                    // If the new value length is greater than the stored one, add the new character
-                    if (typedValue.length > actualValue.length) {
-                        actualValue += typedValue[typedValue.length - 1];
-                    }
-                    else {
-                        // Handle the case where backspace is pressed
-                        actualValue = actualValue.substring(0, typedValue.length);
-                    }
-
-                    // Store the actual value in the data attribute
-                    txtBox.setAttribute('data-value', actualValue);
-
-                    // Set the display value to asterisks
-                    txtBox.value = '*'.repeat(actualValue.length);
-
-                    // Set the hidden field value to the actual password
-                    document.getElementById('<%= hiddenPassword.ClientID %>').value = actualValue;
-        }
-
-        // Ensure the password is restored when submitting the form
-        function restorePasswordValue() {
-            var passwordTextBox = document.getElementById('<%= txtPass.ClientID %>');
-                    passwordTextBox.value = passwordTextBox.getAttribute('data-value');
-                }
-    </script>
-
 
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server" >
@@ -100,9 +68,8 @@
                         <asp:Label ID="lblPswd" runat="server" Text="Password:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:TextBox ID="txtPass" runat="server" CssClass="form-control textboxCss" onkeyup="maskPassword(this)" ></asp:TextBox>
+                        <asp:TextBox ID="txtPass" runat="server" CssClass="form-control textboxCss" ></asp:TextBox>
                         &nbsp;</div>
-                    <asp:HiddenField ID="hiddenPassword" runat="server" />
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
