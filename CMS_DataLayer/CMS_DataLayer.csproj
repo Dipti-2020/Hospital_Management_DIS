@@ -105,6 +105,7 @@
     <Compile Include="Class1.cs" />
     <Compile Include="LoginDL.cs" />
     <Compile Include="My_Profile_DL.cs" />
+    <Compile Include="PatientRecord_DL.cs" />
     <Compile Include="Payment_Receipt_DL.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

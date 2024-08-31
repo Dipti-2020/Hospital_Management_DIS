@@ -2,6 +2,7 @@
 using CMS_EntityLayer;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -21,6 +22,46 @@ namespace CMS_BusinessLogic
             {
                 ex.ToString();
             }
+        }
+        public void UpdatePatientDentalHistoryBL(Add_Patient_dentalHistory_Entity add_Patient_Dental)
+        {
+            Add_Patient_DentalHistory_DL add_Patient = new Add_Patient_DentalHistory_DL();
+            try
+            {
+                add_Patient.UpdatePatientDentalHistoryDL(add_Patient_Dental);
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+        }
+        public DataSet GetPatientNameBL(int PatientID)
+        {
+            DataSet Patient = new DataSet();
+            Add_Patient_DentalHistory_DL add_Patient = new Add_Patient_DentalHistory_DL();
+            try
+            {
+                Patient = add_Patient.GetPatientNameD(PatientID);
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            return Patient;
+        }
+        public DataSet GetDentalHistoryBL(int PatientID)
+        {
+            DataSet Patient = new DataSet();
+            Add_Patient_DentalHistory_DL add_Patient = new Add_Patient_DentalHistory_DL();
+            try
+            {
+                Patient = add_Patient.GetDentalHistoryDL(PatientID);
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            return Patient;
         }
     }
 }

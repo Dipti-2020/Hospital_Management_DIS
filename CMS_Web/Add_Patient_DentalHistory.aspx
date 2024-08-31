@@ -16,21 +16,31 @@
         </div>
         <div class="card p-3 border-0">
             <div class="row">
+                <div class="col-2">
+                    <asp:Label ID="lblPatientInfo" runat="server" Text="Patient Info:" CssClass="sub-heading"></asp:Label>
+                </div>
+                <div class="col-4">
+                    <asp:Label ID="lblPatientInfoValue" runat="server"></asp:Label>
+                </div>
+            </div>
+            <div class="row">
                 <asp:Label ID="lblDental" runat="server" Text="Dental History" CssClass="sub-heading"></asp:Label>
                 <div class="row mb-2">
                     <div class="col-4">
                         <asp:Label ID="lblvisited" runat="server" Text="Have you visited a dentist before"></asp:Label>
                     </div>
                     <div class="col-8">
-                        <asp:TextBox ID="txtvisited" runat="server" CssClass="form-control textboxCss" Width="80%"></asp:TextBox>
+
+                        <asp:CheckBox ID="chkVisitYes" Text="Yes" runat="server" AutoPostBack="true" OnCheckedChanged="chkVisitYes_CheckedChanged" />
+                        <asp:CheckBox ID="chkVisitNo" Text="No" runat="server" AutoPostBack="true" OnCheckedChanged="chkVisitNo_CheckedChanged" />
                     </div>
                 </div>
                 <div class="row mb-2">
                     <div class="col-4">
-                        <asp:Label ID="lblYes" runat="server" Text="If yes,for what?"></asp:Label>
+                        <%--<asp:Label ID="lblYes" runat="server" Text="If yes,for what?"></asp:Label>--%>
                     </div>
                     <div class="col-8">
-                        <asp:TextBox ID="txtYes" runat="server" CssClass="form-control textboxCss" Width="80%"></asp:TextBox>
+                        <asp:TextBox ID="txtYes" runat="server" Visible="false" CssClass="form-control textboxCss" Width="80%"></asp:TextBox>
                     </div>
                 </div>
             </div>
@@ -95,16 +105,16 @@
                         <asp:Label ID="lblHospitalize" runat="server" Text="Have you been hospitalized?"></asp:Label>
                     </div>
                     <div class="col-4">
-                        <asp:CheckBox ID="chkYes" Text="Yes" runat="server"/>
-                        <asp:CheckBox ID="chkNo" Text="No" runat="server" />
+                        <asp:CheckBox ID="chkYes" Text="Yes" runat="server" AutoPostBack="true" OnCheckedChanged="chkYes_CheckedChanged" />
+                        <asp:CheckBox ID="chkNo" Text="No" runat="server" AutoPostBack="true" OnCheckedChanged="chkNo_CheckedChanged" />
                     </div>
                 </div>
                 <div class="row mb-2">
                     <div class="col-4">
-                        <asp:Label ID="lblIfYes" runat="server" Text="If yes, please give details"></asp:Label>
+                        <%-- <asp:Label ID="lblIfYes" runat="server" Text="If yes, please give details"></asp:Label>--%>
                     </div>
                     <div class="col-8">
-                        <asp:TextBox ID="txtIfYes" runat="server" Enabled="false" CssClass="form-control textboxCss" Width="80%"></asp:TextBox>
+                        <asp:TextBox ID="txtIfYes" runat="server" Visible="false" CssClass="form-control textboxCss" Width="80%"></asp:TextBox>
                     </div>
                 </div>
                 <div class="row mb-2">
@@ -113,16 +123,16 @@
                                     bleeding with trauma? "></asp:Label>
                     </div>
                     <div class="col-4">
-                        <asp:CheckBox ID="chkAbnormalYes" Text="Yes" runat="server" />
-                        <asp:CheckBox ID="chkAbnormalNo" Text="No" runat="server" />
+                        <asp:CheckBox ID="chkAbnormalYes" Text="Yes" runat="server" AutoPostBack="true" OnCheckedChanged="chkAbnormalYes_CheckedChanged" />
+                        <asp:CheckBox ID="chkAbnormalNo" Text="No" runat="server" AutoPostBack="true" OnCheckedChanged="chkAbnormalNo_CheckedChanged" />
                     </div>
                 </div>
                 <div class="row mb-2">
                     <div class="col-4">
-                        <asp:Label ID="lblIfYesAbnormal" runat="server" Text="If yes, please give details"></asp:Label>
+                        <%--<asp:Label ID="lblIfYesAbnormal" runat="server" Text="If yes, please give details"></asp:Label>--%>
                     </div>
                     <div class="col-8">
-                        <asp:TextBox ID="txtIfYesAbnormal" runat="server" CssClass="form-control textboxCss" Width="80%"></asp:TextBox>
+                        <asp:TextBox ID="txtIfYesAbnormal" runat="server" Visible="false" CssClass="form-control textboxCss" Width="80%"></asp:TextBox>
                     </div>
                 </div>
                 <div class="row mb-2">
@@ -130,16 +140,16 @@
                         <asp:Label ID="lblMedication" runat="server" Text="Are you on any medication"></asp:Label>
                     </div>
                     <div class="col-4">
-                        <asp:CheckBox ID="chkMedicationYes" Text="Yes" runat="server" />
-                        <asp:CheckBox ID="chkMedicationNo" Text="No" runat="server" />
+                        <asp:CheckBox ID="chkMedicationYes" Text="Yes" runat="server" AutoPostBack="true" OnCheckedChanged="chkMedicationYes_CheckedChanged" />
+                        <asp:CheckBox ID="chkMedicationNo" Text="No" runat="server" AutoPostBack="true" OnCheckedChanged="chkMedicationNo_CheckedChanged" />
                     </div>
                 </div>
                 <div class="row mb-2">
                     <div class="col-4">
-                        <asp:Label ID="lblIfYesMedication" runat="server" Text="If yes, please give details"></asp:Label>
+                        <%--<asp:Label ID="lblIfYesMedication" runat="server" Text="If yes, please give details"></asp:Label>--%>
                     </div>
                     <div class="col-8">
-                        <asp:TextBox ID="txtIfYesMedication" runat="server" CssClass="form-control textboxCss" Width="80%"></asp:TextBox>
+                        <asp:TextBox ID="txtIfYesMedication" runat="server" Visible="false" CssClass="form-control textboxCss" Width="80%"></asp:TextBox>
                     </div>
                 </div>
                 <div class="row mb-2">
@@ -157,7 +167,7 @@
                 <asp:Button ID="btnSubmit" runat="server" Text="Save" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnSubmit_Click" />
                 &nbsp;&nbsp;
                 <asp:Button ID="btnEdit" runat="server" Text="Edit" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnEdit_Click" />
-   &nbsp;&nbsp;
+                &nbsp;&nbsp;
                 <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="90px" OnClick="btnCancel_Click" />
 
             </div>
