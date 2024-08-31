@@ -10,7 +10,7 @@ namespace CMS_EntityLayer
     {
         public int HistoryID { get; set; }
         public int PatientID { get; set; }
-        public string VisitedDentistBefore { get; set; }
+        public bool VisitedDentistBefore { get; set; }
         public string DentistVisitDetails { get; set; }
         public bool Diabetes { get; set; }
         public bool Allergies { get; set; }

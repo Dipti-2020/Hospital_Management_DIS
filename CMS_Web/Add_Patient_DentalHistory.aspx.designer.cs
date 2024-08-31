@@ -24,6 +24,24 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.Label lblHistory;
 
         /// <summary>
+        /// lblPatientInfo control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblPatientInfo;
+
+        /// <summary>
+        /// lblPatientInfoValue control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblPatientInfoValue;
+
+        /// <summary>
         /// lblDental control.
         /// </summary>
         /// <remarks>
@@ -42,22 +60,22 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.Label lblvisited;
 
         /// <summary>
-        /// txtvisited control.
+        /// chkVisitYes control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtvisited;
+        protected global::System.Web.UI.WebControls.CheckBox chkVisitYes;
 
         /// <summary>
-        /// lblYes control.
+        /// chkVisitNo control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblYes;
+        protected global::System.Web.UI.WebControls.CheckBox chkVisitNo;
 
         /// <summary>
         /// txtYes control.
@@ -249,15 +267,6 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.CheckBox chkNo;
 
         /// <summary>
-        /// lblIfYes control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblIfYes;
-
-        /// <summary>
         /// txtIfYes control.
         /// </summary>
         /// <remarks>
@@ -294,15 +303,6 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.CheckBox chkAbnormalNo;
 
         /// <summary>
-        /// lblIfYesAbnormal control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblIfYesAbnormal;
-
-        /// <summary>
         /// txtIfYesAbnormal control.
         /// </summary>
         /// <remarks>
@@ -337,15 +337,6 @@ namespace CMS_Web
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.CheckBox chkMedicationNo;
-
-        /// <summary>
-        /// lblIfYesMedication control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblIfYesMedication;
 
         /// <summary>
         /// txtIfYesMedication control.

@@ -7,7 +7,7 @@
     <script src="Scripts/DataTables/jquery.dataTables.min.js"></script>
     <script src="Scripts/jquery-3.4.1.min.js"></script>
     <style>
-         .table {
+        .table {
             width: 100%;
             border-collapse: collapse;
         }
@@ -16,23 +16,23 @@
             border: 1px solid #dee2e6;
         }
 
-        .table-bordered th, .table-bordered td {
-            border: 1px solid #dee2e6;
-            padding: 0.75rem;
-            vertical-align: middle;
-        }
+            .table-bordered th, .table-bordered td {
+                border: 1px solid #dee2e6;
+                padding: 0.75rem;
+                vertical-align: middle;
+            }
 
         .table td {
             vertical-align: middle;
         }
 
-        .table .w-25 {
+        /*.table .w-25 {
             width: 25%;
-        }
-
+        }*/
+        /*
         .table .w-75 {
             width: 75%;
-        }
+        }*/
     </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -54,7 +54,6 @@
                             <td>
                                 <asp:Label ID="lblPnameValue" runat="server"></asp:Label></td>
                         </tr>
-
                         <tr>
                             <td>
                                 <asp:Label ID="lblAge" runat="server" Text="Age/Sex:"></asp:Label></td>
