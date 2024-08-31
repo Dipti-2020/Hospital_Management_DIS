@@ -52,7 +52,9 @@
 }
 
 .record_style {
-    font: bold 12px verdana;
+    font-family: OpenSans-Regular 400;
+    font-size: 13px;
+    font-weight:bold;
 }
 
 .btnStyle {

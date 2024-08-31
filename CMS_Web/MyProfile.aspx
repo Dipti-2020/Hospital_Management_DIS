@@ -23,7 +23,7 @@
             </div>
             <div class="row mt-3 align-items-baseline mb-2">
                 <div class="col-8">
-                    <asp:Label ID="Label3" runat="server" class="sub-heading" Text="Basic Information"></asp:Label>
+                    <asp:Label ID="lblinfo" runat="server" class="sub-heading" Text="Basic Information"></asp:Label>
                 </div>
                 <%--<div class="col-lg-4">
                     <asp:Button ID="btnSave" class="form-group btnStyle" runat="server" Text="EDIT" BorderColor="#028E8E" />
@@ -36,13 +36,13 @@
                         <asp:Label ID="lblclinic" runat="server" Text="Clinic Name:"></asp:Label>
                     </div>
                     <div class="col-lg-2">
-                        <asp:Label ID="CName" CssClass="record_style" runat="server" Text="admin@example.com"></asp:Label>
+                        <asp:Label ID="CName" CssClass="record_style" runat="server" Text=""></asp:Label>
                     </div>
                     <div class="col-lg-2">
                         <asp:Label ID="lblBranch" runat="server" Text="Branch Location:"></asp:Label>
                     </div>
                     <div class="col-lg-2">
-                        <asp:Label ID="BLocation" CssClass="record_style" runat="server" Text="admin@example.com"></asp:Label>
+                        <asp:Label ID="BLocation" CssClass="record_style" runat="server" Text=""></asp:Label>
                     </div>
                 </div>
                 <div class="row mb-2">

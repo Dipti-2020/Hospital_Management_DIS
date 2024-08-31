@@ -166,7 +166,7 @@
                         <asp:Label ID="lblAbout" runat="server" Text="How did you hear about us?"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:DropDownList ID="ddAbout" runat="server" data-toggle="dropdown" CssClass="form-select"></asp:DropDownList>
+                        <asp:DropDownList ID="ddAbout" runat="server" data-toggle="dropdown" CssClass="form-select ddStyle"></asp:DropDownList>
                     </div>
                 </div>
                 <div class="row text-end mb-2">

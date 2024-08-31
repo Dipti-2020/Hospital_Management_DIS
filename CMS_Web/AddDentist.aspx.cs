@@ -13,6 +13,8 @@ namespace CMS_Web
 {
     public partial class AddDentist : System.Web.UI.Page
     {
+        string password=string.Empty;
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!this.IsPostBack)
@@ -22,6 +24,7 @@ namespace CMS_Web
                 ShowGridViewDetails();
                 GetRoleDetailsDropdown();
             }
+            
         }
 
         private void PopulateClinicName()
@@ -46,6 +49,7 @@ namespace CMS_Web
                 txtCName.Text = "Error: " + ex.Message; // Display error message if any
             }
         }
+
         /// <summary>
         /// This function is used to save the dentist information
         /// Created By:Diptimayee
@@ -57,7 +61,7 @@ namespace CMS_Web
         {
             if (ValidateInput())
             {
-
+                password = hiddenPassword.Value;
                 Add_Dentist_Entity dentist_Entity = new Add_Dentist_Entity();
                 Add_Dentist_BL dentist_BL = new Add_Dentist_BL();
                 try
@@ -69,15 +73,16 @@ namespace CMS_Web
                     dentist_Entity.ContactNumber = txtNumber.Text;
                     dentist_Entity.PhotoFilePath = lblPhotoFilePath.Text;
                     dentist_Entity.Email = txtEmail.Text;
-                    dentist_Entity.Password = txtPswd.Text;
+                    dentist_Entity.Password = password;
                     dentist_Entity.RoleID = Convert.ToInt32(ddRole.SelectedValue);
                     dentist_Entity.NameInPrescription = txtNameAppear.Text;
                     dentist_Entity.LicenseNo = txtLicense.Text;
                     dentist_Entity.Degree = txtDegree.Text;
                     dentist_Entity.CreatedBy = "admin";
-                    dentist_Entity.CreatedDate = DateTime.Now;
+                    
                     if (btnSubmit.Text == "Save")
                     {
+                        dentist_Entity.CreatedDate = DateTime.Now;
                         dentist_BL.SaveDentistDetailsBL(dentist_Entity);
                         ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Doctor added successfully!');", true);
                     }
@@ -111,7 +116,7 @@ namespace CMS_Web
                 isValid = false;
                 lblError.Text += "Email is required.<br/>";
             }
-            if (string.IsNullOrWhiteSpace(txtPswd.Text))
+            if (string.IsNullOrWhiteSpace(txtPass.Text))
             {
                 isValid = false;
                 lblError.Text += "Password is required.<br/>";
@@ -147,7 +152,7 @@ namespace CMS_Web
             txtFName.Text = "";
             txtLName.Text = "";
             txtEmail.Text = "";
-            txtPswd.Text = "";
+            txtPass.Text = "";
             txtNumber.Text = "";
             txtLicense.Text = "";
             txtNameAppear.Text = "";
@@ -333,6 +338,11 @@ namespace CMS_Web
             DentistGridView.DataSource = ds_grid;
             DentistGridView.DataBind();
             DentistGridView.UseAccessibleHeader = true;
+            if (txtPass.Text == string.Empty)
+            {
+                txtPass.Text = password;
+            }
+
         }
         protected void btnUpload_Click(object sender, EventArgs e)
         {
@@ -357,6 +367,7 @@ namespace CMS_Web
             {
                 Response.Write("<script>alert('Please select a file to upload.');</script>");
             }
+            password = hiddenPassword.Value;
         }
 
         protected void DentistGridView_RowCommand(object sender, GridViewCommandEventArgs e)
@@ -377,6 +388,12 @@ namespace CMS_Web
                 btnSubmit.Text = "Update";
 
             }
+            if (txtPass.Text == string.Empty)
+            {
+                txtPass.Text = password;
+            }
+
+
         }
         private void View_DoctorInfo(int DoctorId)
         {
@@ -394,7 +411,7 @@ namespace CMS_Web
                     txtLName.Text = row["LastName"].ToString();
                     txtNameAppear.Text = row["NameInPrescription"].ToString();
                     txtNumber.Text = row["ContactNumber"].ToString();
-                    txtPswd.Text = row["Password"].ToString();
+                    txtPass.Text = row["Password"].ToString();
                     txtLicense.Text = row["LicenseNo"].ToString();
                     BindBranchDropdown();
                     GetRoleDetailsDropdown();
@@ -402,10 +419,6 @@ namespace CMS_Web
                     ddRole.SelectedValue = row["RoleID"].ToString();
                     SetFieldsReadOnly(true);
                 }
-                //else
-                //{
-
-                //}
             }
             catch (Exception ex)
             {
@@ -420,10 +433,9 @@ namespace CMS_Web
             txtLicense.ReadOnly = isReadOnly;
             txtEmail.ReadOnly = isReadOnly;
             txtNumber.ReadOnly = isReadOnly;
-            txtPswd.ReadOnly = isReadOnly;
+            txtPass.ReadOnly = isReadOnly;
             txtDegree.ReadOnly = isReadOnly;
             txtNameAppear.ReadOnly = isReadOnly;
-
             ddRole.Enabled = !isReadOnly;
             ddBName.Enabled = !isReadOnly;
         }
@@ -438,5 +450,17 @@ namespace CMS_Web
 
             return hasUppercase && hasLowercase && hasNumber && hasSpecialChar && isLengthValid;
         }
+
+        //protected void txtPswd_TextChanged(object sender, EventArgs e)
+        //{
+        //    //MaskPassword(txtPass.Text);
+        //}
+        ////private string MaskPassword(string value)
+        //{
+        //    // Replace each character with an asterisk (*).
+        //    return new string('*', value.Length);
+        //}
+
+
     }
 }

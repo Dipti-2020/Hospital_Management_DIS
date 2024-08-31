@@ -80,10 +80,10 @@ namespace CMS_Web
                     patient_Entity.EmerContactNo = txtENumber.Text;
                     patient_Entity.KnowAboutUsID = Convert.ToInt32(ddAbout.SelectedValue);
                     patient_Entity.CreatedBy = "Admin";
-                    patient_Entity.CreatedDate = DateTime.Now;
                     patient_Entity.Allergies = cbAllergies.Checked ? "Yes" : "No";
                     if (btnSave.Text == "Save")
                     {
+                        patient_Entity.CreatedDate = DateTime.Now;
                         patient_BL.SavePatientDetailsBL(patient_Entity);
                         ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Patient added successfully!');", true);
                     }

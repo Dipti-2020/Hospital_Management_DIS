@@ -15,10 +15,42 @@
         });
 
     </script>
-</asp:Content>
-<asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
-    <div class="container p-3">
+            <script type="text/javascript">
+                // Function to mask the password input and store the real password
+                function maskPassword(txtBox) {
+                    var actualValue = txtBox.getAttribute('data-value') || ''; // Get the actual value
+                    var typedValue = txtBox.value; // Get the currently typed value
 
+                    // If the new value length is greater than the stored one, add the new character
+                    if (typedValue.length > actualValue.length) {
+                        actualValue += typedValue[typedValue.length - 1];
+                    }
+                    else {
+                        // Handle the case where backspace is pressed
+                        actualValue = actualValue.substring(0, typedValue.length);
+                    }
+
+                    // Store the actual value in the data attribute
+                    txtBox.setAttribute('data-value', actualValue);
+
+                    // Set the display value to asterisks
+                    txtBox.value = '*'.repeat(actualValue.length);
+
+                    // Set the hidden field value to the actual password
+                    document.getElementById('<%= hiddenPassword.ClientID %>').value = actualValue;
+        }
+
+        // Ensure the password is restored when submitting the form
+        function restorePasswordValue() {
+            var passwordTextBox = document.getElementById('<%= txtPass.ClientID %>');
+                    passwordTextBox.value = passwordTextBox.getAttribute('data-value');
+                }
+    </script>
+
+
+</asp:Content>
+<asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server" >
+    <div class="container p-3">
         <div class="row">
             <asp:Label ID="lblDentist" runat="server" Text="ADD DOCTOR" CssClass="HeadingLabel"></asp:Label>
             <div class="card p-3 border-0">
@@ -68,15 +100,9 @@
                         <asp:Label ID="lblPswd" runat="server" Text="Password:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:TextBox ID="txtPswd" runat="server" TextMode="Password" CssClass="form-control textboxCss"></asp:TextBox>
-                        <%--<asp:RequiredFieldValidator ID="rfvPswd" runat="server" ControlToValidate="txtPswd" ErrorMessage="Password is required." ForeColor="Red" Display="Dynamic"></asp:RequiredFieldValidator>--%>
-<%--                        <asp:RegularExpressionValidator ID="revPswd" runat="server" ControlToValidate="txtPswd" ErrorMessage="Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter,one special character and one number." ForeColor="Red" Display="Dynamic" ValidationExpression="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&.]{8,}$"></asp:RegularExpressionValidator>--%>
-                        <%--<span id="passwordFeedback" style="color: red; display: none;"></span>--%>
-                        <%--<span class="position-absolute top-50 end-0 translate-middle-y" style="right: 10px; border: none">--%>
-                            <%--<i id="showPassword" class="fas fa-eye" style="color: #1F5EC5; margin-right: 10px; font-size: 18px; cursor: pointer;"></i>--%>
-                       <%-- </span>--%>
-                    </div>
-
+                        <asp:TextBox ID="txtPass" runat="server" CssClass="form-control textboxCss" onkeyup="maskPassword(this)" ></asp:TextBox>
+                        &nbsp;</div>
+                    <asp:HiddenField ID="hiddenPassword" runat="server" />
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
