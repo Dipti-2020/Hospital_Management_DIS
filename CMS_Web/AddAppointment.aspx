@@ -212,10 +212,10 @@
                     </asp:TemplateField>
                     <asp:TemplateField HeaderText="Patient Record">
                         <ItemTemplate>
-                            <asp:LinkButton ID="btnPatientRecord" runat="server"
+                            <%--<asp:LinkButton ID="btnPatientRecord" runat="server"
                                 <%--CommandName="PatientRecord"
                                 CommandArgument='<%# Eval("PatientId") %>'--%>
-                                OnClick="btnPatientRecord_Click">View Patient Record</asp:LinkButton>
+                                <%--OnClick="btnPatientRecord_Click">View Patient Record</asp:LinkButton>--%>--%>
                         </ItemTemplate>
                     </asp:TemplateField>
                     <asp:TemplateField HeaderText="Treatment Page">
