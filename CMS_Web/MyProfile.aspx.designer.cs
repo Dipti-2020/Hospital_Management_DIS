@@ -24,13 +24,13 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.Label lblProfile;
 
         /// <summary>
-        /// Label3 control.
+        /// lblinfo control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label Label3;
+        protected global::System.Web.UI.WebControls.Label lblinfo;
 
         /// <summary>
         /// lblclinic control.
