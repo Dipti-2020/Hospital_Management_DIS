@@ -30,9 +30,10 @@
                         <asp:Label ID="lblvisited" runat="server" Text="Have you visited a dentist before"></asp:Label>
                     </div>
                     <div class="col-8">
-
-                        <asp:CheckBox ID="chkVisitYes" Text="Yes" runat="server" AutoPostBack="true" OnCheckedChanged="chkVisitYes_CheckedChanged" />
-                        <asp:CheckBox ID="chkVisitNo" Text="No" runat="server" AutoPostBack="true" OnCheckedChanged="chkVisitNo_CheckedChanged" />
+                        <asp:RadioButton ID="rbtnVisitYes" GroupName="VisitDentist" Text="Yes" runat="server" AutoPostBack="true" />
+                        <asp:RadioButton ID="rbtnVisitNo" GroupName="VisitDentist" Text="No" runat="server" AutoPostBack="true" />
+                        <%--                        <asp:CheckBox ID="chkVisitYes" Text="Yes" runat="server" AutoPostBack="true" OnCheckedChanged="chkVisitYes_CheckedChanged" />
+                        <asp:CheckBox ID="chkVisitNo" Text="No" runat="server" AutoPostBack="true" OnCheckedChanged="chkVisitNo_CheckedChanged" />--%>
                     </div>
                 </div>
                 <div class="row mb-2">
@@ -105,8 +106,10 @@
                         <asp:Label ID="lblHospitalize" runat="server" Text="Have you been hospitalized?"></asp:Label>
                     </div>
                     <div class="col-4">
-                        <asp:CheckBox ID="chkYes" Text="Yes" runat="server" AutoPostBack="true" OnCheckedChanged="chkYes_CheckedChanged" />
-                        <asp:CheckBox ID="chkNo" Text="No" runat="server" AutoPostBack="true" OnCheckedChanged="chkNo_CheckedChanged" />
+                        <asp:RadioButton ID="rbtnYes" runat="server" AutoPostBack="true" />
+                        <asp:RadioButton ID="rbtnNo" runat="server" AutoPostBack="true" />
+                        <%--<asp:CheckBox ID="chkYes" Text="Yes" runat="server" AutoPostBack="true" OnCheckedChanged="chkYes_CheckedChanged" />
+                        <asp:CheckBox ID="chkNo" Text="No" runat="server" AutoPostBack="true" OnCheckedChanged="chkNo_CheckedChanged" />--%>
                     </div>
                 </div>
                 <div class="row mb-2">
@@ -123,8 +126,10 @@
                                     bleeding with trauma? "></asp:Label>
                     </div>
                     <div class="col-4">
-                        <asp:CheckBox ID="chkAbnormalYes" Text="Yes" runat="server" AutoPostBack="true" OnCheckedChanged="chkAbnormalYes_CheckedChanged" />
-                        <asp:CheckBox ID="chkAbnormalNo" Text="No" runat="server" AutoPostBack="true" OnCheckedChanged="chkAbnormalNo_CheckedChanged" />
+                        <asp:RadioButton ID="rbtnAbnormalYes" runat="server" AutoPostBack="true" />
+                        <asp:RadioButton ID="rbtnAbnormalNo" runat="server" AutoPostBack="true" />
+                        <%--<asp:CheckBox ID="chkAbnormalYes" Text="Yes" runat="server" AutoPostBack="true" OnCheckedChanged="chkAbnormalYes_CheckedChanged" />
+                        <asp:CheckBox ID="chkAbnormalNo" Text="No" runat="server" AutoPostBack="true" OnCheckedChanged="chkAbnormalNo_CheckedChanged" />--%>
                     </div>
                 </div>
                 <div class="row mb-2">
@@ -140,8 +145,10 @@
                         <asp:Label ID="lblMedication" runat="server" Text="Are you on any medication"></asp:Label>
                     </div>
                     <div class="col-4">
-                        <asp:CheckBox ID="chkMedicationYes" Text="Yes" runat="server" AutoPostBack="true" OnCheckedChanged="chkMedicationYes_CheckedChanged" />
-                        <asp:CheckBox ID="chkMedicationNo" Text="No" runat="server" AutoPostBack="true" OnCheckedChanged="chkMedicationNo_CheckedChanged" />
+                        <asp:RadioButton ID="rbtnMedicationYes" runat="server" AutoPostBack="true" />
+                        <asp:RadioButton ID="rbtnMedicationNo" runat="server" AutoPostBack="true" />
+                        <%--<asp:CheckBox ID="chkMedicationYes" Text="Yes" runat="server" AutoPostBack="true" OnCheckedChanged="chkMedicationYes_CheckedChanged" />
+                        <asp:CheckBox ID="chkMedicationNo" Text="No" runat="server" AutoPostBack="true" OnCheckedChanged="chkMedicationNo_CheckedChanged" />--%>
                     </div>
                 </div>
                 <div class="row mb-2">

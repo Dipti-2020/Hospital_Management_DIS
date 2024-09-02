@@ -56,7 +56,7 @@ namespace CMS_Web
                 {
                     throw new ApplicationException("Patient not found.");
                 }
-                add_Patient_Dental.VisitedDentistBefore = chkVisitYes.Checked;
+                add_Patient_Dental.VisitedDentistBefore = rbtnVisitYes.Checked;
                 add_Patient_Dental.DentistVisitDetails = txtYes.Text;
                 add_Patient_Dental.Diabetes = chkDiabetes.Checked;
                 add_Patient_Dental.Allergies = chkAlleries.Checked;
@@ -66,11 +66,11 @@ namespace CMS_Web
                 add_Patient_Dental.Others = chkOthers.Checked;
                 add_Patient_Dental.CardiacProblem = chkCardiac.Checked;
                 add_Patient_Dental.Thyroid = chkThyroid.Checked;
-                add_Patient_Dental.Hospitalized = chkYes.Checked;
+                add_Patient_Dental.Hospitalized = rbtnYes.Checked;
                 add_Patient_Dental.HospitalizationDetails = txtIfYes.Text;
-                add_Patient_Dental.AbnormalBleeding = chkAbnormalYes.Checked;
+                add_Patient_Dental.AbnormalBleeding = rbtnAbnormalYes.Checked;
                 add_Patient_Dental.AbnormalBleedingDetails = txtIfYesAbnormal.Text;
-                add_Patient_Dental.OnMedication = chkMedicationYes.Checked;
+                add_Patient_Dental.OnMedication = rbtnMedicationYes.Checked;
                 add_Patient_Dental.MedicationDetails = txtIfYesMedication.Text;
                 add_Patient_Dental.AdditionalDetails = txtFollowing.Text;
                 
@@ -111,11 +111,14 @@ namespace CMS_Web
             chkOthers.Checked = false;
             chkCardiac.Checked = false;
             chkThyroid.Checked = false;
-            chkYes.Checked = false;
+            rbtnYes.Checked = false;
+            rbtnNo.Checked = false;
             txtIfYes.Text = string.Empty;
-            chkAbnormalYes.Checked = false;
+            rbtnAbnormalYes.Checked = false;
+            rbtnAbnormalNo.Checked = false;
             txtIfYesAbnormal.Text = string.Empty;
-            chkMedicationYes.Checked = false;
+            rbtnMedicationYes.Checked = false;
+            rbtnMedicationNo.Checked = false;
             txtIfYesMedication.Text = string.Empty;
             txtFollowing.Text = string.Empty;
         }
@@ -149,10 +152,10 @@ namespace CMS_Web
                     DataRow row = ds.Tables[0].Rows[0];
                     int id = Convert.ToInt32(row["ID"]);
                     ViewState["ID"] = id;
-                    chkVisitYes.Checked = Convert.ToBoolean(row["VisitedDentistBefore"]);
-                    chkVisitNo.Checked = !chkVisitYes.Checked; 
+                    rbtnVisitYes.Checked = Convert.ToBoolean(row["VisitedDentistBefore"]);
+                    rbtnVisitNo.Checked = !rbtnVisitYes.Checked; 
 
-                    txtYes.Visible = chkVisitYes.Checked; 
+                    txtYes.Visible = rbtnVisitYes.Checked; 
                     txtYes.Text = row["DentistVisitDetails"].ToString(); 
 
                     chkDiabetes.Checked = Convert.ToBoolean(row["Diabetes"]);
@@ -163,22 +166,22 @@ namespace CMS_Web
                     chkOthers.Checked = Convert.ToBoolean(row["Others"]);
                     chkCardiac.Checked = Convert.ToBoolean(row["CardiacProblem"]);
                     chkThyroid.Checked = Convert.ToBoolean(row["Thyroid"]);
-                    chkYes.Checked = Convert.ToBoolean(row["Hospitalized"]);
-                    chkNo.Checked = !chkYes.Checked; 
+                    rbtnYes.Checked = Convert.ToBoolean(row["Hospitalized"]);
+                    rbtnNo.Checked = !rbtnYes.Checked; 
 
-                    txtIfYes.Visible = chkYes.Checked; 
+                    txtIfYes.Visible = rbtnYes.Checked; 
                     txtIfYes.Text = row["HospitalizationDetails"].ToString(); 
 
-                    chkAbnormalYes.Checked = Convert.ToBoolean(row["AbnormalBleeding"]);
-                    chkAbnormalNo.Checked = !chkAbnormalYes.Checked; 
+                    rbtnAbnormalYes.Checked = Convert.ToBoolean(row["AbnormalBleeding"]);
+                    rbtnAbnormalNo.Checked = !rbtnAbnormalYes.Checked; 
 
-                    txtIfYesAbnormal.Visible = chkAbnormalYes.Checked; 
+                    txtIfYesAbnormal.Visible = rbtnAbnormalYes.Checked; 
                     txtIfYesAbnormal.Text = row["AbnormalBleedingDetails"].ToString(); 
 
-                    chkMedicationYes.Checked = Convert.ToBoolean(row["OnMedication"]);
-                    chkMedicationNo.Checked = !chkMedicationYes.Checked; 
+                    rbtnMedicationYes.Checked = Convert.ToBoolean(row["OnMedication"]);
+                    rbtnMedicationNo.Checked = !rbtnMedicationYes.Checked; 
 
-                    txtIfYesMedication.Visible = chkMedicationYes.Checked; 
+                    txtIfYesMedication.Visible = rbtnMedicationYes.Checked; 
                     txtIfYesMedication.Text = row["MedicationDetails"].ToString(); 
 
                     txtFollowing.Text = row["AdditionalDetails"].ToString();
@@ -190,47 +193,46 @@ namespace CMS_Web
             {
                 ClientScript.RegisterStartupScript(this.GetType(), "alert", "alert('Error: " + ex.Message + "');", true);
             }
-
         }
 
-        protected void chkVisitYes_CheckedChanged(object sender, EventArgs e)
-        {
-            txtYes.Visible = true;
-        }
+        //protected void chkVisitYes_CheckedChanged(object sender, EventArgs e)
+        //{
+        //    txtYes.Visible = true;
+        //}
 
-        protected void chkMedicationYes_CheckedChanged(object sender, EventArgs e)
-        {
-            txtIfYesMedication.Visible = true;
-        }
+        //protected void chkMedicationYes_CheckedChanged(object sender, EventArgs e)
+        //{
+        //    txtIfYesMedication.Visible = true;
+        //}
 
-        protected void chkAbnormalYes_CheckedChanged(object sender, EventArgs e)
-        {
-            txtIfYesAbnormal.Visible = true;
-        }
+        //protected void chkAbnormalYes_CheckedChanged(object sender, EventArgs e)
+        //{
+        //    txtIfYesAbnormal.Visible = true;
+        //}
 
-        protected void chkYes_CheckedChanged(object sender, EventArgs e)
-        {
-            txtIfYes.Visible = true;
-        }
+        //protected void chkYes_CheckedChanged(object sender, EventArgs e)
+        //{
+        //    txtIfYes.Visible = true;
+        //}
 
-        protected void chkVisitNo_CheckedChanged(object sender, EventArgs e)
-        {
-            txtYes.Visible = false;
-        }
+        //protected void chkVisitNo_CheckedChanged(object sender, EventArgs e)
+        //{
+        //    txtYes.Visible = false;
+        //}
 
-        protected void chkNo_CheckedChanged(object sender, EventArgs e)
-        {
-            txtIfYes.Visible= false;
-        }
+        //protected void chkNo_CheckedChanged(object sender, EventArgs e)
+        //{
+        //    txtIfYes.Visible= false;
+        //}
 
-        protected void chkAbnormalNo_CheckedChanged(object sender, EventArgs e)
-        {
-            txtIfYesAbnormal.Visible= false;
-        }
+        //protected void chkAbnormalNo_CheckedChanged(object sender, EventArgs e)
+        //{
+        //    txtIfYesAbnormal.Visible= false;
+        //}
 
-        protected void chkMedicationNo_CheckedChanged(object sender, EventArgs e)
-        {
-            txtIfYesMedication.Visible= false;
-        }
+        //protected void chkMedicationNo_CheckedChanged(object sender, EventArgs e)
+        //{
+        //    txtIfYesMedication.Visible= false;
+        //}
     }
 }

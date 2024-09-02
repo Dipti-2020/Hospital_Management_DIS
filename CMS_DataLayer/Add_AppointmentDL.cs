@@ -105,10 +105,13 @@ namespace CMS_DataLayer
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.AddWithValue("@p_AppointmentID", appointment_Entity.AppointmentID);
-                        //cmd.Parameters.AddWithValue("@p_ContactNumber", appointment_Entity.ContactNumber);
+                        cmd.Parameters.AddWithValue("@p_BranchLocation", appointment_Entity.BranchLocation);
                         cmd.Parameters.AddWithValue("@p_AppointmentDate", appointment_Entity.AppointmentDate);
                         cmd.Parameters.AddWithValue("@p_StartTime", appointment_Entity.StartTime);
-                        cmd.Parameters.AddWithValue("@pUpdatedDate", appointment_Entity.UpdatedDate);
+                        cmd.Parameters.AddWithValue("@p_EndTime", appointment_Entity.EndTime);
+                        cmd.Parameters.AddWithValue("@p_TreatmentNameID", appointment_Entity.TreatmentNameID);
+                        cmd.Parameters.AddWithValue("@p_DoctorId", appointment_Entity.DoctorInChargeID);
+                        cmd.Parameters.AddWithValue("@p_UpdatedDate", appointment_Entity.UpdatedDate);
                         cmd.ExecuteNonQuery();
                     }
                 }
@@ -266,6 +269,32 @@ namespace CMS_DataLayer
                 catch (Exception ex)
                 {
                     throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+        public DataSet ViewAppointmentinfoDL(int AppointmentId)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("View_Appointment_Info", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@p_appointmentID", AppointmentId);
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                    DataSet ds_grid = new DataSet();
+                    da.Fill(ds_grid);
+                    return ds_grid;
+                }
+                catch (Exception ex)
+                {
+                    throw (ex);
                 }
                 finally
                 {

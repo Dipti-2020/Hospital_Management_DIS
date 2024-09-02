@@ -60,22 +60,22 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.Label lblvisited;
 
         /// <summary>
-        /// chkVisitYes control.
+        /// rbtnVisitYes control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.CheckBox chkVisitYes;
+        protected global::System.Web.UI.WebControls.RadioButton rbtnVisitYes;
 
         /// <summary>
-        /// chkVisitNo control.
+        /// rbtnVisitNo control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.CheckBox chkVisitNo;
+        protected global::System.Web.UI.WebControls.RadioButton rbtnVisitNo;
 
         /// <summary>
         /// txtYes control.
@@ -249,22 +249,22 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.Label lblHospitalize;
 
         /// <summary>
-        /// chkYes control.
+        /// rbtnYes control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.CheckBox chkYes;
+        protected global::System.Web.UI.WebControls.RadioButton rbtnYes;
 
         /// <summary>
-        /// chkNo control.
+        /// rbtnNo control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.CheckBox chkNo;
+        protected global::System.Web.UI.WebControls.RadioButton rbtnNo;
 
         /// <summary>
         /// txtIfYes control.
@@ -285,22 +285,22 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.Label lblAbnormal;
 
         /// <summary>
-        /// chkAbnormalYes control.
+        /// rbtnAbnormalYes control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.CheckBox chkAbnormalYes;
+        protected global::System.Web.UI.WebControls.RadioButton rbtnAbnormalYes;
 
         /// <summary>
-        /// chkAbnormalNo control.
+        /// rbtnAbnormalNo control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.CheckBox chkAbnormalNo;
+        protected global::System.Web.UI.WebControls.RadioButton rbtnAbnormalNo;
 
         /// <summary>
         /// txtIfYesAbnormal control.
@@ -321,22 +321,22 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.Label lblMedication;
 
         /// <summary>
-        /// chkMedicationYes control.
+        /// rbtnMedicationYes control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.CheckBox chkMedicationYes;
+        protected global::System.Web.UI.WebControls.RadioButton rbtnMedicationYes;
 
         /// <summary>
-        /// chkMedicationNo control.
+        /// rbtnMedicationNo control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.CheckBox chkMedicationNo;
+        protected global::System.Web.UI.WebControls.RadioButton rbtnMedicationNo;
 
         /// <summary>
         /// txtIfYesMedication control.

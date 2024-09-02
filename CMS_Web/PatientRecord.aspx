@@ -206,14 +206,62 @@
                     </tr>
                     <tr>
                         <td>
-                            <asp:Label ID="lblfollowing" runat="server" Text="Do you have any of the following have"></asp:Label></td>
+                            <asp:Label ID="lblfollowing" runat="server" Text="Do you have any of the following"></asp:Label></td>
                         <td>
                             <asp:Label ID="lblfollowingValue" runat="server"></asp:Label></td>
                     </tr>
                 </table>
             </div>
         </div>
+        <div class="row mb-2">
+            <div class="col-lg-8">
 
+                <asp:Label ID="lblTreatment" runat="server" Text="TREATMENT PLAN:" CssClass="sub-heading"></asp:Label>
+            </div>
+        </div>
+        <div class="row mb-2">
+            <div class="col-lg-8">
+                <asp:TextBox ID="txtTreatmentValue" runat="server" CssClass="form-control"></asp:TextBox>
+
+            </div>
+        </div>
+        <div class="row mb-2">
+            <div class="col-lg-8">
+                <asp:Label ID="lblPlan" runat="server" Text="TREATMENT DONE:" CssClass="sub-heading"></asp:Label>
+                <table class="table table-bordered">
+
+                    <tr>
+                        <th>
+                            <asp:Label ID="lblDate" runat="server" Text="Date:"></asp:Label></th>
+                        <th>
+                            <asp:Label ID="lblTreatmentName" runat="server" Text="Treatment done:"></asp:Label></th>
+                    </tr>
+
+                    <tr>
+                        <td class="blank-row"></td>
+                        <td class="blank-row"></td>
+                    </tr>
+                    <tr>
+                        <td class="blank-row"></td>
+                        <td class="blank-row"></td>
+                    </tr>
+                    <tr>
+                        <td class="blank-row"></td>
+                        <td class="blank-row"></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <div class="row mb-2">
+            <div class="col-lg-8">
+                <asp:Label ID="lblFurther" runat="server" Text="FURTHER TREATMENT ADVISED:" CssClass="sub-heading"></asp:Label>
+            </div>
+        </div>
+        <div class="row mb-2">
+            <div class="col-lg-8">
+                <asp:TextBox ID="txtFurther" runat="server" CssClass="form-control" TextMode="MultiLine"></asp:TextBox>
+            </div>
+        </div>
 
     </div>
 </asp:Content>

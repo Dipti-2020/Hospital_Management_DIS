@@ -52,12 +52,25 @@ namespace CMS_Web
                 appointment_Entity.TreatmentNameID = Convert.ToInt32(ddTreatment.SelectedValue);
                 appointment_Entity.DoctorInChargeID = Convert.ToInt32(ddDoctor.SelectedValue);
                 appointment_Entity.CreatedBy = "admin";
-                appointment_Entity.CreatedDate = DateTime.Now;
+               
                 appointment_Entity.TreatmentStatus = string.IsNullOrEmpty(appointment_Entity.TreatmentStatus) ? "No treatment details" : appointment_Entity.TreatmentStatus;
-
-                appointment_BL.SaveAppointmentDetailsBL(appointment_Entity);
+                if (btnSave.Text == "Save")
+                {
+                    appointment_Entity.CreatedDate = DateTime.Now;
+                    appointment_BL.SaveAppointmentDetailsBL(appointment_Entity);
+                    ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Appointment added succsessfully!');", true);
+                }
+                else
+                {
+                    appointment_Entity.AppointmentID = Convert.ToInt32(ViewState["ClinicId"]);
+                    appointment_Entity.UpdatedDate = DateTime.Now;
+                    appointment_BL.UpdateAppointmentDetailsBL(appointment_Entity);
+                    ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Appointment updated successfully!');", true);
+                    btnSave.Text = "Save";
+                }
+                
                 ShowGridViewDetails();
-                Response.Write("<script>alert('Appointment added succsessfully !!');</script>");
+                
             }
             catch (Exception ex)
             {
@@ -154,44 +167,8 @@ namespace CMS_Web
                 ds_Details.Dispose();
             }
         }
-        /// <summary>
-        /// This function is used to edit the row
-        /// Created By:Diptimayee
-        /// Created On:24/07/2024
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        protected void AppointmentGridView_RowEditing(object sender, GridViewEditEventArgs e)
-        {
-            try
-            {
-                AppointmentGridView.EditIndex = e.NewEditIndex;
-                ShowGridViewDetails();
-            }
-            catch (Exception ex)
-            {
-                ex.ToString();
-            }
-        }
-        /// <summary>
-        /// This function is used to cancel the edit row
-        /// Created By:Diptimayee
-        /// Created On:24/07/2024
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        protected void AppointmentGridView_RowCancelingEdit(object sender, GridViewCancelEditEventArgs e)
-        {
-            try
-            {
-                AppointmentGridView.EditIndex = -1;
-                ShowGridViewDetails();
-            }
-            catch (Exception ex)
-            {
-                ex.ToString();
-            }
-        }
+        
+        
         /// <summary>
         /// This function is used to update the grid view details
         /// Created By:Diptimayee
@@ -352,6 +329,84 @@ namespace CMS_Web
             }
 
             
+        }
+
+        protected void AppointmentGridView_RowCommand(object sender, GridViewCommandEventArgs e)
+        {
+            if (e.CommandName == "View")
+            {
+                int AppointmentId = Convert.ToInt32(e.CommandArgument);
+                ViewAppointmentInfo(AppointmentId);
+                SetFieldsReadOnly(true);
+
+            }
+            if (e.CommandName == "EditInfo")
+            {
+                int appointmentId = Convert.ToInt32(e.CommandArgument);
+                ViewState["AppointmentId"] = appointmentId;
+                ViewAppointmentInfo(appointmentId);
+                SetFieldsReadOnly(false);
+                btnSave.Text = "Update";
+            }
+        }
+        private void ViewAppointmentInfo(int AppointmentId)
+        {
+            try
+            {
+                Add_Appointment_BL appointment_BL = new Add_Appointment_BL();
+                DataSet ds = appointment_BL.ViewAppointmentInfoBL(AppointmentId);
+                if (ds.Tables.Count > 0)
+                {
+                    DataRow row = ds.Tables[0].Rows[0];
+                    txtNumber.Text = row["ContactNumber"].ToString();
+                    txtFName.Text = row["FirstName"].ToString();
+                    txtLName.Text = row["LastName"].ToString();
+                    txtDate.Text = row["AppointmentDate"].ToString();
+                    txtStartTime.Text= row["StartTime"].ToString();
+                    txtEndTime.Text= row["EndTime"].ToString();
+                    txtSearch.Text= row["ContactNumber"].ToString();
+                    
+                    BindTreatmentDetailsDrodown();
+                    ddTreatment.SelectedValue = row["TreatmentNameID"].ToString();
+                    BindDentistDropdown();
+                    ddDoctor.Text= row["DoctorId"].ToString();
+                    BindBranchDropdown();
+                    ddBName.Text = row["BranchLocation"].ToString();
+                    SetFieldsReadOnly(true);
+                }
+            }
+            catch (Exception ex)
+            {
+
+            }
+        }
+        private void SetFieldsReadOnly(bool isReadOnly)
+        {
+            txtSearch.ReadOnly = isReadOnly;
+            txtFName.ReadOnly = isReadOnly;
+            txtLName.ReadOnly = isReadOnly;
+            txtNumber.ReadOnly = isReadOnly;
+            txtStartTime.ReadOnly = isReadOnly;
+            txtEndTime.ReadOnly = isReadOnly;
+            txtDate.ReadOnly = isReadOnly;
+            ddBName.Enabled = !isReadOnly;
+            ddDoctor.Enabled = !isReadOnly;
+            ddTreatment.Enabled = !isReadOnly;
+        }
+
+        protected void btnPatientRecord_Click(object sender, EventArgs e)
+        {
+            int patientId = 17;
+            //if (Session["PatientID"] != null)
+            //{
+            //    int patientId = Convert.ToInt32(Session["PatientID"]);
+                string url = $"PatientRecord.aspx?PatientID={patientId}";
+                Response.Redirect(url);
+            //}
+            //else
+            //{
+            //    ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Patient ID not found.');", true);
+            //}
         }
     }
 }
