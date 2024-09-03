@@ -16,6 +16,24 @@
 
     </script>
 
+    <script type="text/javascript">
+        // Store the password value before postback
+        function savePassword() {
+            var passwordField = document.getElementById('<%= txtPass.ClientID %>');
+        var hiddenPasswordField = document.getElementById('<%= hiddenPassword.ClientID %>');
+            hiddenPasswordField.value = passwordField.value;
+        }
+
+    // Restore the password value after postback
+    window.onload = function () {
+        var passwordField = document.getElementById('<%= txtPass.ClientID %>');
+        var hiddenPasswordField = document.getElementById('<%= hiddenPassword.ClientID %>');
+            if (hiddenPasswordField.value !== "") {
+                passwordField.value = hiddenPasswordField.value;
+            }
+        }
+    </script>
+
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server" >
     <div class="container p-3">
@@ -68,8 +86,8 @@
                         <asp:Label ID="lblPswd" runat="server" Text="Password:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:TextBox ID="txtPass" runat="server" CssClass="form-control textboxCss" ></asp:TextBox>
-                        &nbsp;</div>
+                        <asp:TextBox ID="txtPass" runat="server" TextMode="Password" CssClass="form-control textboxCss" ></asp:TextBox>
+                        &nbsp;</div><input type="hidden" id="hiddenPassword" runat="server" />
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
@@ -107,7 +125,7 @@
                     </div>
                     <div class="col-lg-4">
                         <asp:FileUpload ID="fileUpload" runat="server" />
-                        <asp:Button ID="btnUpload" runat="server" Text="Upload" OnClick="btnUpload_Click" class="form-group btnStyle" Width="85px" />
+                        <asp:Button ID="btnUpload" runat="server" Text="Upload" OnClick="btnUpload_Click" class="form-group btnStyle" Width="85px" OnClientClick="savePassword()" />
                         <asp:Label ID="lblUploadStatus" runat="server" Text="" ForeColor="Green"></asp:Label>
                         <asp:Label ID="lblPhotoFilePath" runat="server" Text="" Visible="false"></asp:Label>
                         <asp:Label ID="lblPhotoSize" runat="server" Text="Recommended size: 150x150 pixels. File size should be under 100 KB. Accepted formats: JPG, JPEG." ForeColor="Gray" CssClass="mt-2"></asp:Label>
