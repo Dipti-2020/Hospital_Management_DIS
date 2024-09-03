@@ -74,19 +74,19 @@
                                 </a>
                                 <ul class="nav collapse ms-1 flex-column" id="smenu" data-bs-parent="#menu">
                                     <li class="nav-item">
-                                        <a class="nav-link ms-4 py-0" href="AddClinic.aspx">- Add Clinic</a>
+                                        <a class="nav-link ms-4 py-0" href="AddClinic.aspx">- Add/View Clinic</a>
                                     </li>
                                     <li class="nav-item">
-                                        <a class="nav-link ms-4 py-0" href="AddDentist.aspx">- Add Doctor</a>
+                                        <a class="nav-link ms-4 py-0" href="AddDentist.aspx">- Add/View Doctor</a>
                                     </li>
                                     <li class="nav-item">
-                                        <a class="nav-link ms-4 py-0" href="AddPatients.aspx">- Add Patients</a>
+                                        <a class="nav-link ms-4 py-0" href="AddPatients.aspx">- Add/View Patients</a>
                                     </li>
                                     <li class="nav-item">
-                                        <a class="nav-link ms-4 py-0" href="AddAppointment.aspx">- Add Appointment</a>
+                                        <a class="nav-link ms-4 py-0" href="AddAppointment.aspx">- Add/View Appointment</a>
                                     </li>
                                     <li class="nav-item">
-                                        <a class="nav-link ms-4 py-0" href="AddTreatmentPlan.aspx">- Add Treatment Plan</a>
+                                        <a class="nav-link ms-4 py-0" href="AddTreatmentPlan.aspx">- Add/View Treatment Plan</a>
                                     </li>
                                 </ul>
                             </li>
