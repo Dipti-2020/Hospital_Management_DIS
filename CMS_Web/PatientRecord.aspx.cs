@@ -13,22 +13,24 @@ namespace CMS_Web
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            //if (Session["PatientID"] != null)
-            //{
-            //    int patientId = Convert.ToInt32(Session["PatientID"]);
-            //    LoadPatientData(patientId);
-            //}
-            //else
-            //{
-            //    lblPnameValue.Text = "Invalid Patient ID.";
-            //}
-            int patientId = 17;
+            
+            if (Session["PatientID"] != null)
+            { 
+            int patientId = Convert.ToInt32(Session["PatientID"]);
+                //int patientId = 17;
             LoadPatientData(patientId);
+            LoadTreatmentDoneData(patientId);
+            GetTreatmentPlanData(patientId);
+            }
+            else
+            { 
+               lblPnameValue.Text = "Invalid Patient ID.";
+            }
         }
         private void LoadPatientData(int patientId)
         {
             PatientRecord_BL record_BL = new PatientRecord_BL();
-            DataSet ds=record_BL.GetPatientRecordBL(patientId);
+            DataSet ds = record_BL.GetPatientRecordBL(patientId);
             if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
             {
                 DataTable patientDetailsTable = ds.Tables[0];
@@ -72,7 +74,11 @@ namespace CMS_Web
                         (Convert.ToBoolean(row["OnMedication"]) ? "Yes" : "No") : "N/A";
                     lblMedicationYesValue.Text = row["MedicationDetails"] != DBNull.Value ? row["MedicationDetails"].ToString() : "N/A";
                     lblfollowingValue.Text = row["AdditionalInfo"] != DBNull.Value ? row["AdditionalInfo"].ToString() : "N/A";
-                    
+                    //lblTreatmentValue.Text = row["TreatmentPlanName"] != DBNull.Value ? row["TreatmentPlanName"].ToString() : "N/A";
+
+
+
+
                 }
 
                 else
@@ -126,6 +132,72 @@ namespace CMS_Web
             }
         }
 
+        private void GetTreatmentPlanData(int patientId)
+        {
+            PatientRecord_BL record_BL = new PatientRecord_BL();
+            DataSet Done = record_BL.GetTreatmentPlanBL(patientId);
+            if (Done != null && Done.Tables.Count > 0 && Done.Tables[0].Rows.Count > 0)
+            {
+                DataTable TreatmentPlanTable = Done.Tables[0];
+                if (TreatmentPlanTable.Rows.Count > 0)
+                {
+                    DataRow row = TreatmentPlanTable.Rows[0];
 
-         }
+                    lblTreatmentValue.Text = row["tpm"] != DBNull.Value ? row["tpm"].ToString() : "N/A";
+                    
+                    lblFurtherValue.Text = row["tdm"] != DBNull.Value ? row["tdm"].ToString() : "N/A";
+                    
+                }
+            }
+
+        }
+        private void LoadTreatmentDoneData(int patientId)
+        {
+            PatientRecord_BL record_BL = new PatientRecord_BL();
+            DataSet done = record_BL.GetPatientTreatmentDoneBL(patientId);
+
+            if (done != null && done.Tables.Count > 0 && done.Tables[0].Rows.Count > 0)
+            {
+                DataTable treatmentDoneTable = done.Tables[0];
+
+                for (int i = 0; i < treatmentDoneTable.Rows.Count; i++)
+                {
+                    DataRow row = treatmentDoneTable.Rows[i];
+
+                    switch (i)
+                    {
+                        case 0:
+                            lblDate1.Text = row["AppointmentDate"] != DBNull.Value
+                                ? Convert.ToDateTime(row["AppointmentDate"]).ToString("yyyy-MM-dd")
+                                : "N/A";
+                            lblTreatmentName1.Text = row["TreatmentPlanName"] != DBNull.Value
+                                ? row["TreatmentPlanName"].ToString()
+                                : "N/A";
+                            break;
+                        case 1:
+                            lblDate2.Text = row["AppointmentDate"] != DBNull.Value
+                                ? Convert.ToDateTime(row["AppointmentDate"]).ToString("yyyy-MM-dd")
+                                : "N/A";
+                            lblTreatmentName2.Text = row["TreatmentPlanName"] != DBNull.Value
+                                ? row["TreatmentPlanName"].ToString()
+                                : "N/A";
+                            break;
+                        case 2:
+                            lblDate3.Text = row["AppointmentDate"] != DBNull.Value
+                                ? Convert.ToDateTime(row["AppointmentDate"]).ToString("yyyy-MM-dd")
+                                : "N/A";
+                            lblTreatmentName3.Text = row["TreatmentPlanName"] != DBNull.Value
+                                ? row["TreatmentPlanName"].ToString()
+                                : "N/A";
+                            break;
+                    }
+                }
+            }
+        }
+
+        protected void btnPrintReport_Click(object sender, EventArgs e)
+        {
+            PrintHelper.PrintWebControl(PrintPanel);
+        }
     }
+}

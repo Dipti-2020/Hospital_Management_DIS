@@ -37,5 +37,58 @@ namespace CMS_DataLayer
                 }
             }
         }
+        public DataSet GetPatientTreatmentDoneDL(int patientId)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Get_Treatment_Done", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@p_PatientId", patientId);
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                    DataSet ds_Done = new DataSet();
+                    da.Fill(ds_Done);
+                    return ds_Done;
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+
+        public DataSet GetTreatmentPlanDL(int patientId)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Get_Patient_Treatment_Record", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@p_PatientId", patientId);
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                    DataSet ds_Treatment = new DataSet();
+                    da.Fill(ds_Treatment);
+                    return ds_Treatment;
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
     }
 }

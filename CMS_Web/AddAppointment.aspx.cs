@@ -348,6 +348,13 @@ namespace CMS_Web
                 SetFieldsReadOnly(false);
                 btnSave.Text = "Update";
             }
+            if (e.CommandName == "PatientRecord")
+            { 
+                int PatientId= Convert.ToInt32(e.CommandArgument);
+                Session["PatientID"] = PatientId;
+                string url = $"PatientRecord.aspx?PatientID={PatientId}";
+                Response.Redirect(url);
+            }
         }
         private void ViewAppointmentInfo(int AppointmentId)
         {
@@ -394,19 +401,5 @@ namespace CMS_Web
             ddTreatment.Enabled = !isReadOnly;
         }
 
-        protected void btnPatientRecord_Click(object sender, EventArgs e)
-        {
-            int patientId = 17;
-            //if (Session["PatientID"] != null)
-            //{
-            //    int patientId = Convert.ToInt32(Session["PatientID"]);
-                string url = $"PatientRecord.aspx?PatientID={patientId}";
-                Response.Redirect(url);
-            //}
-            //else
-            //{
-            //    ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Patient ID not found.');", true);
-            //}
-        }
     }
 }

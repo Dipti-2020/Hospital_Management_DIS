@@ -24,6 +24,24 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.Label lblRecord;
 
         /// <summary>
+        /// btnPrintReport control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnPrintReport;
+
+        /// <summary>
+        /// PrintPanel control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel PrintPanel;
+
+        /// <summary>
         /// lblDetails control.
         /// </summary>
         /// <remarks>
@@ -492,13 +510,13 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.Label lblTreatment;
 
         /// <summary>
-        /// txtTreatmentValue control.
+        /// lblTreatmentValue control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtTreatmentValue;
+        protected global::System.Web.UI.WebControls.Label lblTreatmentValue;
 
         /// <summary>
         /// lblPlan control.
@@ -528,6 +546,78 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.Label lblTreatmentName;
 
         /// <summary>
+        /// lblDate1 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblDate1;
+
+        /// <summary>
+        /// lblTreatmentName1 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblTreatmentName1;
+
+        /// <summary>
+        /// lblDate2 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblDate2;
+
+        /// <summary>
+        /// lblTreatmentName2 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblTreatmentName2;
+
+        /// <summary>
+        /// lblDate3 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblDate3;
+
+        /// <summary>
+        /// lblTreatmentName3 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblTreatmentName3;
+
+        /// <summary>
+        /// lblDate4 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblDate4;
+
+        /// <summary>
+        /// lblTreatmentName4 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblTreatmentName4;
+
+        /// <summary>
         /// lblFurther control.
         /// </summary>
         /// <remarks>
@@ -537,12 +627,12 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.Label lblFurther;
 
         /// <summary>
-        /// txtFurther control.
+        /// lblFurtherValue control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtFurther;
+        protected global::System.Web.UI.WebControls.Label lblFurtherValue;
     }
 }

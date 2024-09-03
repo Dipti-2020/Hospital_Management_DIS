@@ -40,6 +40,14 @@
         <div class="row">
             <asp:Label ID="lblRecord" runat="server" Text="Patient Record" CssClass="HeadingLabel"></asp:Label>
         </div>
+
+        <div class="row">
+            <div class="col text-end">
+                <!-- Print Button -->
+                <asp:Button ID="btnPrintReport" runat="server" Text="Print Report" OnClick="btnPrintReport_Click"/>
+            </div>
+        </div>
+        <asp:Panel ID="PrintPanel" runat="server">
         <div class="row mb-2">
             <div class="col-lg-4">
                 <asp:Label ID="lblDetails" runat="server" Text="PATIENT DETAILS:" CssClass="sub-heading"></asp:Label>
@@ -220,13 +228,16 @@
             </div>
         </div>
         <div class="row mb-2">
-            <div class="col-lg-8">
-                <asp:TextBox ID="txtTreatmentValue" runat="server" CssClass="form-control"></asp:TextBox>
-
+            <div class="col">
+                <table>
+                    <tr>
+                        <asp:Label ID="lblTreatmentValue" runat="server" CssClass="form-control"></asp:Label>
+                    </tr>
+                </table>
             </div>
         </div>
         <div class="row mb-2">
-            <div class="col-lg-8">
+            <div class="col">
                 <asp:Label ID="lblPlan" runat="server" Text="TREATMENT DONE:" CssClass="sub-heading"></asp:Label>
                 <table class="table table-bordered">
 
@@ -238,30 +249,56 @@
                     </tr>
 
                     <tr>
-                        <td class="blank-row"></td>
-                        <td class="blank-row"></td>
+                        <td>
+                            <asp:Label ID="lblDate1" runat="server"></asp:Label>
+                        </td>
+                        <td>
+                            <asp:Label ID="lblTreatmentName1" runat="server"></asp:Label>
+                        </td>
                     </tr>
                     <tr>
-                        <td class="blank-row"></td>
-                        <td class="blank-row"></td>
+                        <td>
+                            <asp:Label ID="lblDate2" runat="server"></asp:Label>
+                        </td>
+                        <td>
+                            <asp:Label ID="lblTreatmentName2" runat="server"></asp:Label>
+                        </td>
                     </tr>
                     <tr>
-                        <td class="blank-row"></td>
-                        <td class="blank-row"></td>
+                        <td>
+                            <asp:Label ID="lblDate3" runat="server"></asp:Label>
+                        </td>
+                        <td>
+                            <asp:Label ID="lblTreatmentName3" runat="server"></asp:Label>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <asp:Label ID="lblDate4" runat="server"></asp:Label>
+                        </td>
+                        <td>
+                            <asp:Label ID="lblTreatmentName4" runat="server"></asp:Label>
+                        </td>
                     </tr>
                 </table>
             </div>
         </div>
+
         <div class="row mb-2">
-            <div class="col-lg-8">
+            <div class="col">
                 <asp:Label ID="lblFurther" runat="server" Text="FURTHER TREATMENT ADVISED:" CssClass="sub-heading"></asp:Label>
             </div>
         </div>
         <div class="row mb-2">
-            <div class="col-lg-8">
-                <asp:TextBox ID="txtFurther" runat="server" CssClass="form-control" TextMode="MultiLine"></asp:TextBox>
+            <div class="col">
+                <table>
+                    <tr>
+                        <asp:Label ID="lblFurtherValue" runat="server" CssClass="form-control" TextMode="MultiLine"></asp:Label>
+                    </tr>
+                </table>
+
             </div>
         </div>
-
+</asp:Panel>
     </div>
 </asp:Content>
