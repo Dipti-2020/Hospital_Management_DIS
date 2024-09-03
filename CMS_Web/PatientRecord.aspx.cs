@@ -72,7 +72,9 @@ namespace CMS_Web
                         (Convert.ToBoolean(row["OnMedication"]) ? "Yes" : "No") : "N/A";
                     lblMedicationYesValue.Text = row["MedicationDetails"] != DBNull.Value ? row["MedicationDetails"].ToString() : "N/A";
                     lblfollowingValue.Text = row["AdditionalInfo"] != DBNull.Value ? row["AdditionalInfo"].ToString() : "N/A";
+                    
                 }
+
                 else
                 {
                     lblPnameValue.Text = "No record found.";

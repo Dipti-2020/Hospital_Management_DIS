@@ -146,6 +146,13 @@ namespace CMS_BusinessLogic
             }
             return appointmentDetails;
         }
+        public DataSet ViewAppointmentInfoBL(int AppointmentId)
+        {
+            DataSet ds_grid = new DataSet();
+            Add_AppointmentDL appointmentDL = new Add_AppointmentDL();
+            ds_grid = appointmentDL.ViewAppointmentinfoDL(AppointmentId);
+            return ds_grid;
+        }
         /// <summary>
         /// This function is used to show the grid view
         /// Created On:Diptimayee
