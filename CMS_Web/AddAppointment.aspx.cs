@@ -31,50 +31,53 @@ namespace CMS_Web
         /// <param name="e"></param>
         protected void btnSave_Click(object sender, EventArgs e)
         {
-            Add_Appointment_Entity appointment_Entity = new Add_Appointment_Entity();
-            Add_Appointment_BL appointment_BL = new Add_Appointment_BL();
-            try
+            if (ValidateInput())
             {
-                if (Session["PatientID"] == null)
+                Add_Appointment_Entity appointment_Entity = new Add_Appointment_Entity();
+                Add_Appointment_BL appointment_BL = new Add_Appointment_BL();
+                try
                 {
-                    Response.Write("<script>alert('Patient ID not found. Please search for a patient first.');</script>");
-                    return;
+                    if (Session["PatientID"] == null)
+                    {
+                        Response.Write("<script>alert('Patient ID not found. Please search for a patient first.');</script>");
+                        return;
+                    }
+                    appointment_Entity.patientID = Convert.ToInt32(ViewState["PatientID"]);
+                    appointment_Entity.BranchLocation = ddBName.SelectedValue;
+                    appointment_Entity.FirstName = txtFName.Text;
+                    appointment_Entity.LastName = txtLName.Text;
+                    appointment_Entity.Gender = rbMale.Checked ? "Male" : "Female";
+                    appointment_Entity.ContactNumber = txtNumber.Text;
+                    appointment_Entity.AppointmentDate = DateTime.Parse(txtDate.Text);
+                    appointment_Entity.StartTime = TimeSpan.Parse(txtStartTime.Text);
+                    appointment_Entity.EndTime = TimeSpan.Parse(txtEndTime.Text);
+                    appointment_Entity.TreatmentNameID = Convert.ToInt32(ddTreatment.SelectedValue);
+                    appointment_Entity.DoctorInChargeID = Convert.ToInt32(ddDoctor.SelectedValue);
+                    appointment_Entity.CreatedBy = "admin";
+
+                    appointment_Entity.TreatmentStatus = string.IsNullOrEmpty(appointment_Entity.TreatmentStatus) ? "No treatment details" : appointment_Entity.TreatmentStatus;
+                    if (btnSave.Text == "Save")
+                    {
+                        appointment_Entity.CreatedDate = DateTime.Now;
+                        appointment_BL.SaveAppointmentDetailsBL(appointment_Entity);
+                        ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Appointment added succsessfully!');", true);
+                    }
+                    else
+                    {
+                        appointment_Entity.AppointmentID = Convert.ToInt32(ViewState["ClinicId"]);
+                        appointment_Entity.UpdatedDate = DateTime.Now;
+                        appointment_BL.UpdateAppointmentDetailsBL(appointment_Entity);
+                        ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Appointment updated successfully!');", true);
+                        btnSave.Text = "Save";
+                    }
+
+                    ShowGridViewDetails();
+
                 }
-                appointment_Entity.patientID = Convert.ToInt32(ViewState["PatientID"]);
-                appointment_Entity.BranchLocation = ddBName.SelectedValue;
-                appointment_Entity.FirstName = txtFName.Text;
-                appointment_Entity.LastName = txtLName.Text;
-                appointment_Entity.Gender = rbMale.Checked ? "Male" : "Female";
-                appointment_Entity.ContactNumber = txtNumber.Text;
-                appointment_Entity.AppointmentDate = DateTime.Parse(txtDate.Text);
-                appointment_Entity.StartTime = TimeSpan.Parse(txtStartTime.Text);
-                appointment_Entity.EndTime = TimeSpan.Parse(txtEndTime.Text);
-                appointment_Entity.TreatmentNameID = Convert.ToInt32(ddTreatment.SelectedValue);
-                appointment_Entity.DoctorInChargeID = Convert.ToInt32(ddDoctor.SelectedValue);
-                appointment_Entity.CreatedBy = "admin";
-               
-                appointment_Entity.TreatmentStatus = string.IsNullOrEmpty(appointment_Entity.TreatmentStatus) ? "No treatment details" : appointment_Entity.TreatmentStatus;
-                if (btnSave.Text == "Save")
+                catch (Exception ex)
                 {
-                    appointment_Entity.CreatedDate = DateTime.Now;
-                    appointment_BL.SaveAppointmentDetailsBL(appointment_Entity);
-                    ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Appointment added succsessfully!');", true);
+                    Response.Write("<script>alert('" + ex.Message + "');</script>");
                 }
-                else
-                {
-                    appointment_Entity.AppointmentID = Convert.ToInt32(ViewState["ClinicId"]);
-                    appointment_Entity.UpdatedDate = DateTime.Now;
-                    appointment_BL.UpdateAppointmentDetailsBL(appointment_Entity);
-                    ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Appointment updated successfully!');", true);
-                    btnSave.Text = "Save";
-                }
-                
-                ShowGridViewDetails();
-                
-            }
-            catch (Exception ex)
-            {
-                Response.Write("<script>alert('" + ex.Message + "');</script>");
             }
         }
         /// <summary>
@@ -176,31 +179,31 @@ namespace CMS_Web
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        protected void AppointmentGridView_RowUpdating(object sender, GridViewUpdateEventArgs e)
-        {
-            Add_Appointment_BL appointment_BL = new Add_Appointment_BL();
-            Add_Appointment_Entity appointment_Entity = new Add_Appointment_Entity();
-            try
-            {
-                int rowIndex = e.RowIndex;
-                appointment_Entity.AppointmentID = Convert.ToInt32(AppointmentGridView.DataKeys[rowIndex].Value);
-                //appointment_Entity.ContactNumber = ((TextBox)AppointmentGridView.Rows[rowIndex].FindControl("txtGridNumber")).Text;
-                appointment_Entity.AppointmentDate = Convert.ToDateTime(((TextBox)AppointmentGridView.Rows[rowIndex].FindControl("txtGridDate")).Text);
-                appointment_Entity.StartTime = TimeSpan.Parse(((TextBox)AppointmentGridView.Rows[rowIndex].FindControl("txtGridTime")).Text);
-                appointment_Entity.UpdatedDate = DateTime.Now;
-                appointment_BL.UpdateAppointmentDetailsBL(appointment_Entity);
+        //protected void AppointmentGridView_RowUpdating(object sender, GridViewUpdateEventArgs e)
+        //{
+        //    Add_Appointment_BL appointment_BL = new Add_Appointment_BL();
+        //    Add_Appointment_Entity appointment_Entity = new Add_Appointment_Entity();
+        //    try
+        //    {
+        //        int rowIndex = e.RowIndex;
+        //        appointment_Entity.AppointmentID = Convert.ToInt32(AppointmentGridView.DataKeys[rowIndex].Value);
+        //        //appointment_Entity.ContactNumber = ((TextBox)AppointmentGridView.Rows[rowIndex].FindControl("txtGridNumber")).Text;
+        //        appointment_Entity.AppointmentDate = Convert.ToDateTime(((TextBox)AppointmentGridView.Rows[rowIndex].FindControl("txtGridDate")).Text);
+        //        appointment_Entity.StartTime = TimeSpan.Parse(((TextBox)AppointmentGridView.Rows[rowIndex].FindControl("txtGridTime")).Text);
+        //        appointment_Entity.UpdatedDate = DateTime.Now;
+        //        appointment_BL.UpdateAppointmentDetailsBL(appointment_Entity);
 
-                AppointmentGridView.EditIndex = -1;
-                ShowGridViewDetails();
-            }
-            catch (Exception ex)
-            {
-                ex.ToString();
-            }
-            finally
-            {
-            }
-        }
+        //        AppointmentGridView.EditIndex = -1;
+        //        ShowGridViewDetails();
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        ex.ToString();
+        //    }
+        //    finally
+        //    {
+        //    }
+        //}
         /// <summary>
         /// This function is used to delete the row
         /// Created By:Diptimayee
@@ -368,11 +371,19 @@ namespace CMS_Web
                     txtNumber.Text = row["ContactNumber"].ToString();
                     txtFName.Text = row["FirstName"].ToString();
                     txtLName.Text = row["LastName"].ToString();
-                    txtDate.Text = row["AppointmentDate"].ToString();
+                    txtDate.Text =  Convert.ToDateTime(row["AppointmentDate"]).ToString("yyyy-MM-dd");
                     txtStartTime.Text= row["StartTime"].ToString();
                     txtEndTime.Text= row["EndTime"].ToString();
                     txtSearch.Text= row["ContactNumber"].ToString();
-                    
+                    string gender = row["Gender"].ToString();
+                    if (gender == "Male")
+                    {
+                        rbMale.Checked = true;
+                    }
+                    else if (gender == "Female")
+                    {
+                        rbFemale.Checked = true;
+                    }
                     BindTreatmentDetailsDrodown();
                     ddTreatment.SelectedValue = row["TreatmentNameID"].ToString();
                     BindDentistDropdown();
@@ -399,6 +410,56 @@ namespace CMS_Web
             ddBName.Enabled = !isReadOnly;
             ddDoctor.Enabled = !isReadOnly;
             ddTreatment.Enabled = !isReadOnly;
+        }
+        public bool ValidateInput()
+        {
+            bool isValid = true;
+            lblError.Text = "";
+
+            if (string.IsNullOrWhiteSpace(txtSearch.Text))
+            {
+                isValid = false;
+                lblError.Text += "Please enter Patient Contact No.<br/>";
+            }
+
+            if (string.IsNullOrWhiteSpace(txtDate.Text))
+            {
+                isValid = false;
+                lblError.Text += "Please select appointment date.<br/>";
+            }
+
+            if (string.IsNullOrWhiteSpace(txtStartTime.Text))
+            {
+                isValid = false;
+                lblError.Text += "Please enter start time.<br/>";
+            }
+            if (string.IsNullOrWhiteSpace(txtEndTime.Text))
+            {
+                isValid = false;
+                lblError.Text += "Please enter start time.<br/>";
+            }
+
+            if (ddBName.SelectedIndex <= 0)
+            {
+                isValid = false;
+                lblError.Text += "Please select a branch name.<br/>";
+            }
+
+            if (ddDoctor.SelectedIndex <= 0)
+            {
+                isValid = false;
+                lblError.Text += "Please select a doctor.<br/>";
+            }
+
+            if (ddTreatment.SelectedIndex <= 0)
+            {
+                isValid = false;
+                lblError.Text += "Please select a Treatment.<br/>";
+            }
+
+            lblError.Visible = !isValid;
+
+            return isValid;
         }
 
     }

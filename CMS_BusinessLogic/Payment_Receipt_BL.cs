@@ -22,6 +22,18 @@ namespace CMS_BusinessLogic
                 throw new Exception("Error in GetInvoiceDetailsBL: " + ex.Message);
             }
         }
+        public DataSet GetInvoiceDetailsSecondBL(int invoiceId)
+        {
+            Payment_Receipt_DL receipt_DL = new Payment_Receipt_DL();
+            try
+            {
+                return receipt_DL.GetInvoiceSecondDetails(invoiceId);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error in GetInvoiceDetailsBL: " + ex.Message);
+            }
+        }
     }
 }
 

@@ -38,6 +38,8 @@ namespace CMS_DataLayer
                         cmd.Parameters.AddWithValue("@p_AmountPaid", entity.AmountPaid);
                         cmd.Parameters.AddWithValue("@p_BalanceAmount", entity.BalanceAmountToPay);
                         cmd.Parameters.AddWithValue("@p_PaymentType", entity.PaymentType);
+                        cmd.Parameters.AddWithValue("@p_TaxPercent", entity.TaxParcent);
+                        cmd.Parameters.AddWithValue("@p_TaxAmt", entity.TaxAmount);
                         cmd.Parameters.AddWithValue("@p_InstallmentPlanID", entity.InstallmentPlanID);
                         cmd.Parameters.AddWithValue("@p_PaymentMethodID", entity.PaymentMethodID);
                         cmd.Parameters.AddWithValue("@p_TransactionNumber", entity.TransactionNumber);

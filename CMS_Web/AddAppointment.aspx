@@ -130,6 +130,7 @@
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-8 offset-lg-2 text-center">
+                        <asp:Label ID="lblError" runat="server" ForeColor="Red" Visible="False"></asp:Label>
                         <asp:Button ID="btnAddDentalHistory" runat="server" Text="Add Medical History" class="form-group btnStyle" Width="150px" OnClick="btnAddDentalHistory_Click" />
                         <asp:Button ID="btnSave" runat="server" Text="Save" class="form-group btnStyle" BorderColor="#028E8E" Width="150px" OnClick="btnSave_Click" />
                         <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="150px" OnClick="btnCancel_Click" />

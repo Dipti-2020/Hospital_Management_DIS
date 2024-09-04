@@ -106,7 +106,7 @@
 
 
             .invoice-details-section th {
-                background-color: #007bff; /* Light background for table headers */
+                background-color: #d3d3d3; /* Light background for table headers */
                 text-align: center; /* Center-align text in headers */
                 font-weight: bold; /* Make header text bold */
             }
@@ -170,6 +170,13 @@
     </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+    <div class="row">
+    <div class="col text-end">
+        <!-- Print Button -->
+        <asp:Button ID="btnPrintReport" runat="server" Text="Print Receipt" OnClick="btnPrintReport_Click"/>
+    </div>
+</div>
+    <asp:Panel ID="PrintPanel" runat="server">
     <div class="receipt-container">
         <!-- Header -->
         <header class="receipt-header">
@@ -206,41 +213,64 @@
                 <thead>
                     <tr>
                         <th>Treatment Plan</th>
-                        <th>Payment Mode</th>
+                        <th>Net Amount</th>
+                        <th>Tax%</th>
+                        <th>Tax Amount</th>
                         <th>Total Amount</th>
-                        <th>Amount Paid</th>
+
                     </tr>
                 </thead>
                 <tbody>
                     <asp:Repeater ID="rptInvoiceDetails" runat="server">
                         <ItemTemplate>
                             <tr>
-                                <td><%# Eval("TreatmentPlan") %></td>
-                                <td><%# Eval("PaymentMode") %></td>
-                                <td><%# Eval("TotalAmount", "{0:C}") %></td>
-                                <td><%# Eval("PaidAmount", "{0:C}") %></td>
+                                <td><%# Eval("TreatmentPlanName") %></td>
+                                <td><%# Eval("TotalAmountToPay") %></td>
+                                <td><%# Eval("TaxPercentage") %></td>
+                                <td><%# Eval("TaxAmount") %></td>
+                                <td><%# Eval("TotalAmtWithTax") %></td>
                             </tr>
                         </ItemTemplate>
                     </asp:Repeater>
                 </tbody>
             </table>
         </div>
+        <div class="invoice-details-section">
+            <table>
+                <thead>
+                    <tr>
+                        <th>TransactionID</th>
+                        <th>Date</th>
+                        <th>Payment Type</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <asp:Repeater ID="rptPaymentDetails" runat="server">
+                        <ItemTemplate>
+                            <tr>
+                                <td><%# Eval("TransactionID") %></td>
+                                <td><%# Eval("Date") %></td>
+                                <td><%# Eval("PaymentMethod") %></td>
+                                <td><%# Eval("AmountPaid") %></td>
+                            </tr>
+                        </ItemTemplate>
+                    </asp:Repeater>
+                </tbody>
+
+
+            </table>
+        </div>
+
         <div class="invoice-summary">
             <p>
-                SUBTOTAL:
+                Total Paid:
                 <asp:Label ID="lblSubtotal" runat="server"></asp:Label>
             </p>
             <p>
-                TAX:
-                <asp:Label ID="lblTax" runat="server"></asp:Label>
+                Balance Amount:
+                <asp:Label ID="lblBalance" runat="server"></asp:Label>
             </p>
-            <p>
-                TOTAL PRICE:
-                <asp:Label ID="lblTotalPrice" runat="server"></asp:Label>
-            </p>
-        </div>
-        <div class="print-button">
-            <button type="button" <%--onclick="printReceipt()"--%>>Print</button>
         </div>
         <footer class="receipt-footer">
             <div class="footer-content">
@@ -252,23 +282,7 @@
                 </div>
             </div>
         </footer>
+        
     </div>
-   <%-- <script>
-        function printReceipt() {
-            var printWindow = window.open('', '', 'height=300,width=400');
-            printWindow.document.write('<html><head><title>Print Receipt</title>');
-            printWindow.document.write('<link href="Content/bootstrap.min.css" rel="stylesheet" />'); // Include any necessary CSS
-            printWindow.document.write('<style>');
-            printWindow.document.write('body { font-family: Arial, sans-serif; }');
-            printWindow.document.write('.receipt-container { width: 100%; margin: 0; padding: 20px; border: none; box-shadow: none; }');
-            printWindow.document.write('.invoice-summary { text-align: right; font-size: 12px; color: #5bc0de; font-weight: bold; }');
-            printWindow.document.write('</style>');
-            printWindow.document.write('</head><body >');
-            printWindow.document.write(document.querySelector('.receipt-container').innerHTML);
-            printWindow.document.write('</body></html>');
-            printWindow.document.close();
-            printWindow.focus();
-            printWindow.print();
-        }
-    </script>--%>
+        </asp:Panel>
 </asp:Content>

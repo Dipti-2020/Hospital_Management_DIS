@@ -15,6 +15,24 @@ namespace CMS_Web
     {
 
         /// <summary>
+        /// btnPrintReport control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnPrintReport;
+
+        /// <summary>
+        /// PrintPanel control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel PrintPanel;
+
+        /// <summary>
         /// lblPatientName control.
         /// </summary>
         /// <remarks>
@@ -60,6 +78,15 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.Repeater rptInvoiceDetails;
 
         /// <summary>
+        /// rptPaymentDetails control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Repeater rptPaymentDetails;
+
+        /// <summary>
         /// lblSubtotal control.
         /// </summary>
         /// <remarks>
@@ -69,21 +96,12 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.Label lblSubtotal;
 
         /// <summary>
-        /// lblTax control.
+        /// lblBalance control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblTax;
-
-        /// <summary>
-        /// lblTotalPrice control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblTotalPrice;
+        protected global::System.Web.UI.WebControls.Label lblBalance;
     }
 }

@@ -83,6 +83,21 @@
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
+                        <asp:Label ID="lblTax" runat="server" Text="Tax%:"></asp:Label>
+                    </div>
+                    <div class="col-lg-4">
+                        <asp:TextBox ID="txtTax" runat="server" CssClass="form-control textboxCss" AutoPostBack="true" OnTextChanged="txtTax_TextChanged"></asp:TextBox>
+                    </div>
+                    <div class="col-lg-2">
+                        <asp:Label ID="lblTaxAmt" runat="server" Text="Tax Amount:"></asp:Label>
+                    </div>
+                    <div class="col-lg-4">
+                        <asp:TextBox ID="txtTaxAmt" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
+                    </div>
+
+                </div>
+                <div class="row mb-2">
+                    <div class="col-lg-2">
                         <asp:Label ID="lblDate" runat="server" Text="Date of Payment:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
@@ -113,6 +128,7 @@
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg text-end">
+                        <asp:Label ID="lblError" runat="server" ForeColor="Red" Visible="False"></asp:Label>
                         <asp:Button ID="btnSave" runat="server" Text="Save" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnSave_Click" />
                         <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="90px" OnClick="btnCancel_Click" />
                     </div>
@@ -191,7 +207,7 @@
                             <asp:LinkButton ID="btnGenerateReceipt" runat="server"
                                 CommandName="GenerateReceipt"
                                 CommandArgument='<%# Eval("PaymentID") %>'
-                                OnClick="btnGenerateReceipt_Click">Generate Receipt</asp:LinkButton>
+                                >Generate Receipt</asp:LinkButton>
                         </ItemTemplate>
                     </asp:TemplateField>
 

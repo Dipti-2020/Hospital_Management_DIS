@@ -20,6 +20,8 @@ namespace CMS_EntityLayer
         public decimal TotalAmountToPay { get; set; }
         public decimal? BalanceAmountToPay { get; set; }
         public decimal? AmountPaid { get; set; }
+        public decimal? TaxAmount { get; set; }
+        public decimal? TaxParcent { get; set; }
         public string PaymentType { get; set; }
         public DateTime PaymentDate { get; set; }
         public string Remark { get; set; }

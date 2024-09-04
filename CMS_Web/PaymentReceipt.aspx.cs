@@ -18,61 +18,91 @@ namespace CMS_Web
         /// <param name="e"></param>
         protected void Page_Load(object sender, EventArgs e)
         {
-            string patientName = Request.QueryString["PatientName"];
-            string patientAddress = Request.QueryString["Address"];
-            string invoiceNumber = Request.QueryString["PaymentID"];
-            if (lblPatientName != null)
-                lblPatientName.Text = string.IsNullOrEmpty(patientName) ? "N/A" : patientName;
-
-            if (lblPatientAddress != null)
-                lblPatientAddress.Text = string.IsNullOrEmpty(patientAddress) ? "N/A" : patientAddress;
-
-            if (lblInvoiceNumber != null)
-                lblInvoiceNumber.Text = string.IsNullOrEmpty(invoiceNumber) ? "N/A" : invoiceNumber;
-            lblDateIssued.Text = DateTime.Now.ToString("MM/dd/yyyy");
-            BindInvoiceDetails(Convert.ToInt32(invoiceNumber));
+            
+            if (Session["PaymentID"] != null)
+            {
+                int paymentId = Convert.ToInt32(Session["PaymentID"]);
+                BindInvoiceDetails(paymentId);
+                BindInvoiceDetailsSecond(paymentId);
+                
+            }
         }
         /// <summary>
         /// This function used to bind the data in table
         /// </summary>
         /// <param name="invoiceId"></param>
 
-        private void BindInvoiceDetails(int invoiceId)
+        private void BindInvoiceDetails(int paymentId)
         {
             Payment_Receipt_BL receipt_BL = new Payment_Receipt_BL();
             try
             {
-                DataSet invoiceDataSet = receipt_BL.GetInvoiceDetailsBL(invoiceId);
-
-                if (invoiceDataSet != null && invoiceDataSet.Tables.Count > 0)
+                DataSet invoiceDataSet = receipt_BL.GetInvoiceDetailsBL(paymentId);
+                if (invoiceDataSet != null && invoiceDataSet.Tables.Count >0)
                 {
-                    DataTable headerTable = invoiceDataSet.Tables[0];
-                    if (headerTable.Rows.Count > 0)
+                    DataTable dtInvoice = invoiceDataSet.Tables[0]; // Invoice details
+                   
+                    if (dtInvoice.Rows.Count > 0)
                     {
-                        rptInvoiceDetails.DataSource = headerTable;
-                        rptInvoiceDetails.DataBind();
+                        DataRow row = dtInvoice.Rows[0];
+                        lblPatientName.Text = row["PatientName"].ToString();
+                        lblPatientAddress.Text = row["Address"].ToString();
+                        lblInvoiceNumber.Text = paymentId.ToString();
+                        lblDateIssued.Text = DateTime.Now.ToString("dd/MM/yyyy");
                     }
-                    else
-                    {
-                        rptInvoiceDetails.DataSource = null;
-                        rptInvoiceDetails.DataBind();
-                    }
+
+                    rptInvoiceDetails.DataSource = dtInvoice;
+                    rptInvoiceDetails.DataBind();
                 }
                 else
                 {
-                    rptInvoiceDetails.DataSource = null;
-                    rptInvoiceDetails.DataBind();
+                    // Handle case when no data is found
+                    Response.Write("<script>alert('No data found for the provided PaymentID.');</script>");
                 }
-             }
-
+            }
             catch (Exception ex)
             {
-                lblPatientName.Text = "Error loading details.";
-                lblPatientAddress.Text = "Error loading details.";
-                lblInvoiceNumber.Text = "Error loading details.";
-                lblDateIssued.Text = "Error loading details.";
+                // Handle exception (e.g., log it and show a user-friendly message)
+                Response.Write($"<script>alert('Error: {ex.Message}');</script>");
             }
+        }
+        private void BindInvoiceDetailsSecond(int paymentId)
+        {
+            Payment_Receipt_BL receipt_BL = new Payment_Receipt_BL();
+            try
+            {
+                DataSet invoiceDataSetSecond = receipt_BL.GetInvoiceDetailsSecondBL(paymentId);
+                if (invoiceDataSetSecond != null && invoiceDataSetSecond.Tables.Count > 0)
+                {
+                    DataTable dtPayments = invoiceDataSetSecond.Tables[0];// Payment details
 
+                    if (dtPayments.Rows.Count > 0)
+                    {
+                        // Update Label controls
+                        DataRow row = dtPayments.Rows[0];
+                        lblSubtotal.Text = Convert.ToDecimal(row["AmountPaid"]).ToString("C");
+                        //lblBalance.Text = Convert.ToDecimal(row["BalanceAmount"]).ToString("C");
+                        // Bind payment details to the repeater
+                        rptPaymentDetails.DataSource = dtPayments;
+                        rptPaymentDetails.DataBind();
+                    }
+                    else
+                    {
+                        // Handle case when no data is found
+                        Response.Write("<script>alert('No data found for the provided PaymentID.');</script>");
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                // Handle exception (e.g., log it and show a user-friendly message)
+                Response.Write($"<script>alert('Error: {ex.Message}');</script>");
+            }
+        }
+
+        protected void btnPrintReport_Click(object sender, EventArgs e)
+        {
+            PrintHelper.PrintWebControl(PrintPanel);
         }
     }
 }
