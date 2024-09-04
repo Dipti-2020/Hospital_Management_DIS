@@ -17,7 +17,9 @@ namespace CMS_Web
             if (Session["PatientID"] != null)
             { 
             int patientId = Convert.ToInt32(Session["PatientID"]);
-                //int patientId = 17;
+            lblCAdress.Text = "Aura Dental Care, 45/6, Radha Reddy Layout, Carmelaram Post, Sarjapur Rd., Banglore 560035";
+            lblId.Text= $"S.No: {patientId}";
+            lblHDateValue.Text = $"Date: {DateTime.Now.ToShortDateString()}";
             LoadPatientData(patientId);
             LoadTreatmentDoneData(patientId);
             GetTreatmentPlanData(patientId);
