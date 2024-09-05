@@ -30,6 +30,22 @@ namespace CMS_BusinessLogic
             }
         }
         /// <summary>
+        /// This function is used to update the payment details
+        /// </summary>
+        /// <param name="entity"></param>
+        public void UpdatePaymentDetailsBL(Add_Payment_Entity entity)
+        {
+            Add_PaymentDL paymentDL = new Add_PaymentDL();
+            try
+            {
+                paymentDL.UpdatePaymentDetailsDL(entity);
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+        }
+        /// <summary>
         /// This function is used to bind the Payment Method dropdown
         /// Created By:Diptimayee
         /// Created date:06/08/2024

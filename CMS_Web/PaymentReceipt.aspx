@@ -96,7 +96,7 @@
 
             .invoice-details-section th,
             .invoice-details-section td {
-                border: 1px solid #ddd; /* Border for table cells */
+                border: 2px solid #ddd; /* Border for table cells */
                 padding: 8px; /* Add padding inside cells for better spacing */
                 text-align: right;
                 font-family: Arial, sans-serif; /* Consistent font family */
@@ -109,6 +109,7 @@
                 background-color: #d3d3d3; /* Light background for table headers */
                 text-align: center; /* Center-align text in headers */
                 font-weight: bold; /* Make header text bold */
+                border: 2px solid #000000;
             }
 
             .invoice-details-section td {
@@ -168,13 +169,16 @@
                 font-weight: bold; /* Make text bold */
             }
     </style>
-</asp:Content>
+    </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="row">
-    <div class="col text-end">
+    <%--<div class="col text-end">
         <!-- Print Button -->
         <asp:Button ID="btnPrintReport" runat="server" Text="Print Receipt" OnClick="btnPrintReport_Click"/>
-    </div>
+    </div>--%>
+        <div class="print-button">
+    <button onclick="printReceipt()">Print Receipt</button>
+</div>
 </div>
     <asp:Panel ID="PrintPanel" runat="server">
     <div class="receipt-container">
@@ -285,4 +289,28 @@
         
     </div>
         </asp:Panel>
+    <script type="text/javascript">
+        // JavaScript function for printing the receipt
+        function printReceipt() {
+            // Create a new window
+            var printWindow = window.open('', '_blank');
+
+            // Write HTML content to the new window
+            printWindow.document.open();
+            printWindow.document.write('<html><head><title>Print Receipt</title>');
+            printWindow.document.write('<link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" rel="stylesheet">');
+            printWindow.document.write('<style>' + document.querySelector('style').innerHTML + '</style>');
+            printWindow.document.write('</head><body>');
+            printWindow.document.write(document.querySelector('.receipt-container').outerHTML);
+            printWindow.document.write('</body></html>');
+            printWindow.document.close();
+
+            // Wait for the content to load, then trigger print
+            printWindow.onload = function () {
+                printWindow.focus();
+                printWindow.print();
+                printWindow.close();
+            };
+        }
+    </script>
 </asp:Content>

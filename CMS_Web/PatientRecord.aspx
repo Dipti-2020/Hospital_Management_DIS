@@ -2,7 +2,7 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <link href="Content/bootstrap.min.css" rel="stylesheet" />
-    <link href="Css/CommonCss.css" rel="stylesheet" />
+    <%-- <link href="Css/CommonCss.css" rel="stylesheet" />--%>
     <link href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css" rel="stylesheet">
     <script src="Scripts/DataTables/jquery.dataTables.min.js"></script>
     <script src="Scripts/jquery-3.4.1.min.js"></script>
@@ -13,7 +13,7 @@
         }
 
         .table-bordered {
-            border: 1px solid #dee2e6;
+            border: 2px solid #dee2e6;
         }
 
             .table-bordered th, .table-bordered td {
@@ -26,32 +26,74 @@
             vertical-align: middle;
         }
 
-        /*.table .w-25 {
-            width: 25%;
-        }*/
-        /*
-        .table .w-75 {
-            width: 75%;
-        }*/
+        @media print {
+            table {
+                border-collapse: collapse; /* Ensure borders collapse properly */
+                width: 100%; /* Ensure table spans full width */
+            }
+
+            th, td {
+                border: 1px solid black; /* Apply solid black border to all cells */
+                padding: 8px; /* Add padding for readability */
+                text-align: left; /* Align text to the left */
+                vertical-align: top;
+            }
+
+            /* Ensure the right border is visible on all rows */
+            tr {
+                border-bottom: 1px solid black; /* Add border to bottom of rows */
+            }
+        }
     </style>
+    <script type="text/javascript">
+        function printReceipt() {
+            // Get the content of the PrintPanel
+            var printContent = document.getElementById('<%= PrintPanel.ClientID %>').innerHTML;
+
+            // Create a new window for printing
+            var printWindow = window.open('', '', 'height=600,width=800');
+
+            // Write the content to the new window
+            printWindow.document.open();
+            printWindow.document.write('<html><head><title>Print</title>');
+            printWindow.document.write('<link href="Content/bootstrap.min.css" rel="stylesheet" />'); // Include your CSS here
+            printWindow.document.write('<style>');
+            printWindow.document.write('table { border-collapse: collapse; width: 100%; }');
+            printWindow.document.write('th, td { border: 1px solid black; padding: 8px; text-align: left; }');
+            printWindow.document.write('tr { border-bottom: 1px solid black; }');
+            printWindow.document.write('@media print { .print-button { display: none; } }'); // Hide print button in print view
+            printWindow.document.write('</style>');
+            printWindow.document.write('</head><body>');
+            printWindow.document.write(printContent);
+            printWindow.document.write('</body></html>');
+
+            // Close the document and trigger the print dialog
+            printWindow.document.close();
+            printWindow.focus();
+            printWindow.print();
+        }
+</script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="container p-3">
-        <div class="row">
+        <%--<div class="row">
             <asp:Label ID="lblRecord" runat="server" Text="Patient Record" CssClass="HeadingLabel"></asp:Label>
-        </div>
+        </div>--%>
 
 
         <div class="row">
-            <div class="col text-end">
+            <%--<div class="col text-end">
                 <!-- Print Button -->
                 <asp:Button ID="btnPrintReport" runat="server" Text="Print Report" OnClick="btnPrintReport_Click" />
+            </div>--%>
+            <div class="print-button">
+                <button onclick="printReceipt()">Print Record</button>
             </div>
         </div>
         <asp:Panel ID="PrintPanel" runat="server">
             <div class="row mb-2">
                 <div class="col text-center">
-                    <asp:Label ID="lblPRecord" runat="server" Text="Patient Record" CssClass="sub-heading"></asp:Label>
+                    <asp:Label ID="lblPRecord" runat="server" Text="Patient Record" Font-Bold="true" Font-Size="XX-Large"></asp:Label>
                 </div>
             </div>
             <div class="row">
@@ -70,43 +112,41 @@
             </div>
             <div class="row mb-2">
                 <div class="col-lg-4">
-                    <asp:Label ID="lblDetails" runat="server" Text="PATIENT DETAILS:" CssClass="sub-heading"></asp:Label>
+                    <asp:Label ID="lblDetails" runat="server" Text="PATIENT DETAILS:" Font-Bold="true" Font-Size="Larger"></asp:Label>
                 </div>
 
                 <div class="row mb-2">
                     <div class="col-lg-12">
-                        <table class="table table-bordered border-5">
+                        <table class="table table-bordered">
                             <tr>
-                                <td>
+                                <%--<td>
                                     <asp:Label ID="lblPanme" runat="server" Text="Patient Name:"></asp:Label></td>
+                                <td>
+                                    <asp:Label ID="lblPnameValue" runat="server"></asp:Label></td>--%>
+                                <td>Patient Name:</td>
                                 <td>
                                     <asp:Label ID="lblPnameValue" runat="server"></asp:Label></td>
                             </tr>
                             <tr>
-                                <td>
-                                    <asp:Label ID="lblAge" runat="server" Text="Age/Sex:"></asp:Label></td>
+                                <td>Age/Sex:</td>
+                                <%--<asp:Label ID="lblAge" runat="server" Text="Age/Sex:"></asp:Label></td>--%>
                                 <td>
                                     <asp:Label ID="lblAgeValue" runat="server"></asp:Label></td>
-                                <td>
-                                    <asp:Label ID="lblMarital" runat="server" Text="Marital Status:"></asp:Label></td>
+                                <td>Marital Status:</td>
+                                <%--<asp:Label ID="lblMarital" runat="server" Text="Marital Status:"></asp:Label></td>--%>
                                 <td>
                                     <asp:Label ID="lblMaritalValue" runat="server"></asp:Label></td>
                             </tr>
-
                             <tr>
-                                <td>
-                                    <asp:Label ID="lblOccupation" runat="server" Text="Occupation:"></asp:Label></td>
+                                <td>Occupation:</td>
                                 <td>
                                     <asp:Label ID="lblOccupationValue" runat="server"></asp:Label></td>
                             </tr>
-
                             <tr>
-                                <td>
-                                    <asp:Label ID="lblAddress" runat="server" Text="Address:"></asp:Label></td>
+                                <td>Address:</td>
                                 <td>
                                     <asp:Label ID="lblAddressValue" runat="server"></asp:Label></td>
                             </tr>
-
                             <tr>
                                 <td>
                                     <asp:Label ID="lblPhoneNumber" runat="server" Text="Phone Number:"></asp:Label></td>
@@ -120,23 +160,20 @@
                         </table>
                     </div>
                 </div>
-
             </div>
             <div class="row mb-2">
                 <div class="col-lg-8">
-                    <asp:Label ID="lblDHistory" runat="server" Text="DENTAL HISTORY: " CssClass="sub-heading"></asp:Label>
+                    <asp:Label ID="lblDHistory" runat="server" Text="DENTAL HISTORY: " Font-Bold="true" Font-Size="Larger"></asp:Label>
                 </div>
             </div>
             <div class="row mb-2">
                 <div class="col-lg-12">
                     <table class="table table-bordered">
                         <tr>
-                            <td>
-                                <asp:Label ID="lblDentistBefore" runat="server" Text="Have you visited  a doctor before:"></asp:Label></td>
+                            <td>Have you visited  a doctor before:"</td>
                             <td>
                                 <asp:Label ID="lblDentistBeforeValue" runat="server"></asp:Label></td>
                         </tr>
-
                         <tr>
                             <td>
                                 <asp:Label ID="lblIfYes" runat="server" Text="If yes, for what?"></asp:Label></td>
@@ -148,7 +185,7 @@
             </div>
             <div class="row mb-2">
                 <div class="col-lg-4">
-                    <asp:Label ID="lblMedical" runat="server" Text="MEDICAL HISTORY: " CssClass="sub-heading"></asp:Label>
+                    <asp:Label ID="lblMedical" runat="server" Text="MEDICAL HISTORY: " Font-Bold="true" Font-Size="Larger"></asp:Label>
                 </div>
             </div>
             <div class="row mb-2">
@@ -243,22 +280,23 @@
             </div>
             <div class="row mb-2">
                 <div class="col-lg-8">
-
-                    <asp:Label ID="lblTreatment" runat="server" Text="TREATMENT PLAN:" CssClass="sub-heading"></asp:Label>
+                    <asp:Label ID="lblTreatment" runat="server" Text="TREATMENT PLAN:" Font-Bold="true" Font-Size="Larger"></asp:Label>
                 </div>
             </div>
             <div class="row mb-2">
                 <div class="col">
-                    <table>
+                    <table class="table table-bordered">
                         <tr>
+
                             <asp:Label ID="lblTreatmentValue" runat="server" CssClass="form-control"></asp:Label>
+
                         </tr>
                     </table>
                 </div>
             </div>
             <div class="row mb-2">
                 <div class="col">
-                    <asp:Label ID="lblPlan" runat="server" Text="TREATMENT DONE:" CssClass="sub-heading"></asp:Label>
+                    <asp:Label ID="lblPlan" runat="server" Text="TREATMENT DONE:" Font-Bold="true" Font-Size="Larger"></asp:Label>
                     <table class="table table-bordered">
 
                         <tr>
@@ -292,27 +330,20 @@
                                 <asp:Label ID="lblTreatmentName3" runat="server"></asp:Label>
                             </td>
                         </tr>
-                        <%--<tr>
-                            <td>
-                                <asp:Label ID="lblDate4" runat="server"></asp:Label>
-                            </td>
-                            <td>
-                                <asp:Label ID="lblTreatmentName4" runat="server"></asp:Label>
-                            </td>
-                        </tr>--%>
                     </table>
                 </div>
             </div>
 
             <div class="row mb-2">
                 <div class="col">
-                    <asp:Label ID="lblFurther" runat="server" Text="FURTHER TREATMENT ADVISED:" CssClass="sub-heading"></asp:Label>
+                    <asp:Label ID="lblFurther" runat="server" Text="FURTHER TREATMENT ADVISED:" Font-Bold="true" Font-Size="Larger"></asp:Label>
                 </div>
             </div>
             <div class="row mb-2">
                 <div class="col">
-                    <table>
+                    <table class="table table-bordered">
                         <tr>
+
                             <asp:Label ID="lblFurtherValue" runat="server" CssClass="form-control" TextMode="MultiLine"></asp:Label>
                         </tr>
                     </table>
@@ -321,4 +352,5 @@
             </div>
         </asp:Panel>
     </div>
+
 </asp:Content>

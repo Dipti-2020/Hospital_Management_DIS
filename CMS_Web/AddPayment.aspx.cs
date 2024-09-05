@@ -165,22 +165,6 @@ namespace CMS_Web
                 Add_PaymentBL payBL = new Add_PaymentBL();
                 try
                 {
-                    //decimal amount = Convert.ToDecimal(txtAmount.Text);
-                    //decimal taxAmount = 0;
-
-                    //// Check if the tax amount text box has a valid value
-                    //if (decimal.TryParse(txtTaxAmt.Text, out decimal parsedTaxAmount))
-                    //{
-                    //    taxAmount = parsedTaxAmount;
-                    //}
-
-                    //// Calculate the total amount to pay including tax
-                    //decimal totalAmountToPay = amount + taxAmount;
-                    if (ViewState["EditingPaymentId"] != null)
-                    {
-                        // Existing PaymentID found in ViewState, so we are updating
-                        int paymentId = (int)ViewState["EditingPaymentId"];
-                        entity.PaymentID = paymentId;
                         entity.TreatmentDetailslID = Convert.ToInt32(txtTreatment.Text);
                         entity.AppointmentID = Convert.ToInt32(txtAId.Text);
                         entity.PatientID = ViewState["PatientId"] != null ? (int)ViewState["PatientId"] : 0;
@@ -203,51 +187,61 @@ namespace CMS_Web
                         entity.TaxAmount = Convert.ToDecimal(txtTaxAmt.Text);
                         entity.TotalAmountToPay = Convert.ToDecimal(txtAmount.Text);
                         entity.Remark = txtRemarks.Text;
+                    if (btnSave.Text == "Save")
+                    {
                         entity.CreatedBy = "Admin";
                         entity.CreatedOn = DateTime.Now;
                         entity.BalanceAmountToPay = entity.TotalAmountToPay - (entity.AmountPaid ?? 0);
                         payBL.SavePaymentDetailsBL(entity);
-                        ShowGridViewDetails(entity.AppointmentID);
-                        Response.Write("<script>alert('Payment Details added succsessfully !!');</script>");
+                        ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Payment added successfully!');", true);
                     }
                     else
                     {
-                        // No PaymentID found, so we are adding a new record
-                        entity.TreatmentDetailslID = Convert.ToInt32(txtTreatment.Text);
-                        entity.AppointmentID = Convert.ToInt32(txtAId.Text);
-                        entity.PatientID = ViewState["PatientId"] != null ? (int)ViewState["PatientId"] : 0;
-                        entity.DoctorID = ViewState["DoctorId"] != null ? (int)ViewState["DoctorId"] : 0;
-                        entity.PaymentType = ddPType.SelectedValue;
-
-                        if (entity.PaymentType == "Full Payment")
-                        {
-                            entity.InstallmentPlanID = null;
-                            entity.AmountPaid = Convert.ToDecimal(txtAmount.Text); ;
-                        }
-                        else
-                        {
-                            entity.InstallmentPlanID = Convert.ToInt32(ddPlanName.SelectedValue);
-                            entity.AmountPaid = Convert.ToDecimal(txtInstallmentAmount.Text);
-                        }
-
-                        entity.PaymentMethodID = Convert.ToInt32(ddPMethod.SelectedValue);
-                        entity.TransactionNumber = txtTransactionNo.Text;
-                        entity.PaymentDate = Convert.ToDateTime(txtDate.Text);
-                        entity.TaxParcent = Convert.ToDecimal(txtTax.Text);
-                        entity.TaxAmount = Convert.ToDecimal(txtTaxAmt.Text);
-                        entity.TotalAmountToPay = Convert.ToDecimal(txtAmount.Text);
-                        entity.Remark = txtRemarks.Text;
-                        entity.CreatedBy = "Admin";
-                        entity.CreatedOn = DateTime.Now;
-                        entity.BalanceAmountToPay = entity.TotalAmountToPay - (entity.AmountPaid ?? 0);
-
-                        payBL.SavePaymentDetailsBL(entity);
-
-                        // Refresh the grid or details view
-                        ShowGridViewDetails(entity.AppointmentID);
-
-                        Response.Write("<script>alert('Payment details added successfully.');</script>");
+                        entity.PaymentID = Convert.ToInt32(ViewState["PaymentID"]);
+                        payBL.UpdatePaymentDetailsBL(entity);
+                        ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Payment updated successfully!');", true);
+                        btnSave.Text = "Save";
                     }
+                        ShowGridViewDetails(entity.AppointmentID);
+                       
+                    //else
+                    //{
+                    //    // No PaymentID found, so we are adding a new record
+                    //    entity.TreatmentDetailslID = Convert.ToInt32(txtTreatment.Text);
+                    //    entity.AppointmentID = Convert.ToInt32(txtAId.Text);
+                    //    entity.PatientID = ViewState["PatientId"] != null ? (int)ViewState["PatientId"] : 0;
+                    //    entity.DoctorID = ViewState["DoctorId"] != null ? (int)ViewState["DoctorId"] : 0;
+                    //    entity.PaymentType = ddPType.SelectedValue;
+
+                    //    if (entity.PaymentType == "Full Payment")
+                    //    {
+                    //        entity.InstallmentPlanID = null;
+                    //        entity.AmountPaid = Convert.ToDecimal(txtAmount.Text); ;
+                    //    }
+                    //    else
+                    //    {
+                    //        entity.InstallmentPlanID = Convert.ToInt32(ddPlanName.SelectedValue);
+                    //        entity.AmountPaid = Convert.ToDecimal(txtInstallmentAmount.Text);
+                    //    }
+
+                    //    entity.PaymentMethodID = Convert.ToInt32(ddPMethod.SelectedValue);
+                    //    entity.TransactionNumber = txtTransactionNo.Text;
+                    //    entity.PaymentDate = Convert.ToDateTime(txtDate.Text);
+                    //    entity.TaxParcent = Convert.ToDecimal(txtTax.Text);
+                    //    entity.TaxAmount = Convert.ToDecimal(txtTaxAmt.Text);
+                    //    entity.TotalAmountToPay = Convert.ToDecimal(txtAmount.Text);
+                    //    entity.Remark = txtRemarks.Text;
+                    //    entity.CreatedBy = "Admin";
+                    //    entity.CreatedOn = DateTime.Now;
+                    //    entity.BalanceAmountToPay = entity.TotalAmountToPay - (entity.AmountPaid ?? 0);
+
+                    //    payBL.SavePaymentDetailsBL(entity);
+
+                    //    // Refresh the grid or details view
+                    //    ShowGridViewDetails(entity.AppointmentID);
+
+                    //    Response.Write("<script>alert('Payment details added successfully.');</script>");
+                    //}
                 }
                 catch (Exception ex)
                 {
@@ -369,6 +363,8 @@ namespace CMS_Web
             txtTransactionNo.ReadOnly = isReadOnly;
             txtTreatment.ReadOnly = isReadOnly;
             txtAmount.ReadOnly = isReadOnly;
+            txtTax.ReadOnly= isReadOnly;
+            txtTaxAmt.ReadOnly = isReadOnly;
             txtDate.ReadOnly = isReadOnly;
             ddPlanName.Enabled = !isReadOnly;
             ddPMethod.Enabled = !isReadOnly;
@@ -385,9 +381,10 @@ namespace CMS_Web
             if (e.CommandName == "Change")
             {
                 int paymentId = Convert.ToInt32(e.CommandArgument);
-                ViewState["EditingPaymentId"] = paymentId;
-                PopulateFieldsForEditing(paymentId);
+                ViewState["PaymentID"] = paymentId;
+                PopulateDetailsSection(paymentId);
                 SetFieldsReadOnly(false);
+                btnSave.Text = "Update";
             }
             if (e.CommandName == "GenerateReceipt")
             {
@@ -398,29 +395,29 @@ namespace CMS_Web
             }
         }
 
-        private void PopulateFieldsForEditing(int PaymentId)
-        {
-            Add_PaymentBL paymentBL = new Add_PaymentBL();
-            DataSet ds = paymentBL.ViewPaymentDetailsBL(PaymentId);
-            if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
-            {
-                DataRow row = ds.Tables[0].Rows[0];
-                txtTreatment.Text = row["TreatmentDetailsID"].ToString();
-                txtTransactionNo.Text = row["TransactionNumber"].ToString();
-                txtDate.Text = Convert.ToDateTime(row["PaymentDate"]).ToString("yyyy-MM-dd");
-                txtRemarks.Text = row["Remarks"].ToString();
-                txtInstallmentAmount.Text = row["AmountPaid"].ToString();
+        //private void PopulateFieldsForEditing(int PaymentId)
+        //{
+        //    Add_PaymentBL paymentBL = new Add_PaymentBL();
+        //    DataSet ds = paymentBL.ViewPaymentDetailsBL(PaymentId);
+        //    if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
+        //    {
+        //        DataRow row = ds.Tables[0].Rows[0];
+        //        txtTreatment.Text = row["TreatmentDetailsID"].ToString();
+        //        txtTransactionNo.Text = row["TransactionNumber"].ToString();
+        //        txtDate.Text = Convert.ToDateTime(row["PaymentDate"]).ToString("yyyy-MM-dd");
+        //        txtRemarks.Text = row["Remarks"].ToString();
+        //        txtInstallmentAmount.Text = row["AmountPaid"].ToString();
 
-                BindPaymentMethodDropdown();
-                BindInstallmentPlanDropdown();
+        //        BindPaymentMethodDropdown();
+        //        BindInstallmentPlanDropdown();
 
-                ddPType.SelectedValue = row["PaymentType"].ToString();
-                ddPlanName.SelectedValue = row["InstallmentPlanID"].ToString();
-                ddPMethod.SelectedValue = row["PaymentMethodID"].ToString();
+        //        ddPType.SelectedValue = row["PaymentType"].ToString();
+        //        ddPlanName.SelectedValue = row["InstallmentPlanID"].ToString();
+        //        ddPMethod.SelectedValue = row["PaymentMethodID"].ToString();
 
-                SetFieldsReadOnly(false);
-            }
-        }
+        //        SetFieldsReadOnly(false);
+        //    }
+        //}
 
         protected void PaymentGridView_RowDeleting(object sender, GridViewDeleteEventArgs e)
         {
@@ -487,8 +484,6 @@ namespace CMS_Web
                 isValid = false;
                 lblError.Text += "Please select the date.<br/>";
             }
-
-
 
 
             if (ddPMethod.SelectedIndex <= 0)

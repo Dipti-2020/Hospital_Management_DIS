@@ -32,13 +32,30 @@ namespace CMS_Web
                     {
                         lblPatientInfoValue.Text = $"Patient not found";
                     }
+                        DataSet dataSet=add_Patient.CheckPatientAvailabilityBL(patientId);
+                    if (dataSet.Tables.Count > 0 && dataSet.Tables[0].Rows.Count > 0)
+                    { 
+                        ViewMedicalHistoryInfo(patientId); // Populate fields with existing data
+
+                        // Disable Save button and enable Edit and Cancel buttons
+                        btnSubmit.Enabled = false; // Disable Save button
+                        btnEdit.Enabled = true;    // Enable Edit button
+                        btnCancel.Enabled = true;
+                    }
+                    else
+                    {
+                        ////lblPatientInfoValue.Text = $"Patient not found";
+                        btnSubmit.Text = "Save";
+                        btnSubmit.Enabled = true;   // Enable Save button
+                        btnEdit.Enabled = false;    // Disable Edit button
+                        btnCancel.Enabled = true;
+                    }
                 }
                 else
                 {
                     lblPatientInfoValue.Text = "No patient ID provided.";
                 }
-
-            }
+             }
         }
 
         protected void btnSubmit_Click(object sender, EventArgs e)
@@ -81,14 +98,19 @@ namespace CMS_Web
                     add_Patient.SavePatientDentalHistoryBL(add_Patient_Dental);
                     ClientScript.RegisterStartupScript(this.GetType(), "alert", "alert('Dental history saved successfully.');", true);
                     ClearFormFields();
+                    btnSubmit.Text = "Edit";
+                    btnSubmit.Enabled = false; // Disable Save button
+                    btnEdit.Enabled = true;
                 }
-                else
+                else if(btnSubmit.Text == "Update")
                 {
                     add_Patient_Dental.HistoryID= Convert.ToInt32(ViewState["ID"]);
                     add_Patient_Dental.UpdatedAt = DateTime.Now;
                     add_Patient.UpdatePatientDentalHistoryBL(add_Patient_Dental);
                     ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Dental history updated successfully!');", true);
                     btnSubmit.Text = "Save";
+                    btnSubmit.Enabled = false; // Enable Save button
+                    btnEdit.Enabled = false;
                 }
 
 
@@ -101,8 +123,10 @@ namespace CMS_Web
         }
         private void ClearFormFields()
         {
-            //txtvisited.Text = string.Empty;
+            
             txtYes.Text = string.Empty;
+           rbtnYes.Checked=false;
+            rbtnNo.Checked=false;
             chkDiabetes.Checked = false;
             chkAlleries.Checked = false;
             chkAsthma.Checked = false;
@@ -122,41 +146,20 @@ namespace CMS_Web
             txtIfYesMedication.Text = string.Empty;
             txtFollowing.Text = string.Empty;
         }
-        protected void btnCancel_Click(object sender, EventArgs e)
+        private void ViewMedicalHistoryInfo(int PatientId)
         {
-            ClearFormFields();
-        }
-
-        protected void btnEdit_Click(object sender, EventArgs e)
-        {
-            btnSubmit.Text = "Update";
-            int patientId;
-            Add_Patient_dentalHistory_Entity add_Patient_Dental = new Add_Patient_dentalHistory_Entity();
-            Add_Patient_DentalHistory_BL add_Patient = new Add_Patient_DentalHistory_BL();
-            try 
+            try
             {
-                if (Session["PatientID"] != null)
+                Add_Patient_DentalHistory_BL add_Patient = new Add_Patient_DentalHistory_BL();
+                DataSet ds = add_Patient.GetDentalHistoryBL(PatientId);
+                if (ds.Tables.Count > 0)
                 {
-                    patientId = Convert.ToInt32(Session["PatientID"]);
-                    //add_Patient_Dental.PatientID = patientId;
-                }
-                else
-                {
-                    throw new ApplicationException("Patient not found.");
-                }
-
-                DataSet ds = add_Patient.GetDentalHistoryBL(patientId);
-                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
-                {
-
                     DataRow row = ds.Tables[0].Rows[0];
-                    int id = Convert.ToInt32(row["ID"]);
-                    ViewState["ID"] = id;
                     rbtnVisitYes.Checked = Convert.ToBoolean(row["VisitedDentistBefore"]);
-                    rbtnVisitNo.Checked = !rbtnVisitYes.Checked; 
+                    rbtnVisitNo.Checked = !rbtnVisitYes.Checked;
 
-                    txtYes.Visible = rbtnVisitYes.Checked; 
-                    txtYes.Text = row["DentistVisitDetails"].ToString(); 
+                    txtYes.Visible = rbtnVisitYes.Checked;
+                    txtYes.Text = row["DentistVisitDetails"].ToString();
 
                     chkDiabetes.Checked = Convert.ToBoolean(row["Diabetes"]);
                     chkAlleries.Checked = Convert.ToBoolean(row["Allergies"]);
@@ -167,72 +170,88 @@ namespace CMS_Web
                     chkCardiac.Checked = Convert.ToBoolean(row["CardiacProblem"]);
                     chkThyroid.Checked = Convert.ToBoolean(row["Thyroid"]);
                     rbtnYes.Checked = Convert.ToBoolean(row["Hospitalized"]);
-                    rbtnNo.Checked = !rbtnYes.Checked; 
+                    rbtnNo.Checked = !rbtnYes.Checked;
 
-                    txtIfYes.Visible = rbtnYes.Checked; 
-                    txtIfYes.Text = row["HospitalizationDetails"].ToString(); 
+                    txtIfYes.Visible = rbtnYes.Checked;
+                    txtIfYes.Text = row["HospitalizationDetails"].ToString();
 
                     rbtnAbnormalYes.Checked = Convert.ToBoolean(row["AbnormalBleeding"]);
-                    rbtnAbnormalNo.Checked = !rbtnAbnormalYes.Checked; 
+                    rbtnAbnormalNo.Checked = !rbtnAbnormalYes.Checked;
 
-                    txtIfYesAbnormal.Visible = rbtnAbnormalYes.Checked; 
-                    txtIfYesAbnormal.Text = row["AbnormalBleedingDetails"].ToString(); 
+                    txtIfYesAbnormal.Visible = rbtnAbnormalYes.Checked;
+                    txtIfYesAbnormal.Text = row["AbnormalBleedingDetails"].ToString();
 
                     rbtnMedicationYes.Checked = Convert.ToBoolean(row["OnMedication"]);
-                    rbtnMedicationNo.Checked = !rbtnMedicationYes.Checked; 
+                    rbtnMedicationNo.Checked = !rbtnMedicationYes.Checked;
 
-                    txtIfYesMedication.Visible = rbtnMedicationYes.Checked; 
-                    txtIfYesMedication.Text = row["MedicationDetails"].ToString(); 
+                    txtIfYesMedication.Visible = rbtnMedicationYes.Checked;
+                    txtIfYesMedication.Text = row["MedicationDetails"].ToString();
 
                     txtFollowing.Text = row["AdditionalDetails"].ToString();
-
                 }
-
             }
-            catch (ApplicationException ex)
+            catch (Exception ex)
             {
-                ClientScript.RegisterStartupScript(this.GetType(), "alert", "alert('Error: " + ex.Message + "');", true);
+
             }
         }
+        protected void btnCancel_Click(object sender, EventArgs e)
+        {
+            ClearFormFields();
+        }
 
-        //protected void chkVisitYes_CheckedChanged(object sender, EventArgs e)
-        //{
-        //    txtYes.Visible = true;
-        //}
+        
+        protected void rbtnVisitYes_CheckedChanged(object sender, EventArgs e)
+        {
+            txtYes.Visible = true;
+        }
 
-        //protected void chkMedicationYes_CheckedChanged(object sender, EventArgs e)
-        //{
-        //    txtIfYesMedication.Visible = true;
-        //}
+        protected void rbtnVisitNo_CheckedChanged(object sender, EventArgs e)
+        {
+            txtYes.Visible = false;
+        }
 
-        //protected void chkAbnormalYes_CheckedChanged(object sender, EventArgs e)
-        //{
-        //    txtIfYesAbnormal.Visible = true;
-        //}
+        protected void rbtnYes_CheckedChanged(object sender, EventArgs e)
+        {
+            txtIfYes.Visible = true;
+        }
 
-        //protected void chkYes_CheckedChanged(object sender, EventArgs e)
-        //{
-        //    txtIfYes.Visible = true;
-        //}
+        protected void rbtnNo_CheckedChanged(object sender, EventArgs e)
+        {
+            txtIfYes.Visible = false;
+        }
 
-        //protected void chkVisitNo_CheckedChanged(object sender, EventArgs e)
-        //{
-        //    txtYes.Visible = false;
-        //}
+        protected void rbtnAbnormalYes_CheckedChanged(object sender, EventArgs e)
+        {
+            txtIfYesAbnormal.Visible = true;
+        }
 
-        //protected void chkNo_CheckedChanged(object sender, EventArgs e)
-        //{
-        //    txtIfYes.Visible= false;
-        //}
+        protected void rbtnAbnormalNo_CheckedChanged(object sender, EventArgs e)
+        {
+            txtIfYesAbnormal.Visible = false;
+        }
 
-        //protected void chkAbnormalNo_CheckedChanged(object sender, EventArgs e)
-        //{
-        //    txtIfYesAbnormal.Visible= false;
-        //}
+        protected void rbtnMedicationYes_CheckedChanged(object sender, EventArgs e)
+        {
+            txtIfYesMedication.Visible = true;
+        }
 
-        //protected void chkMedicationNo_CheckedChanged(object sender, EventArgs e)
-        //{
-        //    txtIfYesMedication.Visible= false;
-        //}
+        protected void rbtnMedicationNo_CheckedChanged(object sender, EventArgs e)
+        {
+            txtIfYesMedication.Visible = false;
+        }
+
+        protected void btnEdit_Click(object sender, EventArgs e)
+        {
+            btnSubmit.Text = "Update";  // Change the button text to "Update"
+            btnSubmit.Enabled = true;   // Enable Save button for updates
+            btnEdit.Enabled = false;    // Disable Edit button
+
+            // Optionally, make fields editable if they are not already
+            txtYes.Visible = true;
+            txtIfYes.Visible = true;
+            txtIfYesAbnormal.Visible = true;
+            txtIfYesMedication.Visible = true;
+        }
     }
 }

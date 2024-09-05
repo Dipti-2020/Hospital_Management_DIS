@@ -15,24 +15,6 @@ namespace CMS_Web
     {
 
         /// <summary>
-        /// lblRecord control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblRecord;
-
-        /// <summary>
-        /// btnPrintReport control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnPrintReport;
-
-        /// <summary>
         /// PrintPanel control.
         /// </summary>
         /// <remarks>
@@ -87,15 +69,6 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.Label lblDetails;
 
         /// <summary>
-        /// lblPanme control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblPanme;
-
-        /// <summary>
         /// lblPnameValue control.
         /// </summary>
         /// <remarks>
@@ -103,15 +76,6 @@ namespace CMS_Web
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblPnameValue;
-
-        /// <summary>
-        /// lblAge control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblAge;
 
         /// <summary>
         /// lblAgeValue control.
@@ -123,15 +87,6 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.Label lblAgeValue;
 
         /// <summary>
-        /// lblMarital control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblMarital;
-
-        /// <summary>
         /// lblMaritalValue control.
         /// </summary>
         /// <remarks>
@@ -141,15 +96,6 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.Label lblMaritalValue;
 
         /// <summary>
-        /// lblOccupation control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblOccupation;
-
-        /// <summary>
         /// lblOccupationValue control.
         /// </summary>
         /// <remarks>
@@ -157,15 +103,6 @@ namespace CMS_Web
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblOccupationValue;
-
-        /// <summary>
-        /// lblAddress control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblAddress;
 
         /// <summary>
         /// lblAddressValue control.
@@ -220,15 +157,6 @@ namespace CMS_Web
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblDHistory;
-
-        /// <summary>
-        /// lblDentistBefore control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblDentistBefore;
 
         /// <summary>
         /// lblDentistBeforeValue control.

@@ -369,9 +369,13 @@ namespace CMS_DataLayer
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.AddWithValue("@p_TreatmentDetailsID", treatmentDetails_Entity.TreatmentDetailsID);
+                        cmd.Parameters.AddWithValue("p_TreatmentPlanID", treatmentDetails_Entity.TreatmentPlanID);
                         cmd.Parameters.AddWithValue("@p_DoctorCharges", treatmentDetails_Entity.DoctorCharges);
                         cmd.Parameters.AddWithValue("@p_TreatmentCharges", treatmentDetails_Entity.TreatmentCost);
                         cmd.Parameters.AddWithValue("@p_Notes", treatmentDetails_Entity.Notes);
+                        cmd.Parameters.AddWithValue("p_TreatmentStatusID", treatmentDetails_Entity.TreatementStatusID);
+                        cmd.Parameters.AddWithValue("p_MedicationNotes", treatmentDetails_Entity.MedicationNotes);
+                        cmd.Parameters.AddWithValue("p_VisitDate", treatmentDetails_Entity.VisitDate);
                         cmd.ExecuteNonQuery();
                     }
                 }

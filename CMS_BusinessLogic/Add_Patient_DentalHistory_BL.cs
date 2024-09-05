@@ -49,6 +49,20 @@ namespace CMS_BusinessLogic
             }
             return Patient;
         }
+        public DataSet CheckPatientAvailabilityBL(int PatientID)
+        {
+            DataSet Patient = new DataSet();
+            Add_Patient_DentalHistory_DL add_Patient = new Add_Patient_DentalHistory_DL();
+            try
+            {
+                Patient = add_Patient.CheckPatientAvailabilityDL(PatientID);
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            return Patient;
+        }
         public DataSet GetDentalHistoryBL(int PatientID)
         {
             DataSet Patient = new DataSet();

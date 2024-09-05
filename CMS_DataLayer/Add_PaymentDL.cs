@@ -61,8 +61,40 @@ namespace CMS_DataLayer
                 }
             }
         }
-        public DataSet ViewPaymentDetailsDL(int PaymentID)
+        public void UpdatePaymentDetailsDL(Add_Payment_Entity entity)
         {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    using (MySqlCommand cmd = new MySqlCommand("Update_Patient_Payment_Details", connection))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.AddWithValue("p_PaymentID", entity.PaymentID);
+                        cmd.Parameters.AddWithValue("p_PaymentType", entity.PaymentType);
+                        cmd.Parameters.AddWithValue("p_PaymentMethodID", entity.PaymentMethodID);
+                        cmd.Parameters.AddWithValue("p_TransactionNumber", entity.TransactionNumber);
+                        cmd.Parameters.AddWithValue("p_TaxPercentage", entity.TaxParcent);
+                        cmd.Parameters.AddWithValue("p_TaxAmount", entity.TaxAmount);
+                        cmd.Parameters.AddWithValue("p_PaymentDate", entity.PaymentDate);
+                        cmd.Parameters.AddWithValue("p_Remarks", entity.Remark);
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw; 
+                }
+                finally
+                {
+                    connection.Close(); 
+                }
+            }
+        }
+            public DataSet ViewPaymentDetailsDL(int PaymentID)
+            {
             BaseRepository baserepo = new BaseRepository();
             using (var connection = baserepo.GetDBConnection())
             {

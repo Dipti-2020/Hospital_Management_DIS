@@ -60,45 +60,102 @@ namespace CMS_Web
         /// <param name="e"></param>
         protected void btnSubmit_Click(object sender, EventArgs e)
         {
-            Add_Treatment_Details_BL details_BL = new Add_Treatment_Details_BL();
-            Add_TreatmentDetails_Entity details_Entity = new Add_TreatmentDetails_Entity();
-            try
+            if (ValidateInput())
             {
-                details_Entity.AppointmentID = Convert.ToInt32(txtAId.Text);
-                if (ViewState["PatientId"] != null && int.TryParse(ViewState["PatientId"].ToString(), out int patientId))
+                Add_Treatment_Details_BL details_BL = new Add_Treatment_Details_BL();
+                Add_TreatmentDetails_Entity details_Entity = new Add_TreatmentDetails_Entity();
+                try
                 {
-                    details_Entity.PatientID = patientId;
-                }
-                else
-                {
-                    details_Entity.PatientID = 0;
-                }
+                    details_Entity.AppointmentID = Convert.ToInt32(txtAId.Text);
+                    if (ViewState["PatientId"] != null && int.TryParse(ViewState["PatientId"].ToString(), out int patientId))
+                    {
+                        details_Entity.PatientID = patientId;
+                    }
+                    else
+                    {
+                        details_Entity.PatientID = 0;
+                    }
 
-                if (ViewState["DoctorId"] != null && int.TryParse(ViewState["DoctorId"].ToString(), out int doctorId))
-                {
-                    details_Entity.DoctorID = doctorId;
+                    if (ViewState["DoctorId"] != null && int.TryParse(ViewState["DoctorId"].ToString(), out int doctorId))
+                    {
+                        details_Entity.DoctorID = doctorId;
+                    }
+                    else
+                    {
+                        details_Entity.DoctorID = 0;
+                    }
+                    details_Entity.DoctorCharges = Convert.ToInt32(txtDCharge.Text);
+                    details_Entity.TreatementStatusID = Convert.ToInt32(ddStatus.SelectedValue);
+                    details_Entity.TreatmentCost = Convert.ToInt32(txtTCharges.Text);
+                    details_Entity.MedicationNotes = txtMNotes.Text;
+                    details_Entity.Notes = txtNotes.Text;
+                    details_Entity.TreatmentPlanID = Convert.ToInt32(ddTreatment.SelectedValue);
+                    details_Entity.VisitDate = DateTime.Parse(txtDates.Text);
+                    if (btnSubmit.Text == "Save")
+                    {
+                        details_BL.SaveTreatmentDetailsBL(details_Entity);
+                        ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Treatment added successfully!');", true);
+                    }
+                    else
+                    {
+                        details_Entity.TreatmentDetailsID = Convert.ToInt32(ViewState["TreatmentDetailsID"]);
+                        details_BL.UpdateTreatmentDetailsBL(details_Entity);
+                        ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Treatment updated successfully!');", true);
+                        btnSubmit.Text = "Save";
+                    }
+                    ShowGridViewDetails(details_Entity.AppointmentID);
                 }
-                else
+                catch (Exception ex)
                 {
-                    details_Entity.DoctorID = 0;
+                    Response.Write("<script>alert('" + ex.Message + "');</script>");
                 }
-                details_Entity.DoctorCharges = Convert.ToInt32(txtDCharge.Text);
-                details_Entity.TreatementStatusID = Convert.ToInt32(ddStatus.SelectedValue);
-                details_Entity.TreatmentCost = Convert.ToInt32(txtTCharges.Text);
-                details_Entity.MedicationNotes = txtMNotes.Text;
-                details_Entity.Notes = txtNotes.Text;
-                details_Entity.TreatmentPlanID = Convert.ToInt32(ddTreatment.SelectedValue);
-                details_Entity.VisitDate = DateTime.Parse(txtDates.Text);
-                details_BL.SaveTreatmentDetailsBL(details_Entity);
-
-                ShowGridViewDetails(details_Entity.AppointmentID);
-                Response.Write("<script>alert('TreatmentDetails added succsessfully !!');</script>");
             }
-            catch (Exception ex)
+
+        }
+        public bool ValidateInput()
+        {
+            bool isValid = true;
+            lblError.Text = "";
+
+            if (string.IsNullOrWhiteSpace(txtDCharge.Text))
             {
-                Response.Write("<script>alert('" + ex.Message + "');</script>");
+                isValid = false;
+                lblError.Text += "Please enter Doctor Charges.<br/>";
             }
 
+            if (string.IsNullOrWhiteSpace(txtTCharges.Text))
+            {
+                isValid = false;
+                lblError.Text += "Please enter Treatment Charges.<br/>";
+            }
+
+            if (string.IsNullOrWhiteSpace(txtMNotes.Text))
+            {
+                isValid = false;
+                lblError.Text += "Please enter Medication Notes.<br/>";
+            }
+
+            if (ddTreatment.SelectedIndex <= 0)
+            {
+                isValid = false;
+                lblError.Text += "Please select Treatment Plan.<br/>";
+            }
+
+            if (ddStatus.SelectedIndex <= 0)
+            {
+                isValid = false;
+                lblError.Text += "Please select a Treatment Status.<br/>";
+            }
+
+            if (string.IsNullOrWhiteSpace(txtDates.Text))
+            {
+                isValid = false;
+                lblError.Text += "Please select a Revisit Date.<br/>";
+            }
+
+            lblError.Visible = !isValid;
+
+            return isValid;
         }
         /// <summary>
         /// This function is used to cancel the record
@@ -407,6 +464,14 @@ namespace CMS_Web
                 PopulateDetailsSection(treatmentDetailsId);
                 SetFieldsReadOnly(true);
             }
+            if (e.CommandName == "EditInfo")
+            {
+                int treatmentDetailsId = Convert.ToInt32(e.CommandArgument);
+                ViewState["TreatmentDetailsID"] = treatmentDetailsId;
+                PopulateDetailsSection(treatmentDetailsId);
+                SetFieldsReadOnly(false);
+                btnSubmit.Text = "Update";
+            }
         }
         /// <summary>
         /// This function used to populate the textbox an dropdown value.
@@ -542,61 +607,8 @@ namespace CMS_Web
             }
         }
 
-        protected void TreatmentDetailsGridView_RowEditing(object sender, GridViewEditEventArgs e)
-        {
-            try
-            {
-                TreatmentDetailsGridView.EditIndex = e.NewEditIndex;
-                if (ViewState["AppointmentID"] != null)
-                {
-                    int appointmentId = Convert.ToInt32(ViewState["AppointmentID"]);
-                    ShowGridViewDetails(appointmentId);
-                }
-                else
-                {
-                    Response.Write("<script>alert('Appointment ID is not available.');</script>");
-                }
-            }
-            catch (Exception ex)
-            {
-                ex.ToString();
-            }
-        }
-        /// <summary>
-        /// This function used to update the gridview data
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        protected void TreatmentDetailsGridView_RowUpdating(object sender, GridViewUpdateEventArgs e)
-        {
-            Add_Treatment_Details_BL details_BL = new Add_Treatment_Details_BL();
-            Add_TreatmentDetails_Entity details_Entity = new Add_TreatmentDetails_Entity();
-            try
-            {
-                int rowIndex = e.RowIndex;
-                details_Entity.TreatmentDetailsID = Convert.ToInt32(TreatmentDetailsGridView.DataKeys[rowIndex].Value);
-                details_Entity.DoctorCharges = Convert.ToDecimal(((TextBox)TreatmentDetailsGridView.Rows[rowIndex].FindControl("txtGridDCharge")).Text);
-                details_Entity.TreatmentCost = Convert.ToDecimal(((TextBox)TreatmentDetailsGridView.Rows[rowIndex].FindControl("txtGridTCharges")).Text);
-                details_Entity.Notes = ((TextBox)TreatmentDetailsGridView.Rows[rowIndex].FindControl("txtGridNotes")).Text;
-                details_BL.UpdateTreatmentDetailsBL(details_Entity);
-
-                TreatmentDetailsGridView.EditIndex = -1;
-                if (ViewState["AppointmentID"] != null)
-                {
-                    int appointmentID = Convert.ToInt32(ViewState["AppointmentID"]);
-                    ShowGridViewDetails(appointmentID);
-                }
-                else
-                {
-                    Response.Write("<script>alert('Appointment ID is not available.');</script>");
-                }
-            }
-            catch (Exception ex)
-            {
-                Response.Write("<script>alert('Error: " + ex.Message + "');</script>");
-            }
-        }
-        /// <summary>
+        
+         /// <summary>
         /// This function used to delete the row
         /// </summary>
         /// <param name="sender"></param>
@@ -654,25 +666,5 @@ namespace CMS_Web
             }
         }
 
-        protected void TreatmentDetailsGridView_RowCancelingEdit(object sender, GridViewCancelEditEventArgs e)
-        {
-            try
-            {
-                TreatmentDetailsGridView.EditIndex = -1;
-                if (ViewState["AppointmentID"] != null)
-                {
-                    int appointId = Convert.ToInt32(ViewState["AppointmentID"]);
-                    ShowGridViewDetails(appointId);
-                }
-                else
-                {
-                    Response.Write("<script>alert('Appointment ID is not available.');</script>");
-                }
-            }
-            catch (Exception ex)
-            {
-                ex.ToString();
-            }
-        }
     }
 }

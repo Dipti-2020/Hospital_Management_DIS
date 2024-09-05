@@ -1,0 +1,303 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <!--<meta charset="utf-8" />
+    <title></title>-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Receipt</title>
+    <link href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css" rel="stylesheet">
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* CSS goes here */
+        .receipt-container {
+            width: 15cm;
+            height: 20cm;
+            margin: 0 auto;
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+            border: 3px solid #000;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            box-sizing: border-box;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .receipt-header {
+            width: calc(100% + 10px);
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 10px 20px;
+            box-sizing: border-box;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .header-left {
+            display: flex;
+            flex-direction: column;
+            flex: 2;
+        }
+
+        .logo-container {
+            margin-bottom: 20px;
+        }
+
+        .clinic-logo {
+            width: 120px;
+            height: auto;
+        }
+
+        .patient-info p {
+            margin: 0;
+        }
+
+        .patient-name,
+        .patient-address {
+            display: block;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header-right {
+            flex: 1;
+            text-align: right;
+        }
+
+            .header-right h1 {
+                margin: 0;
+                font-size: 36px;
+                font-weight: bold;
+                color: #333;
+            }
+
+        .invoice-details {
+            font-size: 12px;
+        }
+
+            .invoice-details p {
+                margin: 5px 0;
+            }
+
+        .invoice-details-section {
+            margin: 20px 0;
+            flex: 1;
+        }
+
+            .invoice-details-section table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+
+            .invoice-details-section th,
+            .invoice-details-section td {
+                border: 1px solid #ddd;
+                padding: 8px;
+                text-align: right;
+                font-family: Arial, sans-serif;
+                font-size: 15px;
+                color: #333;
+            }
+
+            .invoice-details-section th {
+                background-color: #d3d3d3;
+                text-align: center;
+                font-weight: bold;
+            }
+
+            .invoice-details-section td {
+                text-align: right;
+            }
+
+        .receipt-footer {
+            width: calc(100% + 10px);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 10px 0;
+            font-size: 12px;
+            border-top: 1px solid #ddd;
+            margin-top: auto;
+            flex: 0 0 auto;
+            box-sizing: border-box;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .footer-left,
+        .footer-right {
+            width: 45%;
+        }
+
+            .footer-left p,
+            .footer-right p {
+                margin: 0;
+            }
+
+        .footer-right {
+            text-align: right;
+        }
+
+        .footer-signature {
+            border-top: 1px solid #333;
+            padding-top: 5px;
+        }
+
+        .invoice-summary {
+            margin: 20px 0;
+            text-align: center;
+            font-size: 12px;
+            font-family: Arial, sans-serif;
+            color: #5bc0de;
+        }
+
+            .invoice-summary p {
+                margin: 5px 0;
+                font-weight: bold;
+            }
+        @media print {
+            .receipt-container {
+                width: 15cm; /* Width of A4 paper */
+                height: 29.7cm; /* Height of A4 paper */
+                margin: 0;
+                border: none; /* Remove border for print */
+                box-shadow: none; /* Remove shadow for print */
+            }
+
+            .print-button {
+                display: none; /* Hide print button when printing */
+            }
+
+            @page {
+                size: A4; /* Set the page size to A4 */
+                margin: 0; /* Remove default margins */
+            }
+
+            /* Optionally adjust other styles for print if needed */
+            .receipt-header, .receipt-footer {
+                page-break-after: avoid; /* Prevent header/footer from breaking */
+            }
+    </style>
+    <script>
+        function printReceipt() {
+            // Create a new window
+            var printWindow = window.open('', '_blank');
+
+            // Write HTML content to the new window
+            printWindow.document.open();
+            printWindow.document.write('<html><head><title>Print Receipt</title>');
+            printWindow.document.write('<link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" rel="stylesheet">');
+            printWindow.document.write('<style>' + document.querySelector('style').innerHTML + '</style>');
+            printWindow.document.write('</head><body>');
+            printWindow.document.write(document.querySelector('.receipt-container').innerHTML);
+            printWindow.document.write('</body></html>');
+            printWindow.document.close();
+
+            // Wait for the content to load, then trigger print
+            printWindow.onload = function () {
+                printWindow.focus();
+                printWindow.print();
+            };
+        }
+            </script>
+</head >
+
+                <body>
+                    <div class="receipt-container">
+                        <header class="receipt-header">
+                            <div class="header-left">
+                                <div class="logo-container">
+                                    <img src="Images/LogoofAura.png" alt="Clinic Logo" class="clinic-logo" />
+                                </div>
+                                <div class="patient-info">
+                                    <p><strong>Billing To:</strong></p>
+                                    <p class="patient-name">John Doe</p>
+                                    <p class="patient-address">123 Main St, Anytown, AN 12345</p>
+                                </div>
+                            </div>
+                            <div class="header-right">
+                                <h1>Invoice</h1>
+                                <div class="invoice-details">
+                                    <p><strong>Invoice No:</strong> 12345</p>
+                                    <p><strong>Dated Issued:</strong> 2024-09-05</p>
+                                </div>
+                            </div>
+                        </header>
+
+                        <div class="invoice-details-section">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Treatment Plan</th>
+                                        <th>Net Amount</th>
+                                        <th>Tax%</th>
+                                        <th>Tax Amount</th>
+                                        <th>Total Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Consultation</td>
+                                        <td>$100.00</td>
+                                        <td>10%</td>
+                                        <td>$10.00</td>
+                                        <td>$110.00</td>
+                                    </tr>
+                                    <!-- More rows as needed -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="invoice-details-section">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>TransactionID</th>
+                                        <th>Date</th>
+                                        <th>Payment Type</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>TX123456</td>
+                                        <td>2024-09-01</td>
+                                        <td>Credit Card</td>
+                                        <td>$110.00</td>
+                                    </tr>
+                                    <!-- More rows as needed -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="invoice-summary">
+                            <p>Total Paid: $110.00</p>
+                            <p>Balance Amount: $0.00</p>
+                        </div>
+
+                        <footer class="receipt-footer">
+                            <div class="footer-content">
+                                <div class="footer-left">
+                                    <p>Aura Dental Clinic, Bengaluru, Karnataka-560040</p>
+                                </div>
+                                <div class="footer-right">
+                                    <p>Signature: ________________________</p>
+                                </div>
+                            </div>
+                        </footer>
+                    </div>
+                    <div class="print-button">
+                        <button onclick="printReceipt()">Print Receipt</button>
+                    </div>
+                </body>
+</html >

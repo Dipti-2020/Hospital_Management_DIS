@@ -156,5 +156,31 @@ namespace CMS_DataLayer
                 }
             }
         }
-    }
+        public DataSet CheckPatientAvailabilityDL(int PatientID)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Check_PatientId_Available", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@p_Patientid", PatientID);
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                    DataSet patientDetails = new DataSet();
+                    da.Fill(patientDetails);
+                    return patientDetails;
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+        }
 }
