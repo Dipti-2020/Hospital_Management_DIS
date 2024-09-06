@@ -14,11 +14,11 @@ namespace CMS_Web
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-             if (!this.IsPostBack)
+             if (!IsPostBack)
              {
-                if (Session["PatientID"] != null)
+                string patientIdQueryString = Request.QueryString["PatientID"];
+                if (!string.IsNullOrEmpty(patientIdQueryString) && int.TryParse(patientIdQueryString, out int patientId))
                 {
-                    int patientId = Convert.ToInt32(Session["PatientID"]);
                     Add_Patient_DentalHistory_BL add_Patient = new Add_Patient_DentalHistory_BL();
 
                     DataSet patientData = add_Patient.GetPatientNameBL(patientId);
@@ -32,15 +32,15 @@ namespace CMS_Web
                     {
                         lblPatientInfoValue.Text = $"Patient not found";
                     }
-                        DataSet dataSet=add_Patient.CheckPatientAvailabilityBL(patientId);
+                    DataSet dataSet = add_Patient.CheckPatientAvailabilityBL(patientId);
                     if (dataSet.Tables.Count > 0 && dataSet.Tables[0].Rows.Count > 0)
-                    { 
+                    {
                         ViewMedicalHistoryInfo(patientId); // Populate fields with existing data
 
                         // Disable Save button and enable Edit and Cancel buttons
                         btnSubmit.Enabled = false; // Disable Save button
                         btnEdit.Enabled = true;    // Enable Edit button
-                        btnCancel.Enabled = true;
+                        btnCancel.Enabled = false;
                     }
                     else
                     {
@@ -53,11 +53,48 @@ namespace CMS_Web
                 }
                 else
                 {
+                    //int id;
+                    //string value = lblPatientInfoValue.Text;
+                    //id = GetPatientId(value);
+                    //Add_Patient_DentalHistory_BL add_Patient = new Add_Patient_DentalHistory_BL();
+                    //DataSet dataSet = add_Patient.CheckPatientAvailabilityBL(id);
+                    //if (dataSet.Tables.Count > 0 && dataSet.Tables[0].Rows.Count > 0)
+                    //{
+                    //    ViewMedicalHistoryInfo(id); // Populate fields with existing data
+
+                    //    // Disable Save button and enable Edit and Cancel buttons
+                    //    btnSubmit.Enabled = false; // Disable Save button
+                    //    btnEdit.Enabled = true;    // Enable Edit button
+                    //    btnCancel.Enabled = false;
+                    //}
+                    //else
+                    //{
+                    //    ////lblPatientInfoValue.Text = $"Patient not found";
+                    //    btnSubmit.Text = "Save";
+                    //    btnSubmit.Enabled = true;   // Enable Save button
+                    //    btnEdit.Enabled = false;    // Disable Edit button
+                    //    btnCancel.Enabled = true;
+                    //}
                     lblPatientInfoValue.Text = "No patient ID provided.";
                 }
-             }
+            }
         }
+        //static int GetPatientId(string input)
+        //{
+        //    // Find the index of the separator " - "
+        //    int separatorIndex = input.IndexOf(" - ");
 
+        //    if (separatorIndex > 0)
+        //    {
+        //        // Extract the patientId part
+        //        string patientId = input.Substring(0, separatorIndex);
+        //        int pId=Convert.ToInt32(patientId);
+        //        return pId;
+        //    }
+
+        //    // Return empty string if separator not found
+        //    return 0;
+        //}
         protected void btnSubmit_Click(object sender, EventArgs e)
         {
             Add_Patient_DentalHistory_BL add_Patient=new Add_Patient_DentalHistory_BL();
@@ -125,7 +162,7 @@ namespace CMS_Web
         {
             
             txtYes.Text = string.Empty;
-           rbtnYes.Checked=false;
+            rbtnYes.Checked=false;
             rbtnNo.Checked=false;
             chkDiabetes.Checked = false;
             chkAlleries.Checked = false;
@@ -145,6 +182,8 @@ namespace CMS_Web
             rbtnMedicationNo.Checked = false;
             txtIfYesMedication.Text = string.Empty;
             txtFollowing.Text = string.Empty;
+            int patientId = Convert.ToInt32(Session["PatientID"]);
+            ViewMedicalHistoryInfo(patientId);
         }
         private void ViewMedicalHistoryInfo(int PatientId)
         {

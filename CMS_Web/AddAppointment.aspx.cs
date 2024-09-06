@@ -324,7 +324,10 @@ namespace CMS_Web
         {
             if (lblPatientId.Text != null)
             {
-                Response.Redirect("Add_Patient_DentalHistory.aspx");
+                //string patientId = lblPatientId.Text;
+                int patientId = Convert.ToInt32(lblPatientId.Text);
+                string url = $"Add_Patient_DentalHistory.aspx?PatientID={patientId}";
+                Response.Redirect(url);
             }
             else
             {

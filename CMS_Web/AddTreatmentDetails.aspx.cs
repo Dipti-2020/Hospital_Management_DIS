@@ -84,9 +84,9 @@ namespace CMS_Web
                     {
                         details_Entity.DoctorID = 0;
                     }
-                    details_Entity.DoctorCharges = Convert.ToInt32(txtDCharge.Text);
+                    details_Entity.DoctorCharges = Convert.ToDecimal(txtDCharge.Text);
                     details_Entity.TreatementStatusID = Convert.ToInt32(ddStatus.SelectedValue);
-                    details_Entity.TreatmentCost = Convert.ToInt32(txtTCharges.Text);
+                    details_Entity.TreatmentCost = Convert.ToDecimal(txtTCharges.Text);
                     details_Entity.MedicationNotes = txtMNotes.Text;
                     details_Entity.Notes = txtNotes.Text;
                     details_Entity.TreatmentPlanID = Convert.ToInt32(ddTreatment.SelectedValue);
