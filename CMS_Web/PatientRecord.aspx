@@ -119,10 +119,6 @@
                     <div class="col-lg-12">
                         <table class="table table-bordered">
                             <tr>
-                                <%--<td>
-                                    <asp:Label ID="lblPanme" runat="server" Text="Patient Name:"></asp:Label></td>
-                                <td>
-                                    <asp:Label ID="lblPnameValue" runat="server"></asp:Label></td>--%>
                                 <td>Patient Name:</td>
                                 <td>
                                     <asp:Label ID="lblPnameValue" runat="server"></asp:Label></td>

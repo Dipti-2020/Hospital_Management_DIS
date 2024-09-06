@@ -37,6 +37,7 @@
                 </div>
                 <div class="row mb-2">
                     <asp:Label ID="lblNewPatientInfo" runat="server" Text="Patient Information" CssClass="sub-heading"></asp:Label>
+                    <asp:Label ID="lblPatientId" runat="server" Text="" Visible="false"></asp:Label>
                 </div>
 
                 <div class="row mb-2">

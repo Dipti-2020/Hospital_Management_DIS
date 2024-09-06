@@ -70,8 +70,9 @@ namespace CMS_Web
                     dentist_Entity.ContactNumber = txtNumber.Text;
                     dentist_Entity.PhotoFilePath = lblPhotoFilePath.Text;
                     dentist_Entity.Email = txtEmail.Text;
-                    password = txtPass.Text;
-                    dentist_Entity.Password = encryptPass(password);
+                    dentist_Entity.Password = txtPass.Text;
+                    //dentist_Entity.Password = encryptPass(password);
+
                     dentist_Entity.RoleID = Convert.ToInt32(ddRole.SelectedValue);
                     dentist_Entity.NameInPrescription = txtNameAppear.Text;
                     dentist_Entity.LicenseNo = txtLicense.Text;
@@ -438,9 +439,11 @@ namespace CMS_Web
                     txtLName.Text = row["LastName"].ToString();
                     txtNameAppear.Text = row["NameInPrescription"].ToString();
                     txtNumber.Text = row["ContactNumber"].ToString();
-                    password = row["Password"].ToString();
-                    hiddenPassword.Value = decryptPass(password);
+                    //password = row["Password"].ToString();
+                    //hiddenPassword.Value = decryptPass(password);
                     //txtPass.Text = MaskPassword(hiddenPassword.Value);
+                    hiddenPassword.Value= row["Password"].ToString();
+                    txtPass.Text = MaskPassword(hiddenPassword.Value);
                     txtLicense.Text = row["LicenseNo"].ToString();
                     BindBranchDropdown();
                     GetRoleDetailsDropdown();

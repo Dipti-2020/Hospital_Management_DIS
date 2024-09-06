@@ -37,12 +37,12 @@ namespace CMS_Web
                 Add_Appointment_BL appointment_BL = new Add_Appointment_BL();
                 try
                 {
-                    if (Session["PatientID"] == null)
+                    if (lblPatientId.Text == null)
                     {
                         Response.Write("<script>alert('Patient ID not found. Please search for a patient first.');</script>");
                         return;
                     }
-                    appointment_Entity.patientID = Convert.ToInt32(ViewState["PatientID"]);
+                    appointment_Entity.patientID = Convert.ToInt32(lblPatientId.Text);
                     appointment_Entity.BranchLocation = ddBName.SelectedValue;
                     appointment_Entity.FirstName = txtFName.Text;
                     appointment_Entity.LastName = txtLName.Text;
@@ -64,7 +64,7 @@ namespace CMS_Web
                     }
                     else
                     {
-                        appointment_Entity.AppointmentID = Convert.ToInt32(ViewState["ClinicId"]);
+                        appointment_Entity.AppointmentID = Convert.ToInt32(ViewState["AppointmentID"]);
                         appointment_Entity.UpdatedDate = DateTime.Now;
                         appointment_BL.UpdateAppointmentDetailsBL(appointment_Entity);
                         ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Appointment updated successfully!');", true);
@@ -275,7 +275,7 @@ namespace CMS_Web
                         rbFemale.Checked = true;
                     }
                     //ViewState["PatientID"] = patientId;
-                    Session["PatientID"]=patientId;
+                    lblPatientId.Text= patientId.ToString();
                 }
                 else
                 {
@@ -322,7 +322,7 @@ namespace CMS_Web
 
         protected void btnAddDentalHistory_Click(object sender, EventArgs e)
         {
-            if (Session["PatientID"] != null)
+            if (lblPatientId.Text != null)
             {
                 Response.Redirect("Add_Patient_DentalHistory.aspx");
             }
@@ -346,7 +346,7 @@ namespace CMS_Web
             if (e.CommandName == "EditInfo")
             {
                 int appointmentId = Convert.ToInt32(e.CommandArgument);
-                ViewState["AppointmentId"] = appointmentId;
+                ViewState["AppointmentID"] = appointmentId;
                 ViewAppointmentInfo(appointmentId);
                 SetFieldsReadOnly(false);
                 btnSave.Text = "Update";
@@ -354,7 +354,8 @@ namespace CMS_Web
             if (e.CommandName == "PatientRecord")
             { 
                 int PatientId= Convert.ToInt32(e.CommandArgument);
-                Session["PatientID"] = PatientId;
+                lblPatientId.Text = PatientId.ToString();
+                    
                 string url = $"PatientRecord.aspx?PatientID={PatientId}";
                 Response.Redirect(url);
             }
@@ -371,6 +372,7 @@ namespace CMS_Web
                     txtNumber.Text = row["ContactNumber"].ToString();
                     txtFName.Text = row["FirstName"].ToString();
                     txtLName.Text = row["LastName"].ToString();
+                    lblPatientId.Text = row["PatientId"].ToString();
                     txtDate.Text =  Convert.ToDateTime(row["AppointmentDate"]).ToString("yyyy-MM-dd");
                     txtStartTime.Text= row["StartTime"].ToString();
                     txtEndTime.Text= row["EndTime"].ToString();
