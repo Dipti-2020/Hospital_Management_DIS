@@ -45,7 +45,7 @@
             }
         }
     </style>
-    <script type="text/javascript">
+    <%--<script type="text/javascript">
         function printReceipt() {
             // Get the content of the PrintPanel
             var printContent = document.getElementById('<%= PrintPanel.ClientID %>').innerHTML;
@@ -72,7 +72,36 @@
             printWindow.focus();
             printWindow.print();
         }
-</script>
+</script>--%>
+    <script type="text/javascript">
+        function printReceipt() {
+            // Get the content of the PrintPanel
+            var printContent = document.getElementById('<%= PrintPanel.ClientID %>').innerHTML;
+
+            // Create a new window for printing
+            var printWindow = window.open('', '', 'height=600,width=800');
+
+            // Write the content to the new window
+            printWindow.document.open();
+            printWindow.document.write('<html><head><title>Print</title>');
+            printWindow.document.write('<link href="Content/bootstrap.min.css" rel="stylesheet" />'); // Include your CSS here
+            printWindow.document.write('<style>');
+            printWindow.document.write('table { border-collapse: collapse; width: 100%; }');
+            printWindow.document.write('th, td { border: 1px solid black; padding: 8px; text-align: left; }');
+            printWindow.document.write('tr:last-child td { border-bottom: 1px solid black; }'); // Ensure the last row has a bottom border
+            printWindow.document.write('@media print { .print-button { display: none; } }'); // Hide print button in print view
+            printWindow.document.write('</style>');
+            printWindow.document.write('</head><body>');
+            printWindow.document.write(printContent);
+            printWindow.document.write('</body></html>');
+
+            // Close the document and trigger the print dialog
+            printWindow.document.close();
+            printWindow.focus();
+            printWindow.print();
+        }
+    </script>
+
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="container p-3">

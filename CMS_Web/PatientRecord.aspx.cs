@@ -13,20 +13,28 @@ namespace CMS_Web
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            
-            if (Session["PatientID"] != null)
-            { 
-            int patientId = Convert.ToInt32(Session["PatientID"]);
-            lblCAdress.Text = "Aura Dental Care, 45/6, Radha Reddy Layout, Carmelaram Post, Sarjapur Rd., Banglore 560035";
-            lblId.Text= $"S.No: {patientId}";
-            lblHDateValue.Text = $"Date: {DateTime.Now.ToShortDateString()}";
-            LoadPatientData(patientId);
-            LoadTreatmentDoneData(patientId);
-            GetTreatmentPlanData(patientId);
-            }
-            else
-            { 
-               lblPnameValue.Text = "Invalid Patient ID.";
+            if (!IsPostBack)
+            {
+                //if (Session["PatientID"] != null)
+                //{
+                //    int patientId = Convert.ToInt32(Session["PatientID"]);
+                if (Request.QueryString["PatientID"] != null)
+                {
+                    int patientId;
+                    if (int.TryParse(Request.QueryString["PatientID"], out patientId))
+                    {
+                        lblCAdress.Text = "Aura Dental Care, 45/6, Radha Reddy Layout, Carmelaram Post, Sarjapur Rd., Banglore 560035";
+                        lblId.Text = $"S.No: {patientId}";
+                        lblHDateValue.Text = $"Date: {DateTime.Now.ToShortDateString()}";
+                        LoadPatientData(patientId);
+                        LoadTreatmentDoneData(patientId);
+                        GetTreatmentPlanData(patientId);
+                    }
+                }
+                else
+                {
+                    lblPnameValue.Text = "Invalid Patient ID.";
+                }
             }
         }
         private void LoadPatientData(int patientId)
