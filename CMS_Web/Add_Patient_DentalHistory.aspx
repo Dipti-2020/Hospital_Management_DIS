@@ -104,8 +104,8 @@
                         <asp:Label ID="lblHospitalize" runat="server" Text="Have you been hospitalized?"></asp:Label>
                     </div>
                     <div class="col-4">
-                        <asp:RadioButton ID="rbtnYes" runat="server" AutoPostBack="true" OnCheckedChanged="rbtnYes_CheckedChanged" />
-                        <asp:RadioButton ID="rbtnNo" runat="server" AutoPostBack="true" OnCheckedChanged="rbtnNo_CheckedChanged" />
+                        <asp:RadioButton ID="rbtnYes" runat="server" GroupName="Hospitalize" Text="Yes" AutoPostBack="true" OnCheckedChanged="rbtnYes_CheckedChanged" />
+                        <asp:RadioButton ID="rbtnNo" runat="server" GroupName="Hospitalize" Text="No" AutoPostBack="true" OnCheckedChanged="rbtnNo_CheckedChanged" />
                         <%--<asp:CheckBox ID="chkYes" Text="Yes" runat="server" AutoPostBack="true" OnCheckedChanged="chkYes_CheckedChanged" />
                         <asp:CheckBox ID="chkNo" Text="No" runat="server" AutoPostBack="true" OnCheckedChanged="chkNo_CheckedChanged" />--%>
                     </div>
@@ -124,8 +124,8 @@
                                     bleeding with trauma? "></asp:Label>
                     </div>
                     <div class="col-4">
-                        <asp:RadioButton ID="rbtnAbnormalYes" runat="server" AutoPostBack="true" OnCheckedChanged="rbtnAbnormalYes_CheckedChanged" />
-                        <asp:RadioButton ID="rbtnAbnormalNo" runat="server" AutoPostBack="true" OnCheckedChanged="rbtnAbnormalNo_CheckedChanged" />
+                        <asp:RadioButton ID="rbtnAbnormalYes" GroupName="Abnormal" Text="Yes" runat="server" AutoPostBack="true" OnCheckedChanged="rbtnAbnormalYes_CheckedChanged" />
+                        <asp:RadioButton ID="rbtnAbnormalNo" GroupName="Abnormal" Text="No" runat="server" AutoPostBack="true" OnCheckedChanged="rbtnAbnormalNo_CheckedChanged" />
                         <%--<asp:CheckBox ID="chkAbnormalYes" Text="Yes" runat="server" AutoPostBack="true" OnCheckedChanged="chkAbnormalYes_CheckedChanged" />
                         <asp:CheckBox ID="chkAbnormalNo" Text="No" runat="server" AutoPostBack="true" OnCheckedChanged="chkAbnormalNo_CheckedChanged" />--%>
                     </div>
@@ -143,8 +143,8 @@
                         <asp:Label ID="lblMedication" runat="server" Text="Are you on any medication"></asp:Label>
                     </div>
                     <div class="col-4">
-                        <asp:RadioButton ID="rbtnMedicationYes" runat="server" AutoPostBack="true" OnCheckedChanged="rbtnMedicationYes_CheckedChanged" />
-                        <asp:RadioButton ID="rbtnMedicationNo" runat="server" AutoPostBack="true" OnCheckedChanged="rbtnMedicationNo_CheckedChanged" />
+                        <asp:RadioButton ID="rbtnMedicationYes" GroupName="Medication" Text="Yes" runat="server" AutoPostBack="true" OnCheckedChanged="rbtnMedicationYes_CheckedChanged" />
+                        <asp:RadioButton ID="rbtnMedicationNo" GroupName="Medication" Text="No" runat="server" AutoPostBack="true" OnCheckedChanged="rbtnMedicationNo_CheckedChanged" />
                         <%--<asp:CheckBox ID="chkMedicationYes" Text="Yes" runat="server" AutoPostBack="true" OnCheckedChanged="chkMedicationYes_CheckedChanged" />
                         <asp:CheckBox ID="chkMedicationNo" Text="No" runat="server" AutoPostBack="true" OnCheckedChanged="chkMedicationNo_CheckedChanged" />--%>
                     </div>
@@ -159,7 +159,7 @@
                 </div>
                 <div class="row mb-2">
                     <div class="col-4">
-                        <asp:Label ID="lblFollowing" runat="server" Text="Do you have any of the following have"></asp:Label>
+                        <asp:Label ID="lblFollowing" runat="server" Text="Do you have any of the following"></asp:Label>
                     </div>
                     <div class="col-8">
                         <asp:TextBox ID="txtFollowing" runat="server" CssClass="form-control textboxCss" Width="80%"></asp:TextBox>
