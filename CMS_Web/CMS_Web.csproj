@@ -232,6 +232,7 @@
     <Content Include="CMS.Master" />
     <Content Include="MyProfile.aspx" />
     <Content Include="PatientRecord.aspx" />
+    <Content Include="PatientReport.aspx" />
     <Content Include="PaymentReceipt.aspx" />
     <Content Include="PracticeReceipt.html" />
     <Content Include="Scripts\bootstrap.bundle.js" />
@@ -459,6 +460,13 @@
     <Compile Include="PatientRecord.aspx.designer.cs">
       <DependentUpon>PatientRecord.aspx</DependentUpon>
     </Compile>
+    <Compile Include="PatientReport.aspx.cs">
+      <DependentUpon>PatientReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PatientReport.aspx.designer.cs">
+      <DependentUpon>PatientReport.aspx</DependentUpon>
+    </Compile>
     <Compile Include="PaymentReceipt.aspx.cs">
       <DependentUpon>PaymentReceipt.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -515,6 +523,9 @@
       <Project>{1a10639f-bffa-422b-acc6-6d08fd8994de}</Project>
       <Name>CMS_EntityLayer</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Report1.rdlc" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
