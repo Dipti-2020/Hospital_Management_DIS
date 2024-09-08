@@ -145,8 +145,6 @@
                     <div class="col-4">
                         <asp:RadioButton ID="rbtnMedicationYes" GroupName="Medication" Text="Yes" runat="server" AutoPostBack="true" OnCheckedChanged="rbtnMedicationYes_CheckedChanged" />
                         <asp:RadioButton ID="rbtnMedicationNo" GroupName="Medication" Text="No" runat="server" AutoPostBack="true" OnCheckedChanged="rbtnMedicationNo_CheckedChanged" />
-                        <%--<asp:CheckBox ID="chkMedicationYes" Text="Yes" runat="server" AutoPostBack="true" OnCheckedChanged="chkMedicationYes_CheckedChanged" />
-                        <asp:CheckBox ID="chkMedicationNo" Text="No" runat="server" AutoPostBack="true" OnCheckedChanged="chkMedicationNo_CheckedChanged" />--%>
                     </div>
                 </div>
                 <div class="row mb-2">
@@ -171,7 +169,7 @@
             <div class="col-lg">
                 <asp:Button ID="btnSubmit" runat="server" Text="Save" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnSubmit_Click" />
                 &nbsp;&nbsp;
-                <asp:Button ID="btnEdit" runat="server" Text="Edit" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnEdit_Click"/>
+                <asp:Button ID="btnEdit" runat="server" Text="Edit" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnEdit_Click" />
                 &nbsp;&nbsp;
                 <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="90px" OnClick="btnCancel_Click" />
 

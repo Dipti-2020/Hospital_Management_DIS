@@ -48,14 +48,7 @@
             <asp:GridView ID="TreatmentPlanGridView" runat="server" CssClass="table table-bordered table-striped table-hover" DataKeyNames="TreatmentID"
                 OnRowEditing="TreatmentPlanGridView_RowEditing" OnRowCancelingEdit="TreatmentPlanGridView_RowCancelingEdit" OnRowDeleting="TreatmentPlanGridView_RowDeleting" OnRowUpdating="TreatmentPlanGridView_RowUpdating" AutoGenerateColumns="False" Width="100%">
                 <Columns>
-                    <asp:TemplateField HeaderText="Treatment Plan ID">
-                        <EditItemTemplate>
-                            <asp:TextBox ID="txtGridTID" runat="server" Text='<%# Bind("TreatmentID") %>'></asp:TextBox>
-                        </EditItemTemplate>
-                        <ItemTemplate>
-                            <asp:Label ID="lblGridTID" runat="server" Text='<%# Bind("TreatmentID") %>'></asp:Label>
-                        </ItemTemplate>
-                    </asp:TemplateField>
+                    
                     <asp:TemplateField HeaderText="Treatment Name">
                         <EditItemTemplate>
                             <asp:TextBox ID="txtGridTName" runat="server" Text='<%# Bind("TreatmentPlanName") %>'></asp:TextBox>
@@ -73,7 +66,7 @@
                             <asp:Label ID="lblGridTDesc" runat="server" Text='<%# Bind("TreatmentDescription") %>'></asp:Label>
                         </ItemTemplate>
                     </asp:TemplateField>
-                    <asp:TemplateField HeaderText="Created by">
+                    <%--<asp:TemplateField HeaderText="Created by">
                         <EditItemTemplate>
                             <asp:TextBox ID="txtCreated" runat="server" Text='<%# Bind("CreatedBy") %>' Enabled="False"></asp:TextBox>
                         </EditItemTemplate>
@@ -98,7 +91,7 @@
                         <ItemTemplate>
                             <asp:Label runat="server" ID="lblGridUdate" Text='<%#Bind("UpdatedDate") %>'></asp:Label>
                         </ItemTemplate>
-                    </asp:TemplateField>
+                    </asp:TemplateField>--%>
                     <asp:TemplateField HeaderText="Status">
                         <EditItemTemplate>
                             <asp:LinkButton ID="btnUpdate" runat="server" CommandName="Update">Update</asp:LinkButton>
