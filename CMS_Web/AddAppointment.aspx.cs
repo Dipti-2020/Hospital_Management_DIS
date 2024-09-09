@@ -70,7 +70,7 @@ namespace CMS_Web
                         ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Appointment updated successfully!');", true);
                         btnSave.Text = "Save";
                     }
-
+                    clearForm();
                     ShowGridViewDetails();
 
                 }
@@ -317,10 +317,26 @@ namespace CMS_Web
 
         protected void btnCancel_Click(object sender, EventArgs e)
         {
-            
+            clearForm();
         }
-
-        protected void btnAddDentalHistory_Click(object sender, EventArgs e)
+        private void clearForm()
+        {
+            txtDate.Text = "";
+            txtEndTime.Text = "";
+            txtStartTime.Text = "";
+            txtSearch.Text = "";
+            txtNumber.Text = "";
+            txtFName.Text = "";
+            txtLName.Text = "";
+            ddBName.SelectedIndex = -1;
+            ddDoctor.SelectedIndex = -1;
+            ddTreatment.SelectedIndex = -1;
+            if (btnSave.Text == "Update")
+            {
+                btnSave.Text = "Save";
+            }
+        }
+            protected void btnAddDentalHistory_Click(object sender, EventArgs e)
         {
             if (lblPatientId.Text != null)
             {

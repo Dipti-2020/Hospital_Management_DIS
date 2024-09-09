@@ -2,6 +2,7 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <link href="Content/bootstrap.min.css" rel="stylesheet" />
+    <%--<link href="Css/CommonCss.css" rel="stylesheet" />--%>
     <link href="Css/CommonCss.css" rel="stylesheet" />
     <link href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css" rel="stylesheet">
     <script src="Scripts/DataTables/jquery.dataTables.min.js"></script>
@@ -125,7 +126,7 @@
                 <div class="row mb-2">
                     <div class="col-lg-2">
 
-                        <asp:Label ID="lblMNotes" runat="server" Text="Medication Notes:"></asp:Label>
+                        <asp:Label ID="lblMNotes" runat="server" Text="Further Treatment:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtMNotes" runat="server" CssClass="form-control textboxCss" TextMode="MultiLine" Rows="30" Columns="5"></asp:TextBox>
@@ -163,10 +164,10 @@
                                             </asp:DropDownList>
                                         </div>
                                         <div class="col-lg-3">
-                                            <asp:RadioButton ID="rbExistingFolder" GroupName="folderOption" Text="Existing Folder" Checked="true" runat="server" AutoPostBack="false" />
+                                            <asp:RadioButton ID="rbExistingFolder" GroupName="folderOption" Text="ExistingFolder" Checked="true" runat="server" AutoPostBack="false" />
                                         </div>
                                         <div class="col-lg-3">
-                                            <asp:RadioButton ID="rbNewFolder" GroupName="folderOption" Text="New Folder Name" runat="server" AutoPostBack="false" />
+                                            <asp:RadioButton ID="rbNewFolder" GroupName="folderOption" Text="NewFolder" runat="server" AutoPostBack="false" />
                                         </div>
                                     </div>
                                     <div class="row mb-2">
@@ -177,7 +178,7 @@
                                             <asp:TextBox ID="txtDocName" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                                         </div>
                                         <div class="col-lg-2">
-                                            <asp:Label ID="lblExistingFolder" runat="server" Text="Existing Folder:"></asp:Label>
+                                            <asp:Label ID="lblExistingFolder" runat="server" Text=""></asp:Label>
                                         </div>
                                         <div class="col-lg-4">
                                             <asp:DropDownList ID="ddExistingFolder" CssClass="form-control form-select textboxCss" runat="server">
@@ -192,7 +193,7 @@
                                             <asp:FileUpload ID="fileUplaodAttached" runat="server" CssClass="form-control" AllowMultiple="true" />
                                         </div>
                                         <div class="col-lg-2">
-                                            <asp:Label ID="lblNewFolder" runat="server" Text="New Folder Name:"></asp:Label>
+                                            <asp:Label ID="lblNewFolder" runat="server" Text=""></asp:Label>
                                         </div>
                                         <div class="col-lg-4">
                                             <asp:TextBox ID="txtNewFolder" CssClass="form-control textboxCss" runat="server"></asp:TextBox>

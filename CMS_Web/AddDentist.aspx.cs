@@ -63,6 +63,7 @@ namespace CMS_Web
                 Add_Dentist_BL dentist_BL = new Add_Dentist_BL();
                 try
                 {
+                    
                     dentist_Entity.ClinicName = txtCName.Text;
                     dentist_Entity.BranchLocation = ddBName.SelectedValue;
                     dentist_Entity.FirstName = txtFName.Text;
@@ -418,6 +419,7 @@ namespace CMS_Web
             {
                 int DoctorId = Convert.ToInt32(e.CommandArgument);
                 ViewState["DoctorID"] = DoctorId;
+                //txtCName.ReadOnly = true;
                 View_DoctorInfo(DoctorId);
                 SetFieldsReadOnly(false);
                 btnSubmit.Text = "Update";
@@ -475,6 +477,11 @@ namespace CMS_Web
             txtNameAppear.ReadOnly = isReadOnly;
             ddRole.Enabled = !isReadOnly;
             ddBName.Enabled = !isReadOnly;
+        }
+
+        protected void btnAddAppointment_Click(object sender, EventArgs e)
+        {
+            Response.Redirect("AddAppointment.aspx");
         }
     }
 }

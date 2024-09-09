@@ -90,7 +90,16 @@ namespace CMS_Web
                     details_Entity.MedicationNotes = txtMNotes.Text;
                     details_Entity.Notes = txtNotes.Text;
                     details_Entity.TreatmentPlanID = Convert.ToInt32(ddTreatment.SelectedValue);
-                    details_Entity.VisitDate = DateTime.Parse(txtDates.Text);
+                    //details_Entity.VisitDate = DateTime.Parse(txtDates.Text);
+                    if (!string.IsNullOrWhiteSpace(txtDates.Text))
+                    {
+                        details_Entity.VisitDate = DateTime.Parse(txtDates.Text);
+                    }
+                    else
+                    {
+                        details_Entity.VisitDate = (DateTime?)null; // or a default value, if applicable
+                    }
+
                     if (btnSubmit.Text == "Save")
                     {
                         details_BL.SaveTreatmentDetailsBL(details_Entity);
@@ -103,6 +112,7 @@ namespace CMS_Web
                         ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Treatment updated successfully!');", true);
                         btnSubmit.Text = "Save";
                     }
+                    clearForm();
                     ShowGridViewDetails(details_Entity.AppointmentID);
                 }
                 catch (Exception ex)
@@ -147,12 +157,6 @@ namespace CMS_Web
                 lblError.Text += "Please select a Treatment Status.<br/>";
             }
 
-            if (string.IsNullOrWhiteSpace(txtDates.Text))
-            {
-                isValid = false;
-                lblError.Text += "Please select a Revisit Date.<br/>";
-            }
-
             lblError.Visible = !isValid;
 
             return isValid;
@@ -165,21 +169,32 @@ namespace CMS_Web
         /// <param name="e"></param>
         protected void btnCancel_Click(object sender, EventArgs e)
         {
+            clearForm();
+
+
+        }
+        private void clearForm()
+        {
             txtPName.Text = "";
             txtNotes.Text = "";
             txtMNotes.Text = "";
             txtDates.Text = "";
+            txtDocName.Text = "";
             txtAId.Text = "";
             txtDCharge.Text = "";
             ddStatus.SelectedIndex = -1;
             ddTreatment.SelectedIndex = -1;
             txtTCharges.Text = "";
+            if (btnSubmit.Text == "Update")
+            {
+                btnSubmit.Text = "Save";
+            }
         }
-        /// <summary>
-        /// This function used to bind the Treatment Plan dropdown
-        /// Craeted By:Diptimayee
-        /// </summary>
-        public void BindTreatmentPlanDropdown()
+            /// <summary>
+            /// This function used to bind the Treatment Plan dropdown
+            /// Craeted By:Diptimayee
+            /// </summary>
+            public void BindTreatmentPlanDropdown()
         {
             DataSet ds_Details = new DataSet();
             Add_Treatment_Details_BL details_BL = new Add_Treatment_Details_BL();
