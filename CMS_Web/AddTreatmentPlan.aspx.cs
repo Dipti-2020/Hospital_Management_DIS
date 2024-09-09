@@ -37,6 +37,7 @@ namespace CMS_Web
                 add_entity.CreatedBy = "admin";
                 add_entity.CreatedDate = DateTime.Now;
                 plan_BL.SaveTreatmentPlanBL(add_entity);
+                clearForm();
                 ShowGridViewDetails();
                 Response.Write("<script>alert('Plan added succsessfully !!');</script>");
             }
@@ -54,17 +55,21 @@ namespace CMS_Web
         /// <param name="e"></param>
         protected void btnCancel_Click(object sender, EventArgs e)
         {
+            clearForm();
+        }
+        private void clearForm()
+        {
             txtTName.Text = "";
             TxtDesc.Text = "";
         }
-        /// <summary>
-        /// This function used to edit the row
-        /// Created By:Diptimayee
-        /// Created On:27/07/2024
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        protected void TreatmentPlanGridView_RowEditing(object sender, GridViewEditEventArgs e)
+            /// <summary>
+            /// This function used to edit the row
+            /// Created By:Diptimayee
+            /// Created On:27/07/2024
+            /// </summary>
+            /// <param name="sender"></param>
+            /// <param name="e"></param>
+            protected void TreatmentPlanGridView_RowEditing(object sender, GridViewEditEventArgs e)
         {
             try
             {

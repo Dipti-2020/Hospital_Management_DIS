@@ -20,13 +20,13 @@
         // Store the password value before postback
         function savePassword() {
             var passwordField = document.getElementById('<%= txtPass.ClientID %>');
-        var hiddenPasswordField = document.getElementById('<%= hiddenPassword.ClientID %>');
+            var hiddenPasswordField = document.getElementById('<%= hiddenPassword.ClientID %>');
             hiddenPasswordField.value = passwordField.value;
         }
 
-    // Restore the password value after postback
-    window.onload = function () {
-        var passwordField = document.getElementById('<%= txtPass.ClientID %>');
+        // Restore the password value after postback
+        window.onload = function () {
+            var passwordField = document.getElementById('<%= txtPass.ClientID %>');
         var hiddenPasswordField = document.getElementById('<%= hiddenPassword.ClientID %>');
             if (hiddenPasswordField.value !== "") {
                 passwordField.value = hiddenPasswordField.value;
@@ -35,13 +35,19 @@
     </script>
 
 </asp:Content>
-<asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server" >
+<asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="container p-3">
         <div class="row">
             <asp:Label ID="lblDentist" runat="server" Text="ADD DOCTOR" CssClass="HeadingLabel"></asp:Label>
             <div class="card p-3 border-0">
                 <div class="row mb-2">
                     <asp:Label ID="lblDoctorInfo" runat="server" Text="Doctor Information" CssClass="sub-heading"></asp:Label>
+                    <div class="col d-flex">
+                        <asp:Label ID="lblAppointment" runat="server" CssClass="icon-label" Text='<i class="fas fa-calendar-plus"></i>'></asp:Label>
+                        <asp:LinkButton ID="btnAddAppointment" runat="server" CssClass=" action-button" Width="135px" OnClick="btnAddAppointment_Click">
+        Add Appointment
+                        </asp:LinkButton>
+                    </div>
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
@@ -73,7 +79,7 @@
 
                     </div>
                 </div>
-                
+
                 <div class="row mb-2">
                     <div class="col-lg-2">
                         <asp:Label ID="lblEmail" runat="server" Text="Email:<span style='color:red'>*</span>"></asp:Label>
@@ -86,8 +92,10 @@
                         <asp:Label ID="lblPswd" runat="server" Text="Password:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:TextBox ID="txtPass" runat="server" TextMode="Password" CssClass="form-control textboxCss" ></asp:TextBox>
-                        &nbsp;</div><input type="hidden" id="hiddenPassword" runat="server" />
+                        <asp:TextBox ID="txtPass" runat="server" TextMode="Password" CssClass="form-control textboxCss"></asp:TextBox>
+                        &nbsp;
+                    </div>
+                    <input type="hidden" id="hiddenPassword" runat="server" />
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
@@ -138,7 +146,7 @@
                         <asp:TextBox ID="txtNameAppear" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
                 </div>
-                
+
                 <div class="row text-end mb-2">
                     <asp:Label ID="lblError" runat="server" ForeColor="Red" Visible="False"></asp:Label>
                     <div class="col-lg">
@@ -154,7 +162,7 @@
             <asp:Label ID="lblGridView" runat="server" Text="VIEW DETAILS" CssClass="HeadingLabel"></asp:Label>
 
             <asp:GridView ID="DentistGridView" runat="server" CssClass="p-5 table table-bordered table-striped" DataKeyNames="DoctorID"
- AutoGenerateColumns="False" OnRowCommand="DentistGridView_RowCommand"  Width="100%">
+                AutoGenerateColumns="False" OnRowCommand="DentistGridView_RowCommand" Width="100%">
                 <Columns>
 
                     <asp:TemplateField HeaderText="First Name">
@@ -222,5 +230,5 @@
             </asp:GridView>
         </div>
     </div>
-     
+
 </asp:Content>

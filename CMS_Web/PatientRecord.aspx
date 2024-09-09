@@ -19,11 +19,11 @@
             .table-bordered th, .table-bordered td {
                 border: 1px solid #dee2e6;
                 padding: 0.75rem;
-                vertical-align: middle;
+                /*vertical-align: middle;*/
             }
 
         .table td {
-            vertical-align: middle;
+            /*vertical-align: middle;*/
         }
 
         @media print {

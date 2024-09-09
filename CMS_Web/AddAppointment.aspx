@@ -23,8 +23,8 @@
                     <div class="col-lg-2">
                         <asp:Label ID="lblSearch" runat="server" Text="Search for Patient:"></asp:Label>
                     </div>
-                    <div class="col-lg-4">
-                        <asp:TextBox ID="txtSearch" runat="server" CssClass="form-control" Placeholder="Enter Mobile Number"></asp:TextBox>
+                    <div class="col-lg-2">
+                        <asp:TextBox ID="txtSearch" runat="server" CssClass="form-control textboxCss" Placeholder="Enter Mobile Number"></asp:TextBox>
                     </div>
                     <div class="col-lg-1">
                         <asp:Button ID="btnSearch" runat="server" Text="Search" class="form-group btnStyle" OnClick="btnSearch_Click" />
@@ -82,8 +82,11 @@
                     <div class="col-lg-2">
                         <asp:Label ID="lblDate" runat="server" Text="Date"></asp:Label>
                     </div>
-                    <div class="col-lg-4">
+                    <div class="col-lg-2">
                         <asp:TextBox ID="txtDate" runat="server" TextMode="Date" CssClass="form-control textboxCss"></asp:TextBox>
+                    </div>
+                    <div class="col-lg-2">
+
                     </div>
                     <div class="col-lg-2">
                         <asp:Label ID="lblTreatment" runat="server" Text="Treatment Name:"></asp:Label>

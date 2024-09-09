@@ -27,7 +27,7 @@ namespace CMS_EntityLayer
         public string AttachedReport { get; set; }
         public string MedicationNotes { get; set; }
         public string Notes { get; set; }
-        public DateTime VisitDate { get; set; }
+        public DateTime? VisitDate { get; set; }
         public string CreatedBy { get; set; }
         public DateTime CreatedDate { get; set; }
     }

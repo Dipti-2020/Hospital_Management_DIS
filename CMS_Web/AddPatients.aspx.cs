@@ -96,6 +96,7 @@ namespace CMS_Web
 
                         btnSave.Text = "Save";
                     }
+                    clearForm();
                     ShowGridViewDetails();
                 }
                 catch (Exception ex)
@@ -435,6 +436,12 @@ namespace CMS_Web
         }
         protected void btnCancel_Click(object sender, EventArgs e)
         {
+            clearForm();
+
+
+        }
+        private void clearForm()
+        {
             txtAddress.Text = "";
             txtAge.Text = "";
             txtEmail.Text = "";
@@ -442,11 +449,13 @@ namespace CMS_Web
             ddCity.SelectedIndex = -1;
             ddCountry.SelectedIndex = -1;
             ddState.SelectedIndex = -1;
+            txtProfession.Text = "";
             txtFName.Text = "";
             txtMName.Text = "";
             txtLName.Text = "";
-            rbFemale.Text = "";
-            rbMale.Text = "";
+            rbMale.Checked = false;
+            rbFemale.Checked = false;
+            cbAllergies.Checked = false;
             txtNumber.Text = "";
             txtBirthDate.Text = "";
             txtENumber.Text = "";
@@ -454,8 +463,12 @@ namespace CMS_Web
             txtIdentification.Text = "";
             txtNotes.Text = "";
             txtMName.Text = "";
+            if (btnSave.Text == "Update")
+            {
+                btnSave.Text = "Save";
+            }
+            
         }
-
         protected void PatientGridView_RowCommand(object sender, GridViewCommandEventArgs e)
         {
             if (e.CommandName == "View")
@@ -492,13 +505,37 @@ namespace CMS_Web
                     txtNotes.Text = row["Notes"].ToString();
                     txtNumber.Text = row["ContactNumber"].ToString();
                     txtProfession.Text = row["Profession"].ToString();
+
                     txtEmail.Text = row["Email"].ToString();
                     txtAge.Text = row["Age"].ToString();
                     txtBirthDate.Text = Convert.ToDateTime(row["DOB"]).ToString("yyyy-MM-dd");
                     txtName.Text= row["EmergencyContactName"].ToString();
                     txtENumber.Text= row["EmergencyContactNumber"].ToString();
                     txtAddress.Text = row["Address"].ToString();
-                    
+                    if (row["Gender"].ToString() == "Male")
+                    {
+                        rbMale.Checked = true;
+                        rbFemale.Checked = false;
+                    }
+                    else if (row["Gender"].ToString() == "Female")
+                    {
+                        rbMale.Checked = false;
+                        rbFemale.Checked = true;
+                    }
+                    else
+                    {
+                        rbMale.Checked = false;
+                        rbFemale.Checked = false;
+                    }
+                    if (row["Allergies"].ToString() == "Yes")
+                    {
+                        cbAllergies.Checked = true;
+                    }
+                    else
+                    {
+                        cbAllergies.Checked = false;
+                    }
+
                     BindKnowAboutUsDropdDown();
                     ddCountry.SelectedValue = row["CountryID"].ToString();
                     int countryid = Convert.ToInt32(ddCountry.SelectedValue);
