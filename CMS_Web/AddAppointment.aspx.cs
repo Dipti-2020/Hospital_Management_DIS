@@ -394,9 +394,8 @@ namespace CMS_Web
             if (e.CommandName == "PatientRecord")
             { 
                 int PatientId= Convert.ToInt32(e.CommandArgument);
-                lblPatientId.Text = PatientId.ToString();
-                    
-                string url = $"PatientRecord.aspx?PatientID={PatientId}";
+                lblPatientId.Text = PatientId.ToString();                    
+                string url = $"PatientReport.aspx?PatientID={PatientId}";
                 Response.Redirect(url);
             }
         }

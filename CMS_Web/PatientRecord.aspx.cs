@@ -85,10 +85,6 @@ namespace CMS_Web
                     lblMedicationYesValue.Text = row["MedicationDetails"] != DBNull.Value ? row["MedicationDetails"].ToString() : "N/A";
                     lblfollowingValue.Text = row["AdditionalInfo"] != DBNull.Value ? row["AdditionalInfo"].ToString() : "N/A";
                     //lblTreatmentValue.Text = row["TreatmentPlanName"] != DBNull.Value ? row["TreatmentPlanName"].ToString() : "N/A";
-
-
-
-
                 }
 
                 else
