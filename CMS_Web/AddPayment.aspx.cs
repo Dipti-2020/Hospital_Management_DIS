@@ -355,15 +355,16 @@ namespace CMS_Web
         }
         private void SetFieldsReadOnly(bool isReadOnly)
         {
-            txtAId.ReadOnly = isReadOnly;
-            txtDName.ReadOnly = isReadOnly;
-            txtPName.ReadOnly = isReadOnly;
+            txtAId.ReadOnly = true;
+            txtDName.ReadOnly = true;
+            txtPName.ReadOnly = true;
+            txtTax.ReadOnly = true;
             txtInstallmentAmount.ReadOnly = isReadOnly;
             txtRemarks.ReadOnly = isReadOnly;
             txtTransactionNo.ReadOnly = isReadOnly;
             txtTreatment.ReadOnly = isReadOnly;
             txtAmount.ReadOnly = isReadOnly;
-            txtTax.ReadOnly= isReadOnly;
+           
             txtTaxAmt.ReadOnly = isReadOnly;
             txtDate.ReadOnly = isReadOnly;
             ddPlanName.Enabled = !isReadOnly;

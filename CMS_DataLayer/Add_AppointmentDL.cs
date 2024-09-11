@@ -32,7 +32,7 @@ namespace CMS_DataLayer
                         cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.AddWithValue("@pBranchLocation", appointment_Entity.BranchLocation);
                         cmd.Parameters.AddWithValue("@pPatientID", appointment_Entity.patientID);
-                        cmd.Parameters.AddWithValue("@pGender", appointment_Entity.Gender);
+                        //cmd.Parameters.AddWithValue("@pGender", appointment_Entity.Gender);
                         cmd.Parameters.AddWithValue("@pContactNumber", appointment_Entity.ContactNumber);
                         cmd.Parameters.AddWithValue("@pAppointmentDate", appointment_Entity.AppointmentDate);
                         cmd.Parameters.AddWithValue("@pStartTime", appointment_Entity.StartTime);

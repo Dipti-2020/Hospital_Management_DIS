@@ -10,6 +10,7 @@ namespace CMS_EntityLayer
     {
         public int AppointmentID { get; set; }
         public string BranchLocation { get; set; }
+      
         public int patientID { get; set; }
         public string FirstName { get; set; }
         public string LastName { get; set; }

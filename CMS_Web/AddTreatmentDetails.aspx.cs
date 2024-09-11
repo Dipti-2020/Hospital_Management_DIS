@@ -442,7 +442,8 @@ namespace CMS_Web
                                 };
                                 Add_Treatment_Details_BL details_BL = new Add_Treatment_Details_BL();
                                 details_BL.SaveMedicalHistoryBL(entity);
-                                ScriptManager.RegisterStartupScript(this, GetType(), "ShowViewReportModal", "$('#viewreport').modal('show');", true);
+                                //ScriptManager.RegisterStartupScript(this, GetType(), "ShowViewReportModal", "$('#viewreport').modal('show');", true);
+                                ScriptManager.RegisterStartupScript(this, GetType(), "ShowSuccessMessage", "alert('Document uploaded successfully.');", true);
                             }
                         }
                     }
@@ -532,9 +533,12 @@ namespace CMS_Web
         /// <param name="isReadOnly"></param>
         private void SetFieldsReadOnly(bool isReadOnly)
         {
-            txtAId.ReadOnly = isReadOnly;
-            txtDName.ReadOnly = isReadOnly;
-            txtPName.ReadOnly = isReadOnly;
+            //txtAId.ReadOnly = isReadOnly;
+            //txtDName.ReadOnly = isReadOnly;
+            //txtPName.ReadOnly = isReadOnly;
+            txtAId.ReadOnly = true; 
+            txtDName.ReadOnly = true; 
+            txtPName.ReadOnly = true;
             txtNotes.ReadOnly = isReadOnly;
             txtDCharge.ReadOnly = isReadOnly;
             txtMNotes.ReadOnly = isReadOnly;
