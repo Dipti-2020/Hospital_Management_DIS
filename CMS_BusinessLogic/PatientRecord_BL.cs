@@ -52,5 +52,19 @@ namespace CMS_BusinessLogic
             }
             return Treatment;
         }
+        public DataSet GetClinicalExaminationBL(int PatientID)
+        {
+            DataSet Treatment = new DataSet();
+            PatientRecord_DL Treat = new PatientRecord_DL();
+            try
+            {
+                Treatment = Treat.GetClinicalExaminationDL(PatientID);  
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            return Treatment;
+        }
     }
 }

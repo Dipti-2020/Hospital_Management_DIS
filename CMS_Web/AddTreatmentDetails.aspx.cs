@@ -175,12 +175,15 @@ namespace CMS_Web
         }
         private void clearForm()
         {
-            txtPName.Text = "";
+            txtPName.ReadOnly = true;
+            txtAId.ReadOnly = true;
+            txtDocName.ReadOnly = true;
+            //txtPName.Text = "";
             txtNotes.Text = "";
             txtMNotes.Text = "";
             txtDates.Text = "";
-            txtDocName.Text = "";
-            txtAId.Text = "";
+            //txtDocName.Text = "";
+            //txtAId.Text = "";
             txtDCharge.Text = "";
             ddStatus.SelectedIndex = -1;
             ddTreatment.SelectedIndex = -1;
@@ -321,8 +324,10 @@ namespace CMS_Web
                 string patientId = row.Table.Columns.Contains("PatientId") ? row["PatientId"].ToString() : "0";
                 string doctorId = row.Table.Columns.Contains("DoctorId") ? row["DoctorId"].ToString() : "0";
                 int treatmentDetailsId = row.Table.Columns.Contains("TreatmentDetailsID") ? Convert.ToInt32(row["TreatmentDetailsID"]) : 0;
+                string treatmentPlanName = row.Table.Columns.Contains("TreatmentPlanName") ? row["TreatmentPlanName"].ToString() : "N/A";
+                string treatmentPlanNameId = row.Table.Columns.Contains("TreatmentID") ? row["TreatmentID"].ToString() : "0";
                 decimal totalCharges = details_BL.GetTotalPaymentAmountBL(Convert.ToInt32(patientId), treatmentDetailsId);
-                string url = $"AddPayment.aspx?AppointmentID={appointmentId}&PatientName={HttpUtility.UrlEncode(patientName)}&DoctorName={HttpUtility.UrlEncode(doctorName)}&TotalCharges={totalCharges}&PatientId={HttpUtility.UrlEncode(patientId)}&DoctorId={HttpUtility.UrlEncode(doctorId)}&TreatmentDetailsID={treatmentDetailsId}";
+                string url = $"AddPayment.aspx?AppointmentID={appointmentId}&PatientName={HttpUtility.UrlEncode(patientName)}&DoctorName={HttpUtility.UrlEncode(doctorName)}&TotalCharges={totalCharges}&PatientId={HttpUtility.UrlEncode(patientId)}&DoctorId={HttpUtility.UrlEncode(doctorId)}&TreatmentDetailsID={treatmentDetailsId}&TreatmentPlanName={HttpUtility.UrlEncode(treatmentPlanName)}&TreatmentID={HttpUtility.UrlEncode(treatmentPlanNameId)}";
                 Response.Redirect(url);
             }
             else

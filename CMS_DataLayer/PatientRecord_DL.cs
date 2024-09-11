@@ -90,5 +90,31 @@ namespace CMS_DataLayer
                 }
             }
         }
+        public DataSet GetClinicalExaminationDL(int patientId)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Get_Clinical_Record", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@p_PatientId", patientId);
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                    DataSet ds_clinical = new DataSet();
+                    da.Fill(ds_clinical);
+                    return ds_clinical;
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
     }
 }

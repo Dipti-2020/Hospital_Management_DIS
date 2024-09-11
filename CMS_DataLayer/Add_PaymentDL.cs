@@ -34,6 +34,7 @@ namespace CMS_DataLayer
                         cmd.Parameters.AddWithValue("@p_AppointmentId", entity.AppointmentID);
                         cmd.Parameters.AddWithValue("@p_PatientId", entity.PatientID);
                         cmd.Parameters.AddWithValue("@p_DoctorId", entity.DoctorID);
+                        cmd.Parameters.AddWithValue("@p_TreatmentPlanID", entity.TreatmentPlanID);
                         cmd.Parameters.AddWithValue("@p_TotalAmountToPay", entity.TotalAmountToPay);
                         cmd.Parameters.AddWithValue("@p_AmountPaid", entity.AmountPaid);
                         cmd.Parameters.AddWithValue("@p_BalanceAmount", entity.BalanceAmountToPay);
@@ -238,7 +239,7 @@ namespace CMS_DataLayer
         /// Created date:06/08/2024
         /// </summary>
         /// <returns></returns>
-        public DataSet ShowGridViewDetailsDL(int AppointmentID)
+        public DataSet ShowGridViewDetailsDL(int TreatmentID)
         {
             BaseRepository baserepo = new BaseRepository();
             using (var connection = baserepo.GetDBConnection())
@@ -248,7 +249,7 @@ namespace CMS_DataLayer
                     connection.Open();
                     MySqlCommand cmd = new MySqlCommand("Show_Payment_Details", connection);
                     cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.Parameters.AddWithValue("p_AppointmentId", AppointmentID);
+                    cmd.Parameters.AddWithValue("p_TreatmentPlanId", TreatmentID);
                     MySqlDataAdapter da = new MySqlDataAdapter(cmd);
                     DataSet ds_grid = new DataSet();
                     da.Fill(ds_grid);

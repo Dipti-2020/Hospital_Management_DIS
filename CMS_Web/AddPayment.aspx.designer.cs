@@ -96,6 +96,24 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.TextBox txtDName;
 
         /// <summary>
+        /// lblTPlan control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblTPlan;
+
+        /// <summary>
+        /// txtTPlan control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtTPlan;
+
+        /// <summary>
         /// lblPType control.
         /// </summary>
         /// <remarks>
@@ -150,24 +168,6 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.TextBox txtAmount;
 
         /// <summary>
-        /// lblTransactionNo control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblTransactionNo;
-
-        /// <summary>
-        /// txtTransactionNo control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtTransactionNo;
-
-        /// <summary>
         /// lblTax control.
         /// </summary>
         /// <remarks>
@@ -186,15 +186,6 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.TextBox txtTax;
 
         /// <summary>
-        /// lblTaxAmt control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblTaxAmt;
-
-        /// <summary>
         /// txtTaxAmt control.
         /// </summary>
         /// <remarks>
@@ -202,6 +193,24 @@ namespace CMS_Web
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtTaxAmt;
+
+        /// <summary>
+        /// lblInstallmentAmount control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblInstallmentAmount;
+
+        /// <summary>
+        /// txtInstallmentAmount control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtInstallmentAmount;
 
         /// <summary>
         /// lblDate control.
@@ -220,6 +229,24 @@ namespace CMS_Web
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtDate;
+
+        /// <summary>
+        /// lblTransactionNo control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblTransactionNo;
+
+        /// <summary>
+        /// txtTransactionNo control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtTransactionNo;
 
         /// <summary>
         /// lblRemarks control.
@@ -256,24 +283,6 @@ namespace CMS_Web
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddPlanName;
-
-        /// <summary>
-        /// lblInstallmentAmount control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblInstallmentAmount;
-
-        /// <summary>
-        /// txtInstallmentAmount control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtInstallmentAmount;
 
         /// <summary>
         /// lblError control.

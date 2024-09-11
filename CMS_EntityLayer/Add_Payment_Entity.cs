@@ -13,6 +13,7 @@ namespace CMS_EntityLayer
         public int AppointmentID { get; set; }
         public int PatientID { get; set; }
         public int DoctorID { get; set; }
+        public int TreatmentPlanID { get; set; }
         public int PaymentDetailsID { get; set; }
         public int? InstallmentPlanID { get; set; }
         public int PaymentMethodID { get; set; }

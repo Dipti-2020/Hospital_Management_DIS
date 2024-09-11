@@ -395,7 +395,7 @@ namespace CMS_Web
             { 
                 int PatientId= Convert.ToInt32(e.CommandArgument);
                 lblPatientId.Text = PatientId.ToString();                    
-                string url = $"PatientReport.aspx?PatientID={PatientId}";
+                string url = $"PatientRecord.aspx?PatientID={PatientId}";
                 Response.Redirect(url);
             }
         }
@@ -451,7 +451,7 @@ namespace CMS_Web
         }
         private void SetFieldsReadOnly(bool isReadOnly)
         {
-            txtSearch.ReadOnly = isReadOnly;
+            txtSearch.ReadOnly = true;
             //txtFName.ReadOnly = isReadOnly;
             //txtLName.ReadOnly = isReadOnly;
             //txtNumber.ReadOnly = isReadOnly;

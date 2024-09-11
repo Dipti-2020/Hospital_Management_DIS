@@ -49,6 +49,12 @@
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
+                        <asp:Label ID="lblTPlan" runat="server" Text="Treatment Name:"></asp:Label>
+                    </div>
+                    <div class="col-lg-4">
+                        <asp:TextBox ID="txtTPlan" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
+                    </div>
+                    <div class="col-lg-2">
                         <asp:Label ID="lblPType" runat="server" Text="Payment Type:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
@@ -58,6 +64,9 @@
                             <asp:ListItem Text="Installment"></asp:ListItem>
                         </asp:DropDownList>
                     </div>
+
+                </div>
+                <div class="row mb-2">
                     <div class="col-lg-2">
                         <asp:Label ID="lblPMethod" runat="server" Text="Payment Method:"></asp:Label>
                     </div>
@@ -66,33 +75,32 @@
                             <asp:ListItem Text="Select Payment Method"></asp:ListItem>
                         </asp:DropDownList>
                     </div>
-                </div>
-                <div class="row mb-2">
                     <div class="col-lg-2">
-                        <asp:Label ID="lblAmount" runat="server" Text="Total Amount:"></asp:Label>
+                        <asp:Label ID="lblAmount" runat="server" Text="Amount to be paid:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtAmount" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
-                    <div class="col-lg-2">
-                        <asp:Label ID="lblTransactionNo" runat="server" Text="Transaction No.:"></asp:Label>
-                    </div>
-                    <div class="col-lg-4">
-                        <asp:TextBox ID="txtTransactionNo" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
-                    </div>
+
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
                         <asp:Label ID="lblTax" runat="server" Text="Tax%:"></asp:Label>
                     </div>
-                    <div class="col-lg-4">
+                    <div class="col-lg-1">
                         <asp:TextBox ID="txtTax" runat="server" CssClass="form-control textboxCss" AutoPostBack="true" OnTextChanged="txtTax_TextChanged"></asp:TextBox>
                     </div>
-                    <div class="col-lg-2">
+                    <%--<div class="col-lg-2">
                         <asp:Label ID="lblTaxAmt" runat="server" Text="Tax Amount:"></asp:Label>
+                    </div>--%>
+                    <div class="col-lg-3">
+                        <asp:TextBox ID="txtTaxAmt" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
+                    </div>
+                    <div class="col-lg-2">
+                        <asp:Label ID="lblInstallmentAmount" runat="server" Text="Paid Amount:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:TextBox ID="txtTaxAmt" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
+                        <asp:TextBox ID="txtInstallmentAmount" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
 
                 </div>
@@ -103,6 +111,15 @@
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtDate" runat="server" CssClass="form-control textboxCss" TextMode="Date"></asp:TextBox>
                     </div>
+                    <div class="col-lg-2">
+                        <asp:Label ID="lblTransactionNo" runat="server" Text="Transaction No.:"></asp:Label>
+                    </div>
+                    <div class="col-lg-4">
+                        <asp:TextBox ID="txtTransactionNo" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
+                    </div>
+
+                </div>
+                <div class="row mb-2">
                     <div class="col-lg-2">
                         <asp:Label ID="lblRemarks" runat="server" Text="Remarks:"></asp:Label>
                     </div>
@@ -119,12 +136,7 @@
                             <asp:ListItem Text="Select Plan Name"></asp:ListItem>
                         </asp:DropDownList>
                     </div>
-                    <div class="col-lg-2">
-                        <asp:Label ID="lblInstallmentAmount" runat="server" Text="Amount to be paid:"></asp:Label>
-                    </div>
-                    <div class="col-lg-4">
-                        <asp:TextBox ID="txtInstallmentAmount" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
-                    </div>
+
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg text-end">
@@ -141,16 +153,9 @@
             <asp:Label ID="lblGridView" runat="server" Text="VIEW DETAILS" CssClass="HeadingLabel"></asp:Label>
 
             <asp:GridView ID="PaymentGridView" runat="server" CssClass="p-5 table table-bordered table-striped" DataKeyNames="PaymentID"
-                AutoGenerateColumns="False" OnRowCommand="PaymentGridView_RowCommand" OnRowDeleting="PaymentGridView_RowDeleting" Width="100%">
+                AutoGenerateColumns="False" OnRowCommand="PaymentGridView_RowCommand" Width="100%">
                 <Columns>
-                    <asp:TemplateField HeaderText="Appointment ID">
-                        <EditItemTemplate>
-                            <asp:TextBox ID="txtGridAId" runat="server" Text='<%# Bind("AppointmentID") %>'></asp:TextBox>
-                        </EditItemTemplate>
-                        <ItemTemplate>
-                            <asp:Label ID="lblGridAId" runat="server" Text='<%# Bind("AppointmentID") %>'></asp:Label>
-                        </ItemTemplate>
-                    </asp:TemplateField>
+
                     <asp:TemplateField HeaderText="Patient Name">
                         <EditItemTemplate>
                             <asp:TextBox ID="txtGridPName" runat="server" Text='<%# Bind("PatientName") %>'></asp:TextBox>
@@ -159,6 +164,14 @@
                             <asp:Label ID="lblGridPName" runat="server" Text='<%# Bind("PatientName") %>'></asp:Label>
                         </ItemTemplate>
                         <ItemStyle HorizontalAlign="Center" />
+                    </asp:TemplateField>
+                    <asp:TemplateField HeaderText="Treatment Name">
+                        <EditItemTemplate>
+                            <asp:TextBox ID="txtGridTName" runat="server" Text='<%# Bind("TreatmentPlanName") %>'></asp:TextBox>
+                        </EditItemTemplate>
+                        <ItemTemplate>
+                            <asp:Label ID="lblGridTName" runat="server" Text='<%# Bind("TreatmentPlanName") %>'></asp:Label>
+                        </ItemTemplate>
                     </asp:TemplateField>
                     <asp:TemplateField HeaderText="Payment Type">
                         <EditItemTemplate>
@@ -169,6 +182,22 @@
                         </ItemTemplate>
                         <ItemStyle HorizontalAlign="Center" />
                     </asp:TemplateField>
+                    <asp:TemplateField HeaderText="EMI">
+                        <EditItemTemplate>
+                            <asp:TextBox ID="txtGridEMI" runat="server" Text='<%# Bind("InstallmentPlan") %>'></asp:TextBox>
+                        </EditItemTemplate>
+                        <ItemTemplate>
+                            <asp:Label ID="lblGridEMI" runat="server" Text='<%# Bind("InstallmentPlan") %>'></asp:Label>
+                        </ItemTemplate>
+                    </asp:TemplateField>
+                    <asp:TemplateField HeaderText="Amount to be paid">
+                        <EditItemTemplate>
+                            <asp:TextBox ID="txtGridAPaid" runat="server" Text='<%# Bind("TotalAmount") %>'></asp:TextBox>
+                        </EditItemTemplate>
+                        <ItemTemplate>
+                            <asp:Label ID="lblGridAPaid" runat="server" Text='<%# Bind("TotalAmount") %>'></asp:Label>
+                        </ItemTemplate>
+                    </asp:TemplateField>
                     <asp:TemplateField HeaderText="Amount Paid">
                         <EditItemTemplate>
                             <asp:TextBox ID="txtGridPaid" runat="server" Text='<%# Bind("AmountPaid") %>'></asp:TextBox>
@@ -178,7 +207,7 @@
                         </ItemTemplate>
                         <ItemStyle HorizontalAlign="Center" />
                     </asp:TemplateField>
-                    <asp:TemplateField HeaderText="Pending Amount">
+                    <asp:TemplateField HeaderText="Balance">
                         <EditItemTemplate>
                             <asp:TextBox ID="txtGridPending" runat="server" Text='<%# Bind("BalanceAmount") %>'></asp:TextBox>
                         </EditItemTemplate>
@@ -196,18 +225,17 @@
                             <asp:LinkButton ID="btnView" runat="server" CommandName="View" CommandArgument='<%# Eval("PaymentID") %>'>View</asp:LinkButton>
                             &nbsp;|&nbsp;
                             <asp:LinkButton ID="btnEdit" runat="server" CommandName="Change" CommandArgument='<%# Eval("PaymentID") %>'>Edit</asp:LinkButton>
-                            &nbsp;|&nbsp;
+                            <%--&nbsp;|&nbsp;
                             <asp:LinkButton ID="btnDelete" runat="server" CommandName="Delete">Delete</asp:LinkButton>
-                            &nbsp;&nbsp;
+                            &nbsp;&nbsp;--%>
                         </ItemTemplate>
                         <ItemStyle HorizontalAlign="Center" />
                     </asp:TemplateField>
-                    <asp:TemplateField HeaderText="Generate Receipt">
+                    <asp:TemplateField HeaderText="Receipt">
                         <ItemTemplate>
                             <asp:LinkButton ID="btnGenerateReceipt" runat="server"
                                 CommandName="GenerateReceipt"
-                                CommandArgument='<%# Eval("PaymentID") %>'
-                                >Generate Receipt</asp:LinkButton>
+                                CommandArgument='<%# Eval("PaymentID") %>'>Receipt</asp:LinkButton>
                         </ItemTemplate>
                     </asp:TemplateField>
 
