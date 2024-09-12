@@ -46,9 +46,6 @@ namespace CMS_Web
                     appointment_Entity.patientID = Convert.ToInt32(lblPatientId.Text);
                     appointment_Entity.BranchLocation = ddBName.SelectedValue;
                     appointment_Entity.FirstName = ddPName.SelectedValue;
-
-                    //appointment_Entity.LastName = txtLName.Text;
-                    //appointment_Entity.Gender = rbMale.Checked ? "Male" : "Female";
                     appointment_Entity.ContactNumber = txtSearch.Text;
                     appointment_Entity.AppointmentDate = DateTime.Parse(txtDate.Text);
                     appointment_Entity.StartTime = TimeSpan.Parse(txtStartTime.Text);
@@ -173,39 +170,6 @@ namespace CMS_Web
             }
         }
         
-        
-        /// <summary>
-        /// This function is used to update the grid view details
-        /// Created By:Diptimayee
-        /// Created On:24/07/2024
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        //protected void AppointmentGridView_RowUpdating(object sender, GridViewUpdateEventArgs e)
-        //{
-        //    Add_Appointment_BL appointment_BL = new Add_Appointment_BL();
-        //    Add_Appointment_Entity appointment_Entity = new Add_Appointment_Entity();
-        //    try
-        //    {
-        //        int rowIndex = e.RowIndex;
-        //        appointment_Entity.AppointmentID = Convert.ToInt32(AppointmentGridView.DataKeys[rowIndex].Value);
-        //        //appointment_Entity.ContactNumber = ((TextBox)AppointmentGridView.Rows[rowIndex].FindControl("txtGridNumber")).Text;
-        //        appointment_Entity.AppointmentDate = Convert.ToDateTime(((TextBox)AppointmentGridView.Rows[rowIndex].FindControl("txtGridDate")).Text);
-        //        appointment_Entity.StartTime = TimeSpan.Parse(((TextBox)AppointmentGridView.Rows[rowIndex].FindControl("txtGridTime")).Text);
-        //        appointment_Entity.UpdatedDate = DateTime.Now;
-        //        appointment_BL.UpdateAppointmentDetailsBL(appointment_Entity);
-
-        //        AppointmentGridView.EditIndex = -1;
-        //        ShowGridViewDetails();
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        ex.ToString();
-        //    }
-        //    finally
-        //    {
-        //    }
-        //}
         /// <summary>
         /// This function is used to delete the row
         /// Created By:Diptimayee
@@ -256,48 +220,54 @@ namespace CMS_Web
             }
             try
             {
-                Add_Appointment_BL appointmentBL = new Add_Appointment_BL();
-                DataSet patientData = appointmentBL.GetPatientByContactNumberBL(contactNumber);
+                BindPatientNameDrodown(contactNumber);
+               //Add_Appointment_BL appointmentBL = new Add_Appointment_BL();
+                //DataSet patientData = appointmentBL.GetPatientByContactNumberBL(contactNumber);
 
-                if (patientData != null && patientData.Tables.Count > 0 && patientData.Tables[0].Rows.Count > 0)
-                {
+                //if (patientData != null && patientData.Tables.Count > 0 && patientData.Tables[0].Rows.Count > 0)
+                //{
+                    
+                    //ddPName.DataSource = patientData.Tables[0];
+                    //ddPName.DataTextField = "FullName"; // Display full name
+                    //ddPName.DataValueField = "PatientID"; // Store Patient ID
+                    //ddPName.DataBind();
+                    //ddPName.Items.Insert(0, new ListItem("Select Patient Name", ""));
                     //DataRow patientRow = patientData.Tables[0].Rows[0];
-                    ////txtFName.Text = patientRow["FirstName"].ToString();
-                    ////txtLName.Text = patientRow["LastName"].ToString();
-                    //ddPName.SelectedValue= patientRow["FullName"].ToString();
-                    //int patientId = Convert.ToInt32(patientRow["PatientID"]);
-
-                    //txtNumber.Text = patientRow["ContactNumber"].ToString();
-                    //string gender = patientRow["Gender"].ToString();
-                    //if (gender == "Male")
-                    //{
-                    //    rbMale.Checked = true;
-                    //}
-                    //else if (gender == "Female")
-                    //{
-                    //    rbFemale.Checked = true;
-                    //}
-                    //ViewState["PatientID"] = patientId;
-                    ddPName.DataSource = patientData.Tables[0];
-                    ddPName.DataTextField = "FullName"; // Display full name
-                    ddPName.DataValueField = "PatientID"; // Store Patient ID
-                    ddPName.DataBind();
-                    ddPName.Items.Insert(0, new ListItem("Select Patient Name", ""));
-                    //lblPatientId.Text= patientId.ToString();
-                    DataRow patientRow = patientData.Tables[0].Rows[0];
-                    lblPatientId.Text = patientRow["PatientID"].ToString();
+                    //lblPatientId.Text = patientRow["PatientID"].ToString();
                     btnAddDentalHistory.Enabled = true;
-                }
-                else
-                {
-                    Response.Write("<script>alert('No patient found with the provided contact number. Please add the patient.');</script>");
-                    // Clear patient-related fields
-                    ClearPatientInfo();
-                }
+                //}
+                //else
+                //{
+                    //Response.Write("<script>alert('No patient found with the provided contact number. Please add the patient.');</script>");
+                    //// Clear patient-related fields
+                    //ClearPatientInfo();
+                
             }
             catch (Exception ex)
             {
                 Response.Write("<script>alert('An error occurred: " + ex.Message + "');</script>");
+            }
+        }
+        public void BindPatientNameDrodown(string ContactNo)
+        {
+            DataSet ds_Details = new DataSet();
+            Add_Appointment_BL appointment_BL = new Add_Appointment_BL();
+            try
+            {
+                ds_Details = appointment_BL.GetPatientByContactNumberBL(ContactNo);
+                ddPName.DataSource = ds_Details;
+                ddPName.DataTextField = "FullName"; // Display full name
+                ddPName.DataValueField = "PatientID"; // Store Patient ID
+                ddPName.DataBind();
+                ddPName.Items.Insert(0, new ListItem("Select Patient Name", ""));
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            finally
+            {
+                ds_Details.Dispose();
             }
         }
         private void ClearPatientInfo()
@@ -345,9 +315,6 @@ namespace CMS_Web
             txtEndTime.Text = "";
             txtStartTime.Text = "";
             txtSearch.Text = "";
-            //txtNumber.Text = "";
-            //txtFName.Text = "";
-            //txtLName.Text = "";
             ddPName.SelectedIndex = -1;
             ddBName.SelectedIndex = -1;
             ddDoctor.SelectedIndex = -1;
@@ -358,7 +325,7 @@ namespace CMS_Web
             }
         }
             protected void btnAddDentalHistory_Click(object sender, EventArgs e)
-        {
+            {
             if (lblPatientId.Text != null)
             {
                 //string patientId = lblPatientId.Text;
@@ -408,39 +375,27 @@ namespace CMS_Web
                 if (ds.Tables.Count > 0)
                 {
                     DataRow row = ds.Tables[0].Rows[0];
-                    //txtNumber.Text = row["ContactNumber"].ToString();
-                    //txtFName.Text = row["FirstName"].ToString();
-                    //txtLName.Text = row["LastName"].ToString();
                     txtSearch.Text= row["ContactNumber"].ToString();
                     lblPatientId.Text = row["PatientId"].ToString();
                     txtDate.Text =  Convert.ToDateTime(row["AppointmentDate"]).ToString("yyyy-MM-dd");
                     txtStartTime.Text= row["StartTime"].ToString();
                     txtEndTime.Text= row["EndTime"].ToString();
                     txtSearch.Text= row["ContactNumber"].ToString();
-                    //string gender = row["Gender"].ToString();
-                    //if (gender == "Male")
-                    //{
-                    //    rbMale.Checked = true;
-                    //}
-                    //else if (gender == "Female")
-                    //{
-                    //    rbFemale.Checked = true;
-                    //}
-                    //ddPName.SelectedValue = row["PatientId"].ToString();
                     BindTreatmentDetailsDrodown();
                     ddTreatment.SelectedValue = row["TreatmentNameID"].ToString();
                     BindDentistDropdown();
                     ddDoctor.Text= row["DoctorId"].ToString();
                     BindBranchDropdown();
                     ddBName.Text = row["BranchLocation"].ToString();
-                    if (row["PatientId"] != DBNull.Value)
-                    {
-                        // Ensure the dropdown list is populated before setting the value
-                        if (ddPName.Items.Count > 1)
-                        {
+                    BindPatientNameDrodown(txtSearch.Text);
+                    //if (row["PatientId"] != DBNull.Value)
+                    //{
+                    //    // Ensure the dropdown list is populated before setting the value
+                    //    if (ddPName.Items.Count > 1)
+                    //    {
                             ddPName.SelectedValue = row["PatientId"].ToString();
-                        }
-                    }
+                    //    }
+                    //}
                     SetFieldsReadOnly(true);
                 }
             }
@@ -452,9 +407,6 @@ namespace CMS_Web
         private void SetFieldsReadOnly(bool isReadOnly)
         {
             txtSearch.ReadOnly = true;
-            //txtFName.ReadOnly = isReadOnly;
-            //txtLName.ReadOnly = isReadOnly;
-            //txtNumber.ReadOnly = isReadOnly;
             ddPName.Enabled = !isReadOnly;
             txtStartTime.ReadOnly = isReadOnly;
             txtEndTime.ReadOnly = isReadOnly;

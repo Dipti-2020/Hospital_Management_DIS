@@ -32,21 +32,15 @@
         document.addEventListener('DOMContentLoaded', function () {
             const rbExistingFolder = document.getElementById('<%= rbExistingFolder.ClientID %>');
             const rbNewFolder = document.getElementById('<%= rbNewFolder.ClientID %>');
-            const lblExistingFolder = document.getElementById('<%= lblExistingFolder.ClientID %>');
             const ddExistingFolder = document.getElementById('<%= ddExistingFolder.ClientID %>');
-            const lblNewFolder = document.getElementById('<%= lblNewFolder.ClientID %>');
             const txtNewFolder = document.getElementById('<%= txtNewFolder.ClientID %>');
 
             function toggleFolderFields() {
                 if (rbExistingFolder.checked) {
-                    lblExistingFolder.style.display = 'block';
                     ddExistingFolder.style.display = 'block';
-                    lblNewFolder.style.display = 'none';
                     txtNewFolder.style.display = 'none';
                 } else if (rbNewFolder.checked) {
-                    lblExistingFolder.style.display = 'none';
                     ddExistingFolder.style.display = 'none';
-                    lblNewFolder.style.display = 'block';
                     txtNewFolder.style.display = 'block';
                 }
             }
@@ -148,7 +142,7 @@
                         <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="90px" OnClick="btnCancel_Click" />
                     </div>
                     <div class="modal fade" id="report" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
-                        <div class="modal-dialog modal-lg">
+                        <div class="modal-dialog modal-xl">
                             <div class="modal-content">
                                 <div class="modal-header">
                                     <h5 class="modal-title" id="staticBackdropLabel">ADD MEDICAL REPORT</h5>
@@ -177,12 +171,13 @@
                                         <div class="col-lg-4">
                                             <asp:TextBox ID="txtDocName" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                                         </div>
-                                        <div class="col-lg-2">
-                                            <asp:Label ID="lblExistingFolder" runat="server" Text=""></asp:Label>
-                                        </div>
-                                        <div class="col-lg-4">
+                                        <div class="col-lg-3">
                                             <asp:DropDownList ID="ddExistingFolder" CssClass="form-control form-select textboxCss" runat="server">
                                             </asp:DropDownList>
+                                        </div>
+                                        <div class="col-lg-3">
+
+                                            <asp:TextBox ID="txtNewFolder" CssClass="form-control textboxCss" runat="server"></asp:TextBox>
                                         </div>
                                     </div>
                                     <div class="row mb-2">
@@ -191,12 +186,6 @@
                                         </div>
                                         <div class="col-lg-4">
                                             <asp:FileUpload ID="fileUplaodAttached" runat="server" CssClass="form-control" AllowMultiple="true" />
-                                        </div>
-                                        <div class="col-lg-2">
-                                            <asp:Label ID="lblNewFolder" runat="server" Text=""></asp:Label>
-                                        </div>
-                                        <div class="col-lg-4">
-                                            <asp:TextBox ID="txtNewFolder" CssClass="form-control textboxCss" runat="server"></asp:TextBox>
                                         </div>
                                     </div>
                                     <div class="row mb-2">
@@ -338,13 +327,13 @@
                             <asp:LinkButton ID="btnView" runat="server" CommandName="View" CommandArgument='<%# Eval("TreatmentDetailsID") %>'>View</asp:LinkButton>
                             &nbsp;|&nbsp;
                             <asp:LinkButton ID="btnEdit" runat="server" CommandName="EditInfo" CommandArgument='<%# Eval("TreatmentDetailsID") %>'>Edit</asp:LinkButton>
-                            &nbsp;|&nbsp;
+                            <%--&nbsp;|&nbsp;
                         <asp:LinkButton ID="btnDelete" runat="server" CommandName="Delete">Delete</asp:LinkButton>
-                            &nbsp;&nbsp;
+                            &nbsp;&nbsp;--%>
                         </ItemTemplate>
                         <ItemStyle HorizontalAlign="Center" />
                     </asp:TemplateField>
-                    <asp:TemplateField HeaderText="Go to Payment Screen">
+                    <asp:TemplateField HeaderText="Payment Screen">
                         <ItemTemplate>
                             <asp:LinkButton ID="btnPaymentDetails" runat="server"
                                 CommandName="PaymentStatus"

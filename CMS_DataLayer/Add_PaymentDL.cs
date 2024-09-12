@@ -249,7 +249,7 @@ namespace CMS_DataLayer
                     connection.Open();
                     MySqlCommand cmd = new MySqlCommand("Show_Payment_Details", connection);
                     cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.Parameters.AddWithValue("p_TreatmentPlanId", TreatmentID);
+                    cmd.Parameters.AddWithValue("p_TreatmentDetailsId", TreatmentID);
                     MySqlDataAdapter da = new MySqlDataAdapter(cmd);
                     DataSet ds_grid = new DataSet();
                     da.Fill(ds_grid);

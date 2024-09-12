@@ -427,12 +427,13 @@ namespace CMS_Web
                                 string relativePath = "~/PatientDocuments/" + patientId + "/" + documentTypeName + "/" + folderName + "/" + Path.GetFileName(filePath);
                                 attachDocumentLink = ResolveUrl(relativePath);
 
+                                //fileLinks.Add($"<div><strong>{fileName}</strong><br/>" +
+                                //    $"<a href='#' class='btn btn-info btn-sm' data-bs-toggle='modal' data-bs-target='#docModal' data-url='{attachDocumentLink}'>View</a>" +
+
+                                //    $" <a href='AddTreatmentDetails.aspx?action=delete&fileName={HttpUtility.UrlEncode(fileName)}' class='btn btn-danger btn-sm'>Delete</a></div>");
+
                                 fileLinks.Add($"<div><strong>{fileName}</strong><br/>" +
-                                    $"<a href='#' class='btn btn-info btn-sm' data-bs-toggle='modal' data-bs-target='#docModal' data-url='{attachDocumentLink}'>View</a>" +
-
-                                    $" <a href='AddTreatmentDetails.aspx?action=delete&fileName={HttpUtility.UrlEncode(fileName)}' class='btn btn-danger btn-sm'>Delete</a></div>");
-
-
+                                     $"<a href='#' class='btn btn-info btn-sm' data-bs-toggle='modal' data-bs-target='#docModal' data-url='{attachDocumentLink}'>View</a></div>");
                                 Add_TreatmentDetails_Entity entity = new Add_TreatmentDetails_Entity
                                 {
                                     DoctorID = ViewState["DoctorId"] != null ? Convert.ToInt32(ViewState["DoctorId"]) : 0,
@@ -538,9 +539,6 @@ namespace CMS_Web
         /// <param name="isReadOnly"></param>
         private void SetFieldsReadOnly(bool isReadOnly)
         {
-            //txtAId.ReadOnly = isReadOnly;
-            //txtDName.ReadOnly = isReadOnly;
-            //txtPName.ReadOnly = isReadOnly;
             txtAId.ReadOnly = true; 
             txtDName.ReadOnly = true; 
             txtPName.ReadOnly = true;
@@ -625,7 +623,7 @@ namespace CMS_Web
                     string fileUrl = ResolveUrl("~/PatientDocuments/" + patientId + "/" + documentTypeName + "/" + folderName + "/" + fileName);
                     sb.AppendFormat("<div><strong>{0}</strong><br/>", fileName);
                     sb.AppendFormat("<a href='#' class='btn btn-info btn-sm btn-view' data-url='{0}'>View</a>", ResolveUrl(fileUrl));
-                    sb.AppendFormat("<a href='AddTreatmentDetails.aspx?action=delete&fileName={0}' class='btn btn-danger btn-sm'>Delete</a></div><br/>", HttpUtility.UrlEncode(fileName));
+                    //sb.AppendFormat("<a href='AddTreatmentDetails.aspx?action=delete&fileName={0}' class='btn btn-danger btn-sm'>Delete</a></div><br/>", HttpUtility.UrlEncode(fileName));
                 }
                 litFileLinks.Text = sb.ToString();
             }
@@ -663,32 +661,6 @@ namespace CMS_Web
             {
             }
         }
-        private void DeleteFile(string fileName)
-        {
-            try
-            {
-                //string patientId = ViewState["PatientId"]?.ToString() ?? "UnknownPatient";
-                string patientId = ViewState["PatientId"]?.ToString();
-
-                if (patientId == "UnknownPatient")
-                {
-                    Response.Write("<script>alert('Patient ID is unknown. Cannot delete file.');</script>");
-                    return;
-                }
-                string folderPath = Server.MapPath("~/PatientDocuments/" + patientId);
-                string filePath = Path.Combine(folderPath, fileName);
-
-                if (File.Exists(filePath))
-                {
-                    File.Delete(filePath);
-
-                }
-            }
-            catch (Exception ex)
-            {
-                Response.Write("<script>alert('Error deleting file: " + ex.Message + "');</script>");
-            }
-        }
-
+        
     }
 }

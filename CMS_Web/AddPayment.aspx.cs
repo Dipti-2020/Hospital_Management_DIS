@@ -69,9 +69,9 @@ namespace CMS_Web
                 }
                 BindPaymentMethodDropdown();
                 BindInstallmentPlanDropdown();
-                if (int.TryParse(treatmentnameId, out int treatmentId))
+                if (int.TryParse(treatmentdetailsID, out int tId1))
                 {
-                    ShowGridViewDetails(treatmentId);
+                    ShowGridViewDetails(tId1);
                 }
                 else
                 {
@@ -215,7 +215,7 @@ namespace CMS_Web
                         btnSave.Text = "Save";
                     }
                     clearForm();
-                        ShowGridViewDetails(entity.TreatmentPlanID);
+                        ShowGridViewDetails(entity.TreatmentDetailslID);
                        
                     
                 }

@@ -27,26 +27,26 @@
         }
 
         @media print {
-    table {
-        border-collapse: collapse; /* Ensure borders collapse properly */
-        width: 100%; /* Ensure table spans full width */
-    }
+            table {
+                border-collapse: collapse; /* Ensure borders collapse properly */
+                width: 100%; /* Ensure table spans full width */
+            }
 
-    th, td {
-        border: none; /* Remove borders from all cells */
-        padding: 8px; /* Add padding for readability */
-        text-align: left; /* Align text to the left */
-        vertical-align: top;
-    }
+            th, td {
+                border: none; /* Remove borders from all cells */
+                padding: 8px; /* Add padding for readability */
+                text-align: left; /* Align text to the left */
+                vertical-align: top;
+            }
 
-    tr {
-        border-bottom: none; /* Ensure there is no bottom border for rows */
-    }
+            tr {
+                border-bottom: none; /* Ensure there is no bottom border for rows */
+            }
 
-    .print-button {
-        display: none; /* Hide the print button during print */
-    }
-}
+            .print-button {
+                display: none; /* Hide the print button during print */
+            }
+        }
     </style>
     <%--<script type="text/javascript">
         function printReceipt() {
@@ -135,10 +135,10 @@
             </div>
             <div class="row">
                 <div class="col">
-                    <asp:Label ID="lblId" runat="server"></asp:Label>
+                    <asp:Label ID="lblId" runat="server" Font-Bold="true"></asp:Label>
                 </div>
                 <div class="col-lg-2 text-end">
-                    <asp:Label ID="lblHDateValue" runat="server"></asp:Label>
+                    <asp:Label ID="lblHDateValue" runat="server" Font-Bold="true"></asp:Label>
                 </div>
 
             </div>
@@ -314,109 +314,47 @@
             <div class="row mb-2">
                 <div class="col">
                     <asp:Repeater ID="rptClinicalNotes" runat="server">
-                    <ItemTemplate>
-                        <div class="clinical-note">
-                            <asp:Label ID="lblSerialNo" runat="server" Text='<%# (Container.ItemIndex + 1).ToString() + ". " %>' />
-                            <asp:Label ID="lblNote" runat="server" Text='<%# Eval("Notes") %>' />
-                        </div>
-                    </ItemTemplate>
-                </asp:Repeater>
+                        <ItemTemplate>
+                            <div class="clinical-note">
+                                <asp:Label ID="lblSerialNo" runat="server" Text='<%# (Container.ItemIndex + 1).ToString() + ". " %>' />
+                                <asp:Label ID="lblNote" runat="server" Text='<%# Eval("Notes") %>' />
+                            </div>
+                        </ItemTemplate>
+                    </asp:Repeater>
                 </div>
             </div>
-            <%--<div class="row mb-2">
-                <div class="col">
-                    <asp:Label ID="lblValue2" runat="server"></asp:Label>
-                </div>
-            </div>
-            <div class="row mb-2">
-                <div class="col">
-                    <asp:Label ID="lblValue3" runat="server"></asp:Label>
-                </div>
-            </div>--%>
-            <%--<div class="row mb-2">
-                <div class="col-lg-8">
-                    <asp:Label ID="lblTreatment" runat="server" Text="TREATMENT PLAN:" Font-Bold="true" Font-Size="Larger"></asp:Label>
-                </div>
-            </div>
-            <div class="row mb-2">
-                <div class="col">
-                    <table class="table table-bordered">
-                        <tr>
-
-                            <asp:Label ID="lblTreatmentValue" runat="server" CssClass="form-control"></asp:Label>
-
-                        </tr>
-                    </table>
-                </div>
-            </div>--%>
+            
             <div class="row mb-2">
                 <div class="col">
                     <asp:Label ID="lblPlan" runat="server" Text="TREATMENT DETAILS:" Font-Bold="true" Font-Size="Larger"></asp:Label>
-                    <%--<table class="table table-bordered">
-
-                        <tr>
-                            <th>
-                                <asp:Label ID="lblDate" runat="server" Text="Date:"></asp:Label></th>
-                            <th>
-                                <asp:Label ID="lblTreatmentName" runat="server" Text="Treatment Name:"></asp:Label></th>
-                            <th>
-                                <asp:Label ID="lblFurtherValue" runat="server" Text="Further Treatment Advised:"></asp:Label></th>
-                        </tr>
-
-                        <tr>
-                            <td>
-                                <asp:Label ID="lblDate1" runat="server"></asp:Label>
-                            </td>
-                            <td>
-                                <asp:Label ID="lblTreatmentName1" runat="server"></asp:Label>
-                            </td>
-                            <td>
-                                <asp:Label ID="lblFurtherValue1" runat="server"></asp:Label>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <asp:Label ID="lblDate2" runat="server"></asp:Label>
-                            </td>
-                            <td>
-                                <asp:Label ID="lblTreatmentName2" runat="server"></asp:Label>
-                            </td>
-                            <td>
-                                <asp:Label ID="lblFurtherValue2" runat="server"></asp:Label>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <asp:Label ID="lblDate3" runat="server"></asp:Label>
-                            </td>
-                            <td>
-                                <asp:Label ID="lblTreatmentName3" runat="server"></asp:Label>
-                            </td>
-                            <td>
-                                <asp:Label ID="lblFurtherValue3" runat="server"></asp:Label>
-                            </td>
-                        </tr>
-                    </table>--%>
+                    
                     <asp:Repeater ID="rptTreatmentDetails" runat="server">
-                    <HeaderTemplate>
-                        <table class="table table-bordered">
+                        <HeaderTemplate>
+                            <table class="table table-bordered">
+                                <tr>
+                                    <th>
+                                        <asp:Label ID="lblDate" runat="server" Text="Date:"></asp:Label></th>
+                                    <th>
+                                        <asp:Label ID="lblTreatmentName" runat="server" Text="Treatment Name:"></asp:Label></th>
+                                    <th>
+                                        <asp:Label ID="lblFurtherValue" runat="server" Text="Further Treatment Advised:"></asp:Label></th>
+                                </tr>
+                        </HeaderTemplate>
+                        <ItemTemplate>
                             <tr>
-                                <th><asp:Label ID="lblDate" runat="server" Text="Date:"></asp:Label></th>
-                                <th><asp:Label ID="lblTreatmentName" runat="server" Text="Treatment Name:"></asp:Label></th>
-                                <th><asp:Label ID="lblFurtherValue" runat="server" Text="Further Treatment Advised:"></asp:Label></th>
+                                <td>
+                                    <asp:Label ID="lblDate" runat="server" Text='<%# Eval("AppointmentDate", "{0:yyyy-MM-dd}") %>' /></td>
+                                <td>
+                                    <asp:Label ID="lblTreatmentName" runat="server" Text='<%# Eval("TreatmentPlanName") %>' /></td>
+                                <td>
+                                    <asp:Label ID="lblFurtherValue" runat="server" Text='<%# Eval("MedicationNotes") %>' /></td>
                             </tr>
-                    </HeaderTemplate>
-                    <ItemTemplate>
-                        <tr>
-                            <td><asp:Label ID="lblDate" runat="server" Text='<%# Eval("AppointmentDate", "{0:yyyy-MM-dd}") %>' /></td>
-                            <td><asp:Label ID="lblTreatmentName" runat="server" Text='<%# Eval("TreatmentPlanName") %>' /></td>
-                            <td><asp:Label ID="lblFurtherValue" runat="server" Text='<%# Eval("MedicationNotes") %>' /></td>
-                        </tr>
-                    </ItemTemplate>
-                    <FooterTemplate>
-                        </table>
-                    </FooterTemplate>
-                </asp:Repeater>
+                        </ItemTemplate>
+                        <FooterTemplate>
+                            </table>
+                   
+                        </FooterTemplate>
+                    </asp:Repeater>
                 </div>
             </div>
             <div class="row mb-2">
@@ -439,20 +377,17 @@ prognosis of the procedure"></asp:Label>
             <div class="row mb-2">
                 <div class="col">
                     <asp:Label ID="lblPoint3" runat="server" Text="3. I understand the details of the procedure and in case of any unexplained complication during or subsequent to 
-treatment, will not hold either the treating doctor or the hospital authority responsible"
-                        ></asp:Label>
+treatment, will not hold either the treating doctor or the hospital authority responsible"></asp:Label>
                 </div>
             </div>
             <div class="row mb-2">
                 <div class="col">
-                    <asp:Label ID="lblPoint4" runat="server" Text="4. I am willing to undergo the treatment"
-                        ></asp:Label>
+                    <asp:Label ID="lblPoint4" runat="server" Text="4. I am willing to undergo the treatment"></asp:Label>
                 </div>
             </div>
             <div class="row mb-2">
                 <div class="col">
-                    <asp:Label ID="lblPoint5" runat="server" Text="I hereby specify that the medical information provided to the doctor is the best of my knowledge"
-                        ></asp:Label>
+                    <asp:Label ID="lblPoint5" runat="server" Text="I hereby specify that the medical information provided to the doctor is the best of my knowledge"></asp:Label>
                 </div>
             </div>
             <div class="row mb-2">
@@ -461,29 +396,20 @@ treatment, will not hold either the treating doctor or the hospital authority re
             <div class="row mb-2"></div>
             <div class="row mb-2">
                 <div class="col text-lg-start">
-                    <asp:Label ID="lblPoint6" runat="server" Text="Doctor Signature"></asp:Label>
+                    <asp:Label ID="lblPoint6" runat="server" Text="Signature"></asp:Label>
                 </div>
                 <div class="col text-end">
-                    <asp:Label ID="lblPoint7" runat="server" Text="Patient Signature"></asp:Label>
+                    <asp:Label ID="lblPoint7" runat="server" Text="Signature"></asp:Label>
                 </div>
             </div>
-
-            <%-- <div class="row mb-2">
-                <div class="col">
-                    <asp:Label ID="lblFurther" runat="server" Text="FURTHER TREATMENT ADVISED:" Font-Bold="true" Font-Size="Larger"></asp:Label>
+            <div class="row mb-2">
+                <div class="col text-lg-start">
+                    <asp:Label ID="lblPoint8" runat="server" Text="(Doctor)"></asp:Label>
                 </div>
-            </div>--%>
-            <%--<div class="row mb-2">
-                <div class="col">
-                    <table class="table table-bordered">
-                        <tr>
-
-                            <asp:Label ID="lblFurtherValue" runat="server" CssClass="form-control" TextMode="MultiLine"></asp:Label>
-                        </tr>
-                    </table>
-
+                <div class="col text-end">
+                    <asp:Label ID="lblPoint9" runat="server" Text="(Parent/Guardian, if minor)"></asp:Label>
                 </div>
-            </div>--%>
+            </div>
         </asp:Panel>
     </div>
 

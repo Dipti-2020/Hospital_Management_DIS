@@ -285,15 +285,6 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.TextBox txtDocName;
 
         /// <summary>
-        /// lblExistingFolder control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblExistingFolder;
-
-        /// <summary>
         /// ddExistingFolder control.
         /// </summary>
         /// <remarks>
@@ -301,6 +292,15 @@ namespace CMS_Web
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddExistingFolder;
+
+        /// <summary>
+        /// txtNewFolder control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtNewFolder;
 
         /// <summary>
         /// lblAttachedReport control.
@@ -319,24 +319,6 @@ namespace CMS_Web
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.FileUpload fileUplaodAttached;
-
-        /// <summary>
-        /// lblNewFolder control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblNewFolder;
-
-        /// <summary>
-        /// txtNewFolder control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtNewFolder;
 
         /// <summary>
         /// lblDocDate control.
