@@ -48,35 +48,7 @@
             }
         }
     </style>
-    <%--<script type="text/javascript">
-        function printReceipt() {
-            // Get the content of the PrintPanel
-            var printContent = document.getElementById('<%= PrintPanel.ClientID %>').innerHTML;
-
-            // Create a new window for printing
-            var printWindow = window.open('', '', 'height=600,width=800');
-
-            // Write the content to the new window
-            printWindow.document.open();
-            printWindow.document.write('<html><head><title>Print</title>');
-            printWindow.document.write('<link href="Content/bootstrap.min.css" rel="stylesheet" />'); // Include your CSS here
-            printWindow.document.write('<style>');
-            printWindow.document.write('table { border-collapse: collapse; width: 100%; }');
-            printWindow.document.write('th, td { border: 1px solid black; padding: 8px; text-align: left; }');
-            printWindow.document.write('tr { border-bottom: 1px solid black; }');
-            printWindow.document.write('@media print { .print-button { display: none; } }'); // Hide print button in print view
-            printWindow.document.write('</style>');
-            printWindow.document.write('</head><body>');
-            printWindow.document.write(printContent);
-            printWindow.document.write('</body></html>');
-
-            // Close the document and trigger the print dialog
-            printWindow.document.close();
-            printWindow.focus();
-            printWindow.print();
-        }
-</script>--%>
-    <script type="text/javascript">
+        <script type="text/javascript">
         function printReceipt() {
             // Get the content of the PrintPanel
             var printContent = document.getElementById('<%= PrintPanel.ClientID %>').innerHTML;
@@ -142,6 +114,8 @@
                 </div>
 
             </div>
+            <div class="row mb-2"></div>
+            <div class="row mb-2"></div>
             <div class="row mb-2">
                 <div class="col-lg-4">
                     <asp:Label ID="lblDetails" runat="server" Text="PATIENT DETAILS:" Font-Bold="true" Font-Size="Larger"></asp:Label>
@@ -392,6 +366,9 @@ treatment, will not hold either the treating doctor or the hospital authority re
             </div>
             <div class="row mb-2">
             </div>
+            <div class="row mb-2"></div>
+            <div class="row mb-2"></div>
+            <div class="row mb-2"></div>
             <div class="row mb-2"></div>
             <div class="row mb-2"></div>
             <div class="row mb-2">
