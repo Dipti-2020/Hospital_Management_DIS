@@ -14,6 +14,17 @@
         });
 
     </script>
+    <script type="text/javascript">
+        function confirmAction(action) {
+            var message = '';
+            if (action === 'save') {
+                message = 'Do you want to save your changes?';
+            } else if (action === 'cancel') {
+                message = 'Do you want to discard your changes?';
+            }
+            return confirm(message);
+        }
+</script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="container p-3">
@@ -79,9 +90,9 @@
                     </div>
                     <div class="col-lg text-end">
                         <asp:Label ID="lblError" runat="server" ForeColor="Red" Visible="False"></asp:Label>
-                        <asp:Button ID="btnSubmit" runat="server" Text="Save" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnSubmit_Click" />
+                        <asp:Button ID="btnSubmit" runat="server" Text="Save" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnSubmit_Click" OnClientClick="return confirmAction('save');" />
                         &nbsp;&nbsp;
-                        <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="90px" OnClick="btnCancel_Click" />
+                        <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="90px" OnClick="btnCancel_Click" OnClientClick="return confirmAction('cancel');" />
                     </div>
                 </div>
             </div>

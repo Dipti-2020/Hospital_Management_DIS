@@ -240,13 +240,15 @@ namespace CMS_Web
         private void clearForm()
         {
             //txtAId.Text = "";
-            txtAmount.Text = "";
+            //txtAmount.Text = "";
             txtDate.Text = "";
             //txtDName.Text = "";
             //txtTPlan.Text = "";
             //txtTreatment.Text = "";
             txtInstallmentAmount.Text = "";
             //txtPName.Text = "";
+            txtTransactionNo.Text = "";
+            txtRemarks.Text = "";
             ddPlanName.SelectedIndex = -1;
             ddPMethod.SelectedIndex = -1;
             ddPType.SelectedIndex = -1;

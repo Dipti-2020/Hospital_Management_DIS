@@ -77,6 +77,7 @@ namespace CMS_DataLayer
                         cmd.Parameters.AddWithValue("p_PaymentType", entity.PaymentType);
                         cmd.Parameters.AddWithValue("p_PaymentMethodID", entity.PaymentMethodID);
                         cmd.Parameters.AddWithValue("p_TransactionNumber", entity.TransactionNumber);
+                        cmd.Parameters.AddWithValue("p_Amountpaid", entity.AmountPaid);
                         cmd.Parameters.AddWithValue("p_TaxPercentage", entity.TaxParcent);
                         cmd.Parameters.AddWithValue("p_TaxAmount", entity.TaxAmount);
                         cmd.Parameters.AddWithValue("p_PaymentDate", entity.PaymentDate);
