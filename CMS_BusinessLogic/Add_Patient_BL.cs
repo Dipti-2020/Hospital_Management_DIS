@@ -148,6 +148,19 @@ namespace CMS_BusinessLogic
             ds_grid = patient_DL.ViewPatientInfoDL(PatientId);
             return ds_grid;
         }
+        public string CheckPatientExistenceBL(string firstName, string contactNumber)
+        {
+            Add_Patient_DL patient_DL = new Add_Patient_DL();
+            try
+            {
+                return patient_DL.CheckPatientExistence(firstName, contactNumber);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.ToString());
+                throw; 
+            }
+        }
         /// <summary>
         /// This function is used to show the grid view details
         /// Created By:Diptimayee

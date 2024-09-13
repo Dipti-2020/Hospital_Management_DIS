@@ -280,7 +280,7 @@
                     </table>
                 </div>
             </div>
-            <div class="row mb-2">
+            <%--<div class="row mb-2">
                 <div class="col-lg-8">
                     <asp:Label ID="lblClinical" runat="server" Text="CLINICAL EXAMINATION:" Font-Bold="true" Font-Size="Larger"></asp:Label>
                 </div>
@@ -296,7 +296,7 @@
                         </ItemTemplate>
                     </asp:Repeater>
                 </div>
-            </div>
+            </div>--%>
             
             <div class="row mb-2">
                 <div class="col">
@@ -307,11 +307,13 @@
                             <table class="table table-bordered">
                                 <tr>
                                     <th>
-                                        <asp:Label ID="lblDate" runat="server" Text="Date:"></asp:Label></th>
+                                        <asp:Label ID="lblDate" runat="server" Text="Date"></asp:Label></th>
                                     <th>
-                                        <asp:Label ID="lblTreatmentName" runat="server" Text="Treatment Name:"></asp:Label></th>
+                                        <asp:Label ID="lblTreatmentName" runat="server" Text="Treatment Name"></asp:Label></th>
                                     <th>
-                                        <asp:Label ID="lblFurtherValue" runat="server" Text="Further Treatment Advised:"></asp:Label></th>
+                                        <asp:Label ID="lblFurtherValue" runat="server" Text="Further Treatment Advised"></asp:Label></th>
+                                    <th>
+                                        <asp:Label ID="lblSerialNo" runat="server" Text="Clinical Examination"/></th>
                                 </tr>
                         </HeaderTemplate>
                         <ItemTemplate>
@@ -322,6 +324,9 @@
                                     <asp:Label ID="lblTreatmentName" runat="server" Text='<%# Eval("TreatmentPlanName") %>' /></td>
                                 <td>
                                     <asp:Label ID="lblFurtherValue" runat="server" Text='<%# Eval("MedicationNotes") %>' /></td>
+                                <td>
+                                    <asp:Label ID="lblNote" runat="server" Text='<%# Eval("Notes") %>' ></asp:Label>
+                                </td>
                             </tr>
                         </ItemTemplate>
                         <FooterTemplate>

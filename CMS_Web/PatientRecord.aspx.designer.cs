@@ -465,24 +465,6 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.Label lblfollowingValue;
 
         /// <summary>
-        /// lblClinical control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblClinical;
-
-        /// <summary>
-        /// rptClinicalNotes control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Repeater rptClinicalNotes;
-
-        /// <summary>
         /// lblPlan control.
         /// </summary>
         /// <remarks>

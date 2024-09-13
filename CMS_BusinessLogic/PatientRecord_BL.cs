@@ -24,6 +24,20 @@ namespace CMS_BusinessLogic
             }
             return Details;
         }
+        public DataSet GetPatientDetailsBL(int PatientID)
+        {
+            DataSet Details = new DataSet();
+            PatientRecord_DL details_DL = new PatientRecord_DL();
+            try
+            {
+                Details = details_DL.GetPatientDetailsDL(PatientID);
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            return Details;
+        }
         public DataSet GetPatientTreatmentDoneBL(int PatientID)
         {
             DataSet TreatmentDone = new DataSet();

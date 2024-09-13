@@ -26,6 +26,7 @@ namespace CMS_Web
                         lblCAdress.Text = "Aura Dental Care, 45/6, Radha Reddy Layout, Carmelaram Post, Sarjapur Rd., Banglore 560035";
                         lblId.Text = $"S.No: {patientId}";
                         lblHDateValue.Text = $"Date: {DateTime.Now.ToShortDateString()}";
+                        LoadPatientInformation(patientId);
                         LoadPatientData(patientId);
                         LoadTreatmentDoneData(patientId);
                         LoadClinicalNotes(patientId);
@@ -48,14 +49,6 @@ namespace CMS_Web
                 if (patientDetailsTable.Rows.Count > 0)
                 {
                     DataRow row = patientDetailsTable.Rows[0];
-                    lblPnameValue.Text = row["PatientName"] != DBNull.Value ? row["PatientName"].ToString() : "N/A";
-                    string age = row["Age"] != DBNull.Value ? row["Age"].ToString() : "N/A";
-                    string sex = row["Sex"] != DBNull.Value ? row["Sex"].ToString() : "N/A";
-                    lblAgeValue.Text = $"{age}/{sex}";
-                    lblOccupationValue.Text = row["Occupation"] != DBNull.Value ? row["Occupation"].ToString() : "N/A";
-                    lblAddressValue.Text = row["Address"] != DBNull.Value ? row["Address"].ToString() : "N/A";
-                    lblPhoneNumberValue.Text = row["PhoneNumber"] != DBNull.Value ? row["PhoneNumber"].ToString() : "N/A";
-                    lblEmailValue.Text = row["Email"] != DBNull.Value ? row["Email"].ToString() : "N/A";
                     lblDentistBeforeValue.Text = row["VisitedDentistBefore"] != DBNull.Value ?
                         (Convert.ToBoolean(row["VisitedDentistBefore"]) ? "Yes" : "No") : "N/A";
                     lblIfYesValue.Text = row["IfYes"] != DBNull.Value ? row["IfYes"].ToString() : "N/A";
@@ -90,7 +83,7 @@ namespace CMS_Web
 
                 else
                 {
-                    lblPnameValue.Text = "No record found.";
+                    //lblPnameValue.Text = "No record found.";
                     lblDibetesValue.Text = "N/A";
                     lblAllergiesValue.Text = "N/A";
                     lblAsthmaValue.Text = "N/A";
@@ -110,13 +103,13 @@ namespace CMS_Web
             }
             else
             {
-                lblPnameValue.Text = "No record found.";
-                lblAgeValue.Text = "N/A";
-                lblMaritalValue.Text = "N/A";
-                lblOccupationValue.Text = "N/A";
-                lblAddressValue.Text = "N/A";
-                lblPhoneNumberValue.Text = "N/A";
-                lblEmailValue.Text = "N/A";
+                //lblPnameValue.Text = "No record found.";
+                //lblAgeValue.Text = "N/A";
+                //lblMaritalValue.Text = "N/A";
+                //lblOccupationValue.Text = "N/A";
+                //lblAddressValue.Text = "N/A";
+                //lblPhoneNumberValue.Text = "N/A";
+                //lblEmailValue.Text = "N/A";
 
                 lblDentistBeforeValue.Text = "N/A";
                 lblIfYesValue.Text = "N/A";
@@ -137,6 +130,38 @@ namespace CMS_Web
                 lblMedicationYesValue.Text = "N/A";
                 lblfollowingValue.Text = "N/A";
             }
+        }
+        private void LoadPatientInformation(int patientId)
+        {
+            PatientRecord_BL record_BL = new PatientRecord_BL();
+            DataSet ds = record_BL.GetPatientDetailsBL(patientId);
+            if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
+            {
+                DataTable patientInfo = ds.Tables[0];
+                if (patientInfo.Rows.Count > 0)
+                {
+                    DataRow row = patientInfo.Rows[0];
+                    lblPnameValue.Text = row["PatientName"] != DBNull.Value ? row["PatientName"].ToString() : "N/A";
+                    string age = row["Age"] != DBNull.Value ? row["Age"].ToString() : "N/A";
+                    string sex = row["Sex"] != DBNull.Value ? row["Sex"].ToString() : "N/A";
+                    lblAgeValue.Text = $"{age}/{sex}";
+                    lblOccupationValue.Text = row["Occupation"] != DBNull.Value ? row["Occupation"].ToString() : "N/A";
+                    lblAddressValue.Text = row["Address"] != DBNull.Value ? row["Address"].ToString() : "N/A";
+                    lblPhoneNumberValue.Text = row["PhoneNumber"] != DBNull.Value ? row["PhoneNumber"].ToString() : "N/A";
+                    lblEmailValue.Text = row["Email"] != DBNull.Value ? row["Email"].ToString() : "N/A";
+                }
+                else
+                {
+                    lblPnameValue.Text = "No record found.";
+                    lblAgeValue.Text = "N/A";
+                    lblMaritalValue.Text = "N/A";
+                    lblOccupationValue.Text = "N/A";
+                    lblAddressValue.Text = "N/A";
+                    lblPhoneNumberValue.Text = "N/A";
+                    lblEmailValue.Text = "N/A";
+                }
+            }
+
         }
         private void LoadTreatmentDoneData(int patientId)
         {
@@ -223,13 +248,13 @@ namespace CMS_Web
                 if (ds_clinical != null && ds_clinical.Tables.Count > 0)
                 {
                     DataTable dt_notes = ds_clinical.Tables[0];
-                    rptClinicalNotes.DataSource = dt_notes;
-                    rptClinicalNotes.DataBind();
+                    rptTreatmentDetails.DataSource = dt_notes;
+                    rptTreatmentDetails.DataBind();
                 }
                 else
                 {
-                    rptClinicalNotes.DataSource = null;
-                    rptClinicalNotes.DataBind();
+                    rptTreatmentDetails.DataSource = null;
+                    rptTreatmentDetails.DataBind();
                 }
             }
             catch (Exception ex)

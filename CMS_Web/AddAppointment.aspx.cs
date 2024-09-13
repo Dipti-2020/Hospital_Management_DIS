@@ -54,7 +54,7 @@ namespace CMS_Web
                     appointment_Entity.TreatmentNameID = Convert.ToInt32(ddTreatment.SelectedValue);
                     appointment_Entity.DoctorInChargeID = Convert.ToInt32(ddDoctor.SelectedValue);
                     appointment_Entity.CreatedBy = "admin";
-
+                    lblPatientId.Text = ddPName.SelectedValue;
                     appointment_Entity.TreatmentStatus = string.IsNullOrEmpty(appointment_Entity.TreatmentStatus) ? "No treatment details" : appointment_Entity.TreatmentStatus;
                     if (btnSave.Text == "Save")
                     {

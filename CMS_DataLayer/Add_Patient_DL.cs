@@ -293,6 +293,40 @@ namespace CMS_DataLayer
                 }
             }
         }
+        public string CheckPatientExistence(string firstName, string contactNumber)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+
+                    using (var cmd = new MySqlCommand("CheckPatientExistence", connection))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.AddWithValue("p_FirstName", firstName);
+                        cmd.Parameters.AddWithValue("p_ContactNumber", contactNumber);
+                        MySqlParameter messageParam = new MySqlParameter("p_Message", MySqlDbType.VarChar, 255)
+                        {
+                            Direction = ParameterDirection.Output
+                        };
+                        cmd.Parameters.Add(messageParam);
+                        cmd.ExecuteNonQuery();
+                        string message = messageParam.Value.ToString();
+                        return message;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
         /// <summary>
         /// This function is used to show the grid view details
         /// Created By:Diptimayee

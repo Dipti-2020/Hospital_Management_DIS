@@ -115,7 +115,7 @@
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
-                        <asp:Label ID="lblNotes" runat="server" Text="Notes:"></asp:Label>
+                        <asp:Label ID="lblNotes" runat="server" Text="Clinical Examination:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtNotes" runat="server" CssClass="form-control textboxCss"></asp:TextBox>

@@ -112,13 +112,17 @@
                         <asp:Label ID="lblBirthDate" runat="server" Text="Birth Date:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:TextBox ID="txtBirthDate" runat="server" TextMode="Date" CssClass="form-control textboxCss" AutoPostBack="true" OnTextChanged="txtBirthDate_TextChanged"></asp:TextBox>
+                        <asp:TextBox ID="txtBirthDate" runat="server" TextMode="Date" CssClass="form-control textboxCss"></asp:TextBox>
                    </div>
                     <div class="col-lg-2">
                         <asp:Label ID="lblAge" runat="server" Text="Age:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtAge" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
+                        <asp:RangeValidator ID="rvAge" runat="server" ControlToValidate="txtAge" 
+        MinimumValue="0" MaximumValue="120" Type="Integer" 
+        ErrorMessage="Please enter a valid age (0-120)" 
+        ForeColor="Red" />
                     </div>
                 </div>
                 <div class="row mb-2">

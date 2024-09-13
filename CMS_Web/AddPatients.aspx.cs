@@ -32,7 +32,7 @@ namespace CMS_Web
         {
             if (ValidateInput())
             {
-
+                CalculateAge();
                 Add_Patient_Entity patient_Entity = new Add_Patient_Entity();
                 Add_Patient_BL patient_BL = new Add_Patient_BL();
                 try
@@ -92,6 +92,15 @@ namespace CMS_Web
                     patient_Entity.Allergies = cbAllergies.Checked ? "Yes" : "No";
                     if (btnSave.Text == "Save")
                     {
+                        
+                        string message = patient_BL.CheckPatientExistenceBL(patient_Entity.FirstName, patient_Entity.ContactNumber);
+                        if (message.Contains("Patient already exists"))
+                        {
+                            // Notify the user that the patient already exists
+                            Response.Write("<script>alert('" + message + "');</script>");
+                            return;
+                        }
+
                         patient_Entity.CreatedDate = DateTime.Now;
                         patient_BL.SavePatientDetailsBL(patient_Entity);
                         ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Patient added successfully!');", true);
@@ -454,6 +463,7 @@ namespace CMS_Web
         {
             try
             {
+                clearForm();
                 Add_Patient_BL patient_BL = new Add_Patient_BL();
                 DataSet ds = patient_BL.ViewPatientInfoBL(PatientId);
                 if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
@@ -541,6 +551,29 @@ namespace CMS_Web
             ddCity.Enabled = !isReadOnly;
             ddCountry.Enabled = !isReadOnly;
             ddState.Enabled = !isReadOnly;
+        }
+        private void CalculateAge()
+        {
+            string input = txtBirthDate.Text.Trim();
+            bool isValidDate = validateTime(input);  // Assuming validateTime is a custom method for validation
+
+            if (isValidDate && !string.IsNullOrEmpty(input))
+            {
+                DateTime birthDate;
+                if (DateTime.TryParse(input, out birthDate))
+                {
+                    DateTime today = DateTime.Today;
+                    int age = today.Year - birthDate.Year;
+                    if (birthDate > today.AddYears(-age))
+                        age--;
+
+                    txtAge.Text = age.ToString();
+                }
+            }
+            else
+            {
+                txtAge.Text = string.Empty;  // Clear the age if the birthdate is not valid
+            }
         }
 
     }
