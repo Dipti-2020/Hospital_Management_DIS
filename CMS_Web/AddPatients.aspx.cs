@@ -96,7 +96,6 @@ namespace CMS_Web
                         string message = patient_BL.CheckPatientExistenceBL(patient_Entity.FirstName, patient_Entity.ContactNumber);
                         if (message.Contains("Patient already exists"))
                         {
-                            // Notify the user that the patient already exists
                             Response.Write("<script>alert('" + message + "');</script>");
                             return;
                         }
@@ -190,28 +189,28 @@ namespace CMS_Web
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        protected void txtBirthDate_TextChanged(object sender, EventArgs e)
-        {
-            string input = txtBirthDate.Text.Trim();
-            bool isValidDate = validateTime(txtBirthDate.Text);
-            if(isValidDate)
-            {
-                if (!string.IsNullOrEmpty(txtBirthDate.Text))
-                {
-                    DateTime birthDate;
-                    if (DateTime.TryParse(txtBirthDate.Text, out birthDate))
-                    {
-                        DateTime today = DateTime.Today;
-                        int age = today.Year - birthDate.Year;
-                        if (birthDate > today.AddYears(-age))
-                            age--;
+        //protected void txtBirthDate_TextChanged(object sender, EventArgs e)
+        //{
+        //    string input = txtBirthDate.Text.Trim();
+        //    bool isValidDate = validateTime(txtBirthDate.Text);
+        //    if(isValidDate)
+        //    {
+        //        if (!string.IsNullOrEmpty(txtBirthDate.Text))
+        //        {
+        //            DateTime birthDate;
+        //            if (DateTime.TryParse(txtBirthDate.Text, out birthDate))
+        //            {
+        //                DateTime today = DateTime.Today;
+        //                int age = today.Year - birthDate.Year;
+        //                if (birthDate > today.AddYears(-age))
+        //                    age--;
 
-                        txtAge.Text = age.ToString();
-                    }
-                }
-                
-            }
-        }
+        //                txtAge.Text = age.ToString();
+        //            }
+        //        }
+
+        //    }
+        //}
         private bool validateTime(string dateInString)
         {
             DateTime temp;
@@ -506,9 +505,6 @@ namespace CMS_Web
                     {
                         cbAllergies.Checked = false;
                     }
-                    //rbMale.Enabled = false;
-                    //rbFemale.Enabled = false;
-                    //cbAllergies.Enabled = false;
                     BindKnowAboutUsDropdDown();
                     ddCountry.SelectedValue = row["CountryID"].ToString();
                     int countryid = Convert.ToInt32(ddCountry.SelectedValue);
@@ -555,7 +551,7 @@ namespace CMS_Web
         private void CalculateAge()
         {
             string input = txtBirthDate.Text.Trim();
-            bool isValidDate = validateTime(input);  // Assuming validateTime is a custom method for validation
+            bool isValidDate = validateTime(input);  
 
             if (isValidDate && !string.IsNullOrEmpty(input))
             {
