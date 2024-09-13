@@ -121,6 +121,8 @@ namespace CMS_Web
             txtBranchName.Text = "";
             ddState.SelectedIndex = -1;
             ddCity.SelectedIndex = -1;
+            lblError.Text = "";
+            lblError.Visible = false;
         }
         public bool ValidateInput() 
         {
@@ -394,7 +396,8 @@ namespace CMS_Web
                 int clinicId = Convert.ToInt32(e.CommandArgument);
                 ViewClinicInfo(clinicId);
                 SetFieldsReadOnly(true);
-                
+                btnSubmit.Enabled = false;
+                btnCancel.Enabled = false;
             }
             if (e.CommandName == "EditInfo")
             {
@@ -403,6 +406,8 @@ namespace CMS_Web
                 ViewClinicInfo(clinicId);
                 SetFieldsReadOnly(false);
                 btnSubmit.Text = "Update";
+                btnSubmit.Enabled = true;
+                btnCancel.Enabled = true;
             }
         }
         private void ViewClinicInfo(int ClinicId)

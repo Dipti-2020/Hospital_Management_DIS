@@ -414,6 +414,8 @@ namespace CMS_Web
                 int DoctorId = Convert.ToInt32(e.CommandArgument);
                 SetFieldsReadOnly(true);
                 View_DoctorInfo(DoctorId);
+                btnSubmit.Enabled = false;
+                btnCancel.Enabled = false;
             }
             if (e.CommandName == "EditInfo")
             {
@@ -423,6 +425,8 @@ namespace CMS_Web
                 View_DoctorInfo(DoctorId);
                 SetFieldsReadOnly(false);
                 btnSubmit.Text = "Update";
+                btnSubmit.Enabled = true;
+                btnCancel.Enabled = true;
             }
         }
         private void View_DoctorInfo(int DoctorId)

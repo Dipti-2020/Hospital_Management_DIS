@@ -24,7 +24,35 @@
             return confirm(message);
         }
     </script>
+     <script>
+    document.addEventListener('DOMContentLoaded', function () {
+    const birthDateInput = document.getElementById('txtBirthDate');
+    const ageInput = document.getElementById('txtAge');
 
+    function calculateAge(birthDate) {
+        const today = new Date();
+        const birthDateObj = new Date(birthDate);
+        let age = today.getFullYear() - birthDateObj.getFullYear();
+        const monthDifference = today.getMonth() - birthDateObj.getMonth();
+        
+        if (monthDifference < 0 || (monthDifference === 0 && today.getDate() < birthDateObj.getDate())) {
+            age--;
+        }
+        return age;
+    }
+
+    function updateAge() {
+        if (birthDateInput.value) {
+            const age = calculateAge(birthDateInput.value);
+            ageInput.value = age;
+        }
+    }
+
+   
+    birthDateInput.addEventListener('change', updateAge);
+    
+});
+     </script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="container p-3">
@@ -84,8 +112,8 @@
                         <asp:Label ID="lblBirthDate" runat="server" Text="Birth Date:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:TextBox ID="txtBirthDate" runat="server" TextMode="Date" CssClass="form-control textboxCss" AutoPostBack="True" OnTextChanged="txtBirthDate_TextChanged"></asp:TextBox>
-                    </div>
+                        <asp:TextBox ID="txtBirthDate" runat="server" TextMode="Date" CssClass="form-control textboxCss" AutoPostBack="true" OnTextChanged="txtBirthDate_TextChanged"></asp:TextBox>
+                   </div>
                     <div class="col-lg-2">
                         <asp:Label ID="lblAge" runat="server" Text="Age:"></asp:Label>
                     </div>
@@ -193,7 +221,7 @@
 
             </div>
         </div>
-        <div class="row overflow-scroll">
+        <div class="row overflow-auto">
             <asp:Label ID="lblGridView" runat="server" Text="VIEW DETAILS" CssClass="HeadingLabel"></asp:Label>
 
             <asp:GridView ID="PatientGridView" runat="server" CssClass="p-5 table table-bordered table-striped" DataKeyNames="PatientID"

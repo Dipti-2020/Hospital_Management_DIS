@@ -146,79 +146,77 @@ namespace CMS_Web
                     isValid = false;
                     lblError.Text += "Contact number and emergency contact number must be different.<br/>";
                 }
-                //if (string.IsNullOrWhiteSpace(txtNumber.Text))
-                //{
-                //    isValid = false;
-                //    lblError.Text += "Contact number is required.<br/>";
-                //}
-                //if (string.IsNullOrWhiteSpace(lblGender.Text))
-                //{
-                //    isValid = false;
-                //    lblError.Text += "Gender is required.<br/>";
-                //}
                 if (!rbMale.Checked && !rbFemale.Checked)
-            {
+                {
                 isValid = false;
                 lblError.Text += "Gender is required.<br/>";
-            }
-
-            //if (string.IsNullOrWhiteSpace(txtENumber.Text))
-            //{
-            //    isValid = false;
-            //    lblError.Text += "Emergency contact number is required.<br/>";
-            //}
-            if (string.IsNullOrWhiteSpace(txtIdentification.Text))
-            {
-                isValid = false;
-                lblError.Text += "Identification no is required.<br/>";
-            }
-            if (ddCountry.SelectedIndex <= 0)
-            {
-                isValid = false;
-                lblError.Text += "Please select Country dropdown.<br/>";
-            }
-            if (ddState.SelectedIndex <= 0)
-            {
-                isValid = false;
-                lblError.Text += "Please select state dropdown.<br/>";
-            }
-            if (ddCity.SelectedIndex <= 0)
-            {
-                isValid = false;
-                lblError.Text += "Please select city dropdown.<br/>";
-            }
-            
-
-            lblError.Visible = !isValid;
-
-            return isValid;
+                }
+                if (string.IsNullOrWhiteSpace(txtIdentification.Text))
+                {
+                    isValid = false;
+                    lblError.Text += "Identification no is required.<br/>";
+                }
+                if (ddCountry.SelectedIndex <= 0)
+                {
+                    isValid = false;
+                    lblError.Text += "Please select Country dropdown.<br/>";
+                }
+                if (ddState.SelectedIndex <= 0)
+                {
+                    isValid = false;
+                    lblError.Text += "Please select state dropdown.<br/>";
+                }
+                if (ddCity.SelectedIndex <= 0)
+                {
+                    isValid = false;
+                    lblError.Text += "Please select city dropdown.<br/>";
+                }
+                lblError.Visible = !isValid;
+                return isValid;
         }
-            /// <summary>
-            /// This function is used to calculate the age 
-            /// Craeted By:Diptimayee
-            /// Craeted On:25/07/2024
-            /// </summary>
-            /// <param name="sender"></param>
-            /// <param name="e"></param>
-            protected void txtBirthDate_TextChanged(object sender, EventArgs e)
+        /// <summary>
+        /// This function is used to calculate the age 
+        /// Craeted By:Diptimayee
+        /// Craeted On:25/07/2024
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        protected void txtBirthDate_TextChanged(object sender, EventArgs e)
         {
-            if (!string.IsNullOrEmpty(txtBirthDate.Text))
+            string input = txtBirthDate.Text.Trim();
+            bool isValidDate = validateTime(txtBirthDate.Text);
+            if(isValidDate)
             {
-                DateTime birthDate;
-                if (DateTime.TryParse(txtBirthDate.Text, out birthDate))
+                if (!string.IsNullOrEmpty(txtBirthDate.Text))
                 {
-                    DateTime today = DateTime.Today;
-                    int age = today.Year - birthDate.Year;
-                    if (birthDate > today.AddYears(-age))
-                        age--;
+                    DateTime birthDate;
+                    if (DateTime.TryParse(txtBirthDate.Text, out birthDate))
+                    {
+                        DateTime today = DateTime.Today;
+                        int age = today.Year - birthDate.Year;
+                        if (birthDate > today.AddYears(-age))
+                            age--;
 
-                    txtAge.Text = age.ToString();
+                        txtAge.Text = age.ToString();
+                    }
                 }
-                else
+                
+            }
+        }
+        private bool validateTime(string dateInString)
+        {
+            DateTime temp;
+            string format = "yyyy-MM-dd";
+            DateTime minDate = new DateTime(1911, 1, 1);
+
+            if (DateTime.TryParseExact(dateInString, format, null, System.Globalization.DateTimeStyles.None, out temp))
+            {
+                if (temp > minDate)
                 {
-                   
+                    return true;
                 }
             }
+            return false;
         }
 
         /// <summary>
@@ -338,78 +336,7 @@ namespace CMS_Web
                 ds_cities.Dispose();
             }
         }
-        /// <summary>
-        /// This function is used to edit the row
-        /// Created By:Diptimayee
-        /// Created On:24/07/2024
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        //protected void PatientGridView_RowEditing(object sender, GridViewEditEventArgs e)
-        //{
-        //    try
-        //    {
-        //        PatientGridView.EditIndex = e.NewEditIndex;
-        //        ShowGridViewDetails();
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        ex.ToString();
-        //    }
-        //}
-        /// <summary>
-        /// This function is used to cancel the edit row
-        /// Created By:Diptimayee
-        /// Created On:24/07/2024
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        //protected void PatientGridView_RowCancelingEdit(object sender, GridViewCancelEditEventArgs e)
-        //{
-        //    try
-        //    {
-        //        PatientGridView.EditIndex = -1;
-        //        ShowGridViewDetails();
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        ex.ToString();
-        //    }
-        //}
-        /// <summary>
-        /// This function is used to update the grid view details
-        /// Created By:Diptimayee
-        /// Created On:24/07/2024
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        //protected void PatientGridView_RowUpdating(object sender, GridViewUpdateEventArgs e)
-        //{
-        //    Add_Patient_BL patient_BL = new Add_Patient_BL();
-        //    Add_Patient_Entity patient_Entity = new Add_Patient_Entity();
-        //    try
-        //    {
-        //        int rowIndex = e.RowIndex;
-        //        patient_Entity.PatientID = Convert.ToInt32(PatientGridView.DataKeys[rowIndex].Value);
-        //        patient_Entity.FirstName = ((TextBox)PatientGridView.Rows[rowIndex].FindControl("txtGridFName")).Text;
-        //        patient_Entity.LastName = ((TextBox)PatientGridView.Rows[rowIndex].FindControl("txtGridLName")).Text;
-        //        patient_Entity.Age=Convert.ToInt32(((TextBox)PatientGridView.Rows[rowIndex].FindControl("txtGridAge")).Text);
-        //        patient_Entity.ContactNumber = ((TextBox)PatientGridView.Rows[rowIndex].FindControl("txtGridNumber")).Text;
-        //        patient_Entity.Email = ((TextBox)PatientGridView.Rows[rowIndex].FindControl("txtGridEmail")).Text;
-        //        patient_Entity.Address = ((TextBox)PatientGridView.Rows[rowIndex].FindControl("txtGridAddress")).Text;
-        //        patient_Entity.UpdatedDate = DateTime.Now;
-        //        patient_BL.UpdatePatientDetailsBL(patient_Entity);
-        //        PatientGridView.EditIndex = -1;
-        //        ShowGridViewDetails();
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        ex.ToString();
-        //    }
-        //    finally
-        //    {
-        //    }
-        //}
+        
         /// <summary>
         /// This function is used to delete the row
         /// Created By:Diptimayee
@@ -470,8 +397,6 @@ namespace CMS_Web
         protected void btnCancel_Click(object sender, EventArgs e)
         {
             clearForm();
-
-
         }
         private void clearForm()
         {
@@ -512,7 +437,6 @@ namespace CMS_Web
                 SetFieldsReadOnly(true);
                 btnSave.Enabled = false;
                 btnCancel.Enabled = false;
-
             }
             if (e.CommandName == "EditInfo")
             {
@@ -524,7 +448,6 @@ namespace CMS_Web
                 btnSave.Text = "Update";
                 btnSave.Enabled = true;
                 btnCancel.Enabled = true;
-
             }
         }
         private void View_PatientInfo(int PatientId)
@@ -589,7 +512,7 @@ namespace CMS_Web
                     
                     SetFieldsReadOnly(true);
                 }
-                
+             
             }
             catch (Exception ex)
             {
@@ -617,5 +540,6 @@ namespace CMS_Web
             ddCountry.Enabled = !isReadOnly;
             ddState.Enabled = !isReadOnly;
         }
+
     }
 }
