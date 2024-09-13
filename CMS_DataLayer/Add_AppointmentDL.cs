@@ -105,6 +105,7 @@ namespace CMS_DataLayer
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.AddWithValue("@p_AppointmentID", appointment_Entity.AppointmentID);
+                        cmd.Parameters.AddWithValue("@p_PatientID", appointment_Entity.patientID);
                         cmd.Parameters.AddWithValue("@p_BranchLocation", appointment_Entity.BranchLocation);
                         cmd.Parameters.AddWithValue("@p_AppointmentDate", appointment_Entity.AppointmentDate);
                         cmd.Parameters.AddWithValue("@p_StartTime", appointment_Entity.StartTime);

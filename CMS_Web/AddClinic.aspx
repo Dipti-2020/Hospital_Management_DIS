@@ -38,13 +38,13 @@
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
-                        <asp:Label ID="lblCName" runat="server" Text="Clinic Name:"></asp:Label>
+                        <asp:Label ID="lblCName" runat="server" Text="Clinic Name:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtCName" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
                     <div class="col-lg-2">
-                        <asp:Label ID="lblNumber" runat="server" Text="Contact No:"></asp:Label>
+                        <asp:Label ID="lblNumber" runat="server" Text="Contact No:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtNumber" runat="server" CssClass="form-control textboxCss" MaxLength="10"></asp:TextBox>
@@ -53,13 +53,13 @@
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
-                        <asp:Label ID="lblBranchName" runat="server" Text="Branch Location:"></asp:Label>
+                        <asp:Label ID="lblBranchName" runat="server" Text="Branch Location:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtBranchName" runat="server" CssClass="form-control textboxCss" ></asp:TextBox>
                     </div>
                     <div class="col-lg-2">
-                        <asp:Label ID="lblCountry" runat="server" Text="Country:"></asp:Label>
+                        <asp:Label ID="lblCountry" runat="server" Text="Country:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                        <asp:DropDownList ID="ddCountry" runat="server" data-toggle="dropdown" CssClass="form-select ddStyle" AutoPostBack="true" OnSelectedIndexChanged="ddCountry_SelectedIndexChanged1"></asp:DropDownList>
@@ -69,13 +69,13 @@
                 <div class="row mb-2">
 
                     <div class="col-lg-2">
-                        <asp:Label ID="lblState" runat="server" Text="State"></asp:Label>
+                        <asp:Label ID="lblState" runat="server" Text="State:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:DropDownList ID="ddState" runat="server" data-toggle="dropdown" CssClass="form-select ddStyle" AutoPostBack="true" OnSelectedIndexChanged="ddState_SelectedIndexChanged"></asp:DropDownList>
                     </div>
                     <div class="col-lg-2">
-                        <asp:Label ID="lblCity" runat="server" Text="City"></asp:Label>
+                        <asp:Label ID="lblCity" runat="server" Text="City:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:DropDownList ID="ddCity" runat="server" data-toggle="dropdown" CssClass="form-select ddStyle"></asp:DropDownList>

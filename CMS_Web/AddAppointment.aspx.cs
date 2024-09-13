@@ -43,7 +43,8 @@ namespace CMS_Web
                         Response.Write("<script>alert('Patient ID not found. Please search for a patient first.');</script>");
                         return;
                     }
-                    appointment_Entity.patientID = Convert.ToInt32(lblPatientId.Text);
+                    //appointment_Entity.patientID = Convert.ToInt32(lblPatientId.Text);
+                    appointment_Entity.patientID = Convert.ToInt32(ddPName.SelectedValue);
                     appointment_Entity.BranchLocation = ddBName.SelectedValue;
                     appointment_Entity.FirstName = ddPName.SelectedValue;
                     appointment_Entity.ContactNumber = txtSearch.Text;
@@ -68,10 +69,13 @@ namespace CMS_Web
                         appointment_BL.UpdateAppointmentDetailsBL(appointment_Entity);
                         ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Appointment updated successfully!');", true);
                         btnSave.Text = "Save";
+                        txtSearch.Enabled = true;
+                        btnSearch.Enabled = true;
                     }
                     clearForm();
+                    //txtSearch.ReadOnly = false;
                     ShowGridViewDetails();
-
+                    
                 }
                 catch (Exception ex)
                 {
@@ -221,12 +225,12 @@ namespace CMS_Web
             try
             {
                 BindPatientNameDrodown(contactNumber);
-               //Add_Appointment_BL appointmentBL = new Add_Appointment_BL();
+                //Add_Appointment_BL appointmentBL = new Add_Appointment_BL();
                 //DataSet patientData = appointmentBL.GetPatientByContactNumberBL(contactNumber);
 
                 //if (patientData != null && patientData.Tables.Count > 0 && patientData.Tables[0].Rows.Count > 0)
                 //{
-                    
+
                     //ddPName.DataSource = patientData.Tables[0];
                     //ddPName.DataTextField = "FullName"; // Display full name
                     //ddPName.DataValueField = "PatientID"; // Store Patient ID
@@ -234,8 +238,19 @@ namespace CMS_Web
                     //ddPName.Items.Insert(0, new ListItem("Select Patient Name", ""));
                     //DataRow patientRow = patientData.Tables[0].Rows[0];
                     //lblPatientId.Text = patientRow["PatientID"].ToString();
+                    //if (ddPName.Items.Count > 1) // Ensure that there's at least one item in the dropdown
+                    //{
+                    //    // Set lblPatientId to the selected PatientID
+                    //    lblPatientId.Text = ddPName.SelectedValue;
+                    //    btnAddDentalHistory.Enabled = true;
+                    //}
+                    //else
+                    //{
+                    //    Response.Write("<script>alert('No patient found with the provided contact number.');</script>");
+                    //    ClearPatientInfo();
+                    //}
                     btnAddDentalHistory.Enabled = true;
-                //}
+                
                 //else
                 //{
                     //Response.Write("<script>alert('No patient found with the provided contact number. Please add the patient.');</script>");
@@ -352,7 +367,8 @@ namespace CMS_Web
                 SetFieldsReadOnly(true);
                 btnSave.Enabled = false;
                 btnCancel.Enabled = false;
-
+                btnSearch.Enabled = false;
+                btnAddDentalHistory.Enabled = false;
             }
             if (e.CommandName == "EditInfo")
             {
@@ -363,6 +379,8 @@ namespace CMS_Web
                 btnSave.Text = "Update";
                 btnSave.Enabled = true;
                 btnCancel.Enabled = true;
+                btnSearch.Enabled = false;
+                txtSearch.Enabled = false;
             }
             if (e.CommandName == "PatientRecord")
             { 
@@ -402,7 +420,10 @@ namespace CMS_Web
                             ddPName.SelectedValue = row["PatientId"].ToString();
                     //    }
                     //}
+                   
                     SetFieldsReadOnly(true);
+                    //txtSearch.ReadOnly = true;
+                    btnSearch.Enabled = false;
                 }
             }
             catch (Exception ex)
@@ -412,7 +433,7 @@ namespace CMS_Web
         }
         private void SetFieldsReadOnly(bool isReadOnly)
         {
-            txtSearch.ReadOnly = true;
+            txtSearch.ReadOnly = isReadOnly; 
             ddPName.Enabled = !isReadOnly;
             txtStartTime.ReadOnly = isReadOnly;
             txtEndTime.ReadOnly = isReadOnly;

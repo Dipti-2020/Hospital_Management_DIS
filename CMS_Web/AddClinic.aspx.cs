@@ -97,6 +97,7 @@ namespace CMS_Web
                         ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Clinic updated successfully!');", true);
                         btnSubmit.Text = "Save";
                     }
+                    clearForm();
                     ShowGridViewDetails();
                 }
                 catch (Exception ex)
@@ -114,6 +115,10 @@ namespace CMS_Web
         /// <param name="e"></param>
         protected void btnCancel_Click(object sender, EventArgs e)
         {
+            clearForm();
+        }
+        private void clearForm()
+        {
             txtCName.Text = "";
             txtNumber.Text = "";
             txtAddress.Text = "";
@@ -121,10 +126,14 @@ namespace CMS_Web
             txtBranchName.Text = "";
             ddState.SelectedIndex = -1;
             ddCity.SelectedIndex = -1;
+            if (btnSubmit.Text == "Update")
+            {
+                btnSubmit.Text = "Save";
+            }
             lblError.Text = "";
             lblError.Visible = false;
         }
-        public bool ValidateInput() 
+            public bool ValidateInput() 
         {
             bool isValid = true;
             lblError.Text = ""; 

@@ -195,7 +195,7 @@ namespace CMS_Web
             txtDegree.Text = "";
             ddRole.SelectedIndex = -1;
             ddBName.SelectedIndex = -1;
-            SetFieldsReadOnly(false);
+            SetFieldsReadOnly(false,false);
             if (btnSubmit.Text == "Update")
             {
                 btnSubmit.Text = "Save";
@@ -412,7 +412,8 @@ namespace CMS_Web
             if (e.CommandName == "View")
             {
                 int DoctorId = Convert.ToInt32(e.CommandArgument);
-                SetFieldsReadOnly(true);
+                //SetFieldsReadOnly(true);
+                SetFieldsReadOnly(true, true);
                 View_DoctorInfo(DoctorId);
                 btnSubmit.Enabled = false;
                 btnCancel.Enabled = false;
@@ -423,7 +424,7 @@ namespace CMS_Web
                 ViewState["DoctorID"] = DoctorId;
                 //txtCName.ReadOnly = true;
                 View_DoctorInfo(DoctorId);
-                SetFieldsReadOnly(false);
+                SetFieldsReadOnly(false,false);
                 btnSubmit.Text = "Update";
                 btnSubmit.Enabled = true;
                 btnCancel.Enabled = true;
@@ -468,9 +469,10 @@ namespace CMS_Web
             // Replace each character with an asterisk (*).
             return new string('*', value.Length);
         }
-        private void SetFieldsReadOnly(bool isReadOnly)
+        private void SetFieldsReadOnly(bool isReadOnly, bool disableUploadButton)
         {
-            txtCName.ReadOnly = isReadOnly;
+            //txtCName.ReadOnly = isReadOnly;
+            txtCName.ReadOnly = true;
             txtFName.ReadOnly = isReadOnly;
             txtLName.ReadOnly = isReadOnly;
             txtLicense.ReadOnly = isReadOnly;
@@ -481,6 +483,7 @@ namespace CMS_Web
             txtNameAppear.ReadOnly = isReadOnly;
             ddRole.Enabled = !isReadOnly;
             ddBName.Enabled = !isReadOnly;
+            btnUpload.Enabled = !disableUploadButton;
         }
 
         protected void btnAddAppointment_Click(object sender, EventArgs e)

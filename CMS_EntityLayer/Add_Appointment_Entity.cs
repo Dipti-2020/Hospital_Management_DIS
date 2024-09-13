@@ -14,6 +14,7 @@ namespace CMS_EntityLayer
         public int patientID { get; set; }
         public string FirstName { get; set; }
         public string LastName { get; set; }
+        public string PatientName { get; set; }
         public string Gender { get; set; }
         public string ContactNumber { get; set; }
         public DateTime AppointmentDate { get; set; }

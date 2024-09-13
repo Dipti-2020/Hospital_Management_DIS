@@ -27,7 +27,7 @@
         // Restore the password value after postback
         window.onload = function () {
             var passwordField = document.getElementById('<%= txtPass.ClientID %>');
-        var hiddenPasswordField = document.getElementById('<%= hiddenPassword.ClientID %>');
+            var hiddenPasswordField = document.getElementById('<%= hiddenPassword.ClientID %>');
             if (hiddenPasswordField.value !== "") {
                 passwordField.value = hiddenPasswordField.value;
             }
@@ -52,10 +52,12 @@
             <asp:Label ID="lblDentist" runat="server" Text="ADD DOCTOR" CssClass="HeadingLabel"></asp:Label>
             <div class="card p-3 border-0">
                 <div class="row mb-2">
-                    <asp:Label ID="lblDoctorInfo" runat="server" Text="Doctor Information" CssClass="sub-heading"></asp:Label>
-                    <div class="col d-flex">
-                        <asp:Label ID="lblAppointment" runat="server" CssClass="icon-label" Text='<i class="fas fa-calendar-plus"></i>'></asp:Label>
-                        <asp:LinkButton ID="btnAddAppointment" runat="server" CssClass=" action-button" Width="135px" OnClick="btnAddAppointment_Click">
+                    <div class="col-6 text-start">
+                        <asp:Label ID="lblDoctorInfo" runat="server" Text="Doctor Information" CssClass="sub-heading"></asp:Label>
+                    </div>
+                    <div class="col-6 text-end">
+                        <%--<asp:Label ID="lblAppointment" runat="server" CssClass="icon-label" Text='<i class="fas fa-calendar-plus"></i>'></asp:Label>--%>
+                        <asp:LinkButton ID="btnAddAppointment" runat="server" CssClass=" action-button" Width="150px" OnClick="btnAddAppointment_Click">
         Add Appointment
                         </asp:LinkButton>
                     </div>
