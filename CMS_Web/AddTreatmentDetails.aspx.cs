@@ -143,7 +143,12 @@ namespace CMS_Web
             if (string.IsNullOrWhiteSpace(txtMNotes.Text))
             {
                 isValid = false;
-                lblError.Text += "Please enter Medication Notes.<br/>";
+                lblError.Text += "Please enter further treatment.<br/>";
+            }
+            if (string.IsNullOrWhiteSpace(txtNotes.Text))
+            {
+                isValid = false;
+                lblError.Text += "Please enter Clinical examination details.<br/>";
             }
 
             if (ddTreatment.SelectedIndex <= 0)
@@ -178,7 +183,7 @@ namespace CMS_Web
         {
             txtPName.ReadOnly = true;
             txtAId.ReadOnly = true;
-            txtDocName.ReadOnly = true;
+            txtDName.ReadOnly = true;
             //txtPName.Text = "";
             txtNotes.Text = "";
             txtMNotes.Text = "";
@@ -490,6 +495,7 @@ namespace CMS_Web
                 SetFieldsReadOnly(true);
                 btnSubmit.Enabled = false;
                 btnCancel.Enabled = false;
+               // btnUploadDocument.Enabled = false;
             }
             if (e.CommandName == "EditInfo")
             {
@@ -521,14 +527,22 @@ namespace CMS_Web
                         txtNotes.Text = row["Notes"].ToString();
                         txtDCharge.Text = row["DoctorCharges"].ToString();
                         txtTCharges.Text = row["TreatmentCharges"].ToString();
-                        txtDates.Text = Convert.ToDateTime(row["VisitDate"]).ToString("yyyy-MM-dd");
+                        if (row["VisitDate"] != DBNull.Value)
+                        {
+                            txtDates.Text = Convert.ToDateTime(row["VisitDate"]).ToString("yyyy-MM-dd");
+                        }
+                        else
+                        {
+                            txtDates.Text = string.Empty; 
+                        }
                         txtMNotes.Text = row["MedicationNotes"].ToString(); 
 
-                    BindTreatmentStatusDropdown();
-                    BindTreatmentPlanDropdown();
-                    ddTreatment.SelectedValue = row["TreatmentPlanID"].ToString();
-                    ddStatus.SelectedValue = row["TreatmentStatusID"].ToString();
-                    SetFieldsReadOnly(true);
+                        BindTreatmentStatusDropdown();
+                        ddStatus.SelectedValue = row["TreatmentStatusID"].ToString();
+                        BindTreatmentPlanDropdown();
+                        ddTreatment.SelectedValue = row["TreatmentPlanID"].ToString();
+                    
+                        SetFieldsReadOnly(true);
                 }
                 else
                 {

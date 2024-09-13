@@ -60,30 +60,9 @@
                         <%--<asp:TextBox ID="txtFName" runat="server" CssClass="form-control textboxCss"></asp:TextBox>--%>
                         <asp:DropDownList ID="ddPName" runat="server" data-toggle="dropdown" CssClass="form-control form-select textboxCss"></asp:DropDownList>
                     </div>
-                   <%-- <div class="col-lg-2">
-                        <asp:Label ID="lblLName" runat="server" Text="Last Name:<span style='color:red'>*</span>"></asp:Label>
-                    </div>
-                    <div class="col-lg-4">
-                        <asp:TextBox ID="txtLName" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
-                    </div>--%>
+                   
                 </div>
-                <%--<div class="row mb-2">
-                    <div class="col-lg-2">
-                        <asp:Label ID="lblGender" runat="server" Text="Gender<span style='color:red'>*</span>"></asp:Label>
-                    </div>
-                    <div class="col-lg-4">
-                        <asp:RadioButton ID="rbMale" runat="server" Text="Male" GroupName="gender" />
-                        <asp:RadioButton ID="rbFemale" runat="server" Text="Female" GroupName="gender" />
-
-                    </div>
-                    <div class="col-lg-2">
-                        <asp:Label ID="lblNumber" runat="server" Text="Contact No."></asp:Label>
-                    </div>
-                    <div class="col-lg-4">
-                        <asp:TextBox ID="txtNumber" runat="server" CssClass="form-control textboxCss" MaxLength="10"></asp:TextBox>
-                        <asp:RegularExpressionValidator ID="RegularExpressionValidator1" runat="server" ControlToValidate="txtNumber" ErrorMessage="Please enter a valid 10-digit mobile number." ValidationExpression="^\d{10}$" Display="Dynamic" ForeColor="Red"></asp:RegularExpressionValidator>
-                    </div>
-                </div>--%>
+                
                 <div class="row mb-2">
                     <div class="col-lg-4">
                         <span style="font-size: 20px;">📅</span>

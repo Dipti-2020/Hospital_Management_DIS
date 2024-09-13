@@ -92,7 +92,7 @@
 
                     </div>
                     <div class="col-lg-2">
-                        <asp:Label ID="lblTPlan" runat="server" Text="Treatment Plan:"></asp:Label>
+                        <asp:Label ID="lblTPlan" runat="server" Text="Treatment Plan:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:DropDownList ID="ddTreatment" CssClass="form-control form-select textboxCss" data-toggle="dropdown" runat="server">
@@ -101,13 +101,13 @@
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
-                        <asp:Label ID="lblDCharge" runat="server" Text="Doctor Charges:"></asp:Label>
+                        <asp:Label ID="lblDCharge" runat="server" Text="Doctor Charges:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtDCharge" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
                     <div class="col-lg-2">
-                        <asp:Label ID="lblTCharges" runat="server" Text="Treatment Charges:"></asp:Label>
+                        <asp:Label ID="lblTCharges" runat="server" Text="Treatment Charges:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtTCharges" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
@@ -115,14 +115,14 @@
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
-                        <asp:Label ID="lblNotes" runat="server" Text="Clinical Examination:"></asp:Label>
+                        <asp:Label ID="lblNotes" runat="server" Text="Clinical Examination:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtNotes" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
 
                     </div>
                     <div class="col-lg-2">
-                        <asp:Label ID="lblStatus" runat="server" Text="Treatment Status:"></asp:Label>
+                        <asp:Label ID="lblStatus" runat="server" Text="Treatment Status:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:DropDownList ID="ddStatus" CssClass="form-control form-select textboxCss" data-toggle="dropdown" runat="server">
@@ -132,7 +132,7 @@
                 <div class="row mb-2">
                     <div class="col-lg-2">
 
-                        <asp:Label ID="lblMNotes" runat="server" Text="Further Treatment:"></asp:Label>
+                        <asp:Label ID="lblMNotes" runat="server" Text="Further Treatment:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtMNotes" runat="server" CssClass="form-control textboxCss" TextMode="MultiLine" Rows="30" Columns="5"></asp:TextBox>
@@ -148,7 +148,7 @@
                 <div class="row overflow-auto">
                     <div class="col-lg-12 text-end">
                         <asp:Label ID="lblError" runat="server" ForeColor="Red" Visible="False"></asp:Label>
-                        <button type="button" class="form-group btnStyle mb-2 me-2" data-bs-toggle="modal" data-bs-target="#report" style="width: 150px">Upload Document</button>
+                        <button type="button" id="btnUploadDocument" class="form-group btnStyle mb-2 me-2" data-bs-toggle="modal" data-bs-target="#report" style="width: 150px">Upload Document</button>
                         <asp:Button ID="btnSubmit" runat="server" Text="Save" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnSubmit_Click" OnClientClick="return confirmAction('save');" />
                         &nbsp;&nbsp;
                         <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="90px" OnClick="btnCancel_Click" OnClientClick="return confirmAction('cancel');" />
