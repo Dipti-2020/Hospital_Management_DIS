@@ -259,6 +259,8 @@ namespace CMS_Web
             {
                 btnSave.Text = "Save";
             }
+            lblError.Text = "";
+            lblError.Visible = false;
         }
         /// <summary>
         /// This function is used to show the grid view details
@@ -370,6 +372,9 @@ namespace CMS_Web
                 int paymentId = Convert.ToInt32(e.CommandArgument);
                 PopulateDetailsSection(paymentId);
                 SetFieldsReadOnly(true);
+                btnSave.Enabled = false;
+                btnCancel.Enabled = false;
+
             }
             if (e.CommandName == "Change")
             {
@@ -378,6 +383,8 @@ namespace CMS_Web
                 PopulateDetailsSection(paymentId);
                 SetFieldsReadOnly(false);
                 btnSave.Text = "Update";
+                btnSave.Enabled = true;
+                btnCancel.Enabled = true;
             }
             if (e.CommandName == "GenerateReceipt")
             {

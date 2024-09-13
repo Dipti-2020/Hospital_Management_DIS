@@ -323,6 +323,8 @@ namespace CMS_Web
             {
                 btnSave.Text = "Save";
             }
+            lblError.Text = "";
+            lblError.Visible = false;
         }
             protected void btnAddDentalHistory_Click(object sender, EventArgs e)
             {
@@ -348,6 +350,8 @@ namespace CMS_Web
                 int AppointmentId = Convert.ToInt32(e.CommandArgument);
                 ViewAppointmentInfo(AppointmentId);
                 SetFieldsReadOnly(true);
+                btnSave.Enabled = false;
+                btnCancel.Enabled = false;
 
             }
             if (e.CommandName == "EditInfo")
@@ -357,6 +361,8 @@ namespace CMS_Web
                 ViewAppointmentInfo(appointmentId);
                 SetFieldsReadOnly(false);
                 btnSave.Text = "Update";
+                btnSave.Enabled = true;
+                btnCancel.Enabled = true;
             }
             if (e.CommandName == "PatientRecord")
             { 
@@ -417,8 +423,9 @@ namespace CMS_Web
         }
         public bool ValidateInput()
         {
+            lblError.Text = string.Empty;
             bool isValid = true;
-            lblError.Text = "";
+            //lblError.Text = "";
 
             if (string.IsNullOrWhiteSpace(txtSearch.Text))
             {

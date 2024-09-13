@@ -124,8 +124,9 @@ namespace CMS_Web
         }
         public bool ValidateInput()
         {
+            lblError.Text = string.Empty;
             bool isValid = true;
-            lblError.Text = "";
+            //lblError.Text = "";
 
             if (string.IsNullOrWhiteSpace(txtDCharge.Text))
             {
@@ -192,6 +193,8 @@ namespace CMS_Web
             {
                 btnSubmit.Text = "Save";
             }
+            lblError.Text = "";
+            lblError.Visible = false;
         }
             /// <summary>
             /// This function used to bind the Treatment Plan dropdown
@@ -485,6 +488,8 @@ namespace CMS_Web
                 int treatmentDetailsId = Convert.ToInt32(e.CommandArgument);
                 PopulateDetailsSection(treatmentDetailsId);
                 SetFieldsReadOnly(true);
+                btnSubmit.Enabled = false;
+                btnCancel.Enabled = false;
             }
             if (e.CommandName == "EditInfo")
             {
@@ -493,6 +498,8 @@ namespace CMS_Web
                 PopulateDetailsSection(treatmentDetailsId);
                 SetFieldsReadOnly(false);
                 btnSubmit.Text = "Update";
+                btnSubmit.Enabled = true;
+                btnCancel.Enabled = true;
             }
         }
         /// <summary>
