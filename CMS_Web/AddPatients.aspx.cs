@@ -66,6 +66,15 @@ namespace CMS_Web
                     {
                         patient_Entity.Age = null;
                     }
+                    if (int.TryParse(ddAbout.SelectedValue, out int knowAboutUsID))
+                    {
+                        patient_Entity.KnowAboutUsID = knowAboutUsID;
+                    }
+                    else
+                    {
+                        patient_Entity.KnowAboutUsID = null; 
+                    }
+
                     patient_Entity.Email = txtEmail.Text;
                     patient_Entity.ContactNumber = txtNumber.Text;
                     patient_Entity.Profession = txtProfession.Text;
@@ -78,7 +87,7 @@ namespace CMS_Web
                     patient_Entity.CountryID = Convert.ToInt32(ddCountry.SelectedValue);
                     patient_Entity.EmerContactName = txtName.Text;
                     patient_Entity.EmerContactNo = txtENumber.Text;
-                    patient_Entity.KnowAboutUsID = Convert.ToInt32(ddAbout.SelectedValue);
+                    //patient_Entity.KnowAboutUsID = Convert.ToInt32(ddAbout.SelectedValue);
                     patient_Entity.CreatedBy = "Admin";
                     patient_Entity.Allergies = cbAllergies.Checked ? "Yes" : "No";
                     if (btnSave.Text == "Save")
@@ -109,6 +118,7 @@ namespace CMS_Web
         }
         public bool ValidateInput()
         {
+            lblError.Text = string.Empty;
             bool isValid = true;
 
             if (string.IsNullOrWhiteSpace(txtFName.Text))
@@ -116,21 +126,47 @@ namespace CMS_Web
                 isValid = false;
                 lblError.Text += "First Name is required.<br/>";
             }
-            if (string.IsNullOrWhiteSpace(txtNumber.Text))
-            {
-                isValid = false;
-                lblError.Text += "Contact number is required.<br/>";
-            }
-            if (string.IsNullOrWhiteSpace(lblGender.Text))
+
+                if (string.IsNullOrWhiteSpace(txtNumber.Text) || !System.Text.RegularExpressions.Regex.IsMatch(txtNumber.Text, @"^\d{10}$"))
+                {
+                    isValid = false;
+                    lblError.Text += "Contact number is required and must be a 10-digit number.<br/>";
+                }
+
+                // Validate Emergency Contact Number
+                if (string.IsNullOrWhiteSpace(txtENumber.Text) || !System.Text.RegularExpressions.Regex.IsMatch(txtENumber.Text, @"^\d{10}$"))
+                {
+                    isValid = false;
+                    lblError.Text += "Emergency contact number is required and must be a 10-digit number.<br/>";
+                }
+
+                // Ensure Contact Number and Emergency Contact Number are different
+                if (txtNumber.Text == txtENumber.Text)
+                {
+                    isValid = false;
+                    lblError.Text += "Contact number and emergency contact number must be different.<br/>";
+                }
+                //if (string.IsNullOrWhiteSpace(txtNumber.Text))
+                //{
+                //    isValid = false;
+                //    lblError.Text += "Contact number is required.<br/>";
+                //}
+                //if (string.IsNullOrWhiteSpace(lblGender.Text))
+                //{
+                //    isValid = false;
+                //    lblError.Text += "Gender is required.<br/>";
+                //}
+                if (!rbMale.Checked && !rbFemale.Checked)
             {
                 isValid = false;
                 lblError.Text += "Gender is required.<br/>";
             }
-            if (string.IsNullOrWhiteSpace(txtENumber.Text))
-            {
-                isValid = false;
-                lblError.Text += "Emergency contact number is required.<br/>";
-            }
+
+            //if (string.IsNullOrWhiteSpace(txtENumber.Text))
+            //{
+            //    isValid = false;
+            //    lblError.Text += "Emergency contact number is required.<br/>";
+            //}
             if (string.IsNullOrWhiteSpace(txtIdentification.Text))
             {
                 isValid = false;
@@ -151,11 +187,8 @@ namespace CMS_Web
                 isValid = false;
                 lblError.Text += "Please select city dropdown.<br/>";
             }
-            if (ddAbout.SelectedIndex <= 0)
-            {
-                isValid = false;
-                lblError.Text += "Please select how did you hear about us dropdown.<br/>";
-            }
+            
+
             lblError.Visible = !isValid;
 
             return isValid;
@@ -467,7 +500,8 @@ namespace CMS_Web
             {
                 btnSave.Text = "Save";
             }
-            
+            lblError.Text = ""; 
+            lblError.Visible = false;
         }
         protected void PatientGridView_RowCommand(object sender, GridViewCommandEventArgs e)
         {
@@ -476,6 +510,8 @@ namespace CMS_Web
                 int PatientId = Convert.ToInt32(e.CommandArgument);
                 View_PatientInfo(PatientId);
                 SetFieldsReadOnly(true);
+                btnSave.Enabled = false;
+                btnCancel.Enabled = false;
 
             }
             if (e.CommandName == "EditInfo")
@@ -486,6 +522,8 @@ namespace CMS_Web
                 View_PatientInfo(PatientId);
                 SetFieldsReadOnly(false);
                 btnSave.Text = "Update";
+                btnSave.Enabled = true;
+                btnCancel.Enabled = true;
 
             }
         }
@@ -535,7 +573,9 @@ namespace CMS_Web
                     {
                         cbAllergies.Checked = false;
                     }
-
+                    rbMale.Enabled = false;
+                    rbFemale.Enabled = false;
+                    cbAllergies.Enabled = false;
                     BindKnowAboutUsDropdDown();
                     ddCountry.SelectedValue = row["CountryID"].ToString();
                     int countryid = Convert.ToInt32(ddCountry.SelectedValue);

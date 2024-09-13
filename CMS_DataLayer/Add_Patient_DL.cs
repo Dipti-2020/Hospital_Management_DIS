@@ -114,6 +114,7 @@ namespace CMS_DataLayer
                         cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.AddWithValue("@p_PatientID", patient_Entity.PatientID);
                         cmd.Parameters.AddWithValue("@p_FirstName", patient_Entity.FirstName);
+                        cmd.Parameters.AddWithValue("@p_MiddleName", patient_Entity.MiddleName);
                         cmd.Parameters.AddWithValue("@p_LastName", patient_Entity.LastName);
                         cmd.Parameters.AddWithValue("@p_DOB", patient_Entity.DOB); 
                         cmd.Parameters.AddWithValue("@p_Age", patient_Entity.Age);

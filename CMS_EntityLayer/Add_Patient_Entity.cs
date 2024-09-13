@@ -27,7 +27,7 @@ namespace CMS_EntityLayer
         public string EmerContactNo { get; set; }
         public string EmerContactName { get; set; }
         public string Allergies { get; set; }
-        public int KnowAboutUsID { get; set; }
+        public int? KnowAboutUsID { get; set; }
         public string CreatedBy { get; set; }
         public DateTime UpdatedDate { get; set; }
         public DateTime CreatedDate { get; set; }
