@@ -496,9 +496,9 @@ namespace CMS_Web
                     {
                         cbAllergies.Checked = false;
                     }
-                    rbMale.Enabled = false;
-                    rbFemale.Enabled = false;
-                    cbAllergies.Enabled = false;
+                    //rbMale.Enabled = false;
+                    //rbFemale.Enabled = false;
+                    //cbAllergies.Enabled = false;
                     BindKnowAboutUsDropdDown();
                     ddCountry.SelectedValue = row["CountryID"].ToString();
                     int countryid = Convert.ToInt32(ddCountry.SelectedValue);
@@ -534,7 +534,9 @@ namespace CMS_Web
             txtAge.ReadOnly = isReadOnly;
             txtBirthDate.ReadOnly = isReadOnly;
             txtENumber.ReadOnly = isReadOnly;
-
+            rbMale.Enabled = !isReadOnly;
+            rbFemale.Enabled = !isReadOnly;
+            cbAllergies.Enabled = !isReadOnly;
             ddAbout.Enabled = !isReadOnly;
             ddCity.Enabled = !isReadOnly;
             ddCountry.Enabled = !isReadOnly;
