@@ -4,7 +4,7 @@
     <link href="Content/bootstrap.min.css" rel="stylesheet" />
     <link href="Css/CommonCss.css" rel="stylesheet" />
     <link href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css" rel="stylesheet">
-    <script src="Scripts/DataTables/jquery.dataTables.min.js"></script>
+    <%--<script src="Scripts/DataTables/jquery.dataTables.min.js"></script>--%>
     <script src="Scripts/jquery-3.4.1.min.js"></script>
     <script>
         $(document).ready(function () {
@@ -46,12 +46,10 @@
             const age = calculateAge(birthDateInput.value);
             ageInput.value = age;
         }
-    }
-
-   
-    birthDateInput.addEventListener('change', updateAge);
+    }   
+    //birthDateInput.addEventListener('change', updateAge);
     
-});
+    });
      </script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -216,13 +214,11 @@
                 <div class="row text-end mb-2">
                     <asp:Label ID="lblError" runat="server" ForeColor="Red" Visible="False"></asp:Label>
                     <div class="col-lg">
-
                         <asp:Button ID="btnSave" runat="server" Text="Save" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnSave_Click" OnClientClick="return confirmAction('save');" />
                         &nbsp;&nbsp;
                         <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="90px" OnClick="btnCancel_Click" OnClientClick="return confirmAction('cancel');" />
                     </div>
                 </div>
-
             </div>
         </div>
         <div class="row overflow-auto">
