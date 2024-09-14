@@ -74,6 +74,7 @@
                             <asp:ListItem Text="Select Payment Type"></asp:ListItem>
                             <asp:ListItem Text="Full Payment"></asp:ListItem>
                             <asp:ListItem Text="Installment"></asp:ListItem>
+                            <asp:ListItem Text="Partial Payment"></asp:ListItem>
                         </asp:DropDownList>
                     </div>
 

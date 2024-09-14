@@ -347,9 +347,22 @@ namespace CMS_Web
                     txtInstallmentAmount.Text = row["AmountPaid"].ToString();
                     BindPaymentMethodDropdown();
                     BindInstallmentPlanDropdown();
+                    string paymentType = row["PaymentType"].ToString();
+                    ddPType.SelectedValue = paymentType;
 
-                    ddPType.SelectedValue = row["PaymentType"].ToString();
-                    ddPlanName.SelectedValue = row["InstallmentPlanID"].ToString();
+                    if (paymentType == "Installment")
+                    {
+                        lblPlanName.Visible = true;
+                        ddPlanName.Visible = true; 
+                        ddPlanName.SelectedValue = row["InstallmentPlanID"].ToString();
+                    }
+                    else
+                    {
+                       ddPlanName.Visible = false; 
+                    }
+
+                    //ddPType.SelectedValue = row["PaymentType"].ToString();
+                    //ddPlanName.SelectedValue = row["InstallmentPlanID"].ToString();
                     ddPMethod.SelectedValue = row["PaymentMethodID"].ToString();
                     SetFieldsReadOnly(true);
                 }
