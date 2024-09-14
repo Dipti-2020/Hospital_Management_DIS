@@ -313,13 +313,14 @@
                                     <th>
                                         <asp:Label ID="lblFurtherValue" runat="server" Text="Further Treatment Advised"></asp:Label></th>
                                     <th>
-                                        <asp:Label ID="lblSerialNo" runat="server" Text="Clinical Examination"/></th>
+                                        <asp:Label ID="lblNote" runat="server" Text="Clinical Examination"/></th>
                                 </tr>
+                                <tbody>
                         </HeaderTemplate>
                         <ItemTemplate>
                             <tr>
                                 <td>
-                                    <asp:Label ID="lblDate" runat="server" Text='<%# Eval("AppointmentDate", "{0:yyyy-MM-dd}") %>' /></td>
+                                    <asp:Label ID="lblDate" runat="server" Text='<%# Eval("AppointmentDate" , "{0:MM/dd/yyyy}") %>' /></td>
                                 <td>
                                     <asp:Label ID="lblTreatmentName" runat="server" Text='<%# Eval("TreatmentPlanName") %>' /></td>
                                 <td>
@@ -329,10 +330,11 @@
                                 </td>
                             </tr>
                         </ItemTemplate>
+                        
                         <FooterTemplate>
-                            </table>
-                   
-                        </FooterTemplate>
+                    </tbody>
+                </table>
+            </FooterTemplate>
                     </asp:Repeater>
                 </div>
             </div>
