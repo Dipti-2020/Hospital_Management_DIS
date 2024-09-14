@@ -185,7 +185,7 @@
 
                 <div class="row mb-2">
                     <div class="col-lg-6">
-                        <asp:Label ID="lblemergency" runat="server" Text="In case of Emergency" CssClass="sub-heading" Style="font-size: 20px;"></asp:Label>
+                        <asp:Label ID="lblemergency" runat="server" Text="In case of Emergency" CssClass=" sub-heading"></asp:Label>
                     </div>
                 </div>
                 <div class="row mb-2">
