@@ -29,8 +29,7 @@ namespace CMS_Web
                         LoadPatientInformation(patientId);
                         LoadPatientData(patientId);
                         LoadTreatmentDoneData(patientId);
-                        LoadClinicalNotes(patientId);
-                        //GetTreatmentPlanData(patientId);
+                        
                     }
                 }
                 else
@@ -170,52 +169,6 @@ namespace CMS_Web
             PatientRecord_BL record_BL = new PatientRecord_BL();
             DataSet done = record_BL.GetPatientTreatmentDoneBL(patientId);
 
-            //if (done != null && done.Tables.Count > 0 && done.Tables[0].Rows.Count > 0)
-            //{
-            //    DataTable treatmentDoneTable = done.Tables[0];
-
-            //    for (int i = 0; i < treatmentDoneTable.Rows.Count; i++)
-            //    {
-            //        DataRow row = treatmentDoneTable.Rows[i];
-
-            //        switch (i)
-            //        {
-            //            case 0:
-            //                lblDate1.Text = row["AppointmentDate"] != DBNull.Value
-            //                    ? Convert.ToDateTime(row["AppointmentDate"]).ToString("yyyy-MM-dd")
-            //                    : "N/A";
-            //                lblTreatmentName1.Text = row["TreatmentPlanName"] != DBNull.Value
-            //                    ? row["TreatmentPlanName"].ToString()
-            //                    : "N/A";
-            //                lblFurtherValue1.Text = row["MedicationNotes"] != DBNull.Value
-            //            ? row["MedicationNotes"].ToString()
-            //            : "N/A";
-            //                break;
-            //            case 1:
-            //                lblDate2.Text = row["AppointmentDate"] != DBNull.Value
-            //                    ? Convert.ToDateTime(row["AppointmentDate"]).ToString("yyyy-MM-dd")
-            //                    : "N/A";
-            //                lblTreatmentName2.Text = row["TreatmentPlanName"] != DBNull.Value
-            //                    ? row["TreatmentPlanName"].ToString()
-            //                    : "N/A";
-            //                lblFurtherValue2.Text = row["MedicationNotes"] != DBNull.Value
-            //            ? row["MedicationNotes"].ToString()
-            //            : "N/A";
-            //                break;
-            //            case 2:
-            //                lblDate3.Text = row["AppointmentDate"] != DBNull.Value
-            //                    ? Convert.ToDateTime(row["AppointmentDate"]).ToString("yyyy-MM-dd")
-            //                    : "N/A";
-            //                lblTreatmentName3.Text = row["TreatmentPlanName"] != DBNull.Value
-            //                    ? row["TreatmentPlanName"].ToString()
-            //                    : "N/A";
-            //                lblFurtherValue3.Text = row["MedicationNotes"] != DBNull.Value
-            //            ? row["MedicationNotes"].ToString()
-            //            : "N/A";
-            //                break;
-            //        }
-            //    }
-            //}
             if (done != null && done.Tables.Count > 0)
             {
                 DataTable dt_treatment = done.Tables[0];
@@ -238,29 +191,6 @@ namespace CMS_Web
         {
             PrintHelper.PrintWebControl(PrintPanel);
         }
-        private void LoadClinicalNotes(int patientId)
-        {
-            try
-            {
-                PatientRecord_BL record_BL = new PatientRecord_BL();
-                DataSet ds_clinical = record_BL.GetClinicalExaminationBL(patientId);
-
-                if (ds_clinical != null && ds_clinical.Tables.Count > 0)
-                {
-                    DataTable dt_notes = ds_clinical.Tables[0];
-                    rptTreatmentDetails.DataSource = dt_notes;
-                    rptTreatmentDetails.DataBind();
-                }
-                else
-                {
-                    rptTreatmentDetails.DataSource = null;
-                    rptTreatmentDetails.DataBind();
-                }
-            }
-            catch (Exception ex)
-            {
-                ex.ToString(); 
-            }
-        }
+        
     }
 }
