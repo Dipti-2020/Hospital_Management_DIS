@@ -67,10 +67,10 @@
                         <asp:TextBox ID="txtTPlan" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
                     <div class="col-lg-2">
-                        <asp:Label ID="lblPType" runat="server" Text="Payment Type:"></asp:Label>
+                        <asp:Label ID="lblPType" runat="server" Text="Payment Type:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:DropDownList ID="ddPType" CssClass="form-control form-select textboxCss" data-toggle="dropdown" runat="server" AutoPostBack="True" OnSelectedIndexChanged="ddPType_SelectedIndexChanged">
+                        <asp:DropDownList ID="ddPType" CssClass="form-control form-select ddStyle" data-toggle="dropdown" runat="server" AutoPostBack="True" OnSelectedIndexChanged="ddPType_SelectedIndexChanged">
                             <asp:ListItem Text="Select Payment Type"></asp:ListItem>
                             <asp:ListItem Text="Full Payment"></asp:ListItem>
                             <asp:ListItem Text="Installment"></asp:ListItem>
@@ -80,10 +80,10 @@
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
-                        <asp:Label ID="lblPMethod" runat="server" Text="Payment Method:"></asp:Label>
+                        <asp:Label ID="lblPMethod" runat="server" Text="Payment Method:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:DropDownList ID="ddPMethod" CssClass="form-control form-select textboxCss" data-toggle="dropdown" runat="server">
+                        <asp:DropDownList ID="ddPMethod" CssClass="form-control form-select ddStyle" data-toggle="dropdown" runat="server">
                             <asp:ListItem Text="Select Payment Method"></asp:ListItem>
                         </asp:DropDownList>
                     </div>
@@ -109,7 +109,7 @@
                         <asp:TextBox ID="txtTaxAmt" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
                     <div class="col-lg-2">
-                        <asp:Label ID="lblInstallmentAmount" runat="server" Text="Paid Amount:"></asp:Label>
+                        <asp:Label ID="lblInstallmentAmount" runat="server" Text="Paid Amount:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtInstallmentAmount" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
@@ -118,7 +118,7 @@
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
-                        <asp:Label ID="lblDate" runat="server" Text="Date of Payment:"></asp:Label>
+                        <asp:Label ID="lblDate" runat="server" Text="Date of Payment:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtDate" runat="server" CssClass="form-control textboxCss" TextMode="Date"></asp:TextBox>
@@ -141,10 +141,10 @@
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
-                        <asp:Label ID="lblPlanName" runat="server" Text="Installment Plan:"></asp:Label>
+                        <asp:Label ID="lblPlanName" runat="server" Text="Installment Plan:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:DropDownList ID="ddPlanName" CssClass="form-control form-select textboxCss" data-toggle="dropdown" runat="server">
+                        <asp:DropDownList ID="ddPlanName" CssClass="form-control form-select ddStyle" data-toggle="dropdown" runat="server">
                             <asp:ListItem Text="Select Plan Name"></asp:ListItem>
                         </asp:DropDownList>
                     </div>

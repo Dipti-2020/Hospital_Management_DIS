@@ -195,8 +195,24 @@ namespace CMS_Web
                         entity.PaymentMethodID = Convert.ToInt32(ddPMethod.SelectedValue);
                         entity.TransactionNumber = txtTransactionNo.Text;
                         entity.PaymentDate = Convert.ToDateTime(txtDate.Text);
-                        entity.TaxParcent = Convert.ToDecimal(txtTax.Text);
-                        entity.TaxAmount = Convert.ToDecimal(txtTaxAmt.Text);
+                        if (decimal.TryParse(txtTax.Text, out decimal tax))
+                        {
+                        entity.TaxParcent = tax;
+                        }
+                        else
+                        {
+                        entity.TaxParcent = null;
+                        }
+                        if (decimal.TryParse(txtTaxAmt.Text, out decimal taxAmt))
+                        {
+                        entity.TaxAmount = taxAmt;
+                        }
+                        else
+                        {
+                        entity.TaxAmount = null;
+                        }
+                    //entity.TaxParcent = Convert.ToDecimal(txtTax.Text);
+                    //entity.TaxAmount = Convert.ToDecimal(txtTaxAmt.Text);
                         entity.TotalAmountToPay = Convert.ToDecimal(txtAmount.Text);
                         entity.Remark = txtRemarks.Text;
                     if (btnSave.Text == "Save")
@@ -311,6 +327,7 @@ namespace CMS_Web
         {
             try
             {
+                clearForm();
                 Add_PaymentBL paymentBL = new Add_PaymentBL();
                 DataSet ds = paymentBL.ViewPaymentDetailsBL(PaymentId);
                 if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
@@ -448,21 +465,30 @@ namespace CMS_Web
         {
             bool isValid = true;
             lblError.Text = "";
-            if (!string.IsNullOrWhiteSpace(txtTax.Text))
-            {
-                if (!decimal.TryParse(txtTax.Text, out decimal tax))
-                {
-                    isValid = false;
-                    lblError.Text += "Please enter a valid tax percentage.<br/>";
-                }
-            }
+            //if (!string.IsNullOrWhiteSpace(txtTax.Text))
+            //{
+            //    if (!decimal.TryParse(txtTax.Text, out decimal tax))
+            //    {
+            //        isValid = false;
+            //        lblError.Text += "Please enter a valid tax percentage.<br/>";
+            //    }
+            //}
+            //if (ddPlanName.SelectedIndex <= 0)
+            //{
+            //    isValid = false;
+            //    lblError.Text += "Please select the Installment Plan Name.<br/>";
+            //}
 
             if (string.IsNullOrWhiteSpace(txtDate.Text))
             {
                 isValid = false;
                 lblError.Text += "Please select the date.<br/>";
             }
-
+            if (string.IsNullOrWhiteSpace(txtInstallmentAmount.Text))
+            {
+                isValid = false;
+                lblError.Text += "Please enter the amount.<br/>";
+            }
 
             if (ddPMethod.SelectedIndex <= 0)
             {
