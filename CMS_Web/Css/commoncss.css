@@ -1,6 +1,7 @@
 ﻿body {
     /*font-family:sans-serif;*/
-    font-family: OpenSans-Regular 400;
+    font-family: 'Open Sans';
+    font-weight: 400;
     font-size: 13px;
     background-color: white;
     width: 100%;
@@ -10,12 +11,14 @@
     /*background-color: #fdc7ec;  Light pink yesterday   */
     /*background-color:#c4438d;  logo pink dark*/
     /*background-color: #eb56ac; logo pink little light*/
-    font-family: OpenSans-Regular 400;
+    /*font-family: OpenSans-Regular 400;*/
     background-color: #dd449b;
     color: white;
     border-radius: 4px;
+    font-family: 'Open Sans';
+    font-weight: 400;
     font-size: 13px;
-    font-weight: bold;
+    font-weight:bold;
     height: 35px;
     width: 100%;
     padding: 6px 6px;
@@ -30,37 +33,41 @@
 .label {
     margin-right: 4px;
 }
-.lblStyle 
-{
-    font-family: OpenSans-Regular 400;
+.lblStyle {
+    font-family: 'Open Sans';
+    font-weight: 400;
     font-size: 13px;
 }
 .sub-heading {
     margin-left: 0px;
     color: #157ede;
-    font: OpenSans-Regular 400;
-    font-size: 16px;
+    font-family: 'Open Sans';
+    font-weight: 400;
+    font-size: 15px;
     font-weight: bold;
 }
 
 .textboxCss {
-    font-family: OpenSans-Regular 400;
+    font-family: 'Open Sans';
+    font-weight: 400;
     font-size: 13px;
     height: 35px;
     width: 100%;
 }
 
 .record_style {
-    font-family: OpenSans-Regular 400;
+    font-family: 'Open Sans';
+    font-weight: 400;
     font-size: 13px;
-    font-weight:bold;
+    font-weight: bold;
 }
 
 .btnStyle {
     padding: 5px;
     background-color: #157ede;
     color: white;
-    font-family: OpenSans-Regular 400;
+    font-family: 'Open Sans';
+    font-weight: 400;
     font-size: 13px;
     font-weight: bold;
     border-radius: 5px;
@@ -99,9 +106,10 @@
 
 .action-button {
     background-color: #157ede; /* Blue button */
-    font-family: OpenSans-Regular 400;
+    font-family: 'Open Sans';
+    font-weight: 400;
     font-size: 13px;
-    font-weight:bold;
+    font-weight: bold;
     color: white; /* White text */
     border: none;
     padding: 10px 10px;
@@ -117,7 +125,8 @@
 
 
 .ddStyle {
-    font-family: OpenSans-Regular 400;
+    font-family: 'Open Sans';
+    font-weight: 400;
     font-size: 13px;
 }
 .even-row {
@@ -139,7 +148,8 @@
 
 /*Grid view css*/
 .gridStyle {
-    font-family: OpenSans-Regular 400;
+    font-family: 'Open Sans';
+    font-weight: 400;
     font-size: 13px;
 }
 
