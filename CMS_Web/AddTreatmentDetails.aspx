@@ -2,8 +2,6 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <link href="Content/bootstrap.min.css" rel="stylesheet" />
-    <%--<link href="Css/CommonCss.css" rel="stylesheet" />--%>
-    <link href="Css/CommonCss.css" rel="stylesheet" />
     <link href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css" rel="stylesheet">
     <script src="Scripts/DataTables/jquery.dataTables.min.js"></script>
     <script src="Scripts/jquery-3.4.1.min.js"></script>
@@ -95,7 +93,7 @@
                         <asp:Label ID="lblTPlan" runat="server" Text="Treatment Plan:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:DropDownList ID="ddTreatment" CssClass="form-control form-select textboxCss" data-toggle="dropdown" runat="server">
+                        <asp:DropDownList ID="ddTreatment" CssClass="form-control form-select ddStyle" data-toggle="dropdown" runat="server">
                         </asp:DropDownList>
                     </div>
                 </div>
@@ -125,7 +123,7 @@
                         <asp:Label ID="lblStatus" runat="server" Text="Treatment Status:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:DropDownList ID="ddStatus" CssClass="form-control form-select textboxCss" data-toggle="dropdown" runat="server">
+                        <asp:DropDownList ID="ddStatus" CssClass="form-control form-select ddStyle" data-toggle="dropdown" runat="server">
                         </asp:DropDownList>
                     </div>
                 </div>

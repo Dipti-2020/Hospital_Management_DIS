@@ -495,7 +495,7 @@ namespace CMS_Web
                 SetFieldsReadOnly(true);
                 btnSubmit.Enabled = false;
                 btnCancel.Enabled = false;
-               // btnUploadDocument.Enabled = false;
+               //btnUploadDocument.Enabled = false;
             }
             if (e.CommandName == "EditInfo")
             {

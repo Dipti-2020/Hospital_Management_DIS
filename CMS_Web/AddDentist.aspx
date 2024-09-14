@@ -73,7 +73,7 @@
                         <asp:Label ID="lblBName" runat="server" Text="Branch Location:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:DropDownList ID="ddBName" CssClass="form-control form-select textboxCss" data-toggle="dropdown" runat="server">
+                        <asp:DropDownList ID="ddBName" CssClass="form-control form-select ddStyle" data-toggle="dropdown" runat="server">
                         </asp:DropDownList>
                     </div>
                 </div>
@@ -115,7 +115,7 @@
                         <asp:Label ID="lblRole" runat="server" Text="Role:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:DropDownList ID="ddRole" CssClass="form-control form-select textboxCss" data-toggle="dropdown" runat="server">
+                        <asp:DropDownList ID="ddRole" CssClass="form-control form-select ddStyle" data-toggle="dropdown" runat="server">
                         </asp:DropDownList>
                     </div>
                     <div class="col-lg-2">
