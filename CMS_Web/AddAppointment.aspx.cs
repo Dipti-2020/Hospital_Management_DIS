@@ -343,17 +343,18 @@ namespace CMS_Web
         }
             protected void btnAddDentalHistory_Click(object sender, EventArgs e)
             {
-            if (lblPatientId.Text != null)
-            {
-                //string patientId = lblPatientId.Text;
-                int patientId = Convert.ToInt32(lblPatientId.Text);
+            string patientId = ddPName.SelectedValue;
+            //if (lblPatientId.Text != string.Empty)
+            //{
+            //    string patientId = lblPatientId.Text;
+                //int patientId = Convert.ToInt32(lblPatientId.Text);
                 string url = $"Add_Patient_DentalHistory.aspx?PatientID={patientId}";
                 Response.Redirect(url);
-            }
-            else
-            {
-                Response.Write("<script>alert('PatientID not found.');</script>");
-            }
+            //}
+            //else
+            //{
+            //    Response.Write("<script>alert('PatientID not found.');</script>");
+            //}
 
             
         }

@@ -478,7 +478,14 @@ namespace CMS_Web
 
                     txtEmail.Text = row["Email"].ToString();
                     txtAge.Text = row["Age"].ToString();
-                    txtBirthDate.Text = Convert.ToDateTime(row["DOB"]).ToString("yyyy-MM-dd");
+                    if (row["DOB"] != DBNull.Value)
+                    {
+                        txtBirthDate.Text = Convert.ToDateTime(row["DOB"]).ToString("yyyy-MM-dd");
+                    }
+                    else
+                    {
+                        txtBirthDate.Text = string.Empty; 
+                    }
                     txtName.Text= row["EmergencyContactName"].ToString();
                     txtENumber.Text= row["EmergencyContactNumber"].ToString();
                     txtAddress.Text = row["Address"].ToString();
