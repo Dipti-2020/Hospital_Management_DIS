@@ -101,14 +101,14 @@ namespace CMS_Web
             Add_Patient_dentalHistory_Entity add_Patient_Dental=new Add_Patient_dentalHistory_Entity();
             try 
             {
-                if (Session["PatientID"] != null)
+                string patientIdQueryString = Request.QueryString["PatientID"];
+                if (!string.IsNullOrEmpty(patientIdQueryString) && int.TryParse(patientIdQueryString, out int patientId))
                 {
-                    int patientId = Convert.ToInt32(Session["PatientID"]);
                     add_Patient_Dental.PatientID = patientId;
                 }
                 else
                 {
-                    throw new ApplicationException("Patient not found.");
+                    throw new ApplicationException("Patient ID is missing or invalid.");
                 }
                 add_Patient_Dental.VisitedDentistBefore = rbtnVisitYes.Checked;
                 add_Patient_Dental.DentistVisitDetails = txtYes.Text;
@@ -145,6 +145,7 @@ namespace CMS_Web
                     add_Patient_Dental.UpdatedAt = DateTime.Now;
                     add_Patient.UpdatePatientDentalHistoryBL(add_Patient_Dental);
                     ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Dental history updated successfully!');", true);
+                    ClearFormFields();
                     btnSubmit.Text = "Save";
                     btnSubmit.Enabled = false; // Enable Save button
                     btnEdit.Enabled = false;
@@ -160,7 +161,8 @@ namespace CMS_Web
         }
         private void ClearFormFields()
         {
-            
+            rbtnVisitYes.Checked = false;
+            rbtnVisitNo.Checked = false;
             txtYes.Text = string.Empty;
             rbtnYes.Checked=false;
             rbtnNo.Checked=false;

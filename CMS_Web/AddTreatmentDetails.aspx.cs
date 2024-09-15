@@ -29,6 +29,9 @@ namespace CMS_Web
                 txtAId.Text = appointmentID;
                 txtPName.Text = patientName;
                 txtDName.Text = doctorName;
+                txtAId.ReadOnly = true;
+                txtPName.ReadOnly = true;
+                txtDName.ReadOnly = true;
                 if (int.TryParse(patientId, out int pId))
                 {
                     ViewState["PatientId"] = pId;
@@ -50,6 +53,7 @@ namespace CMS_Web
                 {
                     Response.Write("<script>alert('Invalid Appointment ID.');</script>");
                 }
+                
             }
         }
         /// <summary>

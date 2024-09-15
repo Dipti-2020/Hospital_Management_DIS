@@ -34,6 +34,12 @@ namespace CMS_Web
                 txtTPlan.Text= string.IsNullOrEmpty(treatmentname) ? "N/A" : treatmentname;
                 txtAmount.Text = string.IsNullOrEmpty(totalCharges) ? "0.00" : totalCharges;
                 txtAmount.ReadOnly = true;
+                txtAId.ReadOnly = true;
+                txtPName.ReadOnly = true;
+                txtDName.ReadOnly = true;
+                txtTPlan.ReadOnly = true;
+                txtTreatment.ReadOnly = true;
+
                 if (int.TryParse(patientId, out int pId))
                 {
                     ViewState["PatientId"] = pId;
