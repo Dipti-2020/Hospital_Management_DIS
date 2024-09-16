@@ -10,6 +10,7 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using MySqlX.XDevAPI.Relational;
+using System.Text.RegularExpressions;
 
 namespace CMS_Web
 {
@@ -53,7 +54,7 @@ namespace CMS_Web
                 {
                     Response.Write("<script>alert('Invalid Appointment ID.');</script>");
                 }
-                
+               
             }
         }
         /// <summary>
@@ -465,7 +466,8 @@ namespace CMS_Web
                             }
                         }
                     }
-                }
+                    string folName = txtNewFolder.Text;
+                    }
                 catch (Exception ex)
                 {
                     Response.Write("<script>alert('Error: " + ex.Message + "');</script>");

@@ -96,7 +96,9 @@ namespace CMS_Web
                         string message = patient_BL.CheckPatientExistenceBL(patient_Entity.FirstName, patient_Entity.ContactNumber);
                         if (message.Contains("Patient already exists"))
                         {
-                            Response.Write("<script>alert('" + message + "');</script>");
+
+                            lblError.Text = message;
+                            lblError.Visible = true;
                             return;
                         }
 
