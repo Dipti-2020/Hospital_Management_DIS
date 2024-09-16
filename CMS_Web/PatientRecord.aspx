@@ -69,11 +69,7 @@
         margin: 0;
         font-weight: normal;
     }
-        .print-button {
-            background-color: #157ede; /* Button background color */
-            color: white; /* Button text color */
-        }
-
+       
     @media print {
         table {
             border-collapse: collapse; /* Ensure borders collapse properly */
@@ -207,11 +203,6 @@
                     <asp:Label ID="lblPRecord" runat="server" Text="Patient Record" Font-Bold="true" Font-Size="XX-Large"></asp:Label>
                 </div>
             </div>
-            <%--<div class="row">
-                <div class="col text-center">
-                    <asp:Label ID="lblCAdress" runat="server"></asp:Label>
-                </div>
-            </div>--%>
             <div class="row">
                 <div class="col">
                     <asp:Label ID="lblId" runat="server" Font-Bold="true"></asp:Label>
