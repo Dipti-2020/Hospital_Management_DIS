@@ -110,7 +110,6 @@ namespace CMS_Web
                         patient_Entity.UpdatedDate = DateTime.Now;
                         patient_BL.UpdatePatientDetailsBL(patient_Entity);
                         ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Patient updated successfully!');", true);
-
                         btnSave.Text = "Save";
                     }
                     clearForm();
