@@ -267,6 +267,90 @@ namespace CMS_DataLayer
                 }
             }
         }
+        public DataSet showCountryDL(int CId)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Get_Country_Name", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@countryId", CId);
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+
+                    DataSet ds_country = new DataSet();
+                    da.Fill(ds_country);
+
+                    return ds_country;
+                }
+                catch (Exception ex)
+                {
+                    throw (ex);
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+        public DataSet showStateDL(int StateId)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Get_State_Name", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@state_Id", StateId);
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+
+                    DataSet ds_state = new DataSet();
+                    da.Fill(ds_state);
+
+                    return ds_state;
+                }
+                catch (Exception ex)
+                {
+                    throw (ex);
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+        public DataSet showCitiDL(int CitiId)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Get_Citi_Name", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@citi_Id", CitiId);
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+
+                    DataSet ds_citi = new DataSet();
+                    da.Fill(ds_citi);
+
+                    return ds_citi;
+                }
+                catch (Exception ex)
+                {
+                    throw (ex);
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
         public DataSet ViewPatientInfoDL(int PatientId)
         {
             BaseRepository baserepo = new BaseRepository();

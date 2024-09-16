@@ -18,6 +18,11 @@ namespace CMS_Web
             {
                 BindKnowAboutUsDropdDown();
                 BindCountryDropdown();
+                showCountry(1);
+                BindStateDropdDown(1);
+                showState(11);
+                BindCitiesDropDown(11);
+                showCiti(18);
                 ShowGridViewDetails();
             }
         }
@@ -346,7 +351,74 @@ namespace CMS_Web
                 ds_cities.Dispose();
             }
         }
-        
+
+        public void showCountry(int cId)
+        {
+            DataSet ds_country = new DataSet();
+            Add_Patient_BL patient_BL = new Add_Patient_BL();
+            try
+            {
+                ds_country = patient_BL.showCountryBL(cId);
+                if (ds_country.Tables.Count > 0 && ds_country.Tables[0].Rows.Count > 0)
+                { 
+                    DataRow row = ds_country.Tables[0].Rows[0];
+                    ddCountry.SelectedValue= row["CountryId"].ToString();
+                }
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            finally
+            {
+                ds_country.Dispose();
+            }
+        }
+        public void showState(int stateId)
+        {
+            DataSet ds_state = new DataSet();
+            Add_Patient_BL patient_BL = new Add_Patient_BL();
+            try
+            {
+                ds_state = patient_BL.showStateBL(stateId);
+                if (ds_state.Tables.Count > 0 && ds_state.Tables[0].Rows.Count > 0)
+                {
+                    DataRow row = ds_state.Tables[0].Rows[0];
+                    ddState.SelectedValue = row["StateID"].ToString();
+                }
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            finally
+            {
+                ds_state.Dispose();
+            }
+        }
+        public void showCiti(int citiId)
+        {
+            DataSet ds_citi = new DataSet();
+            Add_Patient_BL patient_BL = new Add_Patient_BL();
+            try
+            {
+                ds_citi = patient_BL.showCitiBL(citiId);
+                if (ds_citi.Tables.Count > 0 && ds_citi.Tables[0].Rows.Count > 0)
+                {
+                    DataRow row = ds_citi.Tables[0].Rows[0];
+                    ddCity.SelectedValue = row["CityName"].ToString();
+                }
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            finally
+            {
+                ds_citi.Dispose();
+            }
+        }
+
         /// <summary>
         /// This function is used to delete the row
         /// Created By:Diptimayee
