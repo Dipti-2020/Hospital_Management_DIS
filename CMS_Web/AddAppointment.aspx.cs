@@ -354,9 +354,7 @@ namespace CMS_Web
             //else
             //{
             //    Response.Write("<script>alert('PatientID not found.');</script>");
-            //}
-
-            
+            //}            
         }
 
         protected void AppointmentGridView_RowCommand(object sender, GridViewCommandEventArgs e)
