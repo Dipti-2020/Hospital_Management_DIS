@@ -8,7 +8,7 @@
     <style>
         /* Container for the receipt */
         .receipt-container {
-            width: 15cm; /* Set width to 10 cm */
+            width: 20cm; /* Set width to 10 cm */
             height: 20cm; /* Set height to 20 cm */
             margin: 0 auto;
             font-family: Arial, sans-serif;
@@ -43,6 +43,12 @@
             flex: 2;
         }
 
+        .info-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+
         .logo-container {
             margin-bottom: 20px;
         }
@@ -54,6 +60,11 @@
 
         .patient-info p {
             margin: 0;
+            padding: 0;
+        }
+
+        .message {
+            margin-top: 10px;
         }
 
         .patient-name,
@@ -116,6 +127,24 @@
                 text-align: right; /* Right-align text in table cells */
             }
 
+        .doctor-info, .address {
+            flex: 1;
+            margin: 0;
+        }
+
+        .contact-info {
+            text-align: left;
+        }
+
+        .address {
+            text-align: right;
+        }
+
+            .address p {
+                margin: 0; /* Removes margin around paragraphs */
+                padding: 0; /* Removes padding around paragraphs */
+                white-space: nowrap;
+            }
         /* Footer section */
         .receipt-footer {
             width: calc(100% + 10px);
@@ -168,123 +197,198 @@
                 /*color: #5bc0de;*/ /* Light blue text color */
                 font-weight: bold; /* Make text bold */
             }
+
+        .section-header {
+            font-size: 18px; /* Adjust font size as needed */
+            font-weight: bold; /* Makes the header bold */
+            margin-bottom: 0px; /* Space below the header */
+            text-align: left; /* Center-aligns the header */
+        }
+
+        .table-header {
+            background-color: #d3d3d3; /* Slightly different background for section headers */
+            text-align: center; /* Center-align text for section headers */
+            font-size: 18px; /* Larger font size for section headers */
+            padding: 10px 0; /* Padding for section headers */
+            border: 2px solid #ddd; /* Border for section headers */
+        }
+        .details-container {
+    width: 100%;
+    margin: 20px 0;
+}
+
+.details-header {
+    display: flex;
+    justify-content: space-between;
+    /*border-bottom: 2px solid #157ede;*/ /* Underline for the header */
+    padding-bottom: 5px;
+    margin-bottom: 5px;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.header-item {
+    flex: 1;
+    text-align: left;
+}
+
+.details-content {
+    display: flex;
+    justify-content: space-between;
+}
+
+.details-section {
+    width: 48%; /* Adjust if needed */
+}
+
+.patient-details {
+    /* Additional styles if necessary */
+}
+
+.invoice-details {
+    /* Additional styles if necessary */
+}
+
+.details-section p {
+    margin: 5px 0;
+}
+
+.details-section strong {
+    font-weight: bold;
+}
+
     </style>
-    </asp:Content>
+</asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="row">
         <div class="print-button">
-    <button onclick="printReceipt()">Print Receipt</button>
-</div>
-</div>
-    <asp:Panel ID="PrintPanel" runat="server">
-    <div class="receipt-container">
-        <!-- Header -->
-        <header class="receipt-header">
-            <div class="header-left">
-                <div class="logo-container">
-                    <img src="Images/LogoofAura.png" alt="Clinic Logo" class="clinic-logo" />
-                </div>
-                <%-- <div class="patient-info">
-                    <p>Sarjapur Road, Bengaluru, Karnataka-560040</p>
-                </div>--%>
-                <div class="patient-info">
-                    <p><strong>Billing To:</strong></p>
-                    <asp:Label ID="lblPatientName" runat="server" CssClass="patient-name">></asp:Label>
-                    <asp:Label ID="lblPatientAddress" runat="server" CssClass="patient-address"></asp:Label>
-                </div>
-            </div>
-            <div class="header-right">
-                <h1>Invoice</h1>
-                <div class="invoice-details">
-                    <p>
-                        <strong>Invoice No:</strong>
-                        <asp:Label ID="lblInvoiceNumber" runat="server"></asp:Label>
-                    </p>
-                    <p>
-                        <strong>Dated Issued:</strong>
-                        <asp:Label ID="lblDateIssued" runat="server"></asp:Label>
-                    </p>
-                </div>
-            </div>
-        </header>
-
-        <div class="invoice-details-section">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Treatment Plan</th>
-                        <th>Net Amount</th>
-                        <th>Tax%</th>
-                        <th>Tax Amount</th>
-                        <th>Total Amount</th>
-
-                    </tr>
-                </thead>
-                <tbody>
-                    <asp:Repeater ID="rptInvoiceDetails" runat="server">
-                        <ItemTemplate>
-                            <tr>
-                                <td><%# Eval("TreatmentPlanName") %></td>
-                                <td><%# Eval("TotalAmountToPay") %></td>
-                                <td><%# Eval("TaxPercentage") %></td>
-                                <td><%# Eval("TaxAmount") %></td>
-                                <td><%# Eval("TotalAmtWithTax") %></td>
-                            </tr>
-                        </ItemTemplate>
-                    </asp:Repeater>
-                </tbody>
-            </table>
+            <button onclick="printReceipt()">Print Receipt</button>
         </div>
-        <div class="invoice-details-section">
-            <table>
-                <thead>
-                    <tr>
-                        <th>TransactionID</th>
-                        <th>Date</th>
-                        <th>Payment Type</th>
-                        <th>Amount</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <asp:Repeater ID="rptPaymentDetails" runat="server">
-                        <ItemTemplate>
-                            <tr>
-                                <td><%# Eval("TransactionID") %></td>
-                                <td><%# Eval("Date") %></td>
-                                <td><%# Eval("PaymentMethod") %></td>
-                                <td><%# Eval("AmountPaid") %></td>
-                            </tr>
-                        </ItemTemplate>
-                    </asp:Repeater>
-                </tbody>
-
-
-            </table>
-        </div>
-
-        <div class="invoice-summary">
-            <p>
-                Total Paid:
-                <asp:Label ID="lblSubtotal" runat="server"></asp:Label>
-            </p>
-            <p>
-                Balance Amount:
-                <asp:Label ID="lblBalance" runat="server"></asp:Label>
-            </p>
-        </div>
-        <footer class="receipt-footer">
-            <div class="footer-content">
-                <div class="footer-left">
-                    <p>Aura Dental Clinic, Bengaluru, Karnataka-560040</p>
-                </div>
-                <div class="footer-right">
-                    <p>Signature: ________________________</p>
-                </div>
-            </div>
-        </footer>
-        
     </div>
-        </asp:Panel>
+    <asp:Panel ID="PrintPanel" runat="server">
+        <div class="receipt-container">
+            <!-- Header -->
+            <header class="receipt-header">
+                <div class="header-left">
+                    <div class="logo-container text-center">
+                        <img src="Images/LogoofAura.png" alt="Clinic Logo" class="clinic-logo" />
+                        <div class="message">Saving Smiles! Enriching Lives</div>
+                    </div>
+                    <div class="info-container">
+                        <div class="doctor-info">
+                            <asp:Label ID="lblDoctor" runat="server"></asp:Label>
+
+                        </div>
+                        <div class="address">
+                            <p>119/A, Doddakannelli-Chikkanayakanahalli Rd,</p>
+                            <p>Doddakannelli, Bangalore - 560035</p>
+                            <p>Phone: +91-9008509704</p>
+                            <p>Email: docaura.dc@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+         
+            <div class="details-container">
+    <div class="details-header">
+        <div class="header-item">
+            <span>Patient Details</span>
+        </div>
+        <div class="header-item">
+            <span>Invoice Details</span>
+        </div>
+    </div>
+    <div class="details-content">
+        <div class="details-section patient-details">
+            <p><strong>Name:</strong> <asp:Label ID="lblPatientName" runat="server"></asp:Label></p>
+            <p><strong>Address:</strong> <asp:Label ID="lblPatientAddress" runat="server"></asp:Label></p>
+            <p><strong>Phone:</strong> <asp:Label ID="lblPatientPhone" runat="server"></asp:Label></p>
+        </div>
+        <div class="details-section invoice-details">
+            <p><strong>Invoice No:</strong> <asp:Label ID="lblInvoiceNumber" runat="server"></asp:Label></p>
+            <p><strong>Date Issued:</strong> <asp:Label ID="lblDateIssued" runat="server"></asp:Label></p>
+        </div>
+    </div>
+</div>
+
+            <div class="invoice-details-section">
+                <h2 class="section-header">Dental Clinic Treatment Details</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Treatment Plan</th>
+                            <th>Net Amount</th>
+                            <th>Tax%</th>
+                            <th>Tax Amount</th>
+                            <th>Total Amount</th>
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <asp:Repeater ID="rptInvoiceDetails" runat="server">
+                            <ItemTemplate>
+                                <tr>
+                                    <td><%# Eval("TreatmentPlanName") %></td>
+                                    <td><%# Eval("TotalAmountToPay") %></td>
+                                    <td><%# Eval("TaxPercentage") %></td>
+                                    <td><%# Eval("TaxAmount") %></td>
+                                    <td><%# Eval("TotalAmtWithTax") %></td>
+                                </tr>
+                            </ItemTemplate>
+                        </asp:Repeater>
+                    </tbody>
+                </table>
+            </div>
+            <div class="invoice-details-section">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>TransactionID</th>
+                            <th>Date</th>
+                            <th>Payment Type</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <asp:Repeater ID="rptPaymentDetails" runat="server">
+                            <ItemTemplate>
+                                <tr>
+                                    <td><%# Eval("TransactionID") %></td>
+                                    <td><%# Eval("Date") %></td>
+                                    <td><%# Eval("PaymentMethod") %></td>
+                                    <td><%# Eval("AmountPaid") %></td>
+                                </tr>
+                            </ItemTemplate>
+                        </asp:Repeater>
+                    </tbody>
+
+
+                </table>
+            </div>
+
+            <div class="invoice-summary">
+                <p>
+                    Total Paid:
+                <asp:Label ID="lblSubtotal" runat="server"></asp:Label>
+                </p>
+                <p>
+                    Balance Amount:
+                <asp:Label ID="lblBalance" runat="server"></asp:Label>
+                </p>
+            </div>
+            <footer class="receipt-footer">
+                <div class="footer-content">
+                    <div class="footer-left">
+                        <p>Aura Dental Clinic, Bengaluru, Karnataka-560040</p>
+                    </div>
+                    <div class="footer-right">
+                        <p>Signature: ________________________</p>
+                    </div>
+                </div>
+            </footer>
+
+        </div>
+    </asp:Panel>
     <script type="text/javascript">
         // JavaScript function for printing the receipt
         function printReceipt() {
