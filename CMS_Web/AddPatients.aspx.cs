@@ -79,7 +79,6 @@ namespace CMS_Web
                     {
                         patient_Entity.KnowAboutUsID = null; 
                     }
-
                     patient_Entity.Email = txtEmail.Text;
                     patient_Entity.ContactNumber = txtNumber.Text;
                     patient_Entity.Profession = txtProfession.Text;
@@ -92,12 +91,10 @@ namespace CMS_Web
                     patient_Entity.CountryID = Convert.ToInt32(ddCountry.SelectedValue);
                     patient_Entity.EmerContactName = txtName.Text;
                     patient_Entity.EmerContactNo = txtENumber.Text;
-                    //patient_Entity.KnowAboutUsID = Convert.ToInt32(ddAbout.SelectedValue);
                     patient_Entity.CreatedBy = "Admin";
                     patient_Entity.Allergies = cbAllergies.Checked ? "Yes" : "No";
                     if (btnSave.Text == "Save")
                     {
-                        
                         string message = patient_BL.CheckPatientExistenceBL(patient_Entity.FirstName, patient_Entity.ContactNumber);
                         if (message.Contains("Patient already exists"))
                         {
@@ -106,7 +103,6 @@ namespace CMS_Web
                             lblError.Visible = true;
                             return;
                         }
-
                         patient_Entity.CreatedDate = DateTime.Now;
                         patient_BL.SavePatientDetailsBL(patient_Entity);
                         ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Patient added successfully!');", true);
@@ -126,36 +122,33 @@ namespace CMS_Web
                 catch (Exception ex)
                 {
                     Response.Write("<script>alert('" + ex.Message + "');</script>");
-
                 }
             }
-
         }
+        /// <summary>
+        /// Function used to validate the mendatory field
+        /// </summary>
+        /// <returns></returns>
         public bool ValidateInput()
         {
             lblError.Text = string.Empty;
             bool isValid = true;
 
-            if (string.IsNullOrWhiteSpace(txtFName.Text))
-            {
-                isValid = false;
-                lblError.Text += "First Name is required.<br/>";
-            }
-
+                if (string.IsNullOrWhiteSpace(txtFName.Text))
+                {
+                    isValid = false;
+                    lblError.Text += "First Name is required.<br/>";
+                }
                 if (string.IsNullOrWhiteSpace(txtNumber.Text) || !System.Text.RegularExpressions.Regex.IsMatch(txtNumber.Text, @"^\d{10}$"))
                 {
                     isValid = false;
                     lblError.Text += "Contact number is required and must be a 10-digit number.<br/>";
                 }
-
-                // Validate Emergency Contact Number
                 if (string.IsNullOrWhiteSpace(txtENumber.Text) || !System.Text.RegularExpressions.Regex.IsMatch(txtENumber.Text, @"^\d{10}$"))
                 {
                     isValid = false;
                     lblError.Text += "Emergency contact number is required and must be a 10-digit number.<br/>";
                 }
-
-                // Ensure Contact Number and Emergency Contact Number are different
                 if (txtNumber.Text == txtENumber.Text)
                 {
                     isValid = false;
@@ -189,35 +182,6 @@ namespace CMS_Web
                 lblError.Visible = !isValid;
                 return isValid;
         }
-        /// <summary>
-        /// This function is used to calculate the age 
-        /// Craeted By:Diptimayee
-        /// Craeted On:25/07/2024
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        //protected void txtBirthDate_TextChanged(object sender, EventArgs e)
-        //{
-        //    string input = txtBirthDate.Text.Trim();
-        //    bool isValidDate = validateTime(txtBirthDate.Text);
-        //    if(isValidDate)
-        //    {
-        //        if (!string.IsNullOrEmpty(txtBirthDate.Text))
-        //        {
-        //            DateTime birthDate;
-        //            if (DateTime.TryParse(txtBirthDate.Text, out birthDate))
-        //            {
-        //                DateTime today = DateTime.Today;
-        //                int age = today.Year - birthDate.Year;
-        //                if (birthDate > today.AddYears(-age))
-        //                    age--;
-
-        //                txtAge.Text = age.ToString();
-        //            }
-        //        }
-
-        //    }
-        //}
         private bool validateTime(string dateInString)
         {
             DateTime temp;
@@ -351,7 +315,10 @@ namespace CMS_Web
                 ds_cities.Dispose();
             }
         }
-
+        /// <summary>
+        /// Function used to show the countryname for countryid=1
+        /// </summary>
+        /// <param name="cId"></param>
         public void showCountry(int cId)
         {
             DataSet ds_country = new DataSet();
@@ -374,6 +341,10 @@ namespace CMS_Web
                 ds_country.Dispose();
             }
         }
+        /// <summary>
+        /// Function used to show the paticular state name
+        /// </summary>
+        /// <param name="stateId"></param>
         public void showState(int stateId)
         {
             DataSet ds_state = new DataSet();
@@ -396,6 +367,10 @@ namespace CMS_Web
                 ds_state.Dispose();
             }
         }
+        /// <summary>
+        /// Function used to show the particular citi name
+        /// </summary>
+        /// <param name="citiId"></param>
         public void showCiti(int citiId)
         {
             DataSet ds_citi = new DataSet();
@@ -458,7 +433,11 @@ namespace CMS_Web
             PatientGridView.DataBind();
             PatientGridView.UseAccessibleHeader = true;
         }
-
+        /// <summary>
+        /// Function used to bind the state dropdown as per the country
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         protected void ddCountry_SelectedIndexChanged(object sender, EventArgs e)
         {
             int countryid;
@@ -467,7 +446,11 @@ namespace CMS_Web
                 BindStateDropdDown(countryid);
             }
         }
-
+        /// <summary>
+        /// Function used to bind the citi dropdown as per the state
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         protected void ddState_SelectedIndexChanged(object sender, EventArgs e)
         {
             int stateid;
@@ -476,6 +459,11 @@ namespace CMS_Web
                 BindCitiesDropDown(stateid);
             }
         }
+        /// <summary>
+        /// function used to clear the field
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         protected void btnCancel_Click(object sender, EventArgs e)
         {
             clearForm();
@@ -532,6 +520,10 @@ namespace CMS_Web
                 btnCancel.Enabled = true;
             }
         }
+        /// <summary>
+        /// function used to view the details
+        /// </summary>
+        /// <param name="PatientId"></param>
         private void View_PatientInfo(int PatientId)
         {
             try
@@ -549,7 +541,6 @@ namespace CMS_Web
                     txtNotes.Text = row["Notes"].ToString();
                     txtNumber.Text = row["ContactNumber"].ToString();
                     txtProfession.Text = row["Profession"].ToString();
-
                     txtEmail.Text = row["Email"].ToString();
                     txtAge.Text = row["Age"].ToString();
                     if (row["DOB"] != DBNull.Value)
@@ -599,13 +590,16 @@ namespace CMS_Web
                     
                     SetFieldsReadOnly(true);
                 }
-             
             }
             catch (Exception ex)
             {
                 ex.ToString();
             }
         }
+        /// <summary>
+        /// function used to make the field readonly
+        /// </summary>
+        /// <param name="isReadOnly"></param>
         private void SetFieldsReadOnly(bool isReadOnly)
         {
             txtName.ReadOnly = isReadOnly;
@@ -629,6 +623,9 @@ namespace CMS_Web
             ddCountry.Enabled = !isReadOnly;
             ddState.Enabled = !isReadOnly;
         }
+        /// <summary>
+        /// function used to calculate the age as per birthdate
+        /// </summary>
         private void CalculateAge()
         {
             string input = txtBirthDate.Text.Trim();
@@ -649,9 +646,8 @@ namespace CMS_Web
             }
             else
             {
-                txtAge.Text = string.Empty;  // Clear the age if the birthdate is not valid
+                txtAge.Text = string.Empty;  
             }
         }
-
     }
 }

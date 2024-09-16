@@ -95,7 +95,6 @@ namespace CMS_Web
                     details_Entity.MedicationNotes = txtMNotes.Text;
                     details_Entity.Notes = txtNotes.Text;
                     details_Entity.TreatmentPlanID = Convert.ToInt32(ddTreatment.SelectedValue);
-                    //details_Entity.VisitDate = DateTime.Parse(txtDates.Text);
                     if (!string.IsNullOrWhiteSpace(txtDates.Text))
                     {
                         details_Entity.VisitDate = DateTime.Parse(txtDates.Text);
@@ -125,14 +124,15 @@ namespace CMS_Web
                     Response.Write("<script>alert('" + ex.Message + "');</script>");
                 }
             }
-
         }
+        /// <summary>
+        /// This function used for mendatory field validation
+        /// </summary>
+        /// <returns></returns>
         public bool ValidateInput()
         {
             lblError.Text = string.Empty;
             bool isValid = true;
-            //lblError.Text = "";
-
             if (string.IsNullOrWhiteSpace(txtDCharge.Text))
             {
                 isValid = false;
@@ -181,20 +181,15 @@ namespace CMS_Web
         protected void btnCancel_Click(object sender, EventArgs e)
         {
             clearForm();
-
-
         }
         private void clearForm()
         {
             txtPName.ReadOnly = true;
             txtAId.ReadOnly = true;
             txtDName.ReadOnly = true;
-            //txtPName.Text = "";
             txtNotes.Text = "";
             txtMNotes.Text = "";
             txtDates.Text = "";
-            //txtDocName.Text = "";
-            //txtAId.Text = "";
             txtDCharge.Text = "";
             ddStatus.SelectedIndex = -1;
             ddTreatment.SelectedIndex = -1;
@@ -210,7 +205,7 @@ namespace CMS_Web
             /// This function used to bind the Treatment Plan dropdown
             /// Craeted By:Diptimayee
             /// </summary>
-            public void BindTreatmentPlanDropdown()
+        public void BindTreatmentPlanDropdown()
         {
             DataSet ds_Details = new DataSet();
             Add_Treatment_Details_BL details_BL = new Add_Treatment_Details_BL();
@@ -360,7 +355,6 @@ namespace CMS_Web
             TreatmentDetailsGridView.DataSource = ds_grid;
             TreatmentDetailsGridView.DataBind();
             TreatmentDetailsGridView.UseAccessibleHeader = true;
-
         }
         /// <summary>
         /// This function used to save the medical document
@@ -391,7 +385,6 @@ namespace CMS_Web
                             throw new Exception("Please provide a new folder name.");
                         }
                         Add_Treatment_Details_BL details = new Add_Treatment_Details_BL();
-                        // Save new folder to database and get the new folder ID
                         folderNameId = details.InsertNewFolderBL(folderName);
                     }
                     else if (rbExistingFolder.Checked)
@@ -439,12 +432,6 @@ namespace CMS_Web
                                 file.SaveAs(filePath);
                                 string relativePath = "~/PatientDocuments/" + patientId + "/" + documentTypeName + "/" + folderName + "/" + Path.GetFileName(filePath);
                                 attachDocumentLink = ResolveUrl(relativePath);
-
-                                //fileLinks.Add($"<div><strong>{fileName}</strong><br/>" +
-                                //    $"<a href='#' class='btn btn-info btn-sm' data-bs-toggle='modal' data-bs-target='#docModal' data-url='{attachDocumentLink}'>View</a>" +
-
-                                //    $" <a href='AddTreatmentDetails.aspx?action=delete&fileName={HttpUtility.UrlEncode(fileName)}' class='btn btn-danger btn-sm'>Delete</a></div>");
-
                                 fileLinks.Add($"<div><strong>{fileName}</strong><br/>" +
                                      $"<a href='#' class='btn btn-info btn-sm' data-bs-toggle='modal' data-bs-target='#docModal' data-url='{attachDocumentLink}'>View</a></div>");
                                 Add_TreatmentDetails_Entity entity = new Add_TreatmentDetails_Entity
@@ -461,7 +448,6 @@ namespace CMS_Web
                                 };
                                 Add_Treatment_Details_BL details_BL = new Add_Treatment_Details_BL();
                                 details_BL.SaveMedicalHistoryBL(entity);
-                                //ScriptManager.RegisterStartupScript(this, GetType(), "ShowViewReportModal", "$('#viewreport').modal('show');", true);
                                 ScriptManager.RegisterStartupScript(this, GetType(), "ShowSuccessMessage", "alert('Document uploaded successfully.');", true);
                             }
                         }
@@ -550,14 +536,10 @@ namespace CMS_Web
                     
                         SetFieldsReadOnly(true);
                 }
-                else
-                {
-
-                }
-            }
+             }
             catch (Exception ex)
             {
-
+                ex.ToString();
             }
         }
         /// <summary>
@@ -650,7 +632,6 @@ namespace CMS_Web
                     string fileUrl = ResolveUrl("~/PatientDocuments/" + patientId + "/" + documentTypeName + "/" + folderName + "/" + fileName);
                     sb.AppendFormat("<div><strong>{0}</strong><br/>", fileName);
                     sb.AppendFormat("<a href='#' class='btn btn-info btn-sm btn-view' data-url='{0}'>View</a>", ResolveUrl(fileUrl));
-                    //sb.AppendFormat("<a href='AddTreatmentDetails.aspx?action=delete&fileName={0}' class='btn btn-danger btn-sm'>Delete</a></div><br/>", HttpUtility.UrlEncode(fileName));
                 }
                 litFileLinks.Text = sb.ToString();
             }
@@ -684,10 +665,7 @@ namespace CMS_Web
             {
                 Response.Write("<script>alert('Error: " + ex.Message + "');</script>");
             }
-            finally
-            {
-            }
         }
-        
+      
     }
 }

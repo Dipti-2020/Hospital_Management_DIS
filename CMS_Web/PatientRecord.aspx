@@ -9,59 +9,101 @@
     <script src="Scripts/DataTables/jquery.dataTables.min.js"></script>
     <script src="Scripts/jquery-3.4.1.min.js"></script>
     <style>
-        body {
-            font-family: 'Open Sans', Arial, sans-serif;
-            margin: 0;
+    body {
+        font-family: 'Open Sans', Arial, sans-serif;
+        margin: 0;
+    }
+
+    .table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .table-bordered th, .table-bordered td {
+        padding: 0.75rem;
+        border: 1px solid #dee2e6; /* Ensure borders are consistent */
+        vertical-align: middle;
+    }
+
+    .table td {
+        vertical-align: middle;
+    }
+
+    .clinic-logo {
+        width: 120px; /* Adjust size as needed */
+        height: auto;
+    }
+
+    .logo-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    .message {
+        margin-top: 10px;
+    }
+
+    .info-container {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 10px;
+    }
+
+    .contact-info, .address {
+        flex: 1;
+        margin: 0;
+    }
+
+    .contact-info {
+        text-align: left;
+    }
+
+    .address {
+        text-align: right;
+    }
+
+    .contact-info p, .address p {
+        margin: 0;
+        font-weight: normal;
+    }
+        .print-button {
+            background-color: #157ede; /* Button background color */
+            color: white; /* Button text color */
         }
 
-        .table {
-            width: 100%;
-            border-collapse: collapse;
+    @media print {
+        table {
+            border-collapse: collapse; /* Ensure borders collapse properly */
+            width: 100%; /* Ensure table spans full width */
         }
 
-        .table-bordered {
-            /*border: 2px solid #dee2e6;*/
+        th, td {
+            border: 1px solid #dee2e6; /* Ensure borders are visible for print */
+            padding: 0.75rem; /* Match padding for consistency */
+            text-align: left; /* Align text to the left */
+            vertical-align: middle; /* Ensure vertical alignment matches */
+        }
+        th {
+            font-size: 1.1rem; /* Consistent font size for headers in print */
         }
 
-            .table-bordered th, .table-bordered td {
-                /*border: 1px solid #dee2e6;*/
-                padding: 0.75rem;
-                /*vertical-align: middle;*/
-            }
+        td {
+            font-size: 1rem; /* Consistent font size for table data in print */
+        }
+        tr {
+            border-bottom: 1px solid #dee2e6; /* Add bottom border for rows */
+        }
 
-        .table td {
-            /*vertical-align: middle;*/
+        .print-button {
+            display: none; /* Hide the print button during print */
         }
 
         .clinic-logo {
-            width: 120px; /* Adjust size as needed */
+            width: 120px; /* Maintain the same size */
             height: auto;
-        }
-
-        @media print {
-
-            table {
-                border-collapse: collapse; /* Ensure borders collapse properly */
-                width: 100%; /* Ensure table spans full width */
-            }
-
-            th, td {
-                border: none; /* Remove borders from all cells */
-                padding: 8px; /* Add padding for readability */
-                text-align: left; /* Align text to the left */
-                vertical-align: top;
-            }
-
-            tr {
-                border-bottom: none; /* Ensure there is no bottom border for rows */
-            }
-
-            .print-button {
-                display: none; /* Hide the print button during print */
-                background-color: #157ede;
-                color: white;
-                font-family: 'Open Sans';
-            }
         }
 
         .logo-container {
@@ -70,10 +112,6 @@
             justify-content: center;
             align-items: center;
             text-align: center;
-        }
-
-        .message {
-            margin-top: 10px;
         }
 
         .info-container {
@@ -95,11 +133,13 @@
             text-align: right;
         }
 
-            .contact-info p, .address p {
-                margin: 0;
-                font-weight: normal;
-            }
-    </style>
+        .contact-info p, .address p {
+            margin: 0;
+            font-weight: normal;
+        }
+    }
+</style>
+
     <script type="text/javascript">
         function printReceipt() {
             // Get the content of the PrintPanel
@@ -113,10 +153,20 @@
             printWindow.document.write('<html><head><title>Print</title>');
             printWindow.document.write('<link href="Content/bootstrap.min.css" rel="stylesheet" />'); // Include your CSS here
             printWindow.document.write('<style>');
+            printWindow.document.write('body { font-family: \'Open Sans\', Arial, sans-serif; margin: 0; }');
             printWindow.document.write('table { border-collapse: collapse; width: 100%; }');
-            printWindow.document.write('th, td { padding: 8px; text-align: left; border: none; }'); // Remove borders
-            printWindow.document.write('tr { border-bottom: none; }'); // Remove borders // Ensure the last row has a bottom border
-            printWindow.document.write('@media print { .print-button { display: none; } }'); // Hide print button in print view
+            printWindow.document.write('th, td { padding: 0.75rem; border: none; text-align: left; vertical-align: middle; }');
+            printWindow.document.write('th { font-size: 1.1rem; font-weight: bold; }'); 
+            printWindow.document.write('td { font-size: 1rem; }'); 
+            printWindow.document.write('tr { border-bottom: none; }');
+            printWindow.document.write('.print-button { display: none; }');
+            printWindow.document.write('.clinic-logo { width: 120px; height: auto; }');
+            printWindow.document.write('.logo-container { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }');
+            printWindow.document.write('.info-container { display: flex; justify-content: space-between; margin-top: 10px; }');
+            printWindow.document.write('.contact-info, .address { flex: 1; margin: 0; }');
+            printWindow.document.write('.contact-info { text-align: left; }');
+            printWindow.document.write('.address { text-align: right; }');
+            printWindow.document.write('.contact-info p, .address p { margin: 0; font-weight: normal; }');
             printWindow.document.write('</style>');
             printWindow.document.write('</head><body>');
             printWindow.document.write(printContent);
@@ -127,13 +177,13 @@
             printWindow.focus();
             printWindow.print();
         }
-    </script>
+</script>
 
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="container p-3">
         <div class="row">
-            <div class="print-button">
+            <div class="print-button text-end">
                 <button onclick="printReceipt()">Print Record</button>
             </div>
         </div>
@@ -184,35 +234,35 @@
                             <tr>
                                 <td>Patient Name:</td>
                                 <td>
-                                    <asp:Label ID="lblPnameValue" runat="server"></asp:Label></td>
+                                    <asp:Label ID="lblPnameValue" runat="server" Font-Bold="true"></asp:Label></td>
                             </tr>
                             <tr>
                                 <td>Age/Sex:</td>
                                 <td>
-                                    <asp:Label ID="lblAgeValue" runat="server"></asp:Label></td>
+                                    <asp:Label ID="lblAgeValue" runat="server" Font-Bold="true"></asp:Label></td>
                                 <td>Marital Status:</td>
                                 <td>
-                                    <asp:Label ID="lblMaritalValue" runat="server"></asp:Label></td>
+                                    <asp:Label ID="lblMaritalValue" runat="server" Font-Bold="true"></asp:Label></td>
                             </tr>
                             <tr>
                                 <td>Occupation:</td>
                                 <td>
-                                    <asp:Label ID="lblOccupationValue" runat="server"></asp:Label></td>
+                                    <asp:Label ID="lblOccupationValue" runat="server" Font-Bold="true"></asp:Label></td>
                             </tr>
                             <tr>
                                 <td>Address:</td>
                                 <td>
-                                    <asp:Label ID="lblAddressValue" runat="server"></asp:Label></td>
+                                    <asp:Label ID="lblAddressValue" runat="server" Font-Bold="true"></asp:Label></td>
                             </tr>
                             <tr>
                                 <td>
                                     <asp:Label ID="lblPhoneNumber" runat="server" Text="Phone Number:"></asp:Label></td>
                                 <td>
-                                    <asp:Label ID="lblPhoneNumberValue" runat="server"></asp:Label></td>
+                                    <asp:Label ID="lblPhoneNumberValue" runat="server" Font-Bold="true"></asp:Label></td>
                                 <td>
                                     <asp:Label ID="lblEmail" runat="server" Text="Email ID:"></asp:Label></td>
                                 <td>
-                                    <asp:Label ID="lblEmailValue" runat="server"></asp:Label></td>
+                                    <asp:Label ID="lblEmailValue" runat="server" Font-Bold="true"></asp:Label></td>
                             </tr>
                         </table>
                     </div>
@@ -229,13 +279,13 @@
                         <tr>
                             <td>Have you visited  a doctor before:"</td>
                             <td>
-                                <asp:Label ID="lblDentistBeforeValue" runat="server"></asp:Label></td>
+                                <asp:Label ID="lblDentistBeforeValue" runat="server" Font-Bold="true"></asp:Label></td>
                         </tr>
                         <tr>
                             <td>
                                 <asp:Label ID="lblIfYes" runat="server" Text="If yes, for what?"></asp:Label></td>
                             <td>
-                                <asp:Label ID="lblIfYesValue" runat="server"></asp:Label></td>
+                                <asp:Label ID="lblIfYesValue" runat="server" Font-Bold="true"></asp:Label></td>
                         </tr>
                     </table>
                 </div>
@@ -252,85 +302,85 @@
                             <td class="w-10">
                                 <asp:Label ID="lblDibetes" runat="server" Text="Diabetes:"></asp:Label></td>
                             <td class="w-10">
-                                <asp:Label ID="lblDibetesValue" runat="server"></asp:Label></td>
+                                <asp:Label ID="lblDibetesValue" runat="server" Font-Bold="true"></asp:Label></td>
                             <td class="w-10">
                                 <asp:Label ID="lblAllergies" runat="server" Text="Allergies:"></asp:Label></td>
                             <td class="w-10">
-                                <asp:Label ID="lblAllergiesValue" runat="server"></asp:Label></td>
+                                <asp:Label ID="lblAllergiesValue" runat="server" Font-Bold="true"></asp:Label></td>
                             <td class="w-10">
                                 <asp:Label ID="lblAsthma" runat="server" Text="Asthma:"></asp:Label></td>
                             <td class="w-10">
-                                <asp:Label ID="lblAsthmaValue" runat="server"></asp:Label></td>
+                                <asp:Label ID="lblAsthmaValue" runat="server" Font-Bold="true"></asp:Label></td>
                         </tr>
 
                         <tr>
                             <td>
                                 <asp:Label ID="lblHypertension" runat="server" Text="Hypertension:"></asp:Label></td>
                             <td>
-                                <asp:Label ID="lblHypertensionValue" runat="server"></asp:Label></td>
+                                <asp:Label ID="lblHypertensionValue" runat="server" Font-Bold="true"></asp:Label></td>
                             <td>
                                 <asp:Label ID="lblPregnancy" runat="server" Text="Pregnancy:"></asp:Label></td>
                             <td>
-                                <asp:Label ID="lblPregnancyValue" runat="server"></asp:Label></td>
+                                <asp:Label ID="lblPregnancyValue" runat="server" Font-Bold="true"></asp:Label></td>
                             <td>
                                 <asp:Label ID="lblOthers" runat="server" Text="Others:"></asp:Label></td>
                             <td>
-                                <asp:Label ID="lblOthersValue" runat="server"></asp:Label></td>
+                                <asp:Label ID="lblOthersValue" runat="server" Font-Bold="true"></asp:Label></td>
                         </tr>
 
                         <tr>
                             <td>
                                 <asp:Label ID="lblCardiac" runat="server" Text="Cardiac Problem:"></asp:Label></td>
                             <td>
-                                <asp:Label ID="lblCardiacValue" runat="server"></asp:Label></td>
+                                <asp:Label ID="lblCardiacValue" runat="server" Font-Bold="true"></asp:Label></td>
                             <td>
                                 <asp:Label ID="lblThyroid" runat="server" Text="Thyroid:"></asp:Label></td>
                             <td>
-                                <asp:Label ID="lblThyroidValue" runat="server"></asp:Label></td>
+                                <asp:Label ID="lblThyroidValue" runat="server" Font-Bold="true"></asp:Label></td>
                         </tr>
 
                         <tr>
                             <td>
                                 <asp:Label ID="lblHospital" runat="server" Text="Have you been hospitalized?"></asp:Label></td>
                             <td>
-                                <asp:Label ID="lblHospitalValue" runat="server"></asp:Label></td>
+                                <asp:Label ID="lblHospitalValue" runat="server" Font-Bold="true"></asp:Label></td>
                         </tr>
 
                         <tr>
                             <td>
                                 <asp:Label ID="lblYes" runat="server" Text="If yes, please give details"></asp:Label></td>
                             <td>
-                                <asp:Label ID="lblYesValue" runat="server"></asp:Label></td>
+                                <asp:Label ID="lblYesValue" runat="server" Font-Bold="true"></asp:Label></td>
                         </tr>
                         <tr>
                             <td>
                                 <asp:Label ID="lblTrauma" runat="server" Text="Do you have history of abnormal bleeding with trauma? "></asp:Label></td>
                             <td>
-                                <asp:Label ID="lblTraumaValue" runat="server"></asp:Label></td>
+                                <asp:Label ID="lblTraumaValue" runat="server" Font-Bold="true"></asp:Label></td>
                         </tr>
                         <tr>
                             <td>
                                 <asp:Label ID="lblTraumaYes" runat="server" Text="If yes, please give details "></asp:Label></td>
                             <td>
-                                <asp:Label ID="lblTraumaYesValue" runat="server"></asp:Label></td>
+                                <asp:Label ID="lblTraumaYesValue" runat="server" Font-Bold="true"></asp:Label></td>
                         </tr>
                         <tr>
                             <td>
                                 <asp:Label ID="lblMedication" runat="server" Text="Are you on any medication"></asp:Label></td>
                             <td>
-                                <asp:Label ID="lblMedicationValue" runat="server"></asp:Label></td>
+                                <asp:Label ID="lblMedicationValue" runat="server" Font-Bold="true"></asp:Label></td>
                         </tr>
                         <tr>
                             <td>
                                 <asp:Label ID="lblMedicationYes" runat="server" Text="If yes, please give details "></asp:Label></td>
                             <td>
-                                <asp:Label ID="lblMedicationYesValue" runat="server"></asp:Label></td>
+                                <asp:Label ID="lblMedicationYesValue" runat="server" Font-Bold="true"></asp:Label></td>
                         </tr>
                         <tr>
                             <td>
                                 <asp:Label ID="lblfollowing" runat="server" Text="Do you have any of the following"></asp:Label></td>
                             <td>
-                                <asp:Label ID="lblfollowingValue" runat="server"></asp:Label></td>
+                                <asp:Label ID="lblfollowingValue" runat="server" Font-Bold="true"></asp:Label></td>
                         </tr>
                     </table>
                 </div>
@@ -357,13 +407,13 @@
                         <ItemTemplate>
                             <tr>
                                 <td>
-                                    <asp:Label ID="lblDate" runat="server" Text='<%# Eval("AppointmentDate" , "{0:MM/dd/yyyy}") %>' /></td>
+                                    <asp:Label ID="lblDate" runat="server" Font-Bold="true" Text='<%# Eval("AppointmentDate" , "{0:MM/dd/yyyy}") %>' /></td>
                                 <td>
-                                    <asp:Label ID="lblTreatmentName" runat="server" Text='<%# Eval("TreatmentPlanName") %>' /></td>
+                                    <asp:Label ID="lblTreatmentName" runat="server" Font-Bold="true" Text='<%# Eval("TreatmentPlanName") %>' /></td>
                                 <td>
-                                    <asp:Label ID="lblFurtherValue" runat="server" Text='<%# Eval("MedicationNotes") %>' /></td>
+                                    <asp:Label ID="lblFurtherValue" runat="server" Font-Bold="true" Text='<%# Eval("MedicationNotes") %>' /></td>
                                 <td>
-                                    <asp:Label ID="lblNote" runat="server" Text='<%# Eval("Notes") %>'></asp:Label>
+                                    <asp:Label ID="lblNote" runat="server" Font-Bold="true" Text='<%# Eval("Notes") %>'></asp:Label>
                                 </td>
                             </tr>
                         </ItemTemplate>

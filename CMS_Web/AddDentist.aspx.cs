@@ -24,17 +24,19 @@ namespace CMS_Web
                 GetRoleDetailsDropdown();
             }
         }
+        /// <summary>
+        /// function used to populate the clinic name
+        /// </summary>
         private void PopulateClinicName()
         {
             Add_Dentist_BL dentist_BL = new Add_Dentist_BL();
             try
             {
-                DataSet clinicDS = dentist_BL.GetClinicNameBL(); // Fetch the clinic details
+                DataSet clinicDS = dentist_BL.GetClinicNameBL(); 
                 if (clinicDS != null && clinicDS.Tables.Count > 0 && clinicDS.Tables[0].Rows.Count > 0)
                 {
-                    // Assuming you want the first clinic's name
                     string clinicName = clinicDS.Tables[0].Rows[0]["ClinicName"].ToString();
-                    txtCName.Text = clinicName; // Set clinic name to label
+                    txtCName.Text = clinicName; 
                 }
                 else
                 {
@@ -43,7 +45,7 @@ namespace CMS_Web
             }
             catch (Exception ex)
             {
-                txtCName.Text = "Error: " + ex.Message; // Display error message if any
+                txtCName.Text = "Error: " + ex.Message; 
             }
         }
 
@@ -58,12 +60,11 @@ namespace CMS_Web
         {
             if (ValidateInput())
             {
-                
+              
                 Add_Dentist_Entity dentist_Entity = new Add_Dentist_Entity();
                 Add_Dentist_BL dentist_BL = new Add_Dentist_BL();
                 try
                 {
-                    
                     dentist_Entity.ClinicName = txtCName.Text;
                     dentist_Entity.BranchLocation = ddBName.SelectedValue;
                     dentist_Entity.FirstName = txtFName.Text;
@@ -72,8 +73,6 @@ namespace CMS_Web
                     dentist_Entity.PhotoFilePath = lblPhotoFilePath.Text;
                     dentist_Entity.Email = txtEmail.Text;
                     dentist_Entity.Password = txtPass.Text;
-                    //dentist_Entity.Password = encryptPass(password);
-
                     dentist_Entity.RoleID = Convert.ToInt32(ddRole.SelectedValue);
                     dentist_Entity.NameInPrescription = txtNameAppear.Text;
                     dentist_Entity.LicenseNo = txtLicense.Text;
@@ -104,6 +103,10 @@ namespace CMS_Web
                 }
             }
         }
+        /// <summary>
+        /// function used to validate the mendatory field
+        /// </summary>
+        /// <returns></returns>
         public bool ValidateInput()
         {
             bool isValid = true;
@@ -142,7 +145,12 @@ namespace CMS_Web
 
             return isValid;
         }
-
+        /// <summary>
+        /// function used to encryt the password
+        /// </summary>
+        /// <param name="password"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
         public static string encryptPass(string password)
         {
             try
@@ -157,7 +165,11 @@ namespace CMS_Web
                 throw new Exception("Error in base64Encode" + ex.Message);
             }
         }
-
+        /// <summary>
+        /// function used to decrypt the password
+        /// </summary>
+        /// <param name="passdata"></param>
+        /// <returns></returns>
         public string decryptPass(string passdata)
         {
             System.Text.UTF8Encoding encoder = new System.Text.UTF8Encoding();
@@ -169,8 +181,6 @@ namespace CMS_Web
             string result = new String(decoded_char);
             return result;
         }
-
-
         /// <summary>
         /// This function is used to cancel the dentist information
         /// Created By:Diptimayee
@@ -182,7 +192,6 @@ namespace CMS_Web
         {
             clearForm();
         }
-
         private void clearForm() 
         {
             txtFName.Text = "";
@@ -238,6 +247,9 @@ namespace CMS_Web
                 BranchDD.Dispose();
             }
         }
+        /// <summary>
+        /// function used to bind the role details
+        /// </summary>
         public void GetRoleDetailsDropdown()
         {
             DataSet RoleDD = new DataSet();
@@ -269,79 +281,7 @@ namespace CMS_Web
                 RoleDD.Dispose();
             }
         }
-        /// <summary>
-        /// This function is used to edit the row
-        /// Created By:Diptimayee
-        /// Created On:23/07/2024
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        //protected void DentistGridView_RowEditing(object sender, GridViewEditEventArgs e)
-        //{
-        //    try
-        //    {
-        //        DentistGridView.EditIndex = e.NewEditIndex;
-        //        ShowGridViewDetails();
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        ex.ToString();
-        //    }
-        //}
-        /// <summary>
-        /// This function is used to cancel the edit row
-        /// Created By:Diptimayee
-        /// Created On:23/07/2024
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        //protected void DentistGridView_RowCancelingEdit(object sender, GridViewCancelEditEventArgs e)
-        //{
-        //    try
-        //    {
-        //        DentistGridView.EditIndex = -1;
-        //        ShowGridViewDetails();
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        ex.ToString();
-        //    }
-        //}
-        /// <summary>
-        /// This function is used to update the grid view details
-        /// Created By:Diptimayee
-        /// Created On:23/07/2024
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        //protected void DentistGridView_RowUpdating(object sender, GridViewUpdateEventArgs e)
-        //{
-        //    Add_Dentist_BL dentist_BL = new Add_Dentist_BL();
-        //    Add_Dentist_Entity dentist_Entity = new Add_Dentist_Entity();
-        //    try
-        //    {
-        //        int rowIndex = e.RowIndex;
-        //        dentist_Entity.DentistID = Convert.ToInt32(DentistGridView.DataKeys[rowIndex].Value);
-        //        dentist_Entity.BranchLocation = ((TextBox)DentistGridView.Rows[rowIndex].FindControl("txtGridBranch")).Text;
-        //        dentist_Entity.FirstName = ((TextBox)DentistGridView.Rows[rowIndex].FindControl("txtGridFName")).Text;
-        //        dentist_Entity.LastName = ((TextBox)DentistGridView.Rows[rowIndex].FindControl("txtGridLName")).Text;
-        //        dentist_Entity.Email = ((TextBox)DentistGridView.Rows[rowIndex].FindControl("txtGridEmail")).Text;
-        //        dentist_Entity.ContactNumber = ((TextBox)DentistGridView.Rows[rowIndex].FindControl("txtGridNumber")).Text;
-                
-        //        dentist_Entity.UpdatedDate = DateTime.Now;
-        //        dentist_BL.UpdateDentistDetailsBL(dentist_Entity);
-
-        //        DentistGridView.EditIndex = -1;
-        //        ShowGridViewDetails();
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        ex.ToString();
-        //    }
-        //    finally
-        //    {
-        //    }
-        //}
+        
         /// <summary>
         /// This function is used to delete the row
         /// Created By:Diptimayee
@@ -381,6 +321,11 @@ namespace CMS_Web
             DentistGridView.DataBind();
             DentistGridView.UseAccessibleHeader = true;
         }
+        /// <summary>
+        /// function for upload the photo
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         protected void btnUpload_Click(object sender, EventArgs e)
         {
             if (fileUpload.HasFile)
@@ -406,13 +351,11 @@ namespace CMS_Web
             }
             
         }
-
         protected void DentistGridView_RowCommand(object sender, GridViewCommandEventArgs e)
         {
             if (e.CommandName == "View")
             {
                 int DoctorId = Convert.ToInt32(e.CommandArgument);
-                //SetFieldsReadOnly(true);
                 SetFieldsReadOnly(true, true);
                 View_DoctorInfo(DoctorId);
                 btnSubmit.Enabled = false;
@@ -422,7 +365,6 @@ namespace CMS_Web
             {
                 int DoctorId = Convert.ToInt32(e.CommandArgument);
                 ViewState["DoctorID"] = DoctorId;
-                //txtCName.ReadOnly = true;
                 View_DoctorInfo(DoctorId);
                 SetFieldsReadOnly(false,false);
                 btnSubmit.Text = "Update";
@@ -430,6 +372,10 @@ namespace CMS_Web
                 btnCancel.Enabled = true;
             }
         }
+        /// <summary>
+        /// function used to view the doctor information
+        /// </summary>
+        /// <param name="DoctorId"></param>
         private void View_DoctorInfo(int DoctorId)
         {
             try
@@ -471,7 +417,6 @@ namespace CMS_Web
         }
         private void SetFieldsReadOnly(bool isReadOnly, bool disableUploadButton)
         {
-            //txtCName.ReadOnly = isReadOnly;
             txtCName.ReadOnly = true;
             txtFName.ReadOnly = isReadOnly;
             txtLName.ReadOnly = isReadOnly;
@@ -485,7 +430,11 @@ namespace CMS_Web
             ddBName.Enabled = !isReadOnly;
             btnUpload.Enabled = !disableUploadButton;
         }
-
+        /// <summary>
+        /// function will redirect to appointment screen
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         protected void btnAddAppointment_Click(object sender, EventArgs e)
         {
             Response.Redirect("AddAppointment.aspx");

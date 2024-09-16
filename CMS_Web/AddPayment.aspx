@@ -15,16 +15,15 @@
     </script>
     <script type="text/javascript">
         function confirmAction(action) {
-            var message = '';
-            if (action === 'save') {
-                message = 'Are you sure you want to save the record?';
-            } else if (action === 'cancel') {
-                message = 'Are you sure you want to cancel the record?';
+            var errorLabel = document.getElementById('<%= lblError.ClientID %>');
+            if (errorLabel && errorLabel.style.display !== 'none') {
+                return true;
             }
 
-            return confirm(message);
+            // Show confirmation dialog only if there are no errors
+            return confirm('Are you sure you want to ' + actionType + '?');
         }
-</script>
+    </script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="container p-3">

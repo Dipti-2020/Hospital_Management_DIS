@@ -172,10 +172,6 @@
     </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="row">
-    <%--<div class="col text-end">
-        <!-- Print Button -->
-        <asp:Button ID="btnPrintReport" runat="server" Text="Print Receipt" OnClick="btnPrintReport_Click"/>
-    </div>--%>
         <div class="print-button">
     <button onclick="printReceipt()">Print Receipt</button>
 </div>

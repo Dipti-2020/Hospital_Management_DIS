@@ -4,7 +4,6 @@
     <link href="Content/bootstrap.min.css" rel="stylesheet" />
     <link href="Css/CommonCss.css" rel="stylesheet" />
     <link href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css" rel="stylesheet">
-    <%--<script src="Scripts/DataTables/jquery.dataTables.min.js"></script>--%>
     <script src="Scripts/jquery-3.4.1.min.js"></script>
     <script>
         $(document).ready(function () {
@@ -15,13 +14,14 @@
     </script>
     <script type="text/javascript">
         function confirmAction(action) {
-            var message = '';
-            if (action === 'save') {
-                message = 'Do you want to save your changes?';
-            } else if (action === 'cancel') {
-                message = 'Do you want to discard your changes?';
+            var errorLabel = document.getElementById('<%= lblError.ClientID %>');
+            if (errorLabel && errorLabel.style.display !== 'none') 
+        {
+                 return true; 
             }
-            return confirm(message);
+
+            // Show confirmation dialog only if there are no errors
+            return confirm('Are you sure you want to ' + actionType + '?');
         }
     </script>
      <script>

@@ -47,28 +47,16 @@
         });
     </script>
     <script type="text/javascript">
-        function handleSaveButtonClick() {
+        function confirmAction(action) {
             var errorLabel = document.getElementById('<%= lblError.ClientID %>');
-            if (errorLabel && errorLabel.innerText.trim() !== "") {
-                // If there's an error message, prevent the form submission
-                return false;
-            } else {
-                // If no error message, show confirmation dialog
-                return confirm("Do you want to save the record?");
+            if (errorLabel && errorLabel.style.display !== 'none') {
+                return true;
             }
-            
+
+            // Show confirmation dialog only if there are no errors
+            return confirm('Are you sure you want to ' + actionType + '?');
         }
     </script>
-        <script type="text/javascript">
-            function confirmAction(action) {
-                var message = '';
-                if (action === 'cancel') {
-                    message = 'Are you sure you want to cancel the record?';
-                }
-
-                return confirm(message);
-            }
-</script>
     <style>
         body, .modal-title, .modal-body {
             font-family: 'Open Sans', sans-serif;
