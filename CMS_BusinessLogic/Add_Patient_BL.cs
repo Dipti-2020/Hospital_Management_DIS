@@ -141,6 +141,48 @@ namespace CMS_BusinessLogic
             }
             return dropdown;
         }
+        public DataSet showCountryBL(int CId)
+        {
+            DataSet dropdown = new DataSet();
+            Add_Patient_DL patient_DL = new Add_Patient_DL();
+            try
+            {
+                dropdown = patient_DL.showCountryDL(CId);
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            return dropdown;
+        }
+        public DataSet showStateBL(int StateId)
+        {
+            DataSet dropdown = new DataSet();
+            Add_Patient_DL patient_DL = new Add_Patient_DL();
+            try
+            {
+                dropdown = patient_DL.showStateDL(StateId);
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            return dropdown;
+        }
+        public DataSet showCitiBL(int CitiId)
+        {
+            DataSet dropdown = new DataSet();
+            Add_Patient_DL patient_DL = new Add_Patient_DL();
+            try
+            {
+                dropdown = patient_DL.showCitiDL(CitiId);
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            return dropdown;
+        }
         public DataSet ViewPatientInfoBL(int PatientId)
         {
             DataSet ds_grid = new DataSet();

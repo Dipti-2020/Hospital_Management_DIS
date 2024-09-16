@@ -118,8 +118,8 @@
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtAge" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                         <asp:RangeValidator ID="rvAge" runat="server" ControlToValidate="txtAge" 
-        MinimumValue="0" MaximumValue="120" Type="Integer" 
-        ErrorMessage="Please enter a valid age (0-120)" 
+        MinimumValue="-12" MaximumValue="120" Type="Integer" 
+        ErrorMessage="Please enter a valid age" 
         ForeColor="Red" />
                     </div>
                 </div>

@@ -3,10 +3,17 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <link href="Content/bootstrap.min.css" rel="stylesheet" />
     <%-- <link href="Css/CommonCss.css" rel="stylesheet" />--%>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
     <link href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css" rel="stylesheet">
     <script src="Scripts/DataTables/jquery.dataTables.min.js"></script>
     <script src="Scripts/jquery-3.4.1.min.js"></script>
     <style>
+        body {
+            font-family: 'Open Sans', Arial, sans-serif;
+            margin: 0;
+        }
+
         .table {
             width: 100%;
             border-collapse: collapse;
@@ -26,7 +33,13 @@
             /*vertical-align: middle;*/
         }
 
+        .clinic-logo {
+            width: 120px; /* Adjust size as needed */
+            height: auto;
+        }
+
         @media print {
+
             table {
                 border-collapse: collapse; /* Ensure borders collapse properly */
                 width: 100%; /* Ensure table spans full width */
@@ -45,10 +58,49 @@
 
             .print-button {
                 display: none; /* Hide the print button during print */
+                background-color: #157ede;
+                color: white;
+                font-family: 'Open Sans';
             }
         }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .message {
+            margin-top: 10px;
+        }
+
+        .info-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+
+        .contact-info, .address {
+            flex: 1;
+            margin: 0;
+        }
+
+        .contact-info {
+            text-align: left;
+        }
+
+        .address {
+            text-align: right;
+        }
+
+            .contact-info p, .address p {
+                margin: 0;
+                font-weight: normal;
+            }
     </style>
-        <script type="text/javascript">
+    <script type="text/javascript">
         function printReceipt() {
             // Get the content of the PrintPanel
             var printContent = document.getElementById('<%= PrintPanel.ClientID %>').innerHTML;
@@ -80,31 +132,36 @@
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="container p-3">
-        <%--<div class="row">
-            <asp:Label ID="lblRecord" runat="server" Text="Patient Record" CssClass="HeadingLabel"></asp:Label>
-        </div>--%>
-
-
         <div class="row">
-            <%--<div class="col text-end">
-                <!-- Print Button -->
-                <asp:Button ID="btnPrintReport" runat="server" Text="Print Report" OnClick="btnPrintReport_Click" />
-            </div>--%>
             <div class="print-button">
                 <button onclick="printReceipt()">Print Record</button>
             </div>
         </div>
         <asp:Panel ID="PrintPanel" runat="server">
+            <div class="logo-container">
+                <img src="Images/LogoofAura.png" alt="Clinic Logo" class="clinic-logo" />
+                <div class="message">Saving Smiles! Enriching Lives</div>
+            </div>
+            <div class="info-container">
+                <div class="contact-info">
+                    <p>Phone: +91-9008509704</p>
+                    <p>Email: docaura.dc@gmail.com</p>
+                </div>
+                <div class="address">
+                    <p>119/A, Doddakannelli-Chikkanayakanahalli Rd,</p>
+                    <p>Doddakannelli, Bangalore - 560035</p>
+                </div>
+            </div>
             <div class="row mb-2">
                 <div class="col text-center">
                     <asp:Label ID="lblPRecord" runat="server" Text="Patient Record" Font-Bold="true" Font-Size="XX-Large"></asp:Label>
                 </div>
             </div>
-            <div class="row">
+            <%--<div class="row">
                 <div class="col text-center">
                     <asp:Label ID="lblCAdress" runat="server"></asp:Label>
                 </div>
-            </div>
+            </div>--%>
             <div class="row">
                 <div class="col">
                     <asp:Label ID="lblId" runat="server" Font-Bold="true"></asp:Label>
@@ -131,11 +188,9 @@
                             </tr>
                             <tr>
                                 <td>Age/Sex:</td>
-                                <%--<asp:Label ID="lblAge" runat="server" Text="Age/Sex:"></asp:Label></td>--%>
                                 <td>
                                     <asp:Label ID="lblAgeValue" runat="server"></asp:Label></td>
                                 <td>Marital Status:</td>
-                                <%--<asp:Label ID="lblMarital" runat="server" Text="Marital Status:"></asp:Label></td>--%>
                                 <td>
                                     <asp:Label ID="lblMaritalValue" runat="server"></asp:Label></td>
                             </tr>
@@ -280,28 +335,10 @@
                     </table>
                 </div>
             </div>
-            <%--<div class="row mb-2">
-                <div class="col-lg-8">
-                    <asp:Label ID="lblClinical" runat="server" Text="CLINICAL EXAMINATION:" Font-Bold="true" Font-Size="Larger"></asp:Label>
-                </div>
-            </div>
-            <div class="row mb-2">
-                <div class="col">
-                    <asp:Repeater ID="rptClinicalNotes" runat="server">
-                        <ItemTemplate>
-                            <div class="clinical-note">
-                                <asp:Label ID="lblSerialNo" runat="server" Text='<%# (Container.ItemIndex + 1).ToString() + ". " %>' />
-                                <asp:Label ID="lblNote" runat="server" Text='<%# Eval("Notes") %>' />
-                            </div>
-                        </ItemTemplate>
-                    </asp:Repeater>
-                </div>
-            </div>--%>
-            
             <div class="row mb-2">
                 <div class="col">
                     <asp:Label ID="lblPlan" runat="server" Text="TREATMENT DETAILS:" Font-Bold="true" Font-Size="Larger"></asp:Label>
-                    
+
                     <asp:Repeater ID="rptTreatmentDetails" runat="server">
                         <HeaderTemplate>
                             <table class="table table-bordered">
@@ -313,7 +350,7 @@
                                     <th>
                                         <asp:Label ID="lblFurtherValue" runat="server" Text="Further Treatment Advised"></asp:Label></th>
                                     <th>
-                                        <asp:Label ID="lblNote" runat="server" Text="Clinical Examination"/></th>
+                                        <asp:Label ID="lblNote" runat="server" Text="Clinical Examination" /></th>
                                 </tr>
                                 <tbody>
                         </HeaderTemplate>
@@ -326,15 +363,16 @@
                                 <td>
                                     <asp:Label ID="lblFurtherValue" runat="server" Text='<%# Eval("MedicationNotes") %>' /></td>
                                 <td>
-                                    <asp:Label ID="lblNote" runat="server" Text='<%# Eval("Notes") %>' ></asp:Label>
+                                    <asp:Label ID="lblNote" runat="server" Text='<%# Eval("Notes") %>'></asp:Label>
                                 </td>
                             </tr>
                         </ItemTemplate>
-                        
+
                         <FooterTemplate>
-                    </tbody>
+                            </tbody>
                 </table>
-            </FooterTemplate>
+           
+                        </FooterTemplate>
                     </asp:Repeater>
                 </div>
             </div>

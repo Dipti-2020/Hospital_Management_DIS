@@ -23,7 +23,6 @@ namespace CMS_Web
                     int patientId;
                     if (int.TryParse(Request.QueryString["PatientID"], out patientId))
                     {
-                        lblCAdress.Text = "Aura Dental Care, 45/6, Radha Reddy Layout, Carmelaram Post, Sarjapur Rd., Banglore 560035";
                         lblId.Text = $"S.No: {patientId}";
                         lblHDateValue.Text = $"Date: {DateTime.Now.ToShortDateString()}";
                         LoadPatientInformation(patientId);

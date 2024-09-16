@@ -7,7 +7,7 @@
     <%--<script src="Scripts/DataTables/jquery.dataTables.min.js"></script>--%>
     <script src="Scripts/jquery-3.4.1.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-   
+
     <script>
         $(document).ready(function () {
 
@@ -24,7 +24,7 @@
                 $('#docModal').modal('show');
             });
         });
-      </script>
+    </script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             const rbExistingFolder = document.getElementById('<%= rbExistingFolder.ClientID %>');
@@ -47,17 +47,47 @@
         });
     </script>
     <script type="text/javascript">
-        function confirmAction(action) {
-            var message = '';
-            if (action === 'save') {
-                message = 'Do you want to save your changes?';
-            } else if (action === 'cancel') {
-                message = 'Do you want to discard your changes?';
+        function handleSaveButtonClick() {
+            var errorLabel = document.getElementById('<%= lblError.ClientID %>');
+            if (errorLabel && errorLabel.innerText.trim() !== "") {
+                // If there's an error message, prevent the form submission
+                return false;
+            } else {
+                // If no error message, show confirmation dialog
+                return confirm("Do you want to save the record?");
             }
-            return confirm(message);
+            
         }
     </script>
+        <script type="text/javascript">
+            function confirmAction(action) {
+                var message = '';
+                if (action === 'cancel') {
+                    message = 'Are you sure you want to cancel the record?';
+                }
 
+                return confirm(message);
+            }
+</script>
+    <style>
+        body, .modal-title, .modal-body {
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .modal-title {
+            font-weight: bold;
+            font-size: 16px;
+            color: #dd449b;
+            background-color: #dd449b;
+            color: white;
+        }
+
+        .modal-header {
+            background-color: #dd449b; /* Background color for the header */
+            color: white; /* Text color for the header */
+            padding: 15px;
+        }
+    </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="container p-3">
@@ -146,7 +176,7 @@
                     <div class="col-lg-12 text-end">
                         <asp:Label ID="lblError" runat="server" ForeColor="Red" Visible="False"></asp:Label>
                         <button type="button" id="btnUploadDocument" class="form-group btnStyle mb-2 me-2" data-bs-toggle="modal" data-bs-target="#report" style="width: 150px">Upload Document</button>
-                        <asp:Button ID="btnSubmit" runat="server" Text="Save" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnSubmit_Click" OnClientClick="return confirmAction('save');" />
+                        <asp:Button ID="btnSubmit" runat="server" Text="Save" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnSubmit_Click" OnClientClick="return handleSaveButtonClick();" />
                         &nbsp;&nbsp;
                         <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="90px" OnClick="btnCancel_Click" OnClientClick="return confirmAction('cancel');" />
                     </div>
@@ -154,7 +184,7 @@
                         <div class="modal-dialog modal-xl">
                             <div class="modal-content">
                                 <div class="modal-header">
-                                    <h5 class="modal-title" id="staticBackdropLabel">ADD MEDICAL REPORT</h5>
+                                    <h5 class="modal-title" id="staticBackdropLabel">ADD MEDICAL REPORT </h5>
                                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                 </div>
                                 <div class="modal-body">
@@ -187,6 +217,7 @@
                                         <div class="col-lg-3">
 
                                             <asp:TextBox ID="txtNewFolder" CssClass="form-control textboxCss" runat="server"></asp:TextBox>
+                                         <asp:Label ID="lblErrorMessage" CssClass="text-danger" runat="server" Visible="false"></asp:Label>
                                         </div>
                                     </div>
                                     <div class="row mb-2">
