@@ -22,7 +22,8 @@ namespace CMS_Web
             if (Session["PaymentID"] != null)
             {
                 int paymentId = Convert.ToInt32(Session["PaymentID"]);
-                BindInvoiceDetails(paymentId);
+                BindPatientDetails(paymentId);
+                BindTreatmentDetails(paymentId);
                 BindInvoiceDetailsSecond(paymentId);
                 
             }
@@ -32,12 +33,12 @@ namespace CMS_Web
         /// </summary>
         /// <param name="invoiceId"></param>
 
-        private void BindInvoiceDetails(int paymentId)
+        private void BindPatientDetails(int paymentId)
         {
             Payment_Receipt_BL receipt_BL = new Payment_Receipt_BL();
             try
             {
-                DataSet invoiceDataSet = receipt_BL.GetInvoiceDetailsBL(paymentId);
+                DataSet invoiceDataSet = receipt_BL.GetPatientDetailsBL(paymentId);
                 if (invoiceDataSet != null && invoiceDataSet.Tables.Count >0)
                 {
                     DataTable dtInvoice = invoiceDataSet.Tables[0]; // Invoice details
@@ -52,14 +53,42 @@ namespace CMS_Web
                         lblDateIssued.Text = DateTime.Now.ToString("dd/MM/yyyy");
                         lblDoctor.Text = row["DoctorName"].ToString();
                     }
-                    DataTable dtTreatmentDetails = invoiceDataSet.Tables[1]; // Assuming second result set is for treatment details
-                    rptInvoiceDetails.DataSource = dtTreatmentDetails;
-                    rptInvoiceDetails.DataBind();
-                }
+                 }
                 else
                 {
                     // Handle case when no data is found
                     Response.Write("<script>alert('No data found for the provided PaymentID.');</script>");
+                }
+            }
+            catch (Exception ex)
+            {
+                // Handle exception (e.g., log it and show a user-friendly message)
+                Response.Write($"<script>alert('Error: {ex.Message}');</script>");
+            }
+        }
+        private void BindTreatmentDetails(int paymentId)
+        {
+            Payment_Receipt_BL receipt_BL = new Payment_Receipt_BL();
+            try
+            {
+                DataSet treatmentDataSet = receipt_BL.GetTreatmentDetailsBL(paymentId);
+                if (treatmentDataSet != null && treatmentDataSet.Tables.Count > 0)
+                {
+                    DataTable dtTreatments = treatmentDataSet.Tables[0]; // Treatment details
+
+                    if (dtTreatments.Rows.Count > 0)
+                    {
+                        // Bind treatment details to the repeater
+                        rptInvoiceDetails.DataSource = dtTreatments;
+                        rptInvoiceDetails.DataBind();
+                    }
+                    else
+                    {
+                        // Handle case when no data is found
+                        rptInvoiceDetails.DataSource = null;
+                        rptInvoiceDetails.DataBind(); // Ensure the repeater is cleared if no data
+                        Response.Write("<script>alert('No treatment details found for the provided PaymentID.');</script>");
+                    }
                 }
             }
             catch (Exception ex)
@@ -82,9 +111,6 @@ namespace CMS_Web
                     {
                         // Update Label controls
                         DataRow row = dtPayments.Rows[0];
-                        lblSubtotal.Text = Convert.ToDecimal(row["AmountPaid"]).ToString("C");
-                        //lblBalance.Text = Convert.ToDecimal(row["BalanceAmount"]).ToString("C");
-                        // Bind payment details to the repeater
                         rptPaymentDetails.DataSource = dtPayments;
                         rptPaymentDetails.DataBind();
                     }

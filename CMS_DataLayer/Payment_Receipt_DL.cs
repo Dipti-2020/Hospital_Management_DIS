@@ -12,7 +12,7 @@ namespace CMS_DataLayer
 {
     public class Payment_Receipt_DL
     {
-        public DataSet GetInvoiceDetails(int paymentId)
+        public DataSet GetPatientDetailsDL(int paymentId)
         {
             DataSet invoiceDataSet = new DataSet();
             BaseRepository baserepo = new BaseRepository();
@@ -21,7 +21,7 @@ namespace CMS_DataLayer
             {
                 try
                 {
-                    using (MySqlCommand cmd = new MySqlCommand("Generate_Receipt", connection))
+                    using (MySqlCommand cmd = new MySqlCommand("Generate_Receipt_PatientDetails", connection))
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.AddWithValue("@p_PaymentID", paymentId);
@@ -33,6 +33,37 @@ namespace CMS_DataLayer
                         }
                     }
                     
+                }
+                catch (Exception ex)
+                {
+                    throw new Exception("Error retrieving invoice details: " + ex.Message);
+                }
+            }
+
+            return invoiceDataSet;
+        }
+
+        public DataSet GetTreatmentDetailsDL(int paymentId)
+        {
+            DataSet invoiceDataSet = new DataSet();
+            BaseRepository baserepo = new BaseRepository();
+
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    using (MySqlCommand cmd = new MySqlCommand("Generate_Receipt_TreatmentDetails", connection))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.AddWithValue("@p_PaymentID", paymentId);
+
+                        using (MySqlDataAdapter adapter = new MySqlDataAdapter(cmd))
+                        {
+                            // Fill the DataSet with the result sets from the stored procedure
+                            adapter.Fill(invoiceDataSet);
+                        }
+                    }
+
                 }
                 catch (Exception ex)
                 {
