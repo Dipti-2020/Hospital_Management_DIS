@@ -241,6 +241,7 @@
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="row">
         <div class="print-button">
+            <hr />
             <button onclick="printReceipt()">Print Receipt</button>
         </div>
     </div>

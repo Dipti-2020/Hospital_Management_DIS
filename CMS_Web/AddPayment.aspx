@@ -106,7 +106,7 @@
                         <asp:Label ID="lblTaxAmt" runat="server" Text="Tax Amount:"></asp:Label>
                     </div>--%>
                     <div class="col-lg-3">
-                        <asp:TextBox ID="txtTaxAmt" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
+                        <asp:TextBox ID="txtTaxAmt" runat="server" CssClass="form-control textboxCss" OnTextChanged="txtTaxAmt_TextChanged"></asp:TextBox>
                     </div>
                     <div class="col-lg-2">
                         <asp:Label ID="lblInstallmentAmount" runat="server" Text="Paid Amount:<span style='color:red'>*</span>"></asp:Label>
