@@ -4,59 +4,60 @@
     <link href="Content/bootstrap.min.css" rel="stylesheet" />
     <link href="Css/CommonCss.css" rel="stylesheet" />
     <link href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css" rel="stylesheet">
-    <%--<script src="Scripts/DataTables/jquery.dataTables.min.js"></script>--%>
-    <script src="Scripts/jquery-3.4.1.min.js"></script>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
+        <<%--script src="Scripts/jquery-3.4.1.min.js"></script>--%>>
+<%--    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>--%>
+    <<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         $(document).ready(function () {
-
+            // Initialize DataTable
             $('#<%=TreatmentDetailsGridView.ClientID %>').prepend($("<thead></thead>").append($(this).find("tr:first"))).DataTable();
-        });
 
-    </script>
-    <script>
-        $(document).ready(function () {
-            $(document).on('click', '.btn-view', function (e) {
-                e.preventDefault();
-                var fileUrl = $(this).data('url');
-                $('#docIframe').attr('src', fileUrl);
-                $('#docModal').modal('show');
-            });
-        });
-    </script>
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const rbExistingFolder = document.getElementById('<%= rbExistingFolder.ClientID %>');
-            const rbNewFolder = document.getElementById('<%= rbNewFolder.ClientID %>');
-            const ddExistingFolder = document.getElementById('<%= ddExistingFolder.ClientID %>');
-            const txtNewFolder = document.getElementById('<%= txtNewFolder.ClientID %>');
+           // Handle button click to show modal
+           $(document).on('click', '.btn-view', function (e) {
+               e.preventDefault();
+               var fileUrl = $(this).data('url');
+               $('#docIframe').attr('src', fileUrl);
+               $('#docModal').modal('show');
+           });
 
-            function toggleFolderFields() {
-                if (rbExistingFolder.checked) {
-                    ddExistingFolder.style.display = 'block';
-                    txtNewFolder.style.display = 'none';
-                } else if (rbNewFolder.checked) {
-                    ddExistingFolder.style.display = 'none';
-                    txtNewFolder.style.display = 'block';
-                }
-            }
-            toggleFolderFields();
-            rbExistingFolder.addEventListener('change', toggleFolderFields);
-            rbNewFolder.addEventListener('change', toggleFolderFields);
-        });
-    </script>
-    <script type="text/javascript">
-        function confirmAction(action) {
+           // Toggle folder fields
+           const rbExistingFolder = $('#<%= rbExistingFolder.ClientID %>');
+           const rbNewFolder = $('#<%= rbNewFolder.ClientID %>');
+    const ddExistingFolder = $('#<%= ddExistingFolder.ClientID %>');
+           const txtNewFolder = $('#<%= txtNewFolder.ClientID %>');
+
+           function toggleFolderFields() {
+               if (rbExistingFolder.is(':checked')) {
+                   ddExistingFolder.show();
+                   txtNewFolder.hide();
+               } else if (rbNewFolder.is(':checked')) {
+                   ddExistingFolder.hide();
+                   txtNewFolder.show();
+               }
+           }
+           toggleFolderFields();
+           rbExistingFolder.change(toggleFolderFields);
+           rbNewFolder.change(toggleFolderFields);
+       });
+        function dropdownChanged() {
+            // Handle the dropdown change event without postback
+            var selectedValue = document.getElementById('<%= ddDType.ClientID %>').value;
+           console.log('Selected Value:', selectedValue);
+
+           // Optionally, perform AJAX calls to update data without refreshing the page
+       }
+        <%--function confirmAction(action) {
             var errorLabel = document.getElementById('<%= lblError.ClientID %>');
             if (errorLabel && errorLabel.style.display !== 'none') {
-                return true;
+                return true;  // Allow action if error label is visible
             }
 
             // Show confirmation dialog only if there are no errors
-            return confirm('Are you sure you want to ' + actionType + '?');
-        }
+            return confirm('Are you sure you want to ' + action + '?');
+        }--%>
     </script>
+   
     <style>
         body, .modal-title, .modal-body {
             font-family: 'Open Sans', sans-serif;
@@ -164,7 +165,7 @@
                     <div class="col-lg-12 text-end">
                         <asp:Label ID="lblError" runat="server" ForeColor="Red" Visible="False"></asp:Label>
                         <button type="button" id="btnUploadDocument" class="form-group btnStyle mb-2 me-2" data-bs-toggle="modal" data-bs-target="#report" style="width: 150px">Upload Document</button>
-                        <asp:Button ID="btnSubmit" runat="server" Text="Save" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnSubmit_Click" OnClientClick="return handleSaveButtonClick();" />
+                        <asp:Button ID="btnSubmit" runat="server" Text="Save" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnSubmit_Click" OnClientClick="return confirmAction('save');" />
                         &nbsp;&nbsp;
                         <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="90px" OnClick="btnCancel_Click" OnClientClick="return confirmAction('cancel');" />
                     </div>
@@ -181,7 +182,7 @@
                                             <asp:Label ID="lblDType" runat="server" Text="Document Type:"></asp:Label>
                                         </div>
                                         <div class="col-lg-4">
-                                            <asp:DropDownList ID="ddDType" CssClass="form-control form-select textboxCss" data-toggle="dropdown" runat="server">
+                                            <asp:DropDownList ID="ddDType" CssClass="form-control form-select textboxCss" data-toggle="dropdown" runat="server" AutoPostBack="false" OnChange="dropdownChanged()">
                                             </asp:DropDownList>
                                         </div>
                                         <div class="col-lg-3">

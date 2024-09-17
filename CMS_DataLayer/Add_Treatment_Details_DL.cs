@@ -418,7 +418,7 @@ namespace CMS_DataLayer
                 }
             }
         }
-        public decimal GetTotalPaymentAmountDL(int patientId, int Treatmentid)
+        public decimal GetTotalPaymentAmountDL(int patientId, int Treatmentid,int TreatmentPlanId)
         {
             BaseRepository baserepo = new BaseRepository();
             using (var connection = baserepo.GetDBConnection())
@@ -430,7 +430,8 @@ namespace CMS_DataLayer
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.AddWithValue("@p_PatientID", patientId);
-                        cmd.Parameters.AddWithValue("@p_TreatmentID", Treatmentid);
+                        cmd.Parameters.AddWithValue("@p_TreatmentDetailsID", Treatmentid); 
+                        cmd.Parameters.AddWithValue("@p_TreatmentPlanID", TreatmentPlanId);
                         var result = cmd.ExecuteScalar();
                         if (result != DBNull.Value)
                         {

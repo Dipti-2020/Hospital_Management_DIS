@@ -188,44 +188,48 @@ namespace CMS_Web
                         entity.DoctorID = ViewState["DoctorId"] != null ? (int)ViewState["DoctorId"] : 0;
                     entity.TreatmentPlanID= ViewState["TreatmentID"] != null ? (int)ViewState["TreatmentID"] : 0;
                     entity.PaymentType = ddPType.SelectedValue;
-                        if (entity.PaymentType == "Full Payment")
-                        {
-                            entity.InstallmentPlanID = null;
-                            entity.AmountPaid = Convert.ToDecimal(txtAmount.Text);
-                        }
-                        else
-                        {
-                            entity.InstallmentPlanID = Convert.ToInt32(ddPlanName.SelectedValue);
-                            entity.AmountPaid = Convert.ToDecimal(txtInstallmentAmount.Text);
-                        }
-                        entity.PaymentMethodID = Convert.ToInt32(ddPMethod.SelectedValue);
-                        entity.TransactionNumber = txtTransactionNo.Text;
-                        entity.PaymentDate = Convert.ToDateTime(txtDate.Text);
-                        if (decimal.TryParse(txtTax.Text, out decimal tax))
-                        {
-                        entity.TaxParcent = tax;
-                        }
-                        else
-                        {
-                        entity.TaxParcent = null;
-                        }
-                        if (decimal.TryParse(txtTaxAmt.Text, out decimal taxAmt))
-                        {
-                        entity.TaxAmount = taxAmt;
-                        }
-                        else
-                        {
-                        entity.TaxAmount = null;
-                        }
+                        
                     //entity.TaxParcent = Convert.ToDecimal(txtTax.Text);
                     //entity.TaxAmount = Convert.ToDecimal(txtTaxAmt.Text);
-                        entity.TotalAmountToPay = Convert.ToDecimal(txtAmount.Text);
-                        entity.Remark = txtRemarks.Text;
+                    entity.TotalAmountToPay = Convert.ToDecimal(txtAmount.Text);
+                    //entity.TotalAmountToPay = payBL.GetCalculateTotalAmountBL(entity.TreatmentDetailslID, entity.PatientID, entity.TreatmentPlanID);
+                    if (entity.PaymentType == "Full Payment")
+                    {
+                        entity.InstallmentPlanID = null;
+                        entity.AmountPaid = Convert.ToDecimal(txtAmount.Text);
+                    }
+                    else
+                    {
+                        entity.InstallmentPlanID = Convert.ToInt32(ddPlanName.SelectedValue);
+                        entity.AmountPaid = Convert.ToDecimal(txtInstallmentAmount.Text);
+                    }
+
+                    entity.PaymentMethodID = Convert.ToInt32(ddPMethod.SelectedValue);
+                    entity.TransactionNumber = txtTransactionNo.Text;
+                    entity.PaymentDate = Convert.ToDateTime(txtDate.Text);
+                    if (decimal.TryParse(txtTax.Text, out decimal tax))
+                    {
+                        entity.TaxParcent = tax;
+                    }
+                    else
+                    {
+                        entity.TaxParcent = null;
+                    }
+                    if (decimal.TryParse(txtTaxAmt.Text, out decimal taxAmt))
+                    {
+                        entity.TaxAmount = taxAmt;
+                    }
+                    else
+                    {
+                        entity.TaxAmount = null;
+                    }
+                    entity.Remark = txtRemarks.Text;
+                    entity.BalanceAmountToPay = entity.TotalAmountToPay - (entity.AmountPaid ?? 0);
                     if (btnSave.Text == "Save")
                     {
                         entity.CreatedBy = "Admin";
                         entity.CreatedOn = DateTime.Now;
-                        entity.BalanceAmountToPay = entity.TotalAmountToPay - (entity.AmountPaid ?? 0);
+                        
                         payBL.SavePaymentDetailsBL(entity);
                         ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Payment added successfully!');", true);
                     }

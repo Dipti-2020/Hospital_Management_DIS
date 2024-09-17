@@ -99,6 +99,38 @@ namespace CMS_BusinessLogic
             }
             return dropdown;
         }
+        public decimal GetCalculateTotalAmountBL(int treatmentDetailsID, int patientID, int treatmentPlanID)
+        {
+            decimal totalAmountToPay = 0; // Default value in case of failure
+            DataSet ds = new DataSet();
+            Add_PaymentDL planDL = new Add_PaymentDL();
+
+            try
+            {
+                // Fetch data from the data access layer
+                ds = planDL.GetCalculateTotalAmountDL(treatmentDetailsID, patientID, treatmentPlanID);
+
+                // Check if the dataset has any tables and rows
+                if (ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
+                {
+                    // Assuming the total amount is in the first row, first column of the first table
+                    var amount = ds.Tables[0].Rows[0][0];
+                    if (amount != DBNull.Value)
+                    {
+                        totalAmountToPay = Convert.ToDecimal(amount);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                // Log the exception or handle it as needed
+                // For now, we just log it to string
+                // You might want to use a logging framework or handle the exception more appropriately
+                Console.WriteLine(ex.ToString());
+            }
+
+            return totalAmountToPay;
+        }
         public DataSet ViewPaymentDetailsBL(int PaymentID)
         {
             DataSet ds_grid = new DataSet();

@@ -36,7 +36,7 @@ namespace CMS_DataLayer
                         cmd.Parameters.AddWithValue("@p_DoctorId", entity.DoctorID);
                         cmd.Parameters.AddWithValue("@p_TreatmentPlanID", entity.TreatmentPlanID);
                         cmd.Parameters.AddWithValue("@p_TotalAmountToPay", entity.TotalAmountToPay);
-                        cmd.Parameters.AddWithValue("@p_AmountPaid", entity.AmountPaid);
+                        cmd.Parameters.AddWithValue("@p_AmountPaid", entity.AmountPaid); 
                         cmd.Parameters.AddWithValue("@p_BalanceAmount", entity.BalanceAmountToPay);
                         cmd.Parameters.AddWithValue("@p_PaymentType", entity.PaymentType);
                         cmd.Parameters.AddWithValue("@p_TaxPercent", entity.TaxParcent);
@@ -77,7 +77,8 @@ namespace CMS_DataLayer
                         cmd.Parameters.AddWithValue("p_PaymentType", entity.PaymentType);
                         cmd.Parameters.AddWithValue("p_PaymentMethodID", entity.PaymentMethodID);
                         cmd.Parameters.AddWithValue("p_TransactionNumber", entity.TransactionNumber);
-                        cmd.Parameters.AddWithValue("p_Amountpaid", entity.AmountPaid);
+                        cmd.Parameters.AddWithValue("p_Amountpaid", entity.AmountPaid); 
+                        cmd.Parameters.AddWithValue("p_balanceAmount", entity.BalanceAmountToPay);
                         cmd.Parameters.AddWithValue("p_TaxPercentage", entity.TaxParcent);
                         cmd.Parameters.AddWithValue("p_TaxAmount", entity.TaxAmount);
                         cmd.Parameters.AddWithValue("p_PaymentDate", entity.PaymentDate);
@@ -194,6 +195,34 @@ namespace CMS_DataLayer
                     MySqlCommand cmd = new MySqlCommand("Generate_Receipt", connection);
                     cmd.CommandType = CommandType.StoredProcedure;
                     cmd.Parameters.AddWithValue("@p_PaymentID", PaymentID);
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                    DataSet receipt = new DataSet();
+                    da.Fill(receipt);
+                    return receipt;
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+        public DataSet GetCalculateTotalAmountDL(int treatmentDetailsID, int patientID, int treatmentPlanID)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Get_TotalAmountTo_Pay", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("p_treatmentDetailsID", treatmentDetailsID);
+                    cmd.Parameters.AddWithValue("p_PatientID", patientID);
+                    cmd.Parameters.AddWithValue("p_TreatmentPlanID", treatmentPlanID);
                     MySqlDataAdapter da = new MySqlDataAdapter(cmd);
                     DataSet receipt = new DataSet();
                     da.Fill(receipt);

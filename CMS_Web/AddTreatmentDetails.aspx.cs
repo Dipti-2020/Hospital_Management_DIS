@@ -44,7 +44,7 @@ namespace CMS_Web
                 BindTreatmentStatusDropdown();
                 BindTreatmentPlanDropdown();
                 BindDocumentTypeDropdown();
-                BindExistingFolderDropdown();
+                //BindExistingFolderDropdown();
                 if (int.TryParse(appointmentID, out int appointId))
                 {
                     ViewState["AppointmentID"] = appointId;
@@ -334,7 +334,7 @@ namespace CMS_Web
                 int treatmentDetailsId = row.Table.Columns.Contains("TreatmentDetailsID") ? Convert.ToInt32(row["TreatmentDetailsID"]) : 0;
                 string treatmentPlanName = row.Table.Columns.Contains("TreatmentPlanName") ? row["TreatmentPlanName"].ToString() : "N/A";
                 string treatmentPlanNameId = row.Table.Columns.Contains("TreatmentID") ? row["TreatmentID"].ToString() : "0";
-                decimal totalCharges = details_BL.GetTotalPaymentAmountBL(Convert.ToInt32(patientId), treatmentDetailsId);
+                decimal totalCharges = details_BL.GetTotalPaymentAmountBL(Convert.ToInt32(patientId), treatmentDetailsId, Convert.ToInt32(treatmentPlanNameId));
                 string url = $"AddPayment.aspx?AppointmentID={appointmentId}&PatientName={HttpUtility.UrlEncode(patientName)}&DoctorName={HttpUtility.UrlEncode(doctorName)}&TotalCharges={totalCharges}&PatientId={HttpUtility.UrlEncode(patientId)}&DoctorId={HttpUtility.UrlEncode(doctorId)}&TreatmentDetailsID={treatmentDetailsId}&TreatmentPlanName={HttpUtility.UrlEncode(treatmentPlanName)}&TreatmentID={HttpUtility.UrlEncode(treatmentPlanNameId)}";
                 Response.Redirect(url);
             }
@@ -666,6 +666,11 @@ namespace CMS_Web
                 Response.Write("<script>alert('Error: " + ex.Message + "');</script>");
             }
         }
-      
+
+
+        protected void ddDType_SelectedIndexChanged1(object sender, EventArgs e)
+        {
+            BindExistingFolderDropdown();
+        }
     }
 }

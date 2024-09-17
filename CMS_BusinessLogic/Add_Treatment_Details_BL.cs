@@ -215,12 +215,12 @@ namespace CMS_BusinessLogic
         /// <param name="TreatmentdetailsId"></param>
         /// <returns></returns>
         /// <exception cref="Exception"></exception>
-        public decimal GetTotalPaymentAmountBL(int patientId, int Treatmentid)
+        public decimal GetTotalPaymentAmountBL(int patientId, int Treatmentid,int tretamentPlanId)
         {
             Add_Treatment_Details_DL add_Treatment = new Add_Treatment_Details_DL();
             try
             {
-                return add_Treatment.GetTotalPaymentAmountDL(patientId, Treatmentid);
+                return add_Treatment.GetTotalPaymentAmountDL(patientId, Treatmentid, tretamentPlanId);
             }
             catch (Exception ex)
             {
