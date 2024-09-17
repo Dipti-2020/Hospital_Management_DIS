@@ -4,9 +4,7 @@
     <link href="Content/bootstrap.min.css" rel="stylesheet" />
     <link href="Css/CommonCss.css" rel="stylesheet" />
     <link href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css" rel="stylesheet">
-        <<%--script src="Scripts/jquery-3.4.1.min.js"></script>--%>>
-<%--    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>--%>
-    <<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+           <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         $(document).ready(function () {

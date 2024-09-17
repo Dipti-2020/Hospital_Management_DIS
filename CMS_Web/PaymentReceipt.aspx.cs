@@ -45,13 +45,15 @@ namespace CMS_Web
                     if (dtInvoice.Rows.Count > 0)
                     {
                         DataRow row = dtInvoice.Rows[0];
-                        //lblPatientName.Text = row["PatientName"].ToString();
-                        //lblPatientAddress.Text = row["Address"].ToString();
-                        //lblInvoiceNumber.Text = paymentId.ToString();
-                        //lblDateIssued.Text = DateTime.Now.ToString("dd/MM/yyyy");
+                        lblPatientName.Text = row["PatientName"].ToString();
+                        lblPatientAddress.Text = row["Address"].ToString();
+                        lblPatientPhone.Text = row["ContactNumber"].ToString(); // Assuming this column exists
+                        lblInvoiceNumber.Text = paymentId.ToString();
+                        lblDateIssued.Text = DateTime.Now.ToString("dd/MM/yyyy");
+                        lblDoctor.Text = row["DoctorName"].ToString();
                     }
-
-                    rptInvoiceDetails.DataSource = dtInvoice;
+                    DataTable dtTreatmentDetails = invoiceDataSet.Tables[1]; // Assuming second result set is for treatment details
+                    rptInvoiceDetails.DataSource = dtTreatmentDetails;
                     rptInvoiceDetails.DataBind();
                 }
                 else

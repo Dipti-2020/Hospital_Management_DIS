@@ -26,7 +26,7 @@ namespace CMS_DataLayer
                 try
                 {
                     connection.Open();
-                    entity.BalanceAmountToPay = entity.TotalAmountToPay - (entity.AmountPaid ?? 0);
+                    //entity.BalanceAmountToPay = entity.TotalAmountToPay - (entity.AmountPaid ?? 0);
                     using (MySqlCommand cmd = new MySqlCommand("Add_Payment", connection))
                     {
                         cmd.CommandType = CommandType.StoredProcedure;

@@ -196,7 +196,12 @@ namespace CMS_Web
                     if (entity.PaymentType == "Full Payment")
                     {
                         entity.InstallmentPlanID = null;
-                        entity.AmountPaid = Convert.ToDecimal(txtAmount.Text);
+                        entity.AmountPaid = Convert.ToDecimal(txtInstallmentAmount.Text);
+                    }
+                    else if (entity.PaymentType == "Partial Payment")
+                    {
+                        entity.InstallmentPlanID = null;
+                        entity.AmountPaid = Convert.ToDecimal(txtInstallmentAmount.Text);
                     }
                     else
                     {
@@ -224,7 +229,7 @@ namespace CMS_Web
                         entity.TaxAmount = null;
                     }
                     entity.Remark = txtRemarks.Text;
-                    entity.BalanceAmountToPay = entity.TotalAmountToPay - (entity.AmountPaid ?? 0);
+                    entity.BalanceAmountToPay = (entity.TotalAmountToPay + entity.TaxAmount) - (entity.AmountPaid ?? 0);
                     if (btnSave.Text == "Save")
                     {
                         entity.CreatedBy = "Admin";
