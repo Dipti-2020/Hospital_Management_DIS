@@ -36,7 +36,7 @@
                     </div>
                     <div class="col-lg-2">
                         <asp:TextBox ID="txtSearch" runat="server" CssClass="form-control textboxCss" Placeholder="Enter Mobile Number" MaxLength="10"></asp:TextBox>
-                    <asp:RegularExpressionValidator ID="revNumber" runat="server" ControlToValidate="txtSearch" ErrorMessage="Please enter a valid 10-digit mobile number." ValidationExpression="^\d{10}$" Display="Dynamic" ForeColor="Red"></asp:RegularExpressionValidator>
+                        <asp:RegularExpressionValidator ID="revNumber" runat="server" ControlToValidate="txtSearch" ErrorMessage="Please enter a valid 10-digit mobile number." ValidationExpression="^\d{10}$" Display="Dynamic" ForeColor="Red"></asp:RegularExpressionValidator>
                     </div>
                     <div class="col-lg-1">
                         <asp:Button ID="btnSearch" runat="server" Text="Search" class="form-group btnStyle" OnClick="btnSearch_Click" />
@@ -60,9 +60,9 @@
                         <%--<asp:TextBox ID="txtFName" runat="server" CssClass="form-control textboxCss"></asp:TextBox>--%>
                         <asp:DropDownList ID="ddPName" runat="server" data-toggle="dropdown" CssClass="form-control form-select textboxCss"></asp:DropDownList>
                     </div>
-                   
+
                 </div>
-                
+
                 <div class="row mb-2">
                     <div class="col-lg-4">
                         <span style="font-size: 20px;">📅</span>
@@ -77,7 +77,6 @@
                         <asp:TextBox ID="txtDate" runat="server" TextMode="Date" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
                     <div class="col-lg-2">
-
                     </div>
                     <div class="col-lg-2">
                         <asp:Label ID="lblTreatment" runat="server" Text="Treatment Name:"></asp:Label>
@@ -149,14 +148,6 @@
                             <asp:Label ID="lblGridAId" runat="server" Text='<%# Bind("AppointmentID") %>'></asp:Label>
                         </EditItemTemplate>
                     </asp:TemplateField>
-                    <asp:TemplateField HeaderText="Doctor Name">
-                        <ItemTemplate>
-                            <asp:Label ID="lblGridDName" runat="server" Text='<%# Bind("DoctorName") %>'></asp:Label>
-                        </ItemTemplate>
-                        <EditItemTemplate>
-                            <asp:Label ID="lblGridDName" runat="server" Text='<%# Bind("DoctorName") %>'></asp:Label>
-                        </EditItemTemplate>
-                    </asp:TemplateField>
                     <asp:TemplateField HeaderText="Patient Name">
                         <ItemTemplate>
                             <asp:Label ID="lblGridPName" runat="server" Text='<%# Bind("PatientName") %>'></asp:Label>
@@ -165,6 +156,15 @@
                             <asp:Label ID="lblGridPName" runat="server" Text='<%# Bind("PatientName") %>'></asp:Label>
                         </EditItemTemplate>
                     </asp:TemplateField>
+                    <asp:TemplateField HeaderText="Doctor Name">
+                        <ItemTemplate>
+                            <asp:Label ID="lblGridDName" runat="server" Text='<%# Bind("DoctorName") %>'></asp:Label>
+                        </ItemTemplate>
+                        <EditItemTemplate>
+                            <asp:Label ID="lblGridDName" runat="server" Text='<%# Bind("DoctorName") %>'></asp:Label>
+                        </EditItemTemplate>
+                    </asp:TemplateField>
+
                     <asp:TemplateField HeaderText="Contact No.">
                         <EditItemTemplate>
                             <asp:Label ID="lblGridNumber" runat="server" Text='<%# Bind("ContactNumber") %>'></asp:Label>
@@ -210,8 +210,7 @@
                         <ItemTemplate>
                             <asp:LinkButton ID="btnPatientRecord" runat="server"
                                 CommandName="PatientRecord"
-                                CommandArgument='<%# Eval("PatientId")%>'
-                                >View Patient Record</asp:LinkButton>
+                                CommandArgument='<%# Eval("PatientId")%>'>View Patient Record</asp:LinkButton>
                         </ItemTemplate>
                     </asp:TemplateField>
                     <asp:TemplateField HeaderText="Treatment Page">
