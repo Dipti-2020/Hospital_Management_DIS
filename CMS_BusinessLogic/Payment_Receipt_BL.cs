@@ -10,12 +10,24 @@ namespace CMS_BusinessLogic
 {
     public class Payment_Receipt_BL
     {
-        public DataSet GetInvoiceDetailsBL(int invoiceId)
+        public DataSet GetPatientDetailsBL(int paymentId)
         {
             Payment_Receipt_DL receipt_DL = new Payment_Receipt_DL();
             try
             {
-                return receipt_DL.GetInvoiceDetails(invoiceId);
+                return receipt_DL.GetPatientDetailsDL(paymentId);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error in GetInvoiceDetailsBL: " + ex.Message);
+            }
+        }
+        public DataSet GetTreatmentDetailsBL(int paymentId)
+        {
+            Payment_Receipt_DL receipt_DL = new Payment_Receipt_DL();
+            try
+            {
+                return receipt_DL.GetTreatmentDetailsDL(paymentId); 
             }
             catch (Exception ex)
             {

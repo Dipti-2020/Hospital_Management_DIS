@@ -69,7 +69,30 @@
         margin: 0;
         font-weight: normal;
     }
-       
+       .receipt-footer {
+    text-align: center;
+    padding: 10px; /* Padding inside the footer */
+    background-color: #f9f9f9; /* Background color of the footer */
+    border-top: 1px solid #ddd; /* Border on top of the footer */
+}
+
+/* Centered content inside the footer */
+.footer-content {
+    display: flex;
+    justify-content: center;
+}
+
+/* Footer content styling */
+.footer-Center {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+    .footer-Center p {
+        margin: 0; /* Margin around paragraphs */
+        font-size: 12px; /* Font size for footer text */
+        justify-content:center;
+    }
     @media print {
         table {
             border-collapse: collapse; /* Ensure borders collapse properly */
@@ -473,6 +496,15 @@ treatment, will not hold either the treating doctor or the hospital authority re
                     <asp:Label ID="lblPoint9" runat="server" Text="(Parent/Guardian, if minor)"></asp:Label>
                 </div>
             </div>
+           
+            <footer class="receipt-footer">
+    <div class="footer-content">
+        <div class="footer-Center text-center">
+            <p>Thank you for choosing Aura Dental Clinic, Saving Smiles! Enriching Lives</p>
+            <p>For any inquiries, please contact us at +91-9008509704 or mail us at docaura.dc@gmail.com</p>
+        </div>
+    </div>
+</footer>
         </asp:Panel>
     </div>
 

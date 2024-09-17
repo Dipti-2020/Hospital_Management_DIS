@@ -9,7 +9,7 @@
         /* Container for the receipt */
         .receipt-container {
             width: 20cm; /* Set width */
-            height: 20cm; /* Set height */
+            height: 30cm; /* Set height */
             margin: 0 auto;
             font-family: Arial, sans-serif;
             background-color: #f9f9f9;
@@ -22,7 +22,6 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            
         }
 
         /* Header styling */
@@ -41,7 +40,11 @@
             margin-bottom: 40px; /* Space between logo/message and address */
         }
 
-        /* Logo container styling */
+        .clinic-logo {
+            width: 120px; /* Adjust size as needed */
+            height: auto;
+        }
+
         .logo-container {
             display: flex;
             flex-direction: column;
@@ -49,42 +52,37 @@
             align-items: center;
             text-align: center;
         }
-
-        .info-container {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 10px;
-        }
-        /* Logo styling */
-        .clinic-logo {
-            width: 120px; /* Set logo width */
-            height: auto; /* Maintain aspect ratio */
-        }
-
-        /* Message styling */
+        
         .message {
             margin-top: 5px; /* Space between logo and message */
             font-size: 16px; /* Adjust font size as needed */
             color: #333; /* Adjust text color as needed */
         }
 
-        /* Address styling */
-        .address {
-            position: absolute; /* Position relative to the header */
-            bottom: 20px; /* Distance from the bottom */
-            right: 20px; /* Distance from the right edge */
-            text-align: right; /* Align text to the right */
-            font-size: 14px; /* Adjust font size as needed */
-            color: #333; /* Adjust text color as needed */
-            font-weight: normal; /* Ensure text is not bold */
+        .info-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
         }
 
-            /* Remove margin from paragraphs in address section */
-            .address p {
-                margin: 0; /* Remove margin */
-                padding: 0; /* Remove padding */
+        .contact-info, .address {
+            flex: 1;
+            margin: 0;
+        }
+
+        .contact-info {
+            text-align: left;
+        }
+
+        .address {
+            text-align: right;
+        }
+
+            .contact-info p, .address p {
+                margin: 0;
+                font-weight: normal;
             }
-        /* Container for details */
+        
         .details-container {
             margin: 20px; /* Space around the container */
         }
@@ -248,47 +246,39 @@
     <asp:Panel ID="PrintPanel" runat="server">
         <div class="receipt-container">
             <!-- Header -->
-            <header class="receipt-header">
-                <%--<div class="header-content">--%>
-                <div class="logo-container">
-                    <img src="Images/LogoofAura.png" alt="Clinic Logo" class="clinic-logo" />
-                    <div class="message">Saving Smiles! Enriching Lives</div>
+            <%--<header class="receipt-header">--%>
+            <%--<div class="header-content">--%>
+            <div class="logo-container">
+                <img src="Images/LogoofAura.png" alt="Clinic Logo" class="clinic-logo" />
+                <div class="message">Saving Smiles! Enriching Lives</div>
+            </div>
+            <div class="info-container">
+                <div class="contact-info">
+                    <asp:Label ID="lblDoctor" runat="server"></asp:Label>
                 </div>
-                <div class="info-container">
-                    <div class="doctor-info">
-                        <asp:Label ID="lblDoctor" runat="server"></asp:Label>
-                    </div>
-                    <div class="address">
-                        <p>119/A, Doddakannelli-Chikkanayakanahalli Rd,</p>
-                        <p>Doddakannelli, Bangalore - 560035</p>
-                        <p>Phone: +91-9008509704</p>
-                        <p>Email: docaura.dc@gmail.com</p>
-                    </div>
+                <div class="address">
+                    <p>119/A, Doddakannelli-Chikkanayakanahalli Rd,</p>
+                    <p>Doddakannelli, Bangalore - 560035</p>
+                    <p>Phone: +91-9008509704</p>
+                    <p>Email: docaura.dc@gmail.com</p>
                 </div>
-                <%--</div>--%>
-            </header>
-
-            <%--<div class="details-container">
-                <div class="details-header">
-                    <div class="header-item">
-                        <span>Patient Details</span>
-                    </div>
-                    <div class="header-item">
-                        <span>Invoice Details</span>
-                    </div>
+                
+            </div>
+            <hr style="mask-size" />
+            <%--<div class="info-container">
+                <div class="doctor-info">
+                    <asp:Label ID="lblDoctor" runat="server"></asp:Label>
                 </div>
-                <div class="details-content">
-                    <div class="details-section patient-details">
-                        <p><strong>Name:</strong> <asp:Label ID="lblPatientName" runat="server"></asp:Label></p>
-                        <p><strong>Address:</strong> <asp:Label ID="lblPatientAddress" runat="server"></asp:Label></p>
-                        <p><strong>Phone:</strong> <asp:Label ID="lblPatientPhone" runat="server"></asp:Label></p>
-                    </div>
-                    <div class="details-section invoice-details">
-                        <p><strong>Invoice No:</strong> <asp:Label ID="lblInvoiceNumber" runat="server"></asp:Label></p>
-                        <p><strong>Date:</strong> <asp:Label ID="lblDateIssued" runat="server"></asp:Label></p>
-                    </div>
+                <div class="address">
+                    <p>119/A, Doddakannelli-Chikkanayakanahalli Rd,</p>
+                    <p>Doddakannelli, Bangalore - 560035</p>
+                    <p>Phone: +91-9008509704</p>
+                    <p>Email: docaura.dc@gmail.com</p>
                 </div>
             </div>--%>
+            <%--</div>--%>
+            <%--</header>--%>
+
             <div class="details-container">
                 <div class="details-header">
                     <div class="header-item">
