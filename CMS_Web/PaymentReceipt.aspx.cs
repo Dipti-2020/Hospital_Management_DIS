@@ -25,7 +25,7 @@ namespace CMS_Web
                 BindPatientDetails(paymentId);
                 BindTreatmentDetails(paymentId);
                 BindInvoiceDetailsSecond(paymentId);
-                
+                BindAmountDetails(paymentId);
             }
         }
         /// <summary>
@@ -123,11 +123,38 @@ namespace CMS_Web
             }
             catch (Exception ex)
             {
-                // Handle exception (e.g., log it and show a user-friendly message)
                 Response.Write($"<script>alert('Error: {ex.Message}');</script>");
             }
         }
+        private void BindAmountDetails(int paymentId)
+        {
+            Payment_Receipt_BL receipt_BL = new Payment_Receipt_BL();
+            try
+            {
+                DataSet amountDataSet = receipt_BL.GetInvoiceLastBL(paymentId);
+                if (amountDataSet != null && amountDataSet.Tables.Count > 0)
+                {
+                    DataTable dtAmount = amountDataSet.Tables[0]; 
 
+                    if (dtAmount.Rows.Count > 0)
+                    {
+                        DataRow row = dtAmount.Rows[0];
+                        
+                            lblSubtotal.Text = Convert.ToDecimal(row["AmountPaid"]).ToString("C"); 
+                            lblBalance.Text = Convert.ToDecimal(row["BalanceAmount"]).ToString("C"); 
+                        
+                    }
+                }
+                else
+                {
+                    Response.Write("<script>alert('No data found for the provided PaymentID.');</script>");
+                }
+            }
+            catch (Exception ex)
+            {
+                Response.Write($"<script>alert('Error: {ex.Message}');</script>");
+            }
+        }
         protected void btnPrintReport_Click(object sender, EventArgs e)
         {
             PrintHelper.PrintWebControl(PrintPanel);

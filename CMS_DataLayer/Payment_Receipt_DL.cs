@@ -104,6 +104,35 @@ namespace CMS_DataLayer
 
             return invoiceDataSetSecond;
         }
+        public DataSet GetInvoiceLastDetails(int paymentId)
+        {
+            DataSet invoiceDataSetSecond = new DataSet();
+            BaseRepository baserepo = new BaseRepository();
+
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    using (MySqlCommand cmd = new MySqlCommand("Generate_ReceiptPayment_Details", connection))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.AddWithValue("@p_PaymentID", paymentId);
+
+                        using (MySqlDataAdapter adapter = new MySqlDataAdapter(cmd))
+                        {
+                            adapter.Fill(invoiceDataSetSecond);
+                        }
+                    }
+
+                }
+                catch (Exception ex)
+                {
+                    throw new Exception("Error retrieving invoice details: " + ex.Message);
+                }
+            }
+
+            return invoiceDataSetSecond;
+        }
 
     }
 }

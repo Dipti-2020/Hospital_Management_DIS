@@ -9,7 +9,7 @@
         /* Container for the receipt */
         .receipt-container {
             width: 20cm; /* Set width */
-            height: 30cm; /* Set height */
+            height: 25cm; /* Set height */
             margin: 0 auto;
             font-family: Arial, sans-serif;
             background-color: #f9f9f9;
@@ -37,7 +37,7 @@
         /* Logo and message styling */
         .logo-message-container {
             text-align: center; /* Center the logo and message horizontally */
-            margin-bottom: 40px; /* Space between logo/message and address */
+            margin-bottom: 5px; /* Space between logo/message and address */
         }
 
         .clinic-logo {
@@ -52,9 +52,9 @@
             align-items: center;
             text-align: center;
         }
-        
+
         .message {
-            margin-top: 5px; /* Space between logo and message */
+            margin-top: 2px; /* Space between logo and message */
             font-size: 16px; /* Adjust font size as needed */
             color: #333; /* Adjust text color as needed */
         }
@@ -62,7 +62,7 @@
         .info-container {
             display: flex;
             justify-content: space-between;
-            margin-top: 10px;
+            margin-top: 0;
         }
 
         .contact-info, .address {
@@ -82,9 +82,16 @@
                 margin: 0;
                 font-weight: normal;
             }
-        
+
+        hr {
+            margin: 0; /* Reset margins */
+            padding: 0; /* Reset paddings */
+        }
+
         .details-container {
-            margin: 20px; /* Space around the container */
+            margin: 5px 0; /* Space around the container */
+            margin-top: 0;
+            padding: 0;
         }
 
         /* Header styling */
@@ -92,7 +99,8 @@
             display: flex; /* Use flexbox for layout */
             justify-content: space-between; /* Space out header items */
             margin-bottom: 0; /* Space below the header */
-            padding-bottom: 0; /* Padding for spacing */
+            padding-bottom: 0;
+            margin-top: 0; /* Padding for spacing */
             /*border-bottom: 2px solid #000; */ /* Bottom border for separation */
             /*background-color: #f1f1f1;*/ /* Background color for header */
             padding-left: 10px;
@@ -121,7 +129,7 @@
 
         /* Section styling */
         .details-section {
-            width: 50%; /* Take up almost half the width */
+            width: 100%; /* Take up almost half the width */
             padding: 0px; /* Padding inside each section */
         }
 
@@ -156,8 +164,8 @@
 
         /* Table header styling */
         .invoice-details-section th {
-            background-color: #f2f2f2; /* Light background color for header */
-            border: 2px solid #ddd; /* Border around table header */
+            background-color: #f2f2f2;
+            border: none;
             padding: 10px; /* Padding inside header cells */
             text-align: center; /* Center align text in header */
             font-weight: bold; /* Bold text in header */
@@ -165,14 +173,14 @@
 
         /* Table data cell styling */
         .invoice-details-section td {
-            border: 1px solid #ddd; /* Border around table data cells */
+            border: none; /* Border around table data cells */
             padding: 10px; /* Padding inside data cells */
             text-align: right; /* Right align text in data cells */
         }
 
         /* Alternating row colors for readability */
         .invoice-details-section tbody tr:nth-child(even) {
-            background-color: #f9f9f9; /* Light background for even rows */
+            background-color: #e0e0e0/*#f9f9f9*/; /* Light background for even rows */
         }
 
         .invoice-details-section tbody tr:nth-child(odd) {
@@ -189,6 +197,12 @@
             flex-direction: column; /* Stack items vertically */
             gap: 10px; /* Space between items */
         }
+        .summary-right {
+            text-align: right;
+    display: flex; /* Use flexbox for layout */
+    flex-direction: column; /* Stack items vertically */
+    gap: 10px; /* Space between items */
+}
 
             /* Summary paragraph styling */
             .summary-left p {
@@ -201,7 +215,10 @@
                     font-weight: normal; /* Regular font weight for labels */
                     margin-left: 5px; /* Space between label text and value */
                 }
-
+                .summary-right p {
+    margin: 0; /* Remove margin around paragraphs */
+    font-size: 14px; /* Font size for text */
+}
         .invoice-summary {
             margin: 20px 0; /* Margin around the summary section */
             font-size: 14px; /* Font size for summary text */
@@ -253,7 +270,10 @@
             </div>
             <div class="info-container">
                 <div class="contact-info">
-                    <asp:Label ID="lblDoctor" runat="server"></asp:Label>
+                    <p>
+                        <asp:Label ID="lblDoctor" runat="server" Font-Bold="true"></asp:Label>
+                    </p>
+                    <p>Dental Surgeon</p>
                 </div>
                 <div class="address">
                     <p>119/A, Doddakannelli-Chikkanayakanahalli Rd,</p>
@@ -261,32 +281,28 @@
                     <p>Phone: +91-9008509704</p>
                     <p>Email: docaura.dc@gmail.com</p>
                 </div>
-                
-            </div>
-            <hr style="mask-size" />
-            <%--<div class="info-container">
-                <div class="doctor-info">
-                    <asp:Label ID="lblDoctor" runat="server"></asp:Label>
-                </div>
-                <div class="address">
-                    <p>119/A, Doddakannelli-Chikkanayakanahalli Rd,</p>
-                    <p>Doddakannelli, Bangalore - 560035</p>
-                    <p>Phone: +91-9008509704</p>
-                    <p>Email: docaura.dc@gmail.com</p>
-                </div>
-            </div>--%>
-            <%--</div>--%>
-            <%--</header>--%>
 
-            <div class="details-container">
-                <div class="details-header">
+            </div>
+            <hr />
+            <div class="invoice-details-section">
+                <%--<div class="details-container">--%>
+                <%--<div class="details-header">
                     <div class="header-item">
                         <span>Patient Details</span>
                     </div>
                     <div class="header-item">
                         <span>Invoice Details</span>
                     </div>
-                </div>
+                </div>--%>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Patient Details</th>
+                            <th>Invoice Details</th>
+                        </tr>
+                    </thead>
+                </table>
+
                 <div class="details-content">
                     <div class="details-section patient-details">
                         <p>
@@ -380,6 +396,14 @@
                     </p>
                 </div>
             </div>
+            <div class="invoice-summary">
+                <div class="summary-right">
+                <p>
+                    (Doctor's Signature)
+    
+                </p>
+                    </div>
+            </div>
 
             <footer class="receipt-footer">
                 <div class="footer-content">
@@ -389,8 +413,7 @@
                     </div>
                 </div>
             </footer>
-
-        </div>
+            </div>
     </asp:Panel>
 
     <script type="text/javascript">
