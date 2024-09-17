@@ -535,6 +535,16 @@ namespace CMS_Web
             return isValid;
         }
 
-
+        protected void txtTaxAmt_TextChanged(object sender, EventArgs e)
+        {
+            decimal Tamt = 0;
+            Tamt = Convert.ToDecimal(txtTaxAmt.Text) + Convert.ToDecimal(txtAmount.Text);
+            txtInstallmentAmount.Text = Tamt.ToString();
+            //if (decimal.TryParse(txtAmount.Text, out Tamt))
+            //{
+            //    decimal taxAmount = totalAmount * taxRate;
+            //    txtTaxAmt.Text = taxAmount.ToString("0.00");
+            //}
+        }
     }
 }
