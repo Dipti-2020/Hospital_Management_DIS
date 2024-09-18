@@ -8,12 +8,12 @@
     <link href="Content/bootstrap.min.css" rel="stylesheet" />
     <link href="Content/all.css" rel="stylesheet" />
     <link href="Css/Login.css" rel="stylesheet" />
-
     <style>
         /*Additional CSS style to override existing styles*/
         .forgot a {
             color: #BD4F8D !important;
         }
+
         .form-control {
             border-radius: 0 10px 10px 0 !important;
         }
@@ -22,6 +22,7 @@
 
 <body>
     <form id="form1" runat="server">
+        <asp:ScriptManager ID="ScriptManager1" runat="server" />
         <!----------------------- Main Container -------------------------->
 
         <div class="container d-flex justify-content-center align-items-center min-vh-100">
@@ -72,12 +73,12 @@
                                         <span class="position-absolute top-50 end-0 translate-middle-y" style="right: 10px; border: none">
                                             <i id="showPassword" class="fas fa-eye" style="color: #1F5EC5; margin-right: 10px; font-size: 18px; cursor: pointer;"></i>
                                         </span>
-                                    </div>                                    
-                                    <div class="forgot">
-                                        <a href="#">Forgot Password?</a>
                                     </div>
-                                    <asp:RequiredFieldValidator ID="RequiredFieldValidator2" runat="server" ErrorMessage="Plese enter password" ControlToValidate="txtPassword" 
-                                            Font-Names="Verdana" Font-Size="Smaller" ForeColor="Red" SetFocusOnError="True"></asp:RequiredFieldValidator>
+                                    <div class="forgot">
+                                        <a href="#" data-bs-toggle="modal" data-bs-target="#forgotPasswordModal">Forgot Password?</a>
+                                    </div>
+                                    <asp:RequiredFieldValidator ID="RequiredFieldValidator2" runat="server" ErrorMessage="Plese enter password" ControlToValidate="txtPassword"
+                                        Font-Names="Verdana" Font-Size="Smaller" ForeColor="Red" SetFocusOnError="True"></asp:RequiredFieldValidator>
                                 </div>
                             </div>
                             <div class="form-group p-1 mb-3 justify-content-between ">
@@ -89,8 +90,35 @@
                 </div>
             </div>
         </div>
+        <asp:UpdatePanel ID="UpdatePanel1" runat="server">
+            <ContentTemplate>
+                <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-labelledby="forgotPasswordModalLabel" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="forgotPasswordModalLabel">Reset Password</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <asp:TextBox ID="txtForgotEmail" CssClass="form-control mb-2" runat="server" placeholder="Email ID" />
+                                <asp:RequiredFieldValidator ID="rfvForgotEmail" runat="server" ErrorMessage="Please enter Email ID" ControlToValidate="txtForgotEmail" Display="Dynamic" ForeColor="Red" />
+                                <asp:TextBox ID="txtContactNo" CssClass="form-control mb-2" runat="server" placeholder="Contact Number" />
+                                <asp:TextBox ID="txtNewPassword" CssClass="form-control mb-2" runat="server" TextMode="Password" placeholder="New Password" />
+                                <asp:RequiredFieldValidator ID="rfvNewPassword" runat="server" ErrorMessage="Please enter a new password" ControlToValidate="txtNewPassword" Display="Dynamic" ForeColor="Red" />
+                                <asp:TextBox ID="txtConfirmPassword" CssClass="form-control mb-2" runat="server" TextMode="Password" placeholder="Confirm Password" />
+                                <asp:RequiredFieldValidator ID="rfvConfirmPassword" runat="server" ErrorMessage="Please confirm your password" ControlToValidate="txtConfirmPassword" Display="Dynamic" ForeColor="Red" />
+                                <asp:CompareValidator ID="cvPassword" runat="server" ControlToValidate="txtConfirmPassword" ControlToCompare="txtNewPassword" ErrorMessage="Passwords do not match" ForeColor="Red" />
+                            </div>
+                            <div class="modal-footer">
+                                <asp:Button ID="btnSave" runat="server" CssClass="btn btn-primary" Text="Save" OnClick="btnSave_Click1" />
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </ContentTemplate>
+        </asp:UpdatePanel>
     </form>
-
     <script src="Scripts/jquery-3.4.1.slim.min.js"></script>
     <script src="Scripts/bootstrap.bundle.min.js"></script>
     <script src="Scripts/DataTables/jquery.dataTables.min.js"></script>
@@ -108,6 +136,10 @@
                 showPasswordIcon.classList.remove("fa-eye-slash");
                 showPasswordIcon.classList.add("fa-eye");
             }
+        });
+        $('#forgotPasswordModal').on('hidden.bs.modal', function () {
+            // Clear inputs and reset styles if necessary
+            //$(this).find('input').val('');
         });
     </script>
 </body>

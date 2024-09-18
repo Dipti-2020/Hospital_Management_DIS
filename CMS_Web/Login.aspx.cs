@@ -83,5 +83,31 @@ namespace CMS_Web
             txtEmailID.Text = string.Empty;
             txtPassword.Text = string.Empty;
         }
+
+        protected void btnSave_Click1(object sender, EventArgs e)
+        {
+            string email = txtForgotEmail.Text.Trim();
+            string contactNo = txtContactNo.Text.Trim();
+            string newPassword = txtNewPassword.Text.Trim();
+            string confirmPassword = txtConfirmPassword.Text.Trim();
+
+            if (newPassword != confirmPassword)
+            {
+                ClientScript.RegisterStartupScript(this.GetType(), "alert", "alert('Passwords do not match.');", true);
+                return;
+            }
+            LoginBL loginBL = new LoginBL();
+
+            // Update user information in the database
+            if (loginBL.UpdateUserPasswordBL(email, contactNo, confirmPassword))
+            {
+                ClientScript.RegisterStartupScript(this.GetType(), "alert", "alert('Password updated successfully.');", true);
+            }
+            else
+            {
+                ClientScript.RegisterStartupScript(this.GetType(), "alert", "alert('Error updating password. Please check your email and contact number.');", true);
+            }
+        }
     }
 }
+    

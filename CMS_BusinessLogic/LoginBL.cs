@@ -34,6 +34,12 @@ namespace CMS_BusinessLogic
             string path = loginDL.GetUserImagePath(userEmail);
             return path;
         }
+        public bool UpdateUserPasswordBL(string userEmail, string userContact, string newPassword)
+        {
+            LoginDL loginDL = new LoginDL();
+            bool isUpdated = loginDL.UpdatePassword(userEmail, userContact, newPassword);
 
+            return isUpdated;
+        }
     }
 }

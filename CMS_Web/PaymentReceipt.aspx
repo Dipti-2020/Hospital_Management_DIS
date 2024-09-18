@@ -129,6 +129,7 @@
 
         /* Section styling */
         .details-section {
+            text-align: center; 
             width: 100%; /* Take up almost half the width */
             padding: 0px; /* Padding inside each section */
         }
@@ -164,7 +165,8 @@
 
         /* Table header styling */
         .invoice-details-section th {
-            background-color: #f2f2f2;
+            background-color: #555;
+            color: white;
             border: none;
             padding: 10px; /* Padding inside header cells */
             text-align: center; /* Center align text in header */
@@ -175,7 +177,7 @@
         .invoice-details-section td {
             border: none; /* Border around table data cells */
             padding: 10px; /* Padding inside data cells */
-            text-align: right; /* Right align text in data cells */
+            text-align: center; /* Right align text in data cells */
         }
 
         /* Alternating row colors for readability */

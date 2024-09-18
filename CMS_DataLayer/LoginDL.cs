@@ -80,5 +80,34 @@ namespace CMS_DataLayer
                 }
             }
         }
+
+        public bool UpdatePassword(string userEmail, string userContact, string newPassword)
+        {
+            BaseRepository baserepo = new BaseRepository();
+
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Update_Password", connection); 
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@p_Email", userEmail);
+                    cmd.Parameters.AddWithValue("@p_Contact", userContact);
+                    cmd.Parameters.AddWithValue("@p_NewPassword", newPassword);
+                    cmd.ExecuteNonQuery();
+                    return true; 
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+
     }
 }
