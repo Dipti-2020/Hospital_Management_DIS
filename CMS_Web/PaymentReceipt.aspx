@@ -2,257 +2,49 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <link href="Content/bootstrap.min.css" rel="stylesheet" />
-    <%--<link href="Css/CommonCss.css" rel="stylesheet" />--%>
+    <link href="Css/ReceiptCss.css" rel="stylesheet" />
     <link href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css" rel="stylesheet">
     <script src="Scripts/jquery-3.4.1.min.js"></script>
+    <script type="text/javascript">
+        function printReceipt() {
+            // Get the content of the PrintPanel
+            var printContent = document.getElementById('<%= PrintPanel.ClientID %>').innerHTML;
+
+            // Create a new window for printing
+            var printWindow = window.open('', '', 'height=600,width=800');
+
+            printWindow.document.open();
+            printWindow.document.write('<html><head><title>Print Receipt</title>');
+            printWindow.document.write('<link href="Content/bootstrap.min.css" rel="stylesheet" />'); // Include Bootstrap CSS
+            printWindow.document.write('<link href="Css/ReceiptCss.css" rel="stylesheet" />'); // Include Receipt CSS
+            printWindow.document.write('<style>');
+            printWindow.document.write('@media print {');
+            printWindow.document.write('.invoice-summary, .receipt-footer { page-break-inside: avoid; }');
+            printWindow.document.write('.receipt-container { max-height: 95vh; overflow: hidden; margin-bottom: 50px; }');
+            printWindow.document.write('}</style>');
+            printWindow.document.write('</head><body>');
+            printWindow.document.write(printContent);
+            printWindow.document.write('</body></html>');
+
+            // Close the document and trigger the print dialog
+            printWindow.document.close();
+            printWindow.focus();
+            printWindow.print();
+        }
+</script>
     <style>
-        /* Container for the receipt */
-        .receipt-container {
-            width: 20cm; /* Set width */
-            height: 25cm; /* Set height */
-            margin: 0 auto;
-            font-family: Arial, sans-serif;
-            background-color: #f9f9f9;
-            color: #333;
-            border: 3px solid #000;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            padding: 20px;
-            box-sizing: border-box;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        /* Header styling */
-        /* Header styling */
-        /* General header styling */
-        .receipt-header {
-            position: relative; /* Allow for absolute positioning of address */
-            padding: 20px; /* Adjust padding around header */
-            border-bottom: 1px solid #ddd;
-            background-color: #fff; /* Background color for header */
-        }
-
-        /* Logo and message styling */
-        .logo-message-container {
-            text-align: center; /* Center the logo and message horizontally */
-            margin-bottom: 5px; /* Space between logo/message and address */
-        }
-
-        .clinic-logo {
-            width: 120px; /* Adjust size as needed */
-            height: auto;
-        }
-
-        .logo-container {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-        }
-
-        .message {
-            margin-top: 2px; /* Space between logo and message */
-            font-size: 16px; /* Adjust font size as needed */
-            color: #333; /* Adjust text color as needed */
-        }
-
-        .info-container {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 0;
-        }
-
-        .contact-info, .address {
-            flex: 1;
-            margin: 0;
-        }
-
-        .contact-info {
-            text-align: left;
-        }
-
-        .address {
-            text-align: right;
-        }
-
-            .contact-info p, .address p {
-                margin: 0;
-                font-weight: normal;
+        @media print {
+            .invoice-summary, .receipt-footer {
+                display: flex;
+                flex-direction: column;
+                page-break-inside: avoid;
             }
 
-        hr {
-            margin: 0; /* Reset margins */
-            padding: 0; /* Reset paddings */
-        }
-
-        .details-container {
-            margin: 5px 0; /* Space around the container */
-            margin-top: 0;
-            padding: 0;
-        }
-
-        /* Header styling */
-        .details-header {
-            display: flex; /* Use flexbox for layout */
-            justify-content: space-between; /* Space out header items */
-            margin-bottom: 0; /* Space below the header */
-            padding-bottom: 0;
-            margin-top: 0; /* Padding for spacing */
-            /*border-bottom: 2px solid #000; */ /* Bottom border for separation */
-            /*background-color: #f1f1f1;*/ /* Background color for header */
-            padding-left: 10px;
-        }
-
-        /* Header item styling */
-        .header-item {
-            flex: 1; /* Take equal space for each header item */
-            text-align: left; /* Center text within each item */
-            font-weight: bold; /* Bold font for headers */
-            padding: 10px; /* Padding around text */
-            /* Right border to separate items */
-        }
-
-            /* Remove right border from last item */
-            .header-item:last-child {
-                border-right: none;
+            .receipt-container {
+                max-height: 95vh; /* Adjust as necessary */
+                overflow: hidden;
             }
-
-        /* Content area styling */
-        .details-content {
-            display: flex; /* Use flexbox for layout */
-            justify-content: space-between; /* Space out sections */
-            padding: 0; /* Padding inside content */
         }
-
-        /* Section styling */
-        .details-section {
-            text-align: center; 
-            width: 100%; /* Take up almost half the width */
-            padding: 0px; /* Padding inside each section */
-        }
-
-            /* Text styling inside sections */
-            .details-section p {
-                margin: 0; /* Margin between paragraphs */
-                font-size: 14px; /* Font size for text */
-            }
-
-            /* Strong tag styling for labels */
-            .details-section strong {
-                font-weight: bold; /* Ensure strong tags are bold */
-            }
-        /* Section styling */
-        .invoice-details-section {
-            margin: 20px 0; /* Margin around the section */
-        }
-
-        /* Section header styling */
-        .section-header {
-            font-size: 17px; /* Font size for the header */
-            font-weight: bold; /* Bold text */
-            margin-bottom: 10px; /* Space below the header */
-            color: #333; /* Text color */
-        }
-
-        /* Table styling */
-        .invoice-details-section table {
-            width: 100%; /* Full width of the container */
-            border-collapse: collapse; /* Collapse table borders */
-        }
-
-        /* Table header styling */
-        .invoice-details-section th {
-            background-color: #555;
-            color: white;
-            border: none;
-            padding: 10px; /* Padding inside header cells */
-            text-align: center; /* Center align text in header */
-            font-weight: bold; /* Bold text in header */
-        }
-
-        /* Table data cell styling */
-        .invoice-details-section td {
-            border: none; /* Border around table data cells */
-            padding: 10px; /* Padding inside data cells */
-            text-align: center; /* Right align text in data cells */
-        }
-
-        /* Alternating row colors for readability */
-        .invoice-details-section tbody tr:nth-child(even) {
-            background-color: #e0e0e0/*#f9f9f9*/; /* Light background for even rows */
-        }
-
-        .invoice-details-section tbody tr:nth-child(odd) {
-            background-color: #fff; /* White background for odd rows */
-        }
-
-        /* Ensure the last row does not have extra border on bottom */
-        .invoice-details-section tr:last-child td {
-            border-bottom: none; /* Remove border from the bottom of the last row */
-        }
-
-        .summary-left {
-            display: flex; /* Use flexbox for layout */
-            flex-direction: column; /* Stack items vertically */
-            gap: 10px; /* Space between items */
-        }
-        .summary-right {
-            text-align: right;
-    display: flex; /* Use flexbox for layout */
-    flex-direction: column; /* Stack items vertically */
-    gap: 10px; /* Space between items */
-}
-
-            /* Summary paragraph styling */
-            .summary-left p {
-                margin: 0; /* Remove margin around paragraphs */
-                font-size: 14px; /* Font size for text */
-            }
-
-                /* Ensure labels are styled consistently */
-                .summary-left p asp\:label {
-                    font-weight: normal; /* Regular font weight for labels */
-                    margin-left: 5px; /* Space between label text and value */
-                }
-                .summary-right p {
-    margin: 0; /* Remove margin around paragraphs */
-    font-size: 14px; /* Font size for text */
-}
-        .invoice-summary {
-            margin: 20px 0; /* Margin around the summary section */
-            font-size: 14px; /* Font size for summary text */
-            color: #333; /* Text color */
-        }
-        /* Container for the receipt */
-
-
-        /* Footer styling */
-        .receipt-footer {
-            text-align: center;
-            padding: 10px; /* Padding inside the footer */
-            background-color: #f9f9f9; /* Background color of the footer */
-            border-top: 1px solid #ddd; /* Border on top of the footer */
-        }
-
-        /* Centered content inside the footer */
-        .footer-content {
-            display: flex;
-            justify-content: center;
-        }
-
-        /* Footer content styling */
-        .footer-Center {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-            .footer-Center p {
-                margin: 10px 0; /* Margin around paragraphs */
-                font-size: 12px; /* Font size for footer text */
-            }
     </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -288,16 +80,7 @@
             </div>
             <hr />
             <div class="invoice-details-section">
-                <%--<div class="details-container">--%>
-                <%--<div class="details-header">
-                    <div class="header-item">
-                        <span>Patient Details</span>
-                    </div>
-                    <div class="header-item">
-                        <span>Invoice Details</span>
-                    </div>
-                </div>--%>
-                <table>
+                <table class="patient-invoice-table">
                     <thead>
                         <tr>
                             <th>Patient Details</th>
@@ -337,7 +120,7 @@
 
             <div class="invoice-details-section">
                 <h2 class="section-header">Dental Clinic Treatment Details:</h2>
-                <table>
+                <table class="treatment-table">
                     <thead>
                         <tr>
                             <th>Treatment Plan</th>
@@ -363,7 +146,7 @@
 
             <div class="invoice-details-section">
                 <h2 class="section-header">Payment Details:</h2>
-                <table>
+                <table class="payment-table">
                     <thead>
                         <tr>
                             <th>Transaction ID</th>
@@ -377,7 +160,7 @@
                             <ItemTemplate>
                                 <tr>
                                     <td><%# Eval("TransactionID") %></td>
-                                    <td><%# Eval("Date") %></td>
+                                    <td><%# Convert.ToDateTime(Eval("Date")).ToString("dd/MM/yyyy") %></td>
                                     <td><%# Eval("PaymentMethod") %></td>
                                     <td><%# Eval("AmountPaid") %></td>
                                 </tr>
@@ -388,7 +171,7 @@
             </div>
 
             <div class="invoice-summary">
-                <div class="summary-left">
+                <div class="summary-right">
                     <p>
                         Total Paid:
                         <asp:Label ID="lblSubtotal" runat="server"></asp:Label>
@@ -401,46 +184,22 @@
             </div>
             <div class="invoice-summary">
                 <div class="summary-right">
-                <p>
-                    (Doctor's Signature)
+                    <p>
+                        (Doctor's Signature)
     
-                </p>
-                    </div>
+                    </p>
+                </div>
             </div>
 
             <footer class="receipt-footer">
                 <div class="footer-content">
-                    <div class="footer-Center">
+                    <div class="footer-Center text-center">
                         <p>Thank you for choosing Aura Dental Clinic, Saving Smiles! Enriching Lives</p>
                         <p>For any inquiries, please contact us at +91-9008509704 or mail us at docaura.dc@gmail.com</p>
                     </div>
                 </div>
             </footer>
-            </div>
+        </div>
     </asp:Panel>
 
-    <script type="text/javascript">
-        // JavaScript function for printing the receipt
-        function printReceipt() {
-            // Create a new window
-            var printWindow = window.open('', '_blank');
-
-            // Write HTML content to the new window
-            printWindow.document.open();
-            printWindow.document.write('<html><head><title>Print Receipt</title>');
-            printWindow.document.write('<link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" rel="stylesheet">');
-            printWindow.document.write('<style>' + document.querySelector('style').innerHTML + '</style>');
-            printWindow.document.write('</head><body>');
-            printWindow.document.write(document.querySelector('.receipt-container').outerHTML);
-            printWindow.document.write('</body></html>');
-            printWindow.document.close();
-
-            // Wait for the content to load, then trigger print
-            printWindow.onload = function () {
-                printWindow.focus();
-                printWindow.print();
-                printWindow.close();
-            };
-        }
-    </script>
-</asp:Content>
+    </asp:Content>

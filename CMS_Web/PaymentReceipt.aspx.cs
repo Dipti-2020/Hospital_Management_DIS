@@ -52,6 +52,7 @@ namespace CMS_Web
                         lblInvoiceNumber.Text = paymentId.ToString();
                         lblDateIssued.Text = DateTime.Now.ToString("dd/MM/yyyy");
                         lblDoctor.Text = row["DoctorName"].ToString();
+                        
                     }
                  }
                 else

@@ -98,10 +98,12 @@ namespace CMS_Web
             }
             LoginBL loginBL = new LoginBL();
 
-            // Update user information in the database
             if (loginBL.UpdateUserPasswordBL(email, contactNo, confirmPassword))
             {
-                ClientScript.RegisterStartupScript(this.GetType(), "alert", "alert('Password updated successfully.');", true);
+                
+                string script = @"alert('Password updated successfully.'); 
+                      setTimeout(function() { window.location.href = '" + Request.RawUrl + "'; }, 500);"; 
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", script, true);
             }
             else
             {

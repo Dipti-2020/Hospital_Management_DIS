@@ -219,6 +219,7 @@
     <Content Include="Css\CommonCss.css" />
     <Content Include="Css\Login.css" />
     <Content Include="Css\MasterCSS.css" />
+    <Content Include="Css\ReceiptCss.css" />
     <Content Include="Default.aspx" />
     <Content Include="favicon.ico" />
     <Content Include="ForgetPassword.aspx" />

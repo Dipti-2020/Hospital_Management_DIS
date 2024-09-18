@@ -17,12 +17,31 @@
         .form-control {
             border-radius: 0 10px 10px 0 !important;
         }
+
+        body, .modal-title, .modal-body {
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .modal-title {
+            font-weight: bold;
+            font-size: 16px;
+            color: #dd449b;
+            background-color: #dd449b;
+            color: white;
+        }
+
+        .modal-header {
+            background-color: #dd449b; /* Background color for the header */
+            color: white; /* Text color for the header */
+            padding: 15px;
+        }
     </style>
 </head>
 
 <body>
     <form id="form1" runat="server">
         <asp:ScriptManager ID="ScriptManager1" runat="server" />
+
         <!----------------------- Main Container -------------------------->
 
         <div class="container d-flex justify-content-center align-items-center min-vh-100">
@@ -102,7 +121,7 @@
                             <div class="modal-body">
                                 <asp:TextBox ID="txtForgotEmail" CssClass="form-control mb-2" runat="server" placeholder="Email ID" />
                                 <asp:RequiredFieldValidator ID="rfvForgotEmail" runat="server" ErrorMessage="Please enter Email ID" ControlToValidate="txtForgotEmail" Display="Dynamic" ForeColor="Red" />
-                                <asp:TextBox ID="txtContactNo" CssClass="form-control mb-2" runat="server" placeholder="Contact Number" />
+                                <asp:TextBox ID="txtContactNo" CssClass="form-control mb-2" runat="server" placeholder="Contact Number" MaxLength="10" />
                                 <asp:TextBox ID="txtNewPassword" CssClass="form-control mb-2" runat="server" TextMode="Password" placeholder="New Password" />
                                 <asp:RequiredFieldValidator ID="rfvNewPassword" runat="server" ErrorMessage="Please enter a new password" ControlToValidate="txtNewPassword" Display="Dynamic" ForeColor="Red" />
                                 <asp:TextBox ID="txtConfirmPassword" CssClass="form-control mb-2" runat="server" TextMode="Password" placeholder="Confirm Password" />
@@ -141,6 +160,7 @@
             // Clear inputs and reset styles if necessary
             //$(this).find('input').val('');
         });
+        $('#forgotPasswordModal').modal('hide');
     </script>
 </body>
 </html>
