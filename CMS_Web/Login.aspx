@@ -101,7 +101,7 @@
                                 </div>
                             </div>
                             <div class="form-group p-1 mb-3 justify-content-between ">
-                                <asp:Button CssClass="btn" ID="btnLogin" runat="server" Text="Login" BackColor="#B96398" ForeColor="White" Width="100px" OnClick="btnLogin_Click" />
+                                <asp:Button CssClass="btn" ID="btnLogin" runat="server" Text="Login" BackColor="#1F5EC5" ForeColor="White" Width="100px" OnClick="btnLogin_Click" />
                                 <asp:Button CssClass="btn" ID="btnReset" runat="server" Text="Reset" BackColor="#1F5EC5" ForeColor="White" Width="100px" OnClick="btnReset_Click" />
                             </div>
                         </center>
@@ -129,8 +129,9 @@
                                 <asp:CompareValidator ID="cvPassword" runat="server" ControlToValidate="txtConfirmPassword" ControlToCompare="txtNewPassword" ErrorMessage="Passwords do not match" ForeColor="Red" />
                             </div>
                             <div class="modal-footer">
-                                <asp:Button ID="btnSave" runat="server" CssClass="btn btn-primary" Text="Save" OnClick="btnSave_Click1" />
-                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                <asp:Button ID="btnSave" runat="server" CssClass="btn btn-primary" Text="Save" BackColor="#1F5EC5" ForeColor="White" OnClick="btnSave_Click1" />
+                                <button type="button" class="btn btn-secondary" style="background-color: #1F5EC5; color: white;" data-bs-dismiss="modal">Close</button>
+                                
                             </div>
                         </div>
                     </div>

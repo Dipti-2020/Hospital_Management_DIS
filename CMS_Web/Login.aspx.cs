@@ -110,6 +110,7 @@ namespace CMS_Web
                 ClientScript.RegisterStartupScript(this.GetType(), "alert", "alert('Error updating password. Please check your email and contact number.');", true);
             }
         }
+
     }
 }
     
