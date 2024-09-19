@@ -182,18 +182,33 @@ namespace CMS_Web
                 Add_PaymentBL payBL = new Add_PaymentBL();
                 try
                 {
-                        entity.TreatmentDetailslID = Convert.ToInt32(txtTreatment.Text);
-                        entity.AppointmentID = Convert.ToInt32(txtAId.Text);
-                        entity.PatientID = ViewState["PatientId"] != null ? (int)ViewState["PatientId"] : 0;
-                        entity.DoctorID = ViewState["DoctorId"] != null ? (int)ViewState["DoctorId"] : 0;
+                    entity.TreatmentDetailslID = Convert.ToInt32(txtTreatment.Text);
+                    entity.AppointmentID = Convert.ToInt32(txtAId.Text);
+                    entity.PatientID = ViewState["PatientId"] != null ? (int)ViewState["PatientId"] : 0;
+                    entity.DoctorID = ViewState["DoctorId"] != null ? (int)ViewState["DoctorId"] : 0;
                     entity.TreatmentPlanID= ViewState["TreatmentID"] != null ? (int)ViewState["TreatmentID"] : 0;
                     entity.PaymentType = ddPType.SelectedValue;
-                        
-                    //entity.TaxParcent = Convert.ToDecimal(txtTax.Text);
-                    //entity.TaxAmount = Convert.ToDecimal(txtTaxAmt.Text);
-                    entity.TotalAmountToPay = Convert.ToDecimal(txtAmount.Text);
-                    //entity.TotalAmountToPay = payBL.GetCalculateTotalAmountBL(entity.TreatmentDetailslID, entity.PatientID, entity.TreatmentPlanID);
-                    if (entity.PaymentType == "Full Payment")
+                    if (decimal.TryParse(txtTax.Text, out decimal tax))
+                    {
+                        entity.TaxParcent = tax;
+                    }
+                    else
+                    {
+                        entity.TaxParcent = null;
+                    }
+                    if (decimal.TryParse(txtTaxAmt.Text, out decimal taxAmt))
+                    {
+                        entity.TaxAmount = taxAmt;
+                    }
+                    else
+                    {
+                        entity.TaxAmount = 0; // Default to 0 if parsing fails
+                    }
+
+                    // Calculate total amount to pay including tax
+                    entity.TotalAmountToPay = Convert.ToDecimal(txtAmount.Text); // Initialize TotalAmountToPay first
+                    entity.TotalAmountToPay += entity.TaxAmount; // Add TaxAmount
+                    if (entity.PaymentType == "Full Payment")   
                     {
                         entity.InstallmentPlanID = null;
                         entity.AmountPaid = Convert.ToDecimal(txtInstallmentAmount.Text);
@@ -212,24 +227,10 @@ namespace CMS_Web
                     entity.PaymentMethodID = Convert.ToInt32(ddPMethod.SelectedValue);
                     entity.TransactionNumber = txtTransactionNo.Text;
                     entity.PaymentDate = Convert.ToDateTime(txtDate.Text);
-                    if (decimal.TryParse(txtTax.Text, out decimal tax))
-                    {
-                        entity.TaxParcent = tax;
-                    }
-                    else
-                    {
-                        entity.TaxParcent = null;
-                    }
-                    if (decimal.TryParse(txtTaxAmt.Text, out decimal taxAmt))
-                    {
-                        entity.TaxAmount = taxAmt;
-                    }
-                    else
-                    {
-                        entity.TaxAmount = null;
-                    }
+                    
+                    
                     entity.Remark = txtRemarks.Text;
-                    entity.BalanceAmountToPay = (entity.TotalAmountToPay + entity.TaxAmount) - (entity.AmountPaid ?? 0);
+                    entity.BalanceAmountToPay = entity.TotalAmountToPay - (entity.AmountPaid ?? 0);
                     if (btnSave.Text == "Save")
                     {
                         entity.CreatedBy = "Admin";
@@ -270,14 +271,8 @@ namespace CMS_Web
         }
         private void clearForm()
         {
-            //txtAId.Text = "";
-            //txtAmount.Text = "";
             txtDate.Text = "";
-            //txtDName.Text = "";
-            //txtTPlan.Text = "";
-            //txtTreatment.Text = "";
             txtInstallmentAmount.Text = "";
-            //txtPName.Text = "";
             txtTransactionNo.Text = "";
             txtRemarks.Text = "";
             ddPlanName.SelectedIndex = -1;
@@ -540,11 +535,7 @@ namespace CMS_Web
             decimal Tamt = 0;
             Tamt = Convert.ToDecimal(txtTaxAmt.Text) + Convert.ToDecimal(txtAmount.Text);
             txtInstallmentAmount.Text = Tamt.ToString();
-            //if (decimal.TryParse(txtAmount.Text, out Tamt))
-            //{
-            //    decimal taxAmount = totalAmount * taxRate;
-            //    txtTaxAmt.Text = taxAmount.ToString("0.00");
-            //}
+            
         }
     }
 }

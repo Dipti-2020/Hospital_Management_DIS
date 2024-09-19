@@ -121,7 +121,7 @@
                             <div class="modal-body">
                                 <asp:TextBox ID="txtForgotEmail" CssClass="form-control mb-2" runat="server" placeholder="Email ID" />
                                 <asp:RequiredFieldValidator ID="rfvForgotEmail" runat="server" ErrorMessage="Please enter Email ID" ControlToValidate="txtForgotEmail" Display="Dynamic" ForeColor="Red" />
-                                <asp:TextBox ID="txtContactNo" CssClass="form-control mb-2" runat="server" placeholder="Contact Number" MaxLength="10" />
+                                <%--<asp:TextBox ID="txtContactNo" CssClass="form-control mb-2" runat="server" placeholder="Contact Number" MaxLength="10" />--%>
                                 <asp:TextBox ID="txtNewPassword" CssClass="form-control mb-2" runat="server" TextMode="Password" placeholder="New Password" />
                                 <asp:RequiredFieldValidator ID="rfvNewPassword" runat="server" ErrorMessage="Please enter a new password" ControlToValidate="txtNewPassword" Display="Dynamic" ForeColor="Red" />
                                 <asp:TextBox ID="txtConfirmPassword" CssClass="form-control mb-2" runat="server" TextMode="Password" placeholder="Confirm Password" />

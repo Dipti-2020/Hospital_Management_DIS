@@ -34,10 +34,10 @@ namespace CMS_BusinessLogic
             string path = loginDL.GetUserImagePath(userEmail);
             return path;
         }
-        public bool UpdateUserPasswordBL(string userEmail, string userContact, string newPassword)
+        public bool UpdateUserPasswordBL(string userEmail, string newPassword)
         {
             LoginDL loginDL = new LoginDL();
-            bool isUpdated = loginDL.UpdatePassword(userEmail, userContact, newPassword);
+            bool isUpdated = loginDL.UpdatePassword(userEmail, newPassword);
 
             return isUpdated;
         }

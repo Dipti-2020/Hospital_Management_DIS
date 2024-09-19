@@ -668,9 +668,10 @@ namespace CMS_Web
         }
 
 
-        protected void ddDType_SelectedIndexChanged1(object sender, EventArgs e)
-        {
-            BindExistingFolderDropdown();
-        }
+        //protected void ddDType_SelectedIndexChanged1(object sender, EventArgs e)
+        //{
+        //    BindExistingFolderDropdown();
+        //}
+        
     }
 }

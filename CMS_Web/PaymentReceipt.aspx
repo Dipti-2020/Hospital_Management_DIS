@@ -126,7 +126,8 @@
                             <th>Treatment Plan</th>
                             <th>Treatment Amount</th>
                             <th>GST Amount</th>
-                            <th>Total Amount</th>
+                            <th>Current Amount</th>
+                            <th>Pending Amount</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -137,6 +138,7 @@
                                     <td><%# Eval("TotalAmountToPay") %></td>
                                     <td><%# Eval("TaxAmount") %></td>
                                     <td><%# Eval("TotalAmtWithTax") %></td>
+                                    <td><%# Eval("PendingAmount") %></td>
                                 </tr>
                             </ItemTemplate>
                         </asp:Repeater>
