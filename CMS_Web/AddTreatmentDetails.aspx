@@ -75,6 +75,7 @@
             padding: 15px;
         }
     </style>
+    
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="container p-3">
@@ -180,7 +181,7 @@
                                             <asp:Label ID="lblDType" runat="server" Text="Document Type:"></asp:Label>
                                         </div>
                                         <div class="col-lg-4">
-                                            <asp:DropDownList ID="ddDType" CssClass="form-control form-select textboxCss" data-toggle="dropdown" runat="server" AutoPostBack="false" OnChange="dropdownChanged()">
+                                            <asp:DropDownList ID="ddDType" CssClass="form-control form-select textboxCss" data-toggle="dropdown" runat="server">
                                             </asp:DropDownList>
                                         </div>
                                         <div class="col-lg-3">

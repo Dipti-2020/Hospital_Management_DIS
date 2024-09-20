@@ -123,15 +123,6 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvForgotEmail;
 
         /// <summary>
-        /// txtContactNo control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtContactNo;
-
-        /// <summary>
         /// txtNewPassword control.
         /// </summary>
         /// <remarks>

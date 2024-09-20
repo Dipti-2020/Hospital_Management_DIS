@@ -87,7 +87,7 @@ namespace CMS_Web
         protected void btnSave_Click1(object sender, EventArgs e)
         {
             string email = txtForgotEmail.Text.Trim();
-            string contactNo = txtContactNo.Text.Trim();
+            //string contactNo = txtContactNo.Text.Trim();
             string newPassword = txtNewPassword.Text.Trim();
             string confirmPassword = txtConfirmPassword.Text.Trim();
 
@@ -98,7 +98,7 @@ namespace CMS_Web
             }
             LoginBL loginBL = new LoginBL();
 
-            if (loginBL.UpdateUserPasswordBL(email, contactNo, confirmPassword))
+            if (loginBL.UpdateUserPasswordBL(email, confirmPassword))
             {
                 
                 string script = @"alert('Password updated successfully.'); 
@@ -110,6 +110,7 @@ namespace CMS_Web
                 ClientScript.RegisterStartupScript(this.GetType(), "alert", "alert('Error updating password. Please check your email and contact number.');", true);
             }
         }
+
     }
 }
     
