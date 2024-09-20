@@ -1,6 +1,7 @@
 ﻿using CMS_EntityLayer;
 using CMS_Repository;
 using MySql.Data.MySqlClient;
+using Org.BouncyCastle.Ocsp;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -238,6 +239,40 @@ namespace CMS_DataLayer
                 }
             }
         }
+
+        //public decimal CalculateTotalAmountDL(decimal Charges, int treatmentDetailsID)
+        //{
+        //    BaseRepository baserepo = new BaseRepository();
+        //    decimal T_Amt = 0;
+        //    using (var connection = baserepo.GetDBConnection())
+        //    {
+        //        try
+        //        {
+        //            connection.Open();
+        //            MySqlCommand cmd = new MySqlCommand("calculate_total_with_previous_balance", connection);
+        //            cmd.CommandType = CommandType.StoredProcedure;
+        //            cmd.Parameters.AddWithValue("T_Charges", Charges);
+        //            cmd.Parameters.AddWithValue("p_TreatmentID", treatmentDetailsID);
+        //            using (MySqlDataReader reader = cmd.ExecuteReader())
+        //            {
+        //                if (reader.Read())
+        //                {
+        //                    T_Amt = reader.GetInt32(0);
+        //                }
+        //            }
+        //            return T_Amt;
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            throw ex;
+        //        }
+        //        finally
+        //        {
+        //            connection.Dispose();
+        //        }
+        //    }
+        //}
+       
         public void DeletePaymentDetailsDL(int PaymentId)
         {
             BaseRepository baserepo = new BaseRepository();

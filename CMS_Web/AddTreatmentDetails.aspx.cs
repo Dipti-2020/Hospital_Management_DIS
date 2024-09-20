@@ -335,6 +335,25 @@ namespace CMS_Web
                 string treatmentPlanName = row.Table.Columns.Contains("TreatmentPlanName") ? row["TreatmentPlanName"].ToString() : "N/A";
                 string treatmentPlanNameId = row.Table.Columns.Contains("TreatmentID") ? row["TreatmentID"].ToString() : "0";
                 decimal totalCharges = details_BL.GetTotalPaymentAmountBL(Convert.ToInt32(patientId), treatmentDetailsId, Convert.ToInt32(treatmentPlanNameId));
+                //decimal dchrg = 0;
+                //decimal tchrg = 0;
+                //if (txtDCharge.Text != "") 
+                //{
+                //   dchrg = Convert.ToDecimal(txtDCharge.Text);
+                //}
+                //else
+                //{
+                //    dchrg = 0;
+                //}
+                //if (txtTCharges.Text != "")
+                //{
+                //   tchrg = Convert.ToDecimal(txtTCharges.Text);
+                //}
+                //else
+                //{
+                //    tchrg = 0;
+                //}
+                //decimal totalCharges= dchrg+tchrg;
                 string url = $"AddPayment.aspx?AppointmentID={appointmentId}&PatientName={HttpUtility.UrlEncode(patientName)}&DoctorName={HttpUtility.UrlEncode(doctorName)}&TotalCharges={totalCharges}&PatientId={HttpUtility.UrlEncode(patientId)}&DoctorId={HttpUtility.UrlEncode(doctorId)}&TreatmentDetailsID={treatmentDetailsId}&TreatmentPlanName={HttpUtility.UrlEncode(treatmentPlanName)}&TreatmentID={HttpUtility.UrlEncode(treatmentPlanNameId)}";
                 Response.Redirect(url);
             }

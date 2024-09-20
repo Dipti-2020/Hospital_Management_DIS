@@ -1,5 +1,6 @@
 ﻿using CMS_DataLayer;
 using CMS_EntityLayer;
+using Google.Protobuf.WellKnownTypes;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -138,6 +139,21 @@ namespace CMS_BusinessLogic
             ds_grid = paymentDL.ViewPaymentDetailsDL(PaymentID);
             return ds_grid;
         }
+        //public decimal CalculateTotalAmountBL(decimal Charges, int treatmentDetailsID)
+        //{
+        //    Add_PaymentDL paymentDL = new Add_PaymentDL();
+        //    decimal T_amt = 0;
+        //    try
+        //    {
+        //        T_amt = paymentDL.CalculateTotalAmountDL(Charges, treatmentDetailsID);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        ex.ToString();
+        //    }
+        //    return T_amt;
+        //}
+        
         public void DeletePaymentDetailsBL(int PaymentId)
         {
             try

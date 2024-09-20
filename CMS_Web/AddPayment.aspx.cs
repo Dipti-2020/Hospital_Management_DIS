@@ -6,6 +6,7 @@ using System.Data;
 using System.IO;
 using System.Linq;
 using System.Net.NetworkInformation;
+using System.Runtime.InteropServices;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
@@ -27,6 +28,9 @@ namespace CMS_Web
                 string treatmentname = Request.QueryString["TreatmentPlanName"];
                 string treatmentnameId = Request.QueryString["TreatmentID"];
                 string totalCharges = Request.QueryString["TotalCharges"];
+                //decimal Charges = Convert.ToDecimal(totalCharges);
+                //int TreatmentDetailsID = Convert.ToInt32(treatmentdetailsID);
+                //decimal T_AMT=CalculateTotalAmount(Charges, TreatmentDetailsID);
                 txtTreatment.Text = string.IsNullOrEmpty(treatmentdetailsID) ? "N/A" : treatmentdetailsID;
                 txtAId.Text = string.IsNullOrEmpty(appointmentID) ? "N/A" : appointmentID;
                 txtPName.Text = string.IsNullOrEmpty(patientName) ? "N/A" : patientName;
@@ -85,7 +89,18 @@ namespace CMS_Web
                 UpdateVisibilityBasedOn_PaymentType();
             }
         }
-
+        /// <summary>
+        /// Created by : Nilambari
+        /// </summary>
+        /// <param name="Charges"></param>
+        /// <param name="TreatmentDetailsID"></param>
+        /// <returns></returns>
+        //private decimal CalculateTotalAmount(decimal Charges, int TreatmentDetailsID)
+        //{
+        //    Add_PaymentBL paymentBL = new Add_PaymentBL();
+        //    decimal TAmount = paymentBL.CalculateTotalAmountBL(Charges, TreatmentDetailsID);
+        //    return TAmount;
+        //}
         protected void ddPType_SelectedIndexChanged(object sender, EventArgs e)
         {
             UpdateVisibilityBasedOn_PaymentType();
@@ -110,6 +125,16 @@ namespace CMS_Web
                 ddPlanName.Visible = false;
                 //lblInstallmentAmount.Visible = false;
                 //txtInstallmentAmount.Visible = false;
+            }
+            if (ddPType.SelectedValue == "Full Payment")
+            {
+                //txtInstallmentAmount.Enabled = true;
+                txtInstallmentAmount.ReadOnly = true;
+            }
+            else
+            {
+                //txtInstallmentAmount.Enabled = false;
+                txtInstallmentAmount.ReadOnly = false;
             }
         }
         /// <summary>
@@ -182,10 +207,10 @@ namespace CMS_Web
                 Add_PaymentBL payBL = new Add_PaymentBL();
                 try
                 {
-                        entity.TreatmentDetailslID = Convert.ToInt32(txtTreatment.Text);
-                        entity.AppointmentID = Convert.ToInt32(txtAId.Text);
-                        entity.PatientID = ViewState["PatientId"] != null ? (int)ViewState["PatientId"] : 0;
-                        entity.DoctorID = ViewState["DoctorId"] != null ? (int)ViewState["DoctorId"] : 0;
+                    entity.TreatmentDetailslID = Convert.ToInt32(txtTreatment.Text);
+                    entity.AppointmentID = Convert.ToInt32(txtAId.Text);
+                    entity.PatientID = ViewState["PatientId"] != null ? (int)ViewState["PatientId"] : 0;
+                    entity.DoctorID = ViewState["DoctorId"] != null ? (int)ViewState["DoctorId"] : 0;
                     entity.TreatmentPlanID= ViewState["TreatmentID"] != null ? (int)ViewState["TreatmentID"] : 0;
                     entity.PaymentType = ddPType.SelectedValue;
                         
@@ -483,6 +508,11 @@ namespace CMS_Web
             {
                 decimal taxAmount = totalAmount * taxRate;
                 txtTaxAmt.Text = taxAmount.ToString("0.00");
+
+                decimal Tamt = 0;
+                Tamt = Convert.ToDecimal(txtTaxAmt.Text) + Convert.ToDecimal(txtAmount.Text);
+                txtInstallmentAmount.Text = Tamt.ToString();
+              
             }
             else
             {
@@ -537,10 +567,10 @@ namespace CMS_Web
 
         protected void txtTaxAmt_TextChanged(object sender, EventArgs e)
         {
-            decimal Tamt = 0;
-            Tamt = Convert.ToDecimal(txtTaxAmt.Text) + Convert.ToDecimal(txtAmount.Text);
-            txtInstallmentAmount.Text = Tamt.ToString();
-            //if (decimal.TryParse(txtAmount.Text, out Tamt))
+            //decimal Tamt = 0;
+            //Tamt = Convert.ToDecimal(txtTaxAmt.Text) + Convert.ToDecimal(txtAmount.Text);
+            //txtInstallmentAmount.Text = Tamt.ToString();
+            ////if (decimal.TryParse(txtAmount.Text, out Tamt))
             //{
             //    decimal taxAmount = totalAmount * taxRate;
             //    txtTaxAmt.Text = taxAmount.ToString("0.00");
