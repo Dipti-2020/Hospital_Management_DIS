@@ -90,7 +90,7 @@
                 </table>
 
                 <div class="details-content">
-                    <div class="details-section patient-details">
+                    <div class="details-section patient-details m-2">
                         <p>
                             <strong>Name:</strong>
                             <asp:Label ID="lblPatientName" runat="server"></asp:Label>
@@ -104,7 +104,7 @@
                             <asp:Label ID="lblPatientPhone" runat="server"></asp:Label>
                         </p>
                     </div>
-                    <div class="details-section invoice-details">
+                    <div class="details-section invoice-details m-3">
                         <p>
                             <strong>Invoice No:</strong>
                             <asp:Label ID="lblInvoiceNumber" runat="server"></asp:Label>
@@ -127,7 +127,6 @@
                             <th>Treatment Amount</th>
                             <th>GST Amount</th>
                             <th>Current Amount</th>
-                            <th>Pending Amount</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -138,7 +137,7 @@
                                     <td><%# Eval("TotalAmountToPay") %></td>
                                     <td><%# Eval("TaxAmount") %></td>
                                     <td><%# Eval("TotalAmtWithTax") %></td>
-                                    <td><%# Eval("PendingAmount") %></td>
+
                                 </tr>
                             </ItemTemplate>
                         </asp:Repeater>
@@ -173,13 +172,15 @@
             </div>
 
             <div class="invoice-summary">
-                <div class="summary-right">
+                <div class="summary-right me-5">
                     <p>
-                        Total Paid:
-                        <asp:Label ID="lblSubtotal" runat="server"></asp:Label>
+                        <asp:Label ID="lblTotal" runat="server" Text="Total Paid   :" CssClass="me-3"></asp:Label>
+                       <asp:Label ID="lblSubtotal" runat="server"></asp:Label>
+                        
                     </p>
                     <p>
-                        Balance Amount:
+                        <asp:Label ID="lblBal" runat="server" Text="Balance Amount  :" CssClass="me-3"></asp:Label>
+                       
                         <asp:Label ID="lblBalance" runat="server"></asp:Label>
                     </p>
                 </div>
@@ -204,4 +205,4 @@
         </div>
     </asp:Panel>
 
-    </asp:Content>
+</asp:Content>

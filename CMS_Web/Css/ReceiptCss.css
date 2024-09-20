@@ -167,7 +167,7 @@ hr {
     text-align: right;
     display: flex; /* Use flexbox for layout */
     flex-direction: column; /* Stack items vertically */
-    gap: 10px; /* Space between items */
+    gap: 50px; /* Space between items */
 }
 .summary-left, .summary-right {
     display: flex;
@@ -176,7 +176,7 @@ hr {
 }
 
 .invoice-summary {
-    margin: 20px 0;
+    margin: 10px 0;
     font-size: 14px;
 }
 
