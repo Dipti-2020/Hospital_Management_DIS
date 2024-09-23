@@ -100,6 +100,20 @@ namespace CMS_BusinessLogic
             }
             return dropdown;
         }
+        public DataSet GetAppointmentDateBL(int appointmentID)
+        {
+            DataSet dropdown = new DataSet();
+            Add_PaymentDL planDL = new Add_PaymentDL();
+            try
+            {
+                dropdown = planDL.GetAppointmentDate(appointmentID);
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            return dropdown;
+        }
         public decimal GetCalculateTotalAmountBL(int treatmentDetailsID, int patientID, int treatmentPlanID)
         {
             decimal totalAmountToPay = 0; // Default value in case of failure

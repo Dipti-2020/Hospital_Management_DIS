@@ -225,37 +225,6 @@ namespace CMS_Web
             try
             {
                 BindPatientNameDrodown(contactNumber);
-                //Add_Appointment_BL appointmentBL = new Add_Appointment_BL();
-                //DataSet patientData = appointmentBL.GetPatientByContactNumberBL(contactNumber);
-
-                //if (patientData != null && patientData.Tables.Count > 0 && patientData.Tables[0].Rows.Count > 0)
-                //{
-
-                    //ddPName.DataSource = patientData.Tables[0];
-                    //ddPName.DataTextField = "FullName"; // Display full name
-                    //ddPName.DataValueField = "PatientID"; // Store Patient ID
-                    //ddPName.DataBind();
-                    //ddPName.Items.Insert(0, new ListItem("Select Patient Name", ""));
-                    //DataRow patientRow = patientData.Tables[0].Rows[0];
-                    //lblPatientId.Text = patientRow["PatientID"].ToString();
-                    //if (ddPName.Items.Count > 1) // Ensure that there's at least one item in the dropdown
-                    //{
-                    //    // Set lblPatientId to the selected PatientID
-                    //    lblPatientId.Text = ddPName.SelectedValue;
-                    //    btnAddDentalHistory.Enabled = true;
-                    //}
-                    //else
-                    //{
-                    //    Response.Write("<script>alert('No patient found with the provided contact number.');</script>");
-                    //    ClearPatientInfo();
-                    //}
-                    btnAddDentalHistory.Enabled = true;
-                
-                //else
-                //{
-                    //Response.Write("<script>alert('No patient found with the provided contact number. Please add the patient.');</script>");
-                    //// Clear patient-related fields
-                    //ClearPatientInfo();
                 
             }
             catch (Exception ex)
@@ -308,10 +277,12 @@ namespace CMS_Web
                 DataRow row = appointmentDetails.Tables[0].Rows[0];
                 string patientName = row["PatientName"].ToString();
                 string doctorName = row["DoctorName"].ToString();
+                string treatmentplan = row["TreatmentPlanName"].ToString();
                 string patientId = row["PatientId"].ToString();
                 string doctorId = row["DoctorId"].ToString();
+                string treatmentplanId= row["TreatmentNameID"].ToString();
 
-                string url = $"AddTreatmentDetails.aspx?AppointmentID={appointmentID}&PatientName={HttpUtility.UrlEncode(patientName)}&DoctorName={HttpUtility.UrlEncode(doctorName)}&PatientId={HttpUtility.UrlEncode(patientId)}&DoctorId={HttpUtility.UrlEncode(doctorId)}";
+                string url = $"AddTreatmentDetails.aspx?AppointmentID={appointmentID}&PatientName={HttpUtility.UrlEncode(patientName)}&DoctorName={HttpUtility.UrlEncode(doctorName)}&PatientId={HttpUtility.UrlEncode(patientId)}&DoctorId={HttpUtility.UrlEncode(doctorId)}&DoctorId={HttpUtility.UrlEncode(doctorId)}&TreatmentPlanName={HttpUtility.UrlEncode(treatmentplan)}&TreatmentNameID={HttpUtility.UrlEncode(treatmentplanId)}";
                 Response.Redirect(url);
             }
             else
@@ -493,5 +464,28 @@ namespace CMS_Web
             return isValid;
         }
 
+        protected void ddPName_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            btnAddDentalHistory.Enabled = true;
+        }
+
+        protected void txtStartTime_TextChanged(object sender, EventArgs e)
+        {
+            string startTimeInput = txtStartTime.Text.Trim();
+            DateTime startTime;
+            if (startTimeInput.Length == 5 && startTimeInput[2] == ':')
+            {
+                if (DateTime.TryParse(startTimeInput, out startTime))
+                {
+                    DateTime endTime = startTime.AddMinutes(30);
+                    txtEndTime.Text = endTime.ToString("HH:mm");
+                }
+                else
+                {
+                    txtEndTime.Text = string.Empty;
+                    ClientScript.RegisterStartupScript(this.GetType(), "alert", "alert('Please enter a valid start time.');", true);
+                }
+            }
+        }
     }
 }

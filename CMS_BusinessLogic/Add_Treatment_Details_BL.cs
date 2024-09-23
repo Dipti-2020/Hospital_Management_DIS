@@ -67,6 +67,20 @@ namespace CMS_BusinessLogic
             }
             return dropdown;
         }
+        public DataSet GetAppointmentDateBL(int appointmentID)
+        {
+            DataSet dropdown = new DataSet();
+            Add_Treatment_Details_DL payment = new Add_Treatment_Details_DL();
+            try
+            {
+                dropdown = payment.GetAppointmentDate(appointmentID);
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            return dropdown;
+        }
         public DataSet ViewTreatmentDetailsBL(int treatmentDetailsID)
         {
             DataSet ds_grid = new DataSet();
@@ -74,108 +88,108 @@ namespace CMS_BusinessLogic
             ds_grid = add_Treatment.ViewTreatmentDetails(treatmentDetailsID);
             return ds_grid;
         }
-        public void SaveMedicalHistoryBL(Add_TreatmentDetails_Entity entity)
-        {
-            Add_Treatment_Details_DL add_Treatment = new Add_Treatment_Details_DL();
-            try
-            {
-                add_Treatment.SaveMedicalHistoryDL(entity);
-            }
-            catch (Exception ex)
-            {
-                ex.ToString();
-            }
-        }
-        public DataSet BindDocumentTypeBL()
-        {
-            DataSet dropdown = new DataSet();
-            Add_Treatment_Details_DL add_Treatment = new Add_Treatment_Details_DL();
-            try
-            {
-                dropdown = add_Treatment.BindDocumentTypeDL();
-            }
-            catch (Exception ex)
-            {
-                ex.ToString ();
-            }
-            return dropdown;
-        }
-        /// <summary>
-        /// This function is sued to bind the folder dropdown
-        /// </summary>
-        /// <returns></returns>
-        public DataSet BindExistingFolderBL()
-        {
-            DataSet dropdown = new DataSet();
-            Add_Treatment_Details_DL add_Treatment = new Add_Treatment_Details_DL();
-            try
-            {
-                dropdown = add_Treatment.BindExistingFolderDL();
-            }
-            catch (Exception ex)
-            {
-                ex.ToString();
-            }
-            return dropdown;
-        }
-        /// <summary>
-        /// This function used to bind the existing folder anme dropdown based on the document type
-        /// </summary>
-        /// <param name="patientId"></param>
-        /// <param name="documentTypeId"></param>
-        /// <returns></returns>
-        public DataSet GetFoldersByPatientAndDocumentTypeBL(int patientId, int documentTypeId)
-        {
-            DataSet ds = new DataSet();
-            Add_Treatment_Details_DL add_Treatment = new Add_Treatment_Details_DL();
-            try
-            {
-                ds = add_Treatment.GetFoldersByPatientAndDocumentType(patientId, documentTypeId);
-            }
-            catch (Exception ex)
-            {
-                ex.ToString();
-            }
-            return ds;
-        }
-        /// <summary>
-        /// This function used to get the file details
-        /// </summary>
-        /// <param name="patientId"></param>
-        /// <param name="documentTypeId"></param>
-        /// <returns></returns>
-        public DataSet GetFileDetailsByFolderNameBL(int patientId, int documentTypeId, int folderNameId)
-        {
-            DataSet ds = new DataSet();
-            Add_Treatment_Details_DL add_Treatment = new Add_Treatment_Details_DL();
-            try
-            {
-                ds = add_Treatment.GetFileDetailsByFolderNameDL(patientId, documentTypeId, folderNameId);
-            }
-            catch (Exception ex)
-            {
-                ex.ToString();
-            }
-            return ds;
-        }
-        /// <summary>
-        /// Thuis function used to insert the folder into folder master
-        /// </summary>
-        /// <param name="newfolderName"></param>
-        /// <returns></returns>
-        /// <exception cref="Exception"></exception>
-        public int InsertNewFolderBL(string newfolderName)
-        {
-            Add_Treatment_Details_DL add_Treatment = new Add_Treatment_Details_DL();
-            try
-            {
-                return add_Treatment.InsertNewFolderDL(newfolderName);
-            }
-            catch (Exception ex)
-            {
-                throw new Exception("An error occurred while inserting a new folder.", ex);
-            }
-        }
+        //public void SaveMedicalHistoryBL(Add_TreatmentDetails_Entity entity)
+        //{
+        //    Add_Treatment_Details_DL add_Treatment = new Add_Treatment_Details_DL();
+        //    try
+        //    {
+        //        add_Treatment.SaveMedicalHistoryDL(entity);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        ex.ToString();
+        //    }
+        //}
+        //public DataSet BindDocumentTypeBL()
+        //{
+        //    DataSet dropdown = new DataSet();
+        //    Add_Treatment_Details_DL add_Treatment = new Add_Treatment_Details_DL();
+        //    try
+        //    {
+        //        dropdown = add_Treatment.BindDocumentTypeDL();
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        ex.ToString ();
+        //    }
+        //    return dropdown;
+        //}
+        ///// <summary>
+        ///// This function is sued to bind the folder dropdown
+        ///// </summary>
+        ///// <returns></returns>
+        //public DataSet BindExistingFolderBL()
+        //{
+        //    DataSet dropdown = new DataSet();
+        //    Add_Treatment_Details_DL add_Treatment = new Add_Treatment_Details_DL();
+        //    try
+        //    {
+        //        dropdown = add_Treatment.BindExistingFolderDL();
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        ex.ToString();
+        //    }
+        //    return dropdown;
+        //}
+        ///// <summary>
+        ///// This function used to bind the existing folder anme dropdown based on the document type
+        ///// </summary>
+        ///// <param name="patientId"></param>
+        ///// <param name="documentTypeId"></param>
+        ///// <returns></returns>
+        //public DataSet GetFoldersByPatientAndDocumentTypeBL(int patientId, int documentTypeId)
+        //{
+        //    DataSet ds = new DataSet();
+        //    Add_Treatment_Details_DL add_Treatment = new Add_Treatment_Details_DL();
+        //    try
+        //    {
+        //        ds = add_Treatment.GetFoldersByPatientAndDocumentType(patientId, documentTypeId);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        ex.ToString();
+        //    }
+        //    return ds;
+        //}
+        ///// <summary>
+        ///// This function used to get the file details
+        ///// </summary>
+        ///// <param name="patientId"></param>
+        ///// <param name="documentTypeId"></param>
+        ///// <returns></returns>
+        //public DataSet GetFileDetailsByFolderNameBL(int patientId, int documentTypeId, int folderNameId)
+        //{
+        //    DataSet ds = new DataSet();
+        //    Add_Treatment_Details_DL add_Treatment = new Add_Treatment_Details_DL();
+        //    try
+        //    {
+        //        ds = add_Treatment.GetFileDetailsByFolderNameDL(patientId, documentTypeId, folderNameId);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        ex.ToString();
+        //    }
+        //    return ds;
+        //}
+        ///// <summary>
+        ///// Thuis function used to insert the folder into folder master
+        ///// </summary>
+        ///// <param name="newfolderName"></param>
+        ///// <returns></returns>
+        ///// <exception cref="Exception"></exception>
+        //public int InsertNewFolderBL(string newfolderName)
+        //{
+        //    Add_Treatment_Details_DL add_Treatment = new Add_Treatment_Details_DL();
+        //    try
+        //    {
+        //        return add_Treatment.InsertNewFolderDL(newfolderName);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        throw new Exception("An error occurred while inserting a new folder.", ex);
+        //    }
+        //}
         /// <summary>
         /// This function used to get update the grid view
         /// </summary>

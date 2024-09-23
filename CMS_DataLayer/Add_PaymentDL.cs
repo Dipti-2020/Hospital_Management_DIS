@@ -40,8 +40,8 @@ namespace CMS_DataLayer
                         cmd.Parameters.AddWithValue("@p_AmountPaid", entity.AmountPaid); 
                         cmd.Parameters.AddWithValue("@p_BalanceAmount", entity.BalanceAmountToPay);
                         cmd.Parameters.AddWithValue("@p_PaymentType", entity.PaymentType);
-                        cmd.Parameters.AddWithValue("@p_TaxPercent", entity.TaxParcent);
-                        cmd.Parameters.AddWithValue("@p_TaxAmt", entity.TaxAmount);
+                        //cmd.Parameters.AddWithValue("@p_TaxPercent", entity.TaxParcent);
+                        //cmd.Parameters.AddWithValue("@p_TaxAmt", entity.TaxAmount);
                         cmd.Parameters.AddWithValue("@p_InstallmentPlanID", entity.InstallmentPlanID);
                         cmd.Parameters.AddWithValue("@p_PaymentMethodID", entity.PaymentMethodID);
                         cmd.Parameters.AddWithValue("@p_TransactionNumber", entity.TransactionNumber);
@@ -80,8 +80,8 @@ namespace CMS_DataLayer
                         cmd.Parameters.AddWithValue("p_TransactionNumber", entity.TransactionNumber);
                         cmd.Parameters.AddWithValue("p_Amountpaid", entity.AmountPaid); 
                         cmd.Parameters.AddWithValue("p_balanceAmount", entity.BalanceAmountToPay);
-                        cmd.Parameters.AddWithValue("p_TaxPercentage", entity.TaxParcent);
-                        cmd.Parameters.AddWithValue("p_TaxAmount", entity.TaxAmount);
+                        //cmd.Parameters.AddWithValue("p_TaxPercentage", entity.TaxParcent);
+                        //cmd.Parameters.AddWithValue("p_TaxAmount", entity.TaxAmount);
                         cmd.Parameters.AddWithValue("p_PaymentDate", entity.PaymentDate);
                         cmd.Parameters.AddWithValue("p_Remarks", entity.Remark);
                         cmd.ExecuteNonQuery();
@@ -239,7 +239,32 @@ namespace CMS_DataLayer
                 }
             }
         }
-
+        public DataSet GetAppointmentDate(int appointmentID)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Get_AppointmentDate", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@p_AppontmentId", appointmentID);
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                    DataSet ds = new DataSet();
+                    da.Fill(ds);
+                    return ds;
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
         //public decimal CalculateTotalAmountDL(decimal Charges, int treatmentDetailsID)
         //{
         //    BaseRepository baserepo = new BaseRepository();
@@ -272,7 +297,7 @@ namespace CMS_DataLayer
         //        }
         //    }
         //}
-       
+
         public void DeletePaymentDetailsDL(int PaymentId)
         {
             BaseRepository baserepo = new BaseRepository();

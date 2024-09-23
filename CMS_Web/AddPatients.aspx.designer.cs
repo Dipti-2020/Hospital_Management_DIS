@@ -96,22 +96,13 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.Label lblGender;
 
         /// <summary>
-        /// rbMale control.
+        /// ddGender control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.RadioButton rbMale;
-
-        /// <summary>
-        /// rbFemale control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.RadioButton rbFemale;
+        protected global::System.Web.UI.WebControls.DropDownList ddGender;
 
         /// <summary>
         /// lblEmail control.
@@ -231,22 +222,22 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.TextBox txtNotes;
 
         /// <summary>
-        /// lblAllergies control.
+        /// lblMarital control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblAllergies;
+        protected global::System.Web.UI.WebControls.Label lblMarital;
 
         /// <summary>
-        /// cbAllergies control.
+        /// ddMarital control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.CheckBox cbAllergies;
+        protected global::System.Web.UI.WebControls.DropDownList ddMarital;
 
         /// <summary>
         /// lblProfession control.

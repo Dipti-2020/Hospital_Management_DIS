@@ -125,8 +125,8 @@
                         <tr>
                             <th>Treatment Plan</th>
                             <th>Treatment Amount</th>
-                            <th>GST Amount</th>
-                            <th>Current Amount</th>
+                            <th>GST</th>
+                            <th>Total Amount</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -135,7 +135,7 @@
                                 <tr>
                                     <td><%# Eval("TreatmentPlanName") %></td>
                                     <td><%# Eval("TotalAmountToPay") %></td>
-                                    <td><%# Eval("TaxAmount") %></td>
+                                    <td><%# Eval("TaxPercentage") %></td>
                                     <td><%# Eval("TotalAmtWithTax") %></td>
 
                                 </tr>

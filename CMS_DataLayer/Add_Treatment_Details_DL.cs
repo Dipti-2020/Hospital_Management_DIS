@@ -29,6 +29,8 @@ namespace CMS_DataLayer
                         cmd.Parameters.AddWithValue("@p_TreatmentPlanID", entity.TreatmentPlanID);
                         cmd.Parameters.AddWithValue("@p_DoctorCharges", entity.DoctorCharges);
                         cmd.Parameters.AddWithValue("@p_TreatmentCharges", entity.TreatmentCost);
+                        cmd.Parameters.AddWithValue("@p_TaxPercent", entity.TaxPercent); 
+                        cmd.Parameters.AddWithValue("@p_TotalAmt", entity.TotalAmt);
                         cmd.Parameters.AddWithValue("@p_Notes", entity.Notes);
                         cmd.Parameters.AddWithValue("@p_TreatmentStatusID", entity.TreatementStatusID);
                         cmd.Parameters.AddWithValue("@p_VisitDate", entity.VisitDate);
@@ -150,7 +152,7 @@ namespace CMS_DataLayer
                 }
             }
         }
-        public void SaveMedicalHistoryDL(Add_TreatmentDetails_Entity entity)
+        public DataSet GetAppointmentDate(int appointmentID)
         {
             BaseRepository baserepo = new BaseRepository();
             using (var connection = baserepo.GetDBConnection())
@@ -158,52 +160,13 @@ namespace CMS_DataLayer
                 try
                 {
                     connection.Open();
-                    using (MySqlCommand cmd = new MySqlCommand("Add_Patient_HistoryDocument", connection))
-                    {
-                        cmd.CommandType = CommandType.StoredProcedure;
-                        cmd.Parameters.AddWithValue("@p_DoctorId", entity.DoctorID);
-                        cmd.Parameters.AddWithValue("@p_PatientId", entity.PatientID);
-                        cmd.Parameters.AddWithValue("@p_DocumentTypeID", entity.DocumentTypeID); 
-                        cmd.Parameters.AddWithValue("@p_MedicalDocumentName", entity.MedicalDocumentName);
-                        cmd.Parameters.AddWithValue("@p_FolderNameID", entity.FolderNameID);
-                        cmd.Parameters.AddWithValue("@p_DocumentDate", entity.DocumentDate);
-                        cmd.Parameters.AddWithValue("@p_AttachDocumentLink", entity.AttachedReport);
-                        cmd.Parameters.AddWithValue("@p_CreatedBy", entity.CreatedBy);
-                        cmd.Parameters.AddWithValue("@p_CreatedDate", entity.CreatedDate);
-                        cmd.ExecuteNonQuery();
-                    }
-
-                }
-                catch (Exception ex)
-                {
-                    throw (ex);
-                }
-                finally
-                {
-                    connection.Dispose();
-                }
-            }
-        }
-        /// <summary>
-        /// This function is used to bind the docuemnt type inside the modal
-        /// </summary>
-        /// <returns></returns>
-        public DataSet BindDocumentTypeDL()
-        {
-            BaseRepository baserepo = new BaseRepository();
-            using (var connection = baserepo.GetDBConnection())
-            {
-                try
-                {
-                    connection.Open();
-                    using (MySqlCommand cmd = new MySqlCommand("Get_Document_Type_name", connection))
-                    {
-                        cmd.CommandType = CommandType.StoredProcedure;
-                        MySqlDataAdapter da = new MySqlDataAdapter(cmd);
-                        DataSet ds = new DataSet();
-                        da.Fill(ds);
-                        return ds;
-                    }
+                    MySqlCommand cmd = new MySqlCommand("Get_AppointmentDate", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@p_AppontmentId", appointmentID);
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                    DataSet ds = new DataSet();
+                    da.Fill(ds);
+                    return ds;
                 }
                 catch (Exception ex)
                 {
@@ -215,144 +178,209 @@ namespace CMS_DataLayer
                 }
             }
         }
-        /// <summary>
-        /// This function used to bind the folder anme in dropdown
-        /// </summary>
-        /// <returns></returns>
-        public DataSet BindExistingFolderDL()
-        {
-            BaseRepository baserepo = new BaseRepository();
-            using (var connection = baserepo.GetDBConnection())
-            {
-                try
-                {
-                    connection.Open();
-                    using (MySqlCommand cmd = new MySqlCommand("Get_Document_Folder_Name", connection))
-                    {
-                        cmd.CommandType = CommandType.StoredProcedure;
-                        MySqlDataAdapter da = new MySqlDataAdapter(cmd);
-                        DataSet ds = new DataSet();
-                        da.Fill(ds);
-                        return ds;
-                    }
-                }
-                catch (Exception ex)
-                {
-                    throw ex;
-                }
-                finally
-                {
-                    connection.Dispose();
-                }
-            }
-        }
-        /// <summary>
-        /// This function used to bind the Existing-folder dropdown based on the docuemnt type and patientid
-        /// </summary>
-        /// <param name="patientId"></param>
-        /// <param name="documentTypeId"></param>
-        /// <returns></returns>
-        public DataSet GetFoldersByPatientAndDocumentType(int patientId, int documentTypeId)
-        {
-            BaseRepository baserepo = new BaseRepository();
-            using (var connection = baserepo.GetDBConnection())
-            {
-                try
-                {
-                    connection.Open();
-                    using (MySqlCommand cmd = new MySqlCommand("Get_FolderName_By_PatientAndDocumentType", connection))
-                    {
-                        cmd.CommandType = CommandType.StoredProcedure;
-                        cmd.Parameters.AddWithValue("@p_patientId", patientId);
-                        cmd.Parameters.AddWithValue("@p_documentTypeId", documentTypeId);
+        //public void SaveMedicalHistoryDL(Add_TreatmentDetails_Entity entity)
+        //{
+        //    BaseRepository baserepo = new BaseRepository();
+        //    using (var connection = baserepo.GetDBConnection())
+        //    {
+        //        try
+        //        {
+        //            connection.Open();
+        //            using (MySqlCommand cmd = new MySqlCommand("Add_Patient_HistoryDocument", connection))
+        //            {
+        //                cmd.CommandType = CommandType.StoredProcedure;
+        //                cmd.Parameters.AddWithValue("@p_DoctorId", entity.DoctorID);
+        //                cmd.Parameters.AddWithValue("@p_PatientId", entity.PatientID);
+        //                cmd.Parameters.AddWithValue("@p_DocumentTypeID", entity.DocumentTypeID); 
+        //                cmd.Parameters.AddWithValue("@p_MedicalDocumentName", entity.MedicalDocumentName);
+        //                cmd.Parameters.AddWithValue("@p_FolderNameID", entity.FolderNameID);
+        //                cmd.Parameters.AddWithValue("@p_DocumentDate", entity.DocumentDate);
+        //                cmd.Parameters.AddWithValue("@p_AttachDocumentLink", entity.AttachedReport);
+        //                cmd.Parameters.AddWithValue("@p_CreatedBy", entity.CreatedBy);
+        //                cmd.Parameters.AddWithValue("@p_CreatedDate", entity.CreatedDate);
+        //                cmd.ExecuteNonQuery();
+        //            }
 
-                        MySqlDataAdapter da = new MySqlDataAdapter(cmd);
-                        DataSet ds = new DataSet();
-                        da.Fill(ds);
-                        return ds;
-                    }
-                }
-                catch (Exception ex)
-                {
-                    throw ex;
-                }
-                finally
-                {
-                    connection.Dispose();
-                }
-            }
-        }
-        /// <summary>
-        /// This function used to get the filesname for partcicular folder
-        /// </summary>
-        /// <param name="patientId"></param>
-        /// <param name="documentTypeId"></param>
-        /// <param name="folderNameId"></param>
-        /// <returns></returns>
-        /// <exception cref="Exception"></exception>
-        public DataSet GetFileDetailsByFolderNameDL(int patientId, int documentTypeId, int folderNameId)
-        {
-            BaseRepository baserepo = new BaseRepository();
-            using (var connection = baserepo.GetDBConnection())
-            {
-                try
-                {
-                    connection.Open();
-                    using (MySqlCommand cmd = new MySqlCommand("Get_ReportDetails_By_FolderName", connection))
-                    {
-                        cmd.CommandType = CommandType.StoredProcedure;
-                        cmd.Parameters.AddWithValue("@p_PatientID", patientId);
-                        cmd.Parameters.AddWithValue("@p_DocumentTypeID", documentTypeId);
-                        cmd.Parameters.AddWithValue("@p_FolderNameID", folderNameId);
-                        MySqlDataAdapter da = new MySqlDataAdapter(cmd);
-                        DataSet ds = new DataSet();
-                        da.Fill(ds);
-                        return ds;
-                    }
-                }
-                catch (Exception ex)
-                {
-                    throw new Exception("An error occurred while retrieving file details.", ex);
-                }
-                finally
-                {
-                    connection.Dispose();
-                }
-            }
-        }
-        
-        public int InsertNewFolderDL(string newfolderName)
-        {
-            BaseRepository baserepo = new BaseRepository();
-            using (var connection = baserepo.GetDBConnection())
-            {
-                try
-                {
-                    connection.Open();
-                    using (MySqlCommand cmd = new MySqlCommand("Insert_New_FolderName_Into_FolderMaster", connection))
-                    {
-                        cmd.CommandType = CommandType.StoredProcedure;
-                        cmd.Parameters.AddWithValue("@p_FolderName", newfolderName);
-                        MySqlParameter outputIdParam = new MySqlParameter("@p_FolderId", MySqlDbType.Int32)
-                        {
-                            Direction = ParameterDirection.Output
-                        };
-                        cmd.Parameters.Add(outputIdParam);
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            throw (ex);
+        //        }
+        //        finally
+        //        {
+        //            connection.Dispose();
+        //        }
+        //    }
+        //}
+        ///// <summary>
+        ///// This function is used to bind the docuemnt type inside the modal
+        ///// </summary>
+        ///// <returns></returns>
+        //public DataSet BindDocumentTypeDL()
+        //{
+        //    BaseRepository baserepo = new BaseRepository();
+        //    using (var connection = baserepo.GetDBConnection())
+        //    {
+        //        try
+        //        {
+        //            connection.Open();
+        //            using (MySqlCommand cmd = new MySqlCommand("Get_Document_Type_name", connection))
+        //            {
+        //                cmd.CommandType = CommandType.StoredProcedure;
+        //                MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+        //                DataSet ds = new DataSet();
+        //                da.Fill(ds);
+        //                return ds;
+        //            }
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            throw ex;
+        //        }
+        //        finally
+        //        {
+        //            connection.Dispose();
+        //        }
+        //    }
+        //}
+        ///// <summary>
+        ///// This function used to bind the folder anme in dropdown
+        ///// </summary>
+        ///// <returns></returns>
+        //public DataSet BindExistingFolderDL()
+        //{
+        //    BaseRepository baserepo = new BaseRepository();
+        //    using (var connection = baserepo.GetDBConnection())
+        //    {
+        //        try
+        //        {
+        //            connection.Open();
+        //            using (MySqlCommand cmd = new MySqlCommand("Get_Document_Folder_Name", connection))
+        //            {
+        //                cmd.CommandType = CommandType.StoredProcedure;
+        //                MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+        //                DataSet ds = new DataSet();
+        //                da.Fill(ds);
+        //                return ds;
+        //            }
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            throw ex;
+        //        }
+        //        finally
+        //        {
+        //            connection.Dispose();
+        //        }
+        //    }
+        //}
+        ///// <summary>
+        ///// This function used to bind the Existing-folder dropdown based on the docuemnt type and patientid
+        ///// </summary>
+        ///// <param name="patientId"></param>
+        ///// <param name="documentTypeId"></param>
+        ///// <returns></returns>
+        //public DataSet GetFoldersByPatientAndDocumentType(int patientId, int documentTypeId)
+        //{
+        //    BaseRepository baserepo = new BaseRepository();
+        //    using (var connection = baserepo.GetDBConnection())
+        //    {
+        //        try
+        //        {
+        //            connection.Open();
+        //            using (MySqlCommand cmd = new MySqlCommand("Get_FolderName_By_PatientAndDocumentType", connection))
+        //            {
+        //                cmd.CommandType = CommandType.StoredProcedure;
+        //                cmd.Parameters.AddWithValue("@p_patientId", patientId);
+        //                cmd.Parameters.AddWithValue("@p_documentTypeId", documentTypeId);
 
-                        cmd.ExecuteNonQuery();
-                        return Convert.ToInt32(outputIdParam.Value);
-                    }
-                }
-                catch (Exception ex)
-                {
-                    throw new Exception("An error occurred while inserting the new folder.", ex);
-                }
-                finally
-                {
-                    connection.Dispose();
-                }
-            }
-        }
+        //                MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+        //                DataSet ds = new DataSet();
+        //                da.Fill(ds);
+        //                return ds;
+        //            }
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            throw ex;
+        //        }
+        //        finally
+        //        {
+        //            connection.Dispose();
+        //        }
+        //    }
+        //}
+        ///// <summary>
+        ///// This function used to get the filesname for partcicular folder
+        ///// </summary>
+        ///// <param name="patientId"></param>
+        ///// <param name="documentTypeId"></param>
+        ///// <param name="folderNameId"></param>
+        ///// <returns></returns>
+        ///// <exception cref="Exception"></exception>
+        //public DataSet GetFileDetailsByFolderNameDL(int patientId, int documentTypeId, int folderNameId)
+        //{
+        //    BaseRepository baserepo = new BaseRepository();
+        //    using (var connection = baserepo.GetDBConnection())
+        //    {
+        //        try
+        //        {
+        //            connection.Open();
+        //            using (MySqlCommand cmd = new MySqlCommand("Get_ReportDetails_By_FolderName", connection))
+        //            {
+        //                cmd.CommandType = CommandType.StoredProcedure;
+        //                cmd.Parameters.AddWithValue("@p_PatientID", patientId);
+        //                cmd.Parameters.AddWithValue("@p_DocumentTypeID", documentTypeId);
+        //                cmd.Parameters.AddWithValue("@p_FolderNameID", folderNameId);
+        //                MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+        //                DataSet ds = new DataSet();
+        //                da.Fill(ds);
+        //                return ds;
+        //            }
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            throw new Exception("An error occurred while retrieving file details.", ex);
+        //        }
+        //        finally
+        //        {
+        //            connection.Dispose();
+        //        }
+        //    }
+        //}
+
+        //public int InsertNewFolderDL(string newfolderName)
+        //{
+        //    BaseRepository baserepo = new BaseRepository();
+        //    using (var connection = baserepo.GetDBConnection())
+        //    {
+        //        try
+        //        {
+        //            connection.Open();
+        //            using (MySqlCommand cmd = new MySqlCommand("Insert_New_FolderName_Into_FolderMaster", connection))
+        //            {
+        //                cmd.CommandType = CommandType.StoredProcedure;
+        //                cmd.Parameters.AddWithValue("@p_FolderName", newfolderName);
+        //                MySqlParameter outputIdParam = new MySqlParameter("@p_FolderId", MySqlDbType.Int32)
+        //                {
+        //                    Direction = ParameterDirection.Output
+        //                };
+        //                cmd.Parameters.Add(outputIdParam);
+
+        //                cmd.ExecuteNonQuery();
+        //                return Convert.ToInt32(outputIdParam.Value);
+        //            }
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            throw new Exception("An error occurred while inserting the new folder.", ex);
+        //        }
+        //        finally
+        //        {
+        //            connection.Dispose();
+        //        }
+        //    }
+        //}
         /// <summary>
         /// This function used to update teh gridview
         /// </summary>
@@ -369,13 +397,15 @@ namespace CMS_DataLayer
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.AddWithValue("@p_TreatmentDetailsID", treatmentDetails_Entity.TreatmentDetailsID);
-                        cmd.Parameters.AddWithValue("p_TreatmentPlanID", treatmentDetails_Entity.TreatmentPlanID);
+                        cmd.Parameters.AddWithValue("@p_TreatmentPlanID", treatmentDetails_Entity.TreatmentPlanID);
                         cmd.Parameters.AddWithValue("@p_DoctorCharges", treatmentDetails_Entity.DoctorCharges);
                         cmd.Parameters.AddWithValue("@p_TreatmentCharges", treatmentDetails_Entity.TreatmentCost);
+                        cmd.Parameters.AddWithValue("@p_TaxPercent", treatmentDetails_Entity.TaxPercent); 
+                        cmd.Parameters.AddWithValue("@p_TotalAmt", treatmentDetails_Entity.TotalAmt); 
                         cmd.Parameters.AddWithValue("@p_Notes", treatmentDetails_Entity.Notes);
-                        cmd.Parameters.AddWithValue("p_TreatmentStatusID", treatmentDetails_Entity.TreatementStatusID);
-                        cmd.Parameters.AddWithValue("p_MedicationNotes", treatmentDetails_Entity.MedicationNotes);
-                        cmd.Parameters.AddWithValue("p_VisitDate", treatmentDetails_Entity.VisitDate);
+                        cmd.Parameters.AddWithValue("@p_TreatmentStatusID", treatmentDetails_Entity.TreatementStatusID);
+                        cmd.Parameters.AddWithValue("@p_MedicationNotes", treatmentDetails_Entity.MedicationNotes);
+                        cmd.Parameters.AddWithValue("@p_VisitDate", treatmentDetails_Entity.VisitDate);
                         cmd.ExecuteNonQuery();
                     }
                 }

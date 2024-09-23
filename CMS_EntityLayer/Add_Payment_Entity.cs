@@ -24,7 +24,7 @@ namespace CMS_EntityLayer
         public decimal? TaxAmount { get; set; }
         public decimal? TaxParcent { get; set; }
         public string PaymentType { get; set; }
-        public DateTime PaymentDate { get; set; }
+        public DateTime? PaymentDate { get; set; }
         public string Remark { get; set; }
         public string CreatedBy { get; set; }
         public DateTime CreatedOn { get; set; }

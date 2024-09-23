@@ -39,13 +39,13 @@ namespace CMS_DataLayer
                         cmd.Parameters.AddWithValue("@p_ContactNumber", patient_Entity.ContactNumber);
                         cmd.Parameters.AddWithValue("@p_Profession", patient_Entity.Profession);
                         cmd.Parameters.AddWithValue("@p_Notes", patient_Entity.Notes);
-                        cmd.Parameters.AddWithValue("@p_Gender", patient_Entity.Gender);
+                        cmd.Parameters.AddWithValue("@p_GenderId", patient_Entity.GenderId);
                         cmd.Parameters.AddWithValue("@p_IdentificationNumber", patient_Entity.IdentificationNumber);
                         cmd.Parameters.AddWithValue("@p_Address", patient_Entity.Address);
                         cmd.Parameters.AddWithValue("@p_City", patient_Entity.CityName);
                         cmd.Parameters.AddWithValue("@p_CountryID", patient_Entity.CountryID);
                         cmd.Parameters.AddWithValue("@p_StateID", patient_Entity.StateID);
-                        cmd.Parameters.AddWithValue("@p_Allergies", patient_Entity.Allergies);
+                        cmd.Parameters.AddWithValue("@p_MaritalId", patient_Entity.Marital);
                         cmd.Parameters.AddWithValue("@p_EmergencyContactName", patient_Entity.EmerContactName);
                         cmd.Parameters.AddWithValue("@p_EmergencyContactNumber", patient_Entity.EmerContactNo);
                         cmd.Parameters.AddWithValue("@p_HowYouKnowAboutUsID", patient_Entity.KnowAboutUsID);
@@ -122,7 +122,7 @@ namespace CMS_DataLayer
                         cmd.Parameters.AddWithValue("@p_ContactNumber", patient_Entity.ContactNumber);
                         cmd.Parameters.AddWithValue("@p_Profession", patient_Entity.Profession);
                         cmd.Parameters.AddWithValue("@p_Notes", patient_Entity.Notes);
-                        cmd.Parameters.AddWithValue("@p_Gender", patient_Entity.Gender);
+                        cmd.Parameters.AddWithValue("@p_GenderId", patient_Entity.GenderId);
                         cmd.Parameters.AddWithValue("@p_IdentificationNumber", patient_Entity.IdentificationNumber);
                         cmd.Parameters.AddWithValue("@p_EmergencyContactName", patient_Entity.EmerContactName);
                         cmd.Parameters.AddWithValue("@p_EmergencyContactNumber", patient_Entity.EmerContactNo);
@@ -130,7 +130,7 @@ namespace CMS_DataLayer
                         cmd.Parameters.AddWithValue("@p_CityName", patient_Entity.CityName);
                         cmd.Parameters.AddWithValue("@p_CountryID", patient_Entity.CountryID);
                         cmd.Parameters.AddWithValue("@p_StateID", patient_Entity.StateID);
-                        cmd.Parameters.AddWithValue("@p_Allergies", patient_Entity.Allergies);
+                        cmd.Parameters.AddWithValue("@p_MaritalId", patient_Entity.Marital);
                         cmd.Parameters.AddWithValue("@p_HowYouKnowAboutUsID", patient_Entity.KnowAboutUsID);
                         cmd.Parameters.AddWithValue("@p_UpdatedDate", patient_Entity.UpdatedDate);
                         cmd.ExecuteNonQuery();
@@ -166,6 +166,56 @@ namespace CMS_DataLayer
                     DataSet About = new DataSet();
                     da.Fill(About);
                     return About;
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+        public DataSet BindGenderDropdownDL()
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Get_Gender_Details", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                    DataSet gender = new DataSet();
+                    da.Fill(gender);
+                    return gender;
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+        public DataSet BindMaritalDropdownDL()
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Get_Marital_Status", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                    DataSet marital = new DataSet();
+                    da.Fill(marital);
+                    return marital;
                 }
                 catch (Exception ex)
                 {

@@ -17,6 +17,8 @@ namespace CMS_Web
             if (!this.IsPostBack)
             {
                 BindKnowAboutUsDropdDown();
+                BindGenderDropdDown();
+                BindMaritalDropdDown();
                 BindCountryDropdown();
                 showCountry(1);
                 BindStateDropdDown(1);
@@ -79,11 +81,20 @@ namespace CMS_Web
                     {
                         patient_Entity.KnowAboutUsID = null; 
                     }
+                    if (int.TryParse(ddMarital.SelectedValue, out int maritalStatusId))
+                    {
+                        patient_Entity.Marital= maritalStatusId;
+                    }
+                    else
+                    {
+                        patient_Entity.Marital = null;
+                    }
                     patient_Entity.Email = txtEmail.Text;
                     patient_Entity.ContactNumber = txtNumber.Text;
                     patient_Entity.Profession = txtProfession.Text;
                     patient_Entity.Notes = txtNotes.Text;
-                    patient_Entity.Gender = rbMale.Checked ? "Male" : "Female";
+                    //patient_Entity.Gender = rbMale.Checked ? "Male" : "Female";
+                    patient_Entity.GenderId = Convert.ToInt32(ddGender.SelectedValue);
                     patient_Entity.IdentificationNumber = txtIdentification.Text;
                     patient_Entity.Address = txtAddress.Text;
                     patient_Entity.CityName = ddCity.SelectedValue;
@@ -92,7 +103,8 @@ namespace CMS_Web
                     patient_Entity.EmerContactName = txtName.Text;
                     patient_Entity.EmerContactNo = txtENumber.Text;
                     patient_Entity.CreatedBy = "Admin";
-                    patient_Entity.Allergies = cbAllergies.Checked ? "Yes" : "No";
+                    //patient_Entity.Allergies = cbAllergies.Checked ? "Yes" : "No";
+                    //patient_Entity.Marital= Convert.ToInt32(ddMarital.SelectedValue);
                     if (btnSave.Text == "Save")
                     {
                         string message = patient_BL.CheckPatientExistenceBL(patient_Entity.FirstName, patient_Entity.ContactNumber);
@@ -153,16 +165,22 @@ namespace CMS_Web
                     isValid = false;
                     lblError.Text += "Contact number and emergency contact number must be different.<br/>";
                 }
-                if (!rbMale.Checked && !rbFemale.Checked)
-                {
-                isValid = false;
-                lblError.Text += "Gender is required.<br/>";
-                }
-                if (string.IsNullOrWhiteSpace(txtIdentification.Text))
+            //if (!rbMale.Checked && !rbFemale.Checked)
+            //{
+            //isValid = false;
+            //lblError.Text += "Gender is required.<br/>";
+            //}
+                if (ddGender.SelectedIndex <= 0)
                 {
                     isValid = false;
-                    lblError.Text += "Identification no is required.<br/>";
+                    lblError.Text += "Please select Gender dropdown.<br/>";
                 }
+               
+                if (string.IsNullOrWhiteSpace(txtIdentification.Text))
+                    {
+                        isValid = false;
+                        lblError.Text += "Identification no is required.<br/>";
+                    }
                 if (ddCountry.SelectedIndex <= 0)
                 {
                     isValid = false;
@@ -214,6 +232,50 @@ namespace CMS_Web
                 ddAbout.DataValueField = "Id";
                 ddAbout.DataBind();
                 ddAbout.Items.Insert(0, new ListItem("   - Select -    ", ""));
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            finally
+            {
+                ds_About.Dispose();
+            }
+        }
+        public void BindGenderDropdDown()
+        {
+            DataSet ds_About = new DataSet();
+            Add_Patient_BL patient_BL = new Add_Patient_BL();
+            try
+            {
+                ds_About = patient_BL.BindGenderDrodownBL();
+                ddGender.DataSource = ds_About;
+                ddGender.DataTextField = "GenderName";
+                ddGender.DataValueField = "GenderId";
+                ddGender.DataBind();
+                ddGender.Items.Insert(0, new ListItem("Select Gender", ""));
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            finally
+            {
+                ds_About.Dispose();
+            }
+        }
+        public void BindMaritalDropdDown()
+        {
+            DataSet ds_About = new DataSet();
+            Add_Patient_BL patient_BL = new Add_Patient_BL();
+            try
+            {
+                ds_About = patient_BL.BindMaritalDrodownBL();
+                ddMarital.DataSource = ds_About;
+                ddMarital.DataTextField = "StatusName";
+                ddMarital.DataValueField = "MaritalStatusID";
+                ddMarital.DataBind();
+                ddMarital.Items.Insert(0, new ListItem("Select Marital Status", ""));
             }
             catch (Exception ex)
             {
@@ -480,9 +542,11 @@ namespace CMS_Web
             txtFName.Text = "";
             txtMName.Text = "";
             txtLName.Text = "";
-            rbMale.Checked = false;
-            rbFemale.Checked = false;
-            cbAllergies.Checked = false;
+            ddMarital.SelectedIndex = -1;
+            ddGender.SelectedIndex = -1;
+            //rbMale.Checked = false;
+            //rbFemale.Checked = false;
+            //cbAllergies.Checked = false;
             txtNumber.Text = "";
             txtBirthDate.Text = "";
             txtENumber.Text = "";
@@ -553,29 +617,33 @@ namespace CMS_Web
                     txtName.Text= row["EmergencyContactName"].ToString();
                     txtENumber.Text= row["EmergencyContactNumber"].ToString();
                     txtAddress.Text = row["Address"].ToString();
-                    if (row["Gender"].ToString() == "Male")
-                    {
-                        rbMale.Checked = true;
-                        rbFemale.Checked = false;
-                    }
-                    else if (row["Gender"].ToString() == "Female")
-                    {
-                        rbMale.Checked = false;
-                        rbFemale.Checked = true;
-                    }
-                    else
-                    {
-                        rbMale.Checked = false;
-                        rbFemale.Checked = false;
-                    }
-                    if (row["Allergies"].ToString() == "Yes")
-                    {
-                        cbAllergies.Checked = true;
-                    }
-                    else
-                    {
-                        cbAllergies.Checked = false;
-                    }
+                    //if (row["Gender"].ToString() == "Male")
+                    //{
+                    //    rbMale.Checked = true;
+                    //    rbFemale.Checked = false;
+                    //}
+                    //else if (row["Gender"].ToString() == "Female")
+                    //{
+                    //    rbMale.Checked = false;
+                    //    rbFemale.Checked = true;
+                    //}
+                    //else
+                    //{
+                    //    rbMale.Checked = false;
+                    //    rbFemale.Checked = false;
+                    //}
+                    //if (row["Allergies"].ToString() == "Yes")
+                    //{
+                    //    cbAllergies.Checked = true;
+                    //}
+                    //else
+                    //{
+                    //    cbAllergies.Checked = false;
+                    //}
+                    BindGenderDropdDown();
+                    ddGender.SelectedValue= row["GenderId"].ToString();
+                    BindMaritalDropdDown();
+                    ddMarital.SelectedValue= row["MaritalStatusID"].ToString();
                     BindKnowAboutUsDropdDown();
                     ddCountry.SelectedValue = row["CountryID"].ToString();
                     int countryid = Convert.ToInt32(ddCountry.SelectedValue);
@@ -614,9 +682,11 @@ namespace CMS_Web
             txtAge.ReadOnly = isReadOnly;
             txtBirthDate.ReadOnly = isReadOnly;
             txtENumber.ReadOnly = isReadOnly;
-            rbMale.Enabled = !isReadOnly;
-            rbFemale.Enabled = !isReadOnly;
-            cbAllergies.Enabled = !isReadOnly;
+            //rbMale.Enabled = !isReadOnly;
+            //rbFemale.Enabled = !isReadOnly;
+            //cbAllergies.Enabled = !isReadOnly;
+            ddMarital.Enabled = !isReadOnly;
+            ddGender.Enabled = !isReadOnly;
             ddAbout.Enabled = !isReadOnly;
             ddCity.Enabled = !isReadOnly;
             ddCountry.Enabled = !isReadOnly;

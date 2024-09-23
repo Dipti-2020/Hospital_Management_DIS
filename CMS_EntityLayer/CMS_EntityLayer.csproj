@@ -99,7 +99,7 @@
     <Compile Include="Add_Appointment_Entity.cs" />
     <Compile Include="Add_Clinic_Entity.cs" />
     <Compile Include="Add_Dentist_Entity.cs" />
-    <Compile Include="Add_Documents_Entity.cs" />
+    <Compile Include="Upload_Patient_Documents_Entity.cs" />
     <Compile Include="Add_Patient_dentalHistory_Entity.cs" />
     <Compile Include="Add_Patient_Entity.cs" />
     <Compile Include="Add_Payment_Entity.cs" />

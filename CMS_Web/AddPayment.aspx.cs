@@ -128,14 +128,16 @@ namespace CMS_Web
             }
             if (ddPType.SelectedValue == "Full Payment")
             {
+                txtInstallmentAmount.Text = txtAmount.Text;
                 //txtInstallmentAmount.Enabled = true;
-                txtInstallmentAmount.ReadOnly = true;
+                //txtInstallmentAmount.ReadOnly = true;
             }
             else
             {
                 //txtInstallmentAmount.Enabled = false;
                 txtInstallmentAmount.ReadOnly = false;
             }
+            
         }
         /// <summary>
         /// This function is used to bind the payment method dropdown
@@ -213,11 +215,9 @@ namespace CMS_Web
                     entity.DoctorID = ViewState["DoctorId"] != null ? (int)ViewState["DoctorId"] : 0;
                     entity.TreatmentPlanID= ViewState["TreatmentID"] != null ? (int)ViewState["TreatmentID"] : 0;
                     entity.PaymentType = ddPType.SelectedValue;
-                        
-                    //entity.TaxParcent = Convert.ToDecimal(txtTax.Text);
-                    //entity.TaxAmount = Convert.ToDecimal(txtTaxAmt.Text);
+
                     entity.TotalAmountToPay = Convert.ToDecimal(txtAmount.Text);
-                    //entity.TotalAmountToPay = payBL.GetCalculateTotalAmountBL(entity.TreatmentDetailslID, entity.PatientID, entity.TreatmentPlanID);
+                    
                     if (entity.PaymentType == "Full Payment")
                     {
                         entity.InstallmentPlanID = null;
@@ -236,25 +236,34 @@ namespace CMS_Web
 
                     entity.PaymentMethodID = Convert.ToInt32(ddPMethod.SelectedValue);
                     entity.TransactionNumber = txtTransactionNo.Text;
-                    entity.PaymentDate = Convert.ToDateTime(txtDate.Text);
-                    if (decimal.TryParse(txtTax.Text, out decimal tax))
+                    DataSet appointmentData = payBL.GetAppointmentDateBL(entity.AppointmentID);
+                    DateTime appointmentDate = DateTime.MinValue;
+                    if (appointmentData != null && appointmentData.Tables.Count > 0 && appointmentData.Tables[0].Rows.Count > 0)
                     {
-                        entity.TaxParcent = tax;
+                        appointmentDate = Convert.ToDateTime(appointmentData.Tables[0].Rows[0][0]);
                     }
                     else
                     {
-                        entity.TaxParcent = null;
+                        ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Appointment not found.');", true);
+                        return;
                     }
-                    if (decimal.TryParse(txtTaxAmt.Text, out decimal taxAmt))
+                    if (!string.IsNullOrWhiteSpace(txtDate.Text))
                     {
-                        entity.TaxAmount = taxAmt;
+                        entity.PaymentDate = DateTime.Parse(txtDate.Text);
+                        if (entity.PaymentDate <= appointmentDate)
+                        {
+                            lblError.Text = "Visit date must be after the appointment date.";
+                            lblError.Visible = true;
+                            return;
+                        }
                     }
                     else
                     {
-                        entity.TaxAmount = null;
+                        entity.PaymentDate = null;
                     }
+                   
                     entity.Remark = txtRemarks.Text;
-                    entity.BalanceAmountToPay = (entity.TotalAmountToPay + entity.TaxAmount) - (entity.AmountPaid ?? 0);
+                    entity.BalanceAmountToPay = (entity.TotalAmountToPay) - (entity.AmountPaid ?? 0);
                     if (btnSave.Text == "Save")
                     {
                         entity.CreatedBy = "Admin";
@@ -309,8 +318,8 @@ namespace CMS_Web
             ddPMethod.SelectedIndex = -1;
             ddPType.SelectedIndex = -1;
             ddPMethod.SelectedIndex = -1;
-            txtTax.Text = "";
-            txtTaxAmt.Text = "";
+            //txtTax.Text = "";
+            //txtTaxAmt.Text = "";
             if (btnSave.Text == "Update")
             {
                 btnSave.Text = "Save";
@@ -380,8 +389,8 @@ namespace CMS_Web
                     txtTPlan.Text=row["TreatmentPlanName"].ToString();
                     txtAmount.Text = row["TotalAmountToPay"].ToString();
                     txtTransactionNo.Text = row["TransactionNumber"].ToString();
-                    txtTax.Text=row["TaxPercentage"].ToString();
-                    txtTaxAmt.Text= row["TaxAmount"].ToString();
+                    //txtTax.Text=row["TaxPercentage"].ToString();
+                    //txtTaxAmt.Text= row["TaxAmount"].ToString();
                     txtDate.Text = Convert.ToDateTime(row["PaymentDate"]).ToString("yyyy-MM-dd");
                     txtRemarks.Text = row["Remarks"].ToString();
                     txtInstallmentAmount.Text = row["AmountPaid"].ToString();
@@ -421,7 +430,7 @@ namespace CMS_Web
             txtAId.ReadOnly = true;
             txtDName.ReadOnly = true;
             txtPName.ReadOnly = true;
-            txtTax.ReadOnly = isReadOnly;
+            //txtTax.ReadOnly = isReadOnly;
             txtTPlan.ReadOnly = true;
             txtInstallmentAmount.ReadOnly = isReadOnly;
             txtRemarks.ReadOnly = isReadOnly;
@@ -429,7 +438,7 @@ namespace CMS_Web
             txtTreatment.ReadOnly = true;
             txtAmount.ReadOnly = true;
            
-            txtTaxAmt.ReadOnly = isReadOnly;
+            //txtTaxAmt.ReadOnly = isReadOnly;
             txtDate.ReadOnly = isReadOnly;
             ddPlanName.Enabled = !isReadOnly;
             ddPMethod.Enabled = !isReadOnly;
@@ -489,36 +498,36 @@ namespace CMS_Web
             }
         }
 
-        protected void txtTax_TextChanged(object sender, EventArgs e)
-        {
-            decimal taxRate = 0;
-            decimal totalAmount = 0;
+        //protected void txtTax_TextChanged(object sender, EventArgs e)
+        //{
+        //    decimal taxRate = 0;
+        //    decimal totalAmount = 0;
 
-            if (decimal.TryParse(txtTax.Text, out taxRate))
-            {
-                taxRate = taxRate / 100;
-            }
-            else
-            {
-                txtTaxAmt.Text = "0.00";
-                return;
-            }
+        //    if (decimal.TryParse(txtTax.Text, out taxRate))
+        //    {
+        //        taxRate = taxRate / 100;
+        //    }
+        //    else
+        //    {
+        //        txtTaxAmt.Text = "0.00";
+        //        return;
+        //    }
 
-            if (decimal.TryParse(txtAmount.Text, out totalAmount))
-            {
-                decimal taxAmount = totalAmount * taxRate;
-                txtTaxAmt.Text = taxAmount.ToString("0.00");
+        //    if (decimal.TryParse(txtAmount.Text, out totalAmount))
+        //    {
+        //        decimal taxAmount = totalAmount * taxRate;
+        //        txtTaxAmt.Text = taxAmount.ToString("0.00");
 
-                decimal Tamt = 0;
-                Tamt = Convert.ToDecimal(txtTaxAmt.Text) + Convert.ToDecimal(txtAmount.Text);
-                txtInstallmentAmount.Text = Tamt.ToString();
+        //        decimal Tamt = 0;
+        //        Tamt = Convert.ToDecimal(txtTaxAmt.Text) + Convert.ToDecimal(txtAmount.Text);
+        //        txtInstallmentAmount.Text = Tamt.ToString();
               
-            }
-            else
-            {
-                txtTaxAmt.Text = "0.00";
-            }
-        }
+        //    }
+        //    else
+        //    {
+        //        txtTaxAmt.Text = "0.00";
+        //    }
+        //}
         public bool ValidateInput()
         {
             bool isValid = true;
@@ -565,16 +574,5 @@ namespace CMS_Web
             return isValid;
         }
 
-        protected void txtTaxAmt_TextChanged(object sender, EventArgs e)
-        {
-            //decimal Tamt = 0;
-            //Tamt = Convert.ToDecimal(txtTaxAmt.Text) + Convert.ToDecimal(txtAmount.Text);
-            //txtInstallmentAmount.Text = Tamt.ToString();
-            ////if (decimal.TryParse(txtAmount.Text, out Tamt))
-            //{
-            //    decimal taxAmount = totalAmount * taxRate;
-            //    txtTaxAmt.Text = taxAmount.ToString("0.00");
-            //}
-        }
     }
 }

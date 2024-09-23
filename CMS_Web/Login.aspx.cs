@@ -89,16 +89,21 @@ namespace CMS_Web
             string email = txtForgotEmail.Text.Trim();
             //string contactNo = txtContactNo.Text.Trim();
             string newPassword = txtNewPassword.Text.Trim();
-            string confirmPassword = txtConfirmPassword.Text.Trim();
-
-            if (newPassword != confirmPassword)
+            if (string.IsNullOrEmpty(newPassword))
             {
-                ClientScript.RegisterStartupScript(this.GetType(), "alert", "alert('Passwords do not match.');", true);
+                ClientScript.RegisterStartupScript(this.GetType(), "alert", "alert('Please enter a valid password.');", true);
                 return;
             }
+            //string confirmPassword = txtConfirmPassword.Text.Trim();
+
+            //if (newPassword != confirmPassword)
+            //{
+            //    ClientScript.RegisterStartupScript(this.GetType(), "alert", "alert('Passwords do not match.');", true);
+            //    return;
+            //}
             LoginBL loginBL = new LoginBL();
 
-            if (loginBL.UpdateUserPasswordBL(email, confirmPassword))
+            if (loginBL.UpdateUserPasswordBL(email, newPassword))
             {
                 
                 string script = @"alert('Password updated successfully.'); 

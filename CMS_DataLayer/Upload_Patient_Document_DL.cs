@@ -1,0 +1,223 @@
+﻿using CMS_EntityLayer;
+using CMS_Repository;
+using MySql.Data.MySqlClient;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace CMS_DataLayer
+{
+    public class Upload_Patient_Document_DL
+    {
+        public DataSet GetPatientByContactNumber(string contactNumber)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Get_PatientDetails_By_ContactNo", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@ContactNo", contactNumber);
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                    DataSet patient = new DataSet();
+                    da.Fill(patient);
+                    return patient;
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+        public void SaveMedicalHistoryDL(Upload_Patient_Documents_Entity entity)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    using (MySqlCommand cmd = new MySqlCommand("Add_Patient_Medical_Document", connection))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        //cmd.Parameters.AddWithValue("@p_DoctorId", entity.DoctorId);
+                        cmd.Parameters.AddWithValue("@p_PatientId", entity.PatientId);
+                        cmd.Parameters.AddWithValue("@p_DocumentTypeID", entity.DocumentId);
+                        cmd.Parameters.AddWithValue("@p_MedicalDocumentName", entity.MedicalDocName);
+                        cmd.Parameters.AddWithValue("@p_FolderNameID", entity.FolderNameId);
+                        cmd.Parameters.AddWithValue("@p_DocumentDate", entity.DocDate);
+                        cmd.Parameters.AddWithValue("@p_AttachDocumentLink", entity.AttachedLink);
+                        cmd.Parameters.AddWithValue("@p_CreatedBy", entity.CreatedBy);
+                        cmd.Parameters.AddWithValue("@p_CreatedDate", entity.CreatedDate);
+                        cmd.ExecuteNonQuery();
+                    }
+
+                }
+                catch (Exception ex)
+                {
+                    throw (ex);
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+        public DataSet BindDocumentTypeDL()
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    using (MySqlCommand cmd = new MySqlCommand("Get_Document_Type_name", connection))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                        DataSet ds = new DataSet();
+                        da.Fill(ds);
+                        return ds;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+        public DataSet BindExistingFolderDL()
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    using (MySqlCommand cmd = new MySqlCommand("Get_Document_Folder_Name", connection))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                        DataSet ds = new DataSet();
+                        da.Fill(ds);
+                        return ds;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+        public DataSet GetFoldersByPatientAndDocumentType(int patientId, int documentTypeId)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    using (MySqlCommand cmd = new MySqlCommand("Get_FolderName_By_PatientAndDocumentType", connection))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.AddWithValue("@p_patientId", patientId);
+                        cmd.Parameters.AddWithValue("@p_documentTypeId", documentTypeId);
+
+                        MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                        DataSet ds = new DataSet();
+                        da.Fill(ds);
+                        return ds;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+        public int InsertNewFolderDL(string newfolderName, int documentTypeId)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    using (MySqlCommand cmd = new MySqlCommand("Insert_New_FolderName_Into_FolderMaster", connection))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.AddWithValue("@p_FolderName", newfolderName);
+                        cmd.Parameters.AddWithValue("@p_DocumentTypeId", documentTypeId);
+                        MySqlParameter outputIdParam = new MySqlParameter("@p_FolderId", MySqlDbType.Int32)
+                        {
+                            Direction = ParameterDirection.Output
+                        };
+                        cmd.Parameters.Add(outputIdParam);
+
+                        cmd.ExecuteNonQuery();
+                        return Convert.ToInt32(outputIdParam.Value);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw new Exception("An error occurred while inserting the new folder.", ex);
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+        public DataSet GetFileDetailsByFolderNameDL(int patientId, int documentTypeId, int folderNameId)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    using (MySqlCommand cmd = new MySqlCommand("Get_ReportDetails_By_FolderName", connection))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.AddWithValue("@p_PatientID", patientId);
+                        cmd.Parameters.AddWithValue("@p_DocumentTypeID", documentTypeId);
+                        cmd.Parameters.AddWithValue("@p_FolderNameID", folderNameId);
+                        MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                        DataSet ds = new DataSet();
+                        da.Fill(ds);
+                        return ds;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw new Exception("An error occurred while retrieving file details.", ex);
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+    }
+}

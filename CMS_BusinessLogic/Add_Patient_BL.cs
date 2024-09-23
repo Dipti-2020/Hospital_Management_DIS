@@ -85,6 +85,34 @@ namespace CMS_BusinessLogic
             }
             return dropdown;
         }
+        public DataSet BindGenderDrodownBL()
+        {
+            DataSet dropdown = new DataSet();
+            Add_Patient_DL patient_DL = new Add_Patient_DL();
+            try
+            {
+                dropdown = patient_DL.BindGenderDropdownDL();
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            return dropdown;
+        }
+        public DataSet BindMaritalDrodownBL()
+        {
+            DataSet dropdown = new DataSet();
+            Add_Patient_DL patient_DL = new Add_Patient_DL();
+            try
+            {
+                dropdown = patient_DL.BindMaritalDropdownDL();
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            return dropdown;
+        }
         public DataSet BindCountryDrodownBL()
         {
             DataSet dropdown = new DataSet();

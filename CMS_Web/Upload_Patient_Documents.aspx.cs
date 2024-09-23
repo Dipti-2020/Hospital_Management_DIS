@@ -1,0 +1,414 @@
+﻿using CMS_BusinessLogic;
+using CMS_EntityLayer;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.IO;
+using System.Linq;
+using System.Net.NetworkInformation;
+using System.Text;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+
+namespace CMS_Web
+{
+    public partial class Upload_Patient_Documents : System.Web.UI.Page
+    {
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            if (!IsPostBack)
+            {
+                //BindExistingFolderDropdown();
+                BindDocumentTypeDropdown();
+                rbExistingFolder.Visible = false;
+                ddExistingFolder.Visible = false;
+                rbNewFolder.Visible = false;
+                txtNewFolder.Visible = false;
+                ddVDocType.Enabled= false;
+                ddVFolder.Enabled= false;
+            }
+        }
+
+        protected void btnSearch_Click(object sender, EventArgs e)
+        {
+            string contactNumber = txtSearch.Text.Trim();
+            if (string.IsNullOrEmpty(contactNumber))
+            {
+                Response.Write("<script>alert('Please enter a contact number to search.');</script>");
+                return;
+            }
+            try
+            {
+                DataSet patientData=BindPatientNameDrodown(contactNumber);
+                if (patientData != null && patientData.Tables.Count > 0 && patientData.Tables[0].Rows.Count > 0)
+                {
+                    // Assuming the PatientID is in the first row and you are using a dropdown to select the patient
+                    lblPatientId.Text = patientData.Tables[0].Rows[0]["PatientID"].ToString(); // Store PatientID in label
+                }
+            }
+            catch (Exception ex)
+            {
+                Response.Write("<script>alert('An error occurred: " + ex.Message + "');</script>");
+            }
+        }
+
+        protected void btnSave_Click(object sender, EventArgs e)
+        {
+            
+            if (fileUplaodAttached.HasFiles)
+            {
+                try
+                {
+                    string patientId = lblPatientId.Text; 
+                    if (string.IsNullOrEmpty(patientId))
+                    {
+                        throw new Exception("Patient ID is not set. Please search for a patient first.");
+                    }
+                    string documentTypeName = ddDType.SelectedItem.Text;
+                    int documentTypeId = int.Parse(ddDType.SelectedValue);
+                    string documentDate = txtDocDate.Text;
+                    string documentName = txtDocName.Text;
+                    string createdBy = "Admin";
+                    DateTime createdDate = DateTime.Now;
+                    int folderNameId;
+                    string folderName;
+
+                    if (rbNewFolder.Checked)
+                    {
+                        folderName = txtNewFolder.Text;
+                        
+                        if (string.IsNullOrEmpty(folderName))
+                        {
+                            throw new Exception("Please provide a new folder name.");
+                        }
+                        Upload_Patient_Document_BL details = new Upload_Patient_Document_BL();
+                        folderNameId = details.InsertNewFolderBL(folderName,documentTypeId);
+                    }
+                    else if (rbExistingFolder.Checked)
+                    {
+                        folderNameId = int.Parse(ddExistingFolder.SelectedValue);
+                        folderName = ddExistingFolder.SelectedItem.Text;
+                    }
+                    else
+                    {
+                        throw new Exception("Please select or create a folder.");
+                    }
+                    if (folderNameId <= 0)
+                    {
+                        throw new Exception("Please select or create a folder.");
+                    }
+                    string baseFolderPath = Server.MapPath("~/PatientDocuments/" + patientId);
+                    string documentTypePath = Path.Combine(baseFolderPath, documentTypeName);
+                    string folderPath = Path.Combine(documentTypePath, folderName);
+
+                    if (!Directory.Exists(folderPath))
+                    {
+                        Directory.CreateDirectory(folderPath);
+                    }
+                    List<string> fileLinks = new List<string>();
+                    string attachDocumentLink = string.Empty;
+                    foreach (HttpPostedFile file in fileUplaodAttached.PostedFiles)
+                    {
+                        if (file != null && file.ContentLength > 0)
+                        {
+                            string fileExtension = Path.GetExtension(file.FileName).ToLower();
+                            string[] allowedExtensions = { ".pdf", ".doc", ".docx", ".jpg", ".jpeg", ".png" };
+
+                            if (allowedExtensions.Contains(fileExtension))
+                            {
+                                string fileName = Path.GetFileName(file.FileName);
+                                string filePath = Path.Combine(folderPath, fileName);
+
+                                int counter = 1;
+                                while (File.Exists(filePath))
+                                {
+                                    filePath = Path.Combine(folderPath, Path.GetFileNameWithoutExtension(file.FileName) + "_" + counter + fileExtension);
+                                    counter++;
+                                }
+
+                                file.SaveAs(filePath);
+                                string relativePath = "~/PatientDocuments/" + patientId + "/" + documentTypeName + "/" + folderName + "/" + Path.GetFileName(filePath);
+                                attachDocumentLink = ResolveUrl(relativePath);
+                                fileLinks.Add($"<div><strong>{fileName}</strong><br/>" +
+                                     $"<a href='#' class='btn btn-info btn-sm' data-bs-toggle='modal' data-bs-target='#docModal' data-url='{attachDocumentLink}'>View</a></div>");
+                                Upload_Patient_Documents_Entity entity=new Upload_Patient_Documents_Entity()
+                                {
+                                    //DoctorID = ViewState["DoctorId"] != null ? Convert.ToInt32(ViewState["DoctorId"]) : 0,
+                                    PatientId = Convert.ToInt32(patientId),
+                                    DocumentId = documentTypeId,
+                                    MedicalDocName = documentName,
+                                    FolderNameId= folderNameId,
+                                    DocDate = DateTime.Parse(documentDate),
+                                    AttachedLink = attachDocumentLink,
+                                    CreatedBy = createdBy,
+                                    CreatedDate = createdDate
+                                };
+                                Upload_Patient_Document_BL details_BL = new Upload_Patient_Document_BL();
+                                details_BL.SaveMedicalHistoryBL(entity);
+                                ScriptManager.RegisterStartupScript(this, GetType(), "ShowSuccessMessage", "alert('Document uploaded successfully.');", true);
+                                clearForm();
+                            }
+                        }
+                    }
+                    string folName = txtNewFolder.Text;
+                }
+                catch (Exception ex)
+                {
+                    Response.Write("<script>alert('Error: " + ex.Message + "');</script>");
+                }
+            }
+        }
+    
+
+        protected void btnCancel_Click(object sender, EventArgs e)
+        {
+            clearForm();
+        }
+        private void clearForm()
+        {
+            
+            txtSearch.Text = "";
+            txtDocDate.Text = "";
+            txtNewFolder.Text = "";
+            ddDType.SelectedIndex = -1;
+            ddExistingFolder.SelectedIndex = -1;
+            ddPName.SelectedIndex = -1;
+            txtDocName.Text = "";
+            //lblError.Text = "";
+            //lblError.Visible = false;
+        }
+        public DataSet BindPatientNameDrodown(string ContactNo)
+        {
+            DataSet ds_Details = new DataSet();
+            Upload_Patient_Document_BL upload_Patient=new Upload_Patient_Document_BL();
+            try
+            {
+                ds_Details = upload_Patient.GetPatientByContactNumberBL(ContactNo);
+                ddPName.DataSource = ds_Details;
+                ddPName.DataTextField = "FullName"; // Display full name
+                ddPName.DataValueField = "PatientID"; // Store Patient ID
+                ddPName.DataBind();
+                ddPName.Items.Insert(0, new ListItem("Select Patient Name", ""));
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            return ds_Details;
+        }
+        public void BindDocumentTypeDropdown()
+        {
+            DataSet ds_Details = new DataSet();
+            Upload_Patient_Document_BL details_BL = new Upload_Patient_Document_BL();
+            try
+            {
+                ds_Details = details_BL.BindDocumentTypeBL();
+                ddDType.DataSource = ds_Details;
+                ddDType.DataTextField = "DocumentType";
+                ddDType.DataValueField = "TypeId";
+                ddDType.DataBind();
+                ddDType.Items.Insert(0, new ListItem("Select Document Type", ""));
+
+                //bind the docuemnt type dropdown for view modal
+                ddVDocType.DataSource = ds_Details;
+                ddVDocType.DataTextField = "DocumentType";
+                ddVDocType.DataValueField = "TypeId";
+                ddVDocType.DataBind();
+                ddVDocType.Items.Insert(0, new ListItem("Select Document Type", ""));
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            finally
+            {
+                ds_Details.Dispose();
+            }
+        }
+        private void BindViewExistingFolderDropdown(int patientId, int documentTypeId)
+        {
+            DataSet ds_Details = new DataSet();
+            Upload_Patient_Document_BL details_BL = new Upload_Patient_Document_BL();
+            try
+            {
+                ds_Details = details_BL.GetFoldersByPatientAndDocumentTypeBL(patientId, documentTypeId);
+                ddVFolder.DataSource = ds_Details;
+                ddVFolder.DataTextField = "FolderName";
+                ddVFolder.DataValueField = "FolderId";
+                ddVFolder.DataBind();
+                ddVFolder.Items.Insert(0, new ListItem("Select Folder Name", ""));
+
+                ddExistingFolder.DataSource = ds_Details;
+                ddExistingFolder.DataTextField = "FolderName";
+                ddExistingFolder.DataValueField = "FolderId";
+                ddExistingFolder.DataBind();
+                ddExistingFolder.Items.Insert(0, new ListItem("Select Folder Name", ""));
+            }
+            catch (Exception ex)
+            {
+                Response.Write("<script>alert('Error: " + ex.Message + "');</script>");
+            }
+            finally
+            {
+                ds_Details.Dispose();
+            }
+        }
+        
+        protected void ddVDocType_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            int documentTypeID;
+            int patientId;
+
+            if (int.TryParse(ddVDocType.SelectedValue, out documentTypeID) &&
+                int.TryParse(lblPatientId.Text, out patientId))
+            {
+                BindViewExistingFolderDropdown(patientId, documentTypeID);
+            }
+            else
+            {
+                ddVFolder.Items.Clear();
+                ddVFolder.Items.Add(new ListItem("Select Folder", ""));
+            }
+        }
+
+        protected void ddVFolder_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (IsPostBack)
+            {
+                int patientId;
+                // Get patientId from lblPatientId
+                if (int.TryParse(lblPatientId.Text, out patientId))
+                {
+                    int documentTypeId = int.Parse(ddVDocType.SelectedValue);
+                    int folderNameId = int.Parse(ddVFolder.SelectedValue);
+                    string documentTypeName = ddVDocType.SelectedItem.Text;
+                    string folderName = ddVFolder.SelectedItem.Text;
+
+                    Upload_Patient_Document_BL treatment_Details_BL = new Upload_Patient_Document_BL();
+                    DataSet fileDetails = treatment_Details_BL.GetFileDetailsByFolderNameBL(patientId, documentTypeId, folderNameId);
+                    DataTable fileTable = fileDetails.Tables[0];
+                    StringBuilder sb = new StringBuilder();
+
+                    foreach (DataRow row in fileTable.Rows)
+                    {
+                        string fileName = row["FileName"].ToString();
+                        string fileUrl = ResolveUrl("~/PatientDocuments/" + patientId + "/" + documentTypeName + "/" + folderName + "/" + fileName);
+                        sb.AppendFormat("<div><strong>{0}</strong><br/>", fileName);
+                        sb.AppendFormat("<a href='#' class='btn btn-info btn-sm btn-view' data-url='{0}'>View</a>", ResolveUrl(fileUrl));
+                    }
+
+                    litFileLinks.Text = sb.ToString();
+                }
+                else
+                {
+                    // Handle the case where patientId is not valid
+                    litFileLinks.Text = "<div>No files found. Please ensure a patient is selected.</div>";
+                }
+            }
+        }
+
+        protected void ddDType_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (ddDType.SelectedValue != "")
+            {
+                rbExistingFolder.Visible = true;
+                ddExistingFolder.Visible = true;
+                rbNewFolder.Visible = true;
+                int patientId;
+                if (int.TryParse(lblPatientId.Text, out patientId))
+                {
+                    int documentTypeId = int.Parse(ddDType.SelectedValue);
+                    BindViewExistingFolderDropdown(patientId, documentTypeId);
+                }
+            }
+            else
+            {
+                rbExistingFolder.Visible = false;
+                ddExistingFolder.Visible = false;
+                rbNewFolder.Visible = false;
+                txtNewFolder.Visible = false;
+            }
+        }
+
+        protected void rbNewFolder_CheckedChanged(object sender, EventArgs e)
+        {
+            if (rbNewFolder.Checked)
+            {
+                txtNewFolder.Visible = true;
+                ddExistingFolder.Visible = false;
+            }
+            else
+            {
+                txtNewFolder.Visible = false;
+            }
+        }
+
+        protected void rbExistingFolder_CheckedChanged(object sender, EventArgs e)
+        {
+            if (rbExistingFolder.Checked)
+            {
+                txtNewFolder.Visible = false;
+                ddExistingFolder.Visible = true;
+            }
+            else
+            {
+                ddExistingFolder.Visible = false;
+            }
+        }
+
+        protected void ddPName_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (ddPName.SelectedValue != "")
+            {
+                ddVDocType.Enabled = true;
+                ddVFolder.Enabled = true;
+            }
+        }
+
+        public bool ValidateInput()
+        {
+            lblError.Text = string.Empty;
+            bool isValid = true;
+            //lblError.Text = "";
+
+            if (string.IsNullOrWhiteSpace(txtSearch.Text))
+            {
+                isValid = false;
+                lblError.Text += "Please enter Patient Contact No.<br/>";
+            }
+
+            if (ddPName.SelectedIndex <= 0)
+            {
+                isValid = false;
+                lblError.Text += "Please select Patient name.<br/>";
+            }
+
+            if (ddDType.SelectedIndex <= 0)
+            {
+                isValid = false;
+                lblError.Text += "Please select Document Type.<br/>";
+            }
+
+            if (rbExistingFolder.Checked)
+            {
+                  if (ddExistingFolder.SelectedIndex <= 0)
+                {
+                    isValid = false;
+                    lblError.Text += "Please select an existing folder.<br/>";
+                }
+            }
+            else if (rbNewFolder.Checked)
+            {
+                if (string.IsNullOrWhiteSpace(txtNewFolder.Text))
+                {
+                    isValid = false;
+                    lblError.Text += "Please enter a name for the new folder.<br/>";
+                }
+            }
+                lblError.Visible = !isValid;
+
+            return isValid;
+        }
+    }
+}

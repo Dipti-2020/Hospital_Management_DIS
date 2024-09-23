@@ -58,7 +58,7 @@
                     </div>
                     <div class="col-lg-4">
                         <%--<asp:TextBox ID="txtFName" runat="server" CssClass="form-control textboxCss"></asp:TextBox>--%>
-                        <asp:DropDownList ID="ddPName" runat="server" data-toggle="dropdown" CssClass="form-control form-select textboxCss"></asp:DropDownList>
+                        <asp:DropDownList ID="ddPName" runat="server" data-toggle="dropdown" CssClass="form-control form-select textboxCss" AutoPostBack="true" OnSelectedIndexChanged="ddPName_SelectedIndexChanged" ></asp:DropDownList>
                     </div>
 
                 </div>
@@ -92,7 +92,7 @@
                         <asp:Label ID="lblStartTime" runat="server" Text="Start Time"></asp:Label>
                     </div>
                     <div class="col-lg-2">
-                        <asp:TextBox ID="txtStartTime" runat="server" TextMode="Time" CssClass="form-control textboxCss"></asp:TextBox>
+                        <asp:TextBox ID="txtStartTime" runat="server" TextMode="Time" CssClass="form-control textboxCss" AutoPostBack="true" OnTextChanged="txtStartTime_TextChanged"></asp:TextBox>
 
                     </div>
                     <div class="col-lg-2">

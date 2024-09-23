@@ -124,9 +124,9 @@
                                 <%--<asp:TextBox ID="txtContactNo" CssClass="form-control mb-2" runat="server" placeholder="Contact Number" MaxLength="10" />--%>
                                 <asp:TextBox ID="txtNewPassword" CssClass="form-control mb-2" runat="server" TextMode="Password" placeholder="New Password" />
                                 <asp:RequiredFieldValidator ID="rfvNewPassword" runat="server" ErrorMessage="Please enter a new password" ControlToValidate="txtNewPassword" Display="Dynamic" ForeColor="Red" />
-                                <asp:TextBox ID="txtConfirmPassword" CssClass="form-control mb-2" runat="server" TextMode="Password" placeholder="Confirm Password" />
+                                <%--<asp:TextBox ID="txtConfirmPassword" CssClass="form-control mb-2" runat="server" TextMode="Password" placeholder="Confirm Password" />
                                 <asp:RequiredFieldValidator ID="rfvConfirmPassword" runat="server" ErrorMessage="Please confirm your password" ControlToValidate="txtConfirmPassword" Display="Dynamic" ForeColor="Red" />
-                                <asp:CompareValidator ID="cvPassword" runat="server" ControlToValidate="txtConfirmPassword" ControlToCompare="txtNewPassword" ErrorMessage="Passwords do not match" ForeColor="Red" />
+                                <asp:CompareValidator ID="cvPassword" runat="server" ControlToValidate="txtConfirmPassword" ControlToCompare="txtNewPassword" ErrorMessage="Passwords do not match" ForeColor="Red" />--%>
                             </div>
                             <div class="modal-footer">
                                 <asp:Button ID="btnSave" runat="server" CssClass="btn btn-primary" Text="Save" BackColor="#1F5EC5" ForeColor="White" OnClick="btnSave_Click1" />

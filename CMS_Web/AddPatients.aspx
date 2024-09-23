@@ -15,42 +15,41 @@
     <script type="text/javascript">
         function confirmAction(action) {
             var errorLabel = document.getElementById('<%= lblError.ClientID %>');
-            if (errorLabel && errorLabel.style.display !== 'none') 
-        {
-                 return true; 
+            if (errorLabel && errorLabel.style.display !== 'none') {
+                return true;
             }
 
             // Show confirmation dialog only if there are no errors
             return confirm('Are you sure you want to ' + actionType + '?');
         }
     </script>
-     <script>
-    document.addEventListener('DOMContentLoaded', function () {
-    const birthDateInput = document.getElementById('txtBirthDate');
-    const ageInput = document.getElementById('txtAge');
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const birthDateInput = document.getElementById('txtBirthDate');
+            const ageInput = document.getElementById('txtAge');
 
-    function calculateAge(birthDate) {
-        const today = new Date();
-        const birthDateObj = new Date(birthDate);
-        let age = today.getFullYear() - birthDateObj.getFullYear();
-        const monthDifference = today.getMonth() - birthDateObj.getMonth();
-        
-        if (monthDifference < 0 || (monthDifference === 0 && today.getDate() < birthDateObj.getDate())) {
-            age--;
-        }
-        return age;
-    }
+            function calculateAge(birthDate) {
+                const today = new Date();
+                const birthDateObj = new Date(birthDate);
+                let age = today.getFullYear() - birthDateObj.getFullYear();
+                const monthDifference = today.getMonth() - birthDateObj.getMonth();
 
-    function updateAge() {
-        if (birthDateInput.value) {
-            const age = calculateAge(birthDateInput.value);
-            ageInput.value = age;
-        }
-    }   
-    //birthDateInput.addEventListener('change', updateAge);
-    
-    });
-     </script>
+                if (monthDifference < 0 || (monthDifference === 0 && today.getDate() < birthDateObj.getDate())) {
+                    age--;
+                }
+                return age;
+            }
+
+            function updateAge() {
+                if (birthDateInput.value) {
+                    const age = calculateAge(birthDateInput.value);
+                    ageInput.value = age;
+                }
+            }
+            //birthDateInput.addEventListener('change', updateAge);
+
+        });
+    </script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="container p-3">
@@ -85,8 +84,10 @@
                         <asp:Label ID="lblGender" runat="server" Text="Gender:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:RadioButton ID="rbMale" runat="server" Text="Male" GroupName="gender" />
-                        <asp:RadioButton ID="rbFemale" runat="server" Text="Female" GroupName="gender" />
+                        <asp:DropDownList ID="ddGender" CssClass="form-control form-select ddStyle" data-toggle="dropdown" runat="server">
+                        </asp:DropDownList>
+                        <%--<asp:RadioButton ID="rbMale" runat="server" Text="Male" GroupName="gender" />
+                        <asp:RadioButton ID="rbFemale" runat="server" Text="Female" GroupName="gender" />--%>
                     </div>
                 </div>
                 <div class="row mb-2">
@@ -111,16 +112,16 @@
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtBirthDate" runat="server" TextMode="Date" CssClass="form-control textboxCss"></asp:TextBox>
-                   </div>
+                    </div>
                     <div class="col-lg-2">
                         <asp:Label ID="lblAge" runat="server" Text="Age:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtAge" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
-                        <asp:RangeValidator ID="rvAge" runat="server" ControlToValidate="txtAge" 
-        MinimumValue="-12" MaximumValue="120" Type="Integer" 
-        ErrorMessage="Please enter a valid age" 
-        ForeColor="Red" />
+                        <asp:RangeValidator ID="rvAge" runat="server" ControlToValidate="txtAge"
+                            MinimumValue="-12" MaximumValue="120" Type="Integer"
+                            ErrorMessage="Please enter a valid age"
+                            ForeColor="Red" />
                     </div>
                 </div>
                 <div class="row mb-2">
@@ -130,9 +131,16 @@
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtNotes" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
-                    <div class="col-lg-6">
+                    <%--<div class="col-lg-6">
                         <asp:Label ID="lblAllergies" runat="server" Text="Does the patient have allergies?" AssociatedControlID="cbAllergies"></asp:Label>
                         <asp:CheckBox ID="cbAllergies" runat="server" CssClass="ml-2 mt-1" />
+                    </div>--%>
+                    <div class="col-lg-2">
+                        <asp:Label ID="lblMarital" runat="server" Text="Marital Status:"></asp:Label>
+                    </div>
+                    <div class="col-lg-4">
+                        <asp:DropDownList ID="ddMarital" CssClass="form-control form-select ddStyle" data-toggle="dropdown" runat="server">
+                        </asp:DropDownList>
                     </div>
                 </div>
                 <div class="row mb-2">

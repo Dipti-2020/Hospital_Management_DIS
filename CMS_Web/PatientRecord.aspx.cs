@@ -144,6 +144,7 @@ namespace CMS_Web
                     string sex = row["Sex"] != DBNull.Value ? row["Sex"].ToString() : "N/A";
                     lblAgeValue.Text = $"{age}/{sex}";
                     lblOccupationValue.Text = row["Occupation"] != DBNull.Value ? row["Occupation"].ToString() : "N/A";
+                    lblMaritalValue.Text = row["MaritalStatus"] != DBNull.Value ? row["MaritalStatus"].ToString() : "N/A";
                     lblAddressValue.Text = row["Address"] != DBNull.Value ? row["Address"].ToString() : "N/A";
                     lblPhoneNumberValue.Text = row["PhoneNumber"] != DBNull.Value ? row["PhoneNumber"].ToString() : "N/A";
                     lblEmailValue.Text = row["Email"] != DBNull.Value ? row["Email"].ToString() : "N/A";

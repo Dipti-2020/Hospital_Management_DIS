@@ -4,47 +4,47 @@
     <link href="Content/bootstrap.min.css" rel="stylesheet" />
     <link href="Css/CommonCss.css" rel="stylesheet" />
     <link href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css" rel="stylesheet">
-           <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         $(document).ready(function () {
             // Initialize DataTable
             $('#<%=TreatmentDetailsGridView.ClientID %>').prepend($("<thead></thead>").append($(this).find("tr:first"))).DataTable();
 
-           // Handle button click to show modal
-           $(document).on('click', '.btn-view', function (e) {
-               e.preventDefault();
-               var fileUrl = $(this).data('url');
-               $('#docIframe').attr('src', fileUrl);
-               $('#docModal').modal('show');
-           });
+            <%--// Handle button click to show modal
+            $(document).on('click', '.btn-view', function (e) {
+                e.preventDefault();
+                var fileUrl = $(this).data('url');
+                $('#docIframe').attr('src', fileUrl);
+                $('#docModal').modal('show');
+            });
 
-           // Toggle folder fields
-           const rbExistingFolder = $('#<%= rbExistingFolder.ClientID %>');
-           const rbNewFolder = $('#<%= rbNewFolder.ClientID %>');
-    const ddExistingFolder = $('#<%= ddExistingFolder.ClientID %>');
-           const txtNewFolder = $('#<%= txtNewFolder.ClientID %>');
+            // Toggle folder fields
+            const rbExistingFolder = $('#<%= rbExistingFolder.ClientID %>');
+            const rbNewFolder = $('#<%= rbNewFolder.ClientID %>');
+            const ddExistingFolder = $('#<%= ddExistingFolder.ClientID %>');
+            const txtNewFolder = $('#<%= txtNewFolder.ClientID %>');
 
-           function toggleFolderFields() {
-               if (rbExistingFolder.is(':checked')) {
-                   ddExistingFolder.show();
-                   txtNewFolder.hide();
-               } else if (rbNewFolder.is(':checked')) {
-                   ddExistingFolder.hide();
-                   txtNewFolder.show();
-               }
-           }
-           toggleFolderFields();
-           rbExistingFolder.change(toggleFolderFields);
-           rbNewFolder.change(toggleFolderFields);
-       });
+            function toggleFolderFields() {
+                if (rbExistingFolder.is(':checked')) {
+                    ddExistingFolder.show();
+                    txtNewFolder.hide();
+                } else if (rbNewFolder.is(':checked')) {
+                    ddExistingFolder.hide();
+                    txtNewFolder.show();
+                }
+            }
+            toggleFolderFields();
+            rbExistingFolder.change(toggleFolderFields);
+            rbNewFolder.change(toggleFolderFields);
+        });
         function dropdownChanged() {
             // Handle the dropdown change event without postback
             var selectedValue = document.getElementById('<%= ddDType.ClientID %>').value;
-           console.log('Selected Value:', selectedValue);
+            console.log('Selected Value:', selectedValue);
 
-           // Optionally, perform AJAX calls to update data without refreshing the page
-       }
+            // Optionally, perform AJAX calls to update data without refreshing the page
+        }--%>
         <%--function confirmAction(action) {
             var errorLabel = document.getElementById('<%= lblError.ClientID %>');
             if (errorLabel && errorLabel.style.display !== 'none') {
@@ -55,8 +55,8 @@
             return confirm('Are you sure you want to ' + action + '?');
         }--%>
     </script>
-   
-    <style>
+
+    <%--<style>
         body, .modal-title, .modal-body {
             font-family: 'Open Sans', sans-serif;
         }
@@ -74,8 +74,8 @@
             color: white; /* Text color for the header */
             padding: 15px;
         }
-    </style>
-    
+    </style>--%>
+
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="container p-3">
@@ -130,27 +130,25 @@
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
-                        <asp:Label ID="lblNotes" runat="server" Text="Clinical Examination:<span style='color:red'>*</span>"></asp:Label>
+                        <asp:Label ID="lblTax" runat="server" Text="Tax%:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:TextBox ID="txtNotes" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
-
+                        <asp:TextBox ID="txtTax" runat="server" CssClass="form-control textboxCss" AutoPostBack="true" OnTextChanged="txtTax_TextChanged"></asp:TextBox>
                     </div>
+                    <div class="col-lg-2">
+                        <asp:Label ID="lblTotal" runat="server" Text="Total Amount:<span style='color:red'>*</span>"></asp:Label>
+                    </div>
+                    <div class="col-lg-4">
+                        <asp:TextBox ID="txtTotalAmt" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
+                    </div>
+                </div>
+                <div class="row mb-2">
                     <div class="col-lg-2">
                         <asp:Label ID="lblStatus" runat="server" Text="Treatment Status:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:DropDownList ID="ddStatus" CssClass="form-control form-select ddStyle" data-toggle="dropdown" runat="server">
                         </asp:DropDownList>
-                    </div>
-                </div>
-                <div class="row mb-2">
-                    <div class="col-lg-2">
-
-                        <asp:Label ID="lblMNotes" runat="server" Text="Further Treatment:<span style='color:red'>*</span>"></asp:Label>
-                    </div>
-                    <div class="col-lg-4">
-                        <asp:TextBox ID="txtMNotes" runat="server" CssClass="form-control textboxCss" TextMode="MultiLine" Rows="30" Columns="5"></asp:TextBox>
                     </div>
                     <div class="col-lg-2">
                         <asp:Label ID="lblDates" runat="server" Text="Re-Visit Date:"></asp:Label>
@@ -159,16 +157,31 @@
                         <asp:TextBox ID="txtDates" runat="server" CssClass="form-control textboxCss" TextMode="Date"></asp:TextBox>
                     </div>
                 </div>
+                <div class="row mb-2">
+                    <div class="col-lg-2">
+                        <asp:Label ID="lblNotes" runat="server" Text="Clinical Examination:<span style='color:red'>*</span>"></asp:Label>
+                    </div>
+                    <div class="col-lg-4">
+                        <asp:TextBox ID="txtNotes" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
 
-                <div class="row overflow-auto mt-2">
+                    </div>
+                    <div class="col-lg-2">
+
+                        <asp:Label ID="lblMNotes" runat="server" Text="Further Treatment:<span style='color:red'>*</span>"></asp:Label>
+                    </div>
+                    <div class="col-lg-4">
+                        <asp:TextBox ID="txtMNotes" runat="server" CssClass="form-control textboxCss" TextMode="MultiLine" Rows="30" Columns="5"></asp:TextBox>
+                    </div>
+                </div>
+                <div class="row mb-2">
                     <div class="col-lg-12 text-end">
                         <asp:Label ID="lblError" runat="server" ForeColor="Red" Visible="False"></asp:Label>
-                        <button type="button" id="btnUploadDocument" class="form-group btnStyle mb-2 me-2" data-bs-toggle="modal" data-bs-target="#report" style="width: 150px">Upload Document</button>
+                        <%--<button type="button" id="btnUploadDocument" class="form-group btnStyle mb-2 me-2" data-bs-toggle="modal" data-bs-target="#report" style="width: 150px">Upload Document</button>--%>
                         <asp:Button ID="btnSubmit" runat="server" Text="Save" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnSubmit_Click" OnClientClick="return confirmAction('save');" />
                         &nbsp;&nbsp;
                         <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="90px" OnClick="btnCancel_Click" OnClientClick="return confirmAction('cancel');" />
                     </div>
-                    <div class="modal fade" id="report" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                   <%-- <div class="modal fade" id="report" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
                         <div class="modal-dialog modal-xl">
                             <div class="modal-content">
                                 <div class="modal-header">
@@ -205,7 +218,7 @@
                                         <div class="col-lg-3">
 
                                             <asp:TextBox ID="txtNewFolder" CssClass="form-control textboxCss" runat="server"></asp:TextBox>
-                                         <asp:Label ID="lblErrorMessage" CssClass="text-danger" runat="server" Visible="false"></asp:Label>
+                                            <asp:Label ID="lblErrorMessage" CssClass="text-danger" runat="server" Visible="false"></asp:Label>
                                         </div>
                                     </div>
                                     <div class="row mb-2">
@@ -236,8 +249,8 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="modal fade" id="viewreport" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="viewReportModalLabel" aria-hidden="true">
+                    </div>--%>
+                    <%--<div class="modal fade" id="viewreport" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="viewReportModalLabel" aria-hidden="true">
                         <div class="modal-dialog modal-lg">
                             <div class="modal-content">
                                 <div class="modal-header">
@@ -254,8 +267,8 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="modal fade" id="docModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="docModalLabel" aria-hidden="true">
+                    </div>--%>
+                    <%--<div class="modal fade" id="docModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="docModalLabel" aria-hidden="true">
                         <div class="modal-dialog modal-lg">
                             <div class="modal-content">
                                 <div class="modal-header">
@@ -274,11 +287,11 @@
                             </div>
                         </div>
                     </div>
-                </div>
-                <div class="row mb-2">
+                </div>--%>
+                <%--<div class="row mb-2">
                     <asp:Label ID="lblViewFolder" runat="server" Text="VIEW FOLDER DETAILS:-" CssClass="sub-heading"></asp:Label>
-                </div>
-                <div class="row mb-2 align-items-center">
+                </div>--%>
+                <%--<div class="row mb-2 align-items-center">
                     <div class="col-lg-2">
                         <asp:Label ID="lblVDocType" runat="server" Text="Document Type:"></asp:Label>
                     </div>
@@ -296,8 +309,9 @@
                     <div class="col-lg-2">
                         <button type="button" class="form-group btnStyle mb-2 me-2" data-bs-toggle="modal" data-bs-target="#viewreport" style="width: 150px">View Document</button>
                     </div>
-                </div>
+                </div>--%>
             </div>
+        </div>
         </div>
         <div class="row overflow-auto">
             <asp:Label ID="lblGridView" runat="server" Text="VIEW DETAILS" CssClass="HeadingLabel"></asp:Label>
@@ -331,19 +345,19 @@
                     </asp:TemplateField>
                     <asp:TemplateField HeaderText="Total Charges">
                         <EditItemTemplate>
-                            <asp:TextBox ID="txtGridCharges" runat="server" Text='<%# Bind("TotalCharges") %>'></asp:TextBox>
+                            <asp:TextBox ID="txtGridCharges" runat="server" Text='<%# Bind("TotalAmount") %>'></asp:TextBox>
                         </EditItemTemplate>
                         <ItemTemplate>
-                            <asp:Label ID="lblGridCharges" runat="server" Text='<%# Bind("TotalCharges") %>'></asp:Label>
+                            <asp:Label ID="lblGridCharges" runat="server" Text='<%# Bind("TotalAmount") %>'></asp:Label>
                         </ItemTemplate>
                         <ItemStyle HorizontalAlign="Center" />
                     </asp:TemplateField>
-                    <asp:TemplateField HeaderText="Notes">
+                    <asp:TemplateField HeaderText="Treatment Plan">
                         <EditItemTemplate>
-                            <asp:TextBox ID="txtGridNotes" runat="server" Text='<%# Bind("Notes") %>'></asp:TextBox>
+                            <asp:TextBox ID="txtGridplan" runat="server" Text='<%# Bind("TreatmentPlanName") %>'></asp:TextBox>
                         </EditItemTemplate>
                         <ItemTemplate>
-                            <asp:Label ID="lblGridNotes" runat="server" Text='<%# Bind("Notes") %>'></asp:Label>
+                            <asp:Label ID="lblGridplan" runat="server" Text='<%# Bind("TreatmentPlanName") %>'></asp:Label>
                         </ItemTemplate>
                     </asp:TemplateField>
                     <asp:TemplateField HeaderText="Action">

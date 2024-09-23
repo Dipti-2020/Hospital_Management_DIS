@@ -96,7 +96,7 @@
 
                 </div>
                 <div class="row mb-2">
-                    <div class="col-lg-2">
+                    <%--<div class="col-lg-2">
                         <asp:Label ID="lblTax" runat="server" Text="Tax%:"></asp:Label>
                     </div>
                     <div class="col-lg-1">
@@ -105,33 +105,29 @@
                     <%--<div class="col-lg-2">
                         <asp:Label ID="lblTaxAmt" runat="server" Text="Tax Amount:"></asp:Label>
                     </div>--%>
-                    <div class="col-lg-3">
+                    <%--<div class="col-lg-3">
                         <asp:TextBox ID="txtTaxAmt" runat="server" CssClass="form-control textboxCss" AutoPostBack="true" OnTextChanged="txtTaxAmt_TextChanged"></asp:TextBox>
-                    </div>
+                    </div>--%>
                     <div class="col-lg-2">
                         <asp:Label ID="lblInstallmentAmount" runat="server" Text="Paid Amount:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtInstallmentAmount" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
-
-                </div>
-                <div class="row mb-2">
                     <div class="col-lg-2">
                         <asp:Label ID="lblDate" runat="server" Text="Date of Payment:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtDate" runat="server" CssClass="form-control textboxCss" TextMode="Date"></asp:TextBox>
                     </div>
+                </div>
+                <div class="row mb-2">
                     <div class="col-lg-2">
                         <asp:Label ID="lblTransactionNo" runat="server" Text="Transaction No.:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtTransactionNo" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
-
-                </div>
-                <div class="row mb-2">
                     <div class="col-lg-2">
                         <asp:Label ID="lblRemarks" runat="server" Text="Remarks:"></asp:Label>
                     </div>

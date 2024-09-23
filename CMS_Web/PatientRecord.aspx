@@ -9,119 +9,28 @@
     <script src="Scripts/DataTables/jquery.dataTables.min.js"></script>
     <script src="Scripts/jquery-3.4.1.min.js"></script>
     <style>
-    body {
-        font-family: 'Open Sans', Arial, sans-serif;
-        margin: 0;
-    }
-
-    .table {
-        width: 100%;
-        border-collapse: collapse;
-    }
-
-    .table-bordered th, .table-bordered td {
-        padding: 0.75rem;
-        border: 1px solid #dee2e6; /* Ensure borders are consistent */
-        vertical-align: middle;
-    }
-
-    .table td {
-        vertical-align: middle;
-    }
-
-    .clinic-logo {
-        width: 120px; /* Adjust size as needed */
-        height: auto;
-    }
-
-    .logo-container {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
-    }
-
-    .message {
-        margin-top: 10px;
-    }
-
-    .info-container {
-        display: flex;
-        justify-content: space-between;
-        margin-top: 10px;
-    }
-
-    .contact-info, .address {
-        flex: 1;
-        margin: 0;
-    }
-
-    .contact-info {
-        text-align: left;
-    }
-
-    .address {
-        text-align: right;
-    }
-
-    .contact-info p, .address p {
-        margin: 0;
-        font-weight: normal;
-    }
-       .receipt-footer {
-    text-align: center;
-    padding: 10px; /* Padding inside the footer */
-    background-color: #f9f9f9; /* Background color of the footer */
-    border-top: 1px solid #ddd; /* Border on top of the footer */
-}
-
-/* Centered content inside the footer */
-.footer-content {
-    display: flex;
-    justify-content: center;
-}
-
-/* Footer content styling */
-.footer-Center {
-    max-width: 800px;
-    margin: 0 auto;
-}
-
-    .footer-Center p {
-        margin: 0; /* Margin around paragraphs */
-        font-size: 12px; /* Font size for footer text */
-        justify-content:center;
-    }
-    @media print {
-        table {
-            border-collapse: collapse; /* Ensure borders collapse properly */
-            width: 100%; /* Ensure table spans full width */
+        body {
+            font-family: 'Open Sans', Arial, sans-serif;
+            margin: 0;
         }
 
-        th, td {
-            border: 1px solid #dee2e6; /* Ensure borders are visible for print */
-            padding: 0.75rem; /* Match padding for consistency */
-            text-align: left; /* Align text to the left */
-            vertical-align: middle; /* Ensure vertical alignment matches */
-        }
-        th {
-            font-size: 1.1rem; /* Consistent font size for headers in print */
+        .table {
+            width: 100%;
+            border-collapse: collapse;
         }
 
-        td {
-            font-size: 1rem; /* Consistent font size for table data in print */
-        }
-        tr {
-            border-bottom: 1px solid #dee2e6; /* Add bottom border for rows */
+        .table-bordered th, .table-bordered td {
+            padding: 0.75rem;
+            border: 1px solid #dee2e6; /* Ensure borders are consistent */
+            vertical-align: middle;
         }
 
-        .print-button {
-            display: none; /* Hide the print button during print */
+        .table td {
+            vertical-align: middle;
         }
 
         .clinic-logo {
-            width: 120px; /* Maintain the same size */
+            width: 120px; /* Adjust size as needed */
             height: auto;
         }
 
@@ -131,6 +40,10 @@
             justify-content: center;
             align-items: center;
             text-align: center;
+        }
+
+        .message {
+            margin-top: 10px;
         }
 
         .info-container {
@@ -152,12 +65,105 @@
             text-align: right;
         }
 
-        .contact-info p, .address p {
-            margin: 0;
-            font-weight: normal;
+            .contact-info p, .address p {
+                margin: 0;
+                font-weight: normal;
+            }
+
+        .receipt-footer {
+            text-align: center;
+            padding: 10px; /* Padding inside the footer */
+            background-color: #f9f9f9; /* Background color of the footer */
+            border-top: 1px solid #ddd; /* Border on top of the footer */
+            margin-bottom:10px;
+            
         }
-    }
-</style>
+
+        /* Centered content inside the footer */
+        .footer-content {
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Footer content styling */
+        .footer-Center {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+            .footer-Center p {
+                margin: 0; /* Margin around paragraphs */
+                font-size: 12px; /* Font size for footer text */
+                justify-content: center;
+            }
+
+        @media print {
+            table {
+                border-collapse: collapse; /* Ensure borders collapse properly */
+                width: 100%; /* Ensure table spans full width */
+            }
+
+            th, td {
+                border: 1px solid #dee2e6; /* Ensure borders are visible for print */
+                padding: 0.75rem; /* Match padding for consistency */
+                text-align: left; /* Align text to the left */
+                vertical-align: middle; /* Ensure vertical alignment matches */
+            }
+
+            th {
+                font-size: 1.1rem; /* Consistent font size for headers in print */
+            }
+
+            td {
+                font-size: 1rem; /* Consistent font size for table data in print */
+            }
+
+            tr {
+                border-bottom: 1px solid #dee2e6; /* Add bottom border for rows */
+            }
+
+            .print-button {
+                display: none; /* Hide the print button during print */
+            }
+
+            .clinic-logo {
+                width: 120px; /* Maintain the same size */
+                height: auto;
+            }
+
+            .logo-container {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+            }
+
+            .info-container {
+                display: flex;
+                justify-content: space-between;
+                margin-top: 10px;
+            }
+
+            .contact-info, .address {
+                flex: 1;
+                margin: 0;
+            }
+
+            .contact-info {
+                text-align: left;
+            }
+
+            .address {
+                text-align: right;
+            }
+
+                .contact-info p, .address p {
+                    margin: 0;
+                    font-weight: normal;
+                }
+        }
+    </style>
 
     <script type="text/javascript">
         function printReceipt() {
@@ -175,8 +181,8 @@
             printWindow.document.write('body { font-family: \'Open Sans\', Arial, sans-serif; margin: 0; }');
             printWindow.document.write('table { border-collapse: collapse; width: 100%; }');
             printWindow.document.write('th, td { padding: 0.75rem; border: none; text-align: left; vertical-align: middle; }');
-            printWindow.document.write('th { font-size: 1.1rem; font-weight: bold; }'); 
-            printWindow.document.write('td { font-size: 1rem; }'); 
+            printWindow.document.write('th { font-size: 1.1rem; font-weight: bold; }');
+            printWindow.document.write('td { font-size: 1rem; }');
             printWindow.document.write('tr { border-bottom: none; }');
             printWindow.document.write('.print-button { display: none; }');
             printWindow.document.write('.clinic-logo { width: 120px; height: auto; }');
@@ -186,6 +192,7 @@
             printWindow.document.write('.contact-info { text-align: left; }');
             printWindow.document.write('.address { text-align: right; }');
             printWindow.document.write('.contact-info p, .address p { margin: 0; font-weight: normal; }');
+            printWindow.document.write('.receipt-footer { margin-bottom:10px;}');
             printWindow.document.write('</style>');
             printWindow.document.write('</head><body>');
             printWindow.document.write(printContent);
@@ -468,19 +475,19 @@ treatment, will not hold either the treating doctor or the hospital authority re
                     <asp:Label ID="lblPoint4" runat="server" Text="4. I am willing to undergo the treatment"></asp:Label>
                 </div>
             </div>
-            <div class="row mb-2">
+            <div class="row mb-5">
                 <div class="col">
                     <asp:Label ID="lblPoint5" runat="server" Text="I hereby specify that the medical information provided to the doctor is the best of my knowledge"></asp:Label>
                 </div>
             </div>
-            <div class="row mb-2">
+            <%--<div class="row mb-2">
             </div>
             <div class="row mb-2"></div>
             <div class="row mb-2"></div>
             <div class="row mb-2"></div>
             <div class="row mb-2"></div>
-            <div class="row mb-2"></div>
-            <div class="row mb-2">
+            <div class="row mb-2"></div>--%>
+            <div class="row mb-2 mt-5">
                 <div class="col text-lg-start">
                     <asp:Label ID="lblPoint6" runat="server" Text="Signature"></asp:Label>
                 </div>
@@ -496,15 +503,15 @@ treatment, will not hold either the treating doctor or the hospital authority re
                     <asp:Label ID="lblPoint9" runat="server" Text="(Parent/Guardian, if minor)"></asp:Label>
                 </div>
             </div>
-           
+
             <footer class="receipt-footer">
-    <div class="footer-content">
-        <div class="footer-Center text-center">
-            <p>Thank you for choosing Aura Dental Clinic, Saving Smiles! Enriching Lives</p>
-            <p>For any inquiries, please contact us at +91-9008509704 or mail us at docaura.dc@gmail.com</p>
-        </div>
-    </div>
-</footer>
+                <div class="footer-content">
+                    <div class="footer-Center text-center">
+                        <p>Thank you for choosing Aura Dental Clinic, Saving Smiles! Enriching Lives <br />
+                        For any inquiries, please contact us at +91-9008509704 or mail us at docaura.dc@gmail.com</p>
+                    </div>
+                </div>
+            </footer>
         </asp:Panel>
     </div>
 
