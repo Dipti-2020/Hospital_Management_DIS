@@ -254,6 +254,22 @@ namespace CMS_Web
             txtIfYes.Visible = true;
             txtIfYesAbnormal.Visible = true;
             txtIfYesMedication.Visible = true;
+            if (rbtnMedicationNo.Checked == true)
+            {
+                txtIfYesMedication.Visible = false;
+            }
+            if (rbtnAbnormalNo.Checked == true)
+            {
+                txtIfYesAbnormal.Visible = false;
+            }
+            if (rbtnNo.Checked == true)
+            {
+                txtIfYes.Visible = true;
+            }
+            if (rbtnVisitNo.Checked == true)
+            {
+                txtYes.Visible = false;
+            }
         }
     }
 }
