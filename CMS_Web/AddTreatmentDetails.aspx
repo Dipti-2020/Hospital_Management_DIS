@@ -111,7 +111,7 @@
                 <div class="row mb-2">
                     <div class="col-lg-12 text-end">
                         <asp:Label ID="lblError" runat="server" ForeColor="Red" Visible="False"></asp:Label>
-                        <asp:Button ID="btnUpload" runat="server" Text="Upload Document" class="form-group btnStyle" BorderColor="#028E8E" Width="110px" OnClick="btnUpload_Click"/>
+                        <asp:Button ID="btnUpload" runat="server" Text="Upload Document" class="form-group btnStyle" BorderColor="#028E8E" Width="150px" OnClick="btnUpload_Click"/>
                         <asp:Button ID="btnSubmit" runat="server" Text="Save" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnSubmit_Click" OnClientClick="return confirmAction('save');" />
                         &nbsp;&nbsp;
                         <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="90px" OnClick="btnCancel_Click" OnClientClick="return confirmAction('cancel');" />
