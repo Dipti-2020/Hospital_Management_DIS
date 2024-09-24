@@ -481,16 +481,9 @@ namespace CMS_Web
             {
                 int rowIndex = e.RowIndex;
                 int PaymentID = Convert.ToInt32(PaymentGridView.DataKeys[rowIndex].Value);
+                //int TreatmentID = Convert.ToInt32(PaymentGridView.DataKeys[rowIndex]["TreatmentDetailsID"]);
                 add_PaymentBL.DeletePaymentDetailsBL(PaymentID);
-                if (ViewState["AppointmentID"] != null)
-                {
-                    int appointId = Convert.ToInt32(ViewState["AppointmentID"]);
-                    ShowGridViewDetails(appointId);
-                }
-                else
-                {
-                    Response.Write("<script>alert('Appointment ID is not available.');</script>");
-                }
+                //ShowGridViewDetails(TreatmentID);
             }
             catch (Exception ex)
             {
@@ -498,54 +491,11 @@ namespace CMS_Web
             }
         }
 
-        //protected void txtTax_TextChanged(object sender, EventArgs e)
-        //{
-        //    decimal taxRate = 0;
-        //    decimal totalAmount = 0;
-
-        //    if (decimal.TryParse(txtTax.Text, out taxRate))
-        //    {
-        //        taxRate = taxRate / 100;
-        //    }
-        //    else
-        //    {
-        //        txtTaxAmt.Text = "0.00";
-        //        return;
-        //    }
-
-        //    if (decimal.TryParse(txtAmount.Text, out totalAmount))
-        //    {
-        //        decimal taxAmount = totalAmount * taxRate;
-        //        txtTaxAmt.Text = taxAmount.ToString("0.00");
-
-        //        decimal Tamt = 0;
-        //        Tamt = Convert.ToDecimal(txtTaxAmt.Text) + Convert.ToDecimal(txtAmount.Text);
-        //        txtInstallmentAmount.Text = Tamt.ToString();
-              
-        //    }
-        //    else
-        //    {
-        //        txtTaxAmt.Text = "0.00";
-        //    }
-        //}
         public bool ValidateInput()
         {
             bool isValid = true;
             lblError.Text = "";
-            //if (!string.IsNullOrWhiteSpace(txtTax.Text))
-            //{
-            //    if (!decimal.TryParse(txtTax.Text, out decimal tax))
-            //    {
-            //        isValid = false;
-            //        lblError.Text += "Please enter a valid tax percentage.<br/>";
-            //    }
-            //}
-            //if (ddPlanName.SelectedIndex <= 0)
-            //{
-            //    isValid = false;
-            //    lblError.Text += "Please select the Installment Plan Name.<br/>";
-            //}
-
+            
             if (string.IsNullOrWhiteSpace(txtDate.Text))
             {
                 isValid = false;

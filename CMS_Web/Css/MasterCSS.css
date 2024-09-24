@@ -174,11 +174,32 @@ footer {
     /*background-color: #353333;*/
     background-color: #d6eafc;
     color: white;
-    margin:0;
+    margin: 0;
     padding: 0;
     box-sizing: border-box;
     height: 50px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
 }
+
+/*footer {
+    display: flex;*/
+    /*justify-content: space-between;*/
+    /*text-align: center;*/
+    /*background-color: #353333;*/
+    /*background-color: #d6eafc;
+    color: white;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    height: 50px;
+    position: fixed;*/ /* Or use 'sticky' */
+    /*bottom: 0;
+    left: 0;
+    right: 0;
+}*/
 p {
     color: black;
     font-weight: bold;

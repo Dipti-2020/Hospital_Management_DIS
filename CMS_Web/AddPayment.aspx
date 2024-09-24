@@ -161,7 +161,7 @@
             <asp:Label ID="lblGridView" runat="server" Text="VIEW DETAILS" CssClass="HeadingLabel"></asp:Label>
 
             <asp:GridView ID="PaymentGridView" runat="server" CssClass="p-5 table table-bordered table-striped" DataKeyNames="PaymentID"
-                AutoGenerateColumns="False" OnRowCommand="PaymentGridView_RowCommand" Width="100%">
+                AutoGenerateColumns="False" OnRowCommand="PaymentGridView_RowCommand" Width="100%" OnRowDeleting="PaymentGridView_RowDeleting">
                 <Columns>
 
                     <asp:TemplateField HeaderText="Patient Name">
@@ -233,9 +233,9 @@
                             <asp:LinkButton ID="btnView" runat="server" CommandName="View" CommandArgument='<%# Eval("PaymentID") %>'>View</asp:LinkButton>
                             &nbsp;|&nbsp;
                             <asp:LinkButton ID="btnEdit" runat="server" CommandName="Change" CommandArgument='<%# Eval("PaymentID") %>'>Edit</asp:LinkButton>
-                            <%--&nbsp;|&nbsp;
+                            &nbsp;|&nbsp;
                             <asp:LinkButton ID="btnDelete" runat="server" CommandName="Delete">Delete</asp:LinkButton>
-                            &nbsp;&nbsp;--%>
+                            &nbsp;&nbsp;
                         </ItemTemplate>
                         <ItemStyle HorizontalAlign="Center" />
                     </asp:TemplateField>

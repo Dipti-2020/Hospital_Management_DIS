@@ -5,6 +5,9 @@
     <link href="Css/CommonCss.css" rel="stylesheet" />
     <link href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css" rel="stylesheet">
     <script src="Scripts/DataTables/jquery.dataTables.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
     <script src="Scripts/jquery-3.4.1.min.js"></script>
     <script>
         // Handle button click to show modal
@@ -13,6 +16,14 @@
             var fileUrl = $(this).data('url');
             $('#docIframe').attr('src', fileUrl);
             $('#docModal').modal('show');
+        });
+       
+        $(document).ready(function () {
+            $('#docModal').on('hidden.bs.modal', function () {
+                setTimeout(function () {
+                    window.location.reload();
+                }, 50); // Adjust the timeout duration as needed
+            });
         });
     </script>
 </asp:Content>
@@ -157,8 +168,7 @@
                             </button>
                         </div>
                         <div class="modal-body">
-
-                            <iframe id="docIframe" src="" style="width: 100%; height: 600px;" frameborder="0"></iframe>
+                            <iframe id="docIframe" src="" style="width: 100%; height: 400px;" frameborder="0"></iframe>
                         </div>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>

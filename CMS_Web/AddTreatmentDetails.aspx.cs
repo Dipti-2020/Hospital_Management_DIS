@@ -737,5 +737,10 @@ namespace CMS_Web
                 txtTotalAmt.Text = totalAmount.ToString("0.00"); 
             }
         }
+
+        protected void btnUpload_Click(object sender, EventArgs e)
+        {
+            Response.Redirect("Upload_Patient_Documents.aspx");
+        }
     }
 }

@@ -264,7 +264,7 @@ namespace CMS_Web
             }
             if (rbtnNo.Checked == true)
             {
-                txtIfYes.Visible = true;
+                txtIfYes.Visible = false;
             }
             if (rbtnVisitNo.Checked == true)
             {

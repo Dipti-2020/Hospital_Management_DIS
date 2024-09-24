@@ -274,10 +274,7 @@ namespace CMS_Web
 
         protected void ddVFolder_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (IsPostBack)
-            {
                 int patientId;
-                // Get patientId from lblPatientId
                 if (int.TryParse(lblPatientId.Text, out patientId))
                 {
                     int documentTypeId = int.Parse(ddVDocType.SelectedValue);
@@ -302,10 +299,8 @@ namespace CMS_Web
                 }
                 else
                 {
-                    // Handle the case where patientId is not valid
                     litFileLinks.Text = "<div>No files found. Please ensure a patient is selected.</div>";
                 }
-            }
         }
 
         protected void ddDType_SelectedIndexChanged(object sender, EventArgs e)
