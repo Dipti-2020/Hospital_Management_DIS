@@ -26,6 +26,25 @@
             });
         });
     </script>
+    <style>
+        body, .modal-title, .modal-body {
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .modal-title {
+            font-weight: bold;
+            font-size: 16px;
+            color: #dd449b;
+            background-color: #dd449b;
+            color: white;
+        }
+
+        .modal-header {
+            background-color: #dd449b; /* Background color for the header */
+            color: white; /* Text color for the header */
+            padding: 15px;
+        }
+    </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="container p-3">
