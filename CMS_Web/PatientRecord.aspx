@@ -34,6 +34,13 @@
             height: auto;
         }
 
+        .container {
+            display: flex;
+            flex-direction: column;
+            min-height: 80vh; /* Ensure it takes full height */
+            padding-top: 30px;
+        }
+
         .logo-container {
             display: flex;
             flex-direction: column;
@@ -70,32 +77,6 @@
                 font-weight: normal;
             }
 
-        .receipt-footer {
-            text-align: center;
-            padding: 10px; /* Padding inside the footer */
-            background-color: #f9f9f9; /* Background color of the footer */
-            border-top: 1px solid #ddd; /* Border on top of the footer */
-            margin-bottom: 10px;
-        }
-
-        /* Centered content inside the footer */
-        .footer-content {
-            display: flex;
-            justify-content: center;
-        }
-
-        /* Footer content styling */
-        .footer-Center {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-            .footer-Center p {
-                margin: 0; /* Margin around paragraphs */
-                font-size: 12px; /* Font size for footer text */
-                justify-content: center;
-            }
-
         .custom-spacing {
             margin-top: 30px; /* Adjust this value as needed */
         }
@@ -123,6 +104,14 @@
 
             tr {
                 border-bottom: 1px solid #dee2e6; /* Add bottom border for rows */
+            }
+
+            .container {
+                display: flex;
+                flex-direction: column;
+                min-height: 80vh; /* Ensure it takes full height */
+                padding-top: 40px;
+                margin-top: 30px;
             }
 
             .print-button {
@@ -194,7 +183,7 @@
             printWindow.document.write('.contact-info { text-align: left; }');
             printWindow.document.write('.address { text-align: right; }');
             printWindow.document.write('.contact-info p, .address p { margin: 0; font-weight: normal; }');
-            printWindow.document.write('.receipt-footer { margin-bottom:10px;}');
+            printWindow.document.write('.container { padding-top: 40px; margin-top: 60px; }');
             printWindow.document.write('</style>');
             printWindow.document.write('</head><body>');
             printWindow.document.write(printContent);
@@ -476,25 +465,28 @@ treatment, will not hold either the treating doctor or the hospital authority re
                     <asp:Label ID="lblPoint4" runat="server" Text="4. I am willing to undergo the treatment"></asp:Label>
                 </div>
             </div>
-            <div class="row mb-5">
+            <div class="row mb-2">
                 <div class="col">
                     <asp:Label ID="lblPoint5" runat="server" Text="I hereby specify that the medical information provided to the doctor is the best of my knowledge"></asp:Label>
                 </div>
             </div>
-            <div class="row mb-2 custom-spacing">
-                <div class="col text-lg-start">
-                    <asp:Label ID="lblPoint6" runat="server" Text="Signature"></asp:Label>
+            <div class="container">
+
+                <div class="row mb-2 custom-spacing">
+                    <div class="col text-lg-start">
+                        <asp:Label ID="lblPoint6" runat="server" Text="Signature" Font-Bold="true"></asp:Label>
+                    </div>
+                    <div class="col text-end">
+                        <asp:Label ID="lblPoint7" runat="server" Text="Signature" Font-Bold="true"></asp:Label>
+                    </div>
                 </div>
-                <div class="col text-end">
-                    <asp:Label ID="lblPoint7" runat="server" Text="Signature"></asp:Label>
-                </div>
-            </div>
-            <div class="row mb-2">
-                <div class="col text-lg-start">
-                    <asp:Label ID="lblPoint8" runat="server" Text="(Doctor)"></asp:Label>
-                </div>
-                <div class="col text-end">
-                    <asp:Label ID="lblPoint9" runat="server" Text="(Parent/Guardian, if minor)"></asp:Label>
+                <div class="row mb-2">
+                    <div class="col text-lg-start">
+                        <asp:Label ID="lblPoint8" runat="server" Text="(Doctor)"></asp:Label>
+                    </div>
+                    <div class="col text-end">
+                        <asp:Label ID="lblPoint9" runat="server" Text="(Parent/Guardian, if minor)"></asp:Label>
+                    </div>
                 </div>
             </div>
         </asp:Panel>
