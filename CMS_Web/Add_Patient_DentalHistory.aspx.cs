@@ -95,7 +95,8 @@ namespace CMS_Web
                     add_Patient_Dental.CreatedAt = DateTime.Now;
                     add_Patient.SavePatientDentalHistoryBL(add_Patient_Dental);
                     ClientScript.RegisterStartupScript(this.GetType(), "alert", "alert('Dental history saved successfully.');", true);
-                    ClearFormFields();
+                    //ClearFormFields();
+                    SetFieldsReadOnly();
                     btnSubmit.Text = "Edit";
                     btnSubmit.Enabled = false; // Disable Save button
                     btnEdit.Enabled = true;
@@ -106,7 +107,8 @@ namespace CMS_Web
                     add_Patient_Dental.UpdatedAt = DateTime.Now;
                     add_Patient.UpdatePatientDentalHistoryBL(add_Patient_Dental);
                     ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Dental history updated successfully!');", true);
-                    ClearFormFields();
+                    //ClearFormFields();
+                    SetFieldsReadOnly();
                     btnSubmit.Text = "Save";
                     btnSubmit.Enabled = false; // Enable Save button
                     btnEdit.Enabled = false;
@@ -119,6 +121,33 @@ namespace CMS_Web
             {
                 ClientScript.RegisterStartupScript(this.GetType(), "alert", "alert('Error: " + ex.Message + "');", true);
             }
+        }
+        private void SetFieldsReadOnly()
+        {
+            // Set all relevant fields to read-only
+            txtYes.ReadOnly = true;
+            txtIfYes.ReadOnly = true;
+            txtIfYesAbnormal.ReadOnly = true;
+            txtIfYesMedication.ReadOnly = true;
+            txtFollowing.ReadOnly = true;
+
+            // Set checkboxes and radio buttons to disabled
+            rbtnVisitYes.Enabled = false;
+            rbtnVisitNo.Enabled = false;
+            chkDiabetes.Enabled = false;
+            chkAlleries.Enabled = false;
+            chkAsthma.Enabled = false;
+            chkHypertension.Enabled = false;
+            chkPregnancy.Enabled = false;
+            chkOthers.Enabled = false;
+            chkCardiac.Enabled = false;
+            chkThyroid.Enabled = false;
+            rbtnYes.Enabled = false;
+            rbtnNo.Enabled = false;
+            rbtnAbnormalYes.Enabled = false;
+            rbtnAbnormalNo.Enabled = false;
+            rbtnMedicationYes.Enabled = false;
+            rbtnMedicationNo.Enabled = false;
         }
         private void ClearFormFields()
         {
@@ -248,7 +277,7 @@ namespace CMS_Web
             btnSubmit.Text = "Update";  // Change the button text to "Update"
             btnSubmit.Enabled = true;   // Enable Save button for updates
             btnEdit.Enabled = false;    // Disable Edit button
-
+            SetFieldsEditable();
             // Optionally, make fields editable if they are not already
             txtYes.Visible = true;
             txtIfYes.Visible = true;
@@ -270,6 +299,32 @@ namespace CMS_Web
             {
                 txtYes.Visible = false;
             }
+        }
+        private void SetFieldsEditable()
+        {
+            txtYes.ReadOnly = false;
+            txtIfYes.ReadOnly = false;
+            txtIfYesAbnormal.ReadOnly = false;
+            txtIfYesMedication.ReadOnly = false;
+            txtFollowing.ReadOnly = false;
+
+            // Enable checkboxes and radio buttons
+            rbtnVisitYes.Enabled = true;
+            rbtnVisitNo.Enabled = true;
+            chkDiabetes.Enabled = true;
+            chkAlleries.Enabled = true;
+            chkAsthma.Enabled = true;
+            chkHypertension.Enabled = true;
+            chkPregnancy.Enabled = true;
+            chkOthers.Enabled = true;
+            chkCardiac.Enabled = true;
+            chkThyroid.Enabled = true;
+            rbtnYes.Enabled = true;
+            rbtnNo.Enabled = true;
+            rbtnAbnormalYes.Enabled = true;
+            rbtnAbnormalNo.Enabled = true;
+            rbtnMedicationYes.Enabled = true;
+            rbtnMedicationNo.Enabled = true;
         }
     }
 }

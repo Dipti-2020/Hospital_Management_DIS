@@ -75,8 +75,7 @@
             padding: 10px; /* Padding inside the footer */
             background-color: #f9f9f9; /* Background color of the footer */
             border-top: 1px solid #ddd; /* Border on top of the footer */
-            margin-bottom:10px;
-            
+            margin-bottom: 10px;
         }
 
         /* Centered content inside the footer */
@@ -96,6 +95,10 @@
                 font-size: 12px; /* Font size for footer text */
                 justify-content: center;
             }
+
+        .custom-spacing {
+            margin-top: 30px; /* Adjust this value as needed */
+        }
 
         @media print {
             table {
@@ -164,7 +167,6 @@
                 }
         }
     </style>
-
     <script type="text/javascript">
         function printReceipt() {
             // Get the content of the PrintPanel
@@ -204,7 +206,6 @@
             printWindow.print();
         }
 </script>
-
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="container p-3">
@@ -480,14 +481,7 @@ treatment, will not hold either the treating doctor or the hospital authority re
                     <asp:Label ID="lblPoint5" runat="server" Text="I hereby specify that the medical information provided to the doctor is the best of my knowledge"></asp:Label>
                 </div>
             </div>
-            <%--<div class="row mb-2">
-            </div>
-            <div class="row mb-2"></div>
-            <div class="row mb-2"></div>
-            <div class="row mb-2"></div>
-            <div class="row mb-2"></div>
-            <div class="row mb-2"></div>--%>
-            <div class="row mb-2 mt-5">
+            <div class="row mb-2 custom-spacing">
                 <div class="col text-lg-start">
                     <asp:Label ID="lblPoint6" runat="server" Text="Signature"></asp:Label>
                 </div>
@@ -503,15 +497,6 @@ treatment, will not hold either the treating doctor or the hospital authority re
                     <asp:Label ID="lblPoint9" runat="server" Text="(Parent/Guardian, if minor)"></asp:Label>
                 </div>
             </div>
-
-            <footer class="receipt-footer">
-                <div class="footer-content">
-                    <div class="footer-Center text-center">
-                        <p>Thank you for choosing Aura Dental Clinic, Saving Smiles! Enriching Lives <br />
-                        For any inquiries, please contact us at +91-9008509704 or mail us at docaura.dc@gmail.com</p>
-                    </div>
-                </div>
-            </footer>
         </asp:Panel>
     </div>
 
