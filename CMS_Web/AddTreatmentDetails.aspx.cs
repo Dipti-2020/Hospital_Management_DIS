@@ -41,9 +41,17 @@ namespace CMS_Web
                 {
                     ViewState["PatientId"] = pId;
                 }
-                if (int.TryParse(doctorId, out int dId))
+                //if (int.TryParse(doctorId, out int dId))
+                //{
+                //    ViewState["DoctorId"] = dId;
+                //}
+                if (!string.IsNullOrEmpty(doctorId))
                 {
-                    ViewState["DoctorId"] = dId;
+                    doctorId = doctorId.Trim(); // Clean any spaces
+                    if (int.TryParse(doctorId, out int dId))
+                    {
+                        ViewState["DoctorId"] = dId; // Ensure it stores only one ID
+                    }
                 }
                 BindTreatmentStatusDropdown();
                 BindTreatmentPlanDropdown();

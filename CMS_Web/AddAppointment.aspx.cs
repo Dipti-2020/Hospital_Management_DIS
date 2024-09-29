@@ -282,7 +282,7 @@ namespace CMS_Web
                 string doctorId = row["DoctorId"].ToString();
                 string treatmentplanId= row["TreatmentNameID"].ToString();
 
-                string url = $"AddTreatmentDetails.aspx?AppointmentID={appointmentID}&PatientName={HttpUtility.UrlEncode(patientName)}&DoctorName={HttpUtility.UrlEncode(doctorName)}&PatientId={HttpUtility.UrlEncode(patientId)}&DoctorId={HttpUtility.UrlEncode(doctorId)}&DoctorId={HttpUtility.UrlEncode(doctorId)}&TreatmentPlanName={HttpUtility.UrlEncode(treatmentplan)}&TreatmentNameID={HttpUtility.UrlEncode(treatmentplanId)}";
+                string url = $"AddTreatmentDetails.aspx?AppointmentID={appointmentID}&PatientName={HttpUtility.UrlEncode(patientName)}&DoctorName={HttpUtility.UrlEncode(doctorName)}&PatientId={HttpUtility.UrlEncode(patientId)}&DoctorId={HttpUtility.UrlEncode(doctorId)}&TreatmentPlanName={HttpUtility.UrlEncode(treatmentplan)}&TreatmentNameID={HttpUtility.UrlEncode(treatmentplanId)}";
                 Response.Redirect(url);
             }
             else
