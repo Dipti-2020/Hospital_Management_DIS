@@ -146,6 +146,19 @@ namespace CMS_BusinessLogic
             }
             return appointmentDetails;
         }
+        public bool CheckDoctorAvailability(int doctorId, DateTime appointmentDate, TimeSpan startTime, TimeSpan endTime)
+        {
+            Add_AppointmentDL appointmentDL = new Add_AppointmentDL();
+            try
+            {
+                return appointmentDL.CheckDoctorAvailability(doctorId, appointmentDate, startTime, endTime);
+            }
+            catch (Exception ex)
+            {
+                // Log exception
+                throw new Exception("Error checking doctor's availability: " + ex.Message);
+            }
+        }
         public DataSet ViewAppointmentInfoBL(int AppointmentId)
         {
             DataSet ds_grid = new DataSet();

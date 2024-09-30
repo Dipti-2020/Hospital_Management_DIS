@@ -43,7 +43,6 @@ namespace CMS_Web
                         Response.Write("<script>alert('Patient ID not found. Please search for a patient first.');</script>");
                         return;
                     }
-                    //appointment_Entity.patientID = Convert.ToInt32(lblPatientId.Text);
                     appointment_Entity.patientID = Convert.ToInt32(ddPName.SelectedValue);
                     appointment_Entity.BranchLocation = ddBName.SelectedValue;
                     appointment_Entity.FirstName = ddPName.SelectedValue;
@@ -56,6 +55,13 @@ namespace CMS_Web
                     appointment_Entity.CreatedBy = "admin";
                     lblPatientId.Text = ddPName.SelectedValue;
                     appointment_Entity.TreatmentStatus = string.IsNullOrEmpty(appointment_Entity.TreatmentStatus) ? "No treatment details" : appointment_Entity.TreatmentStatus;
+                    bool isAvailable = appointment_BL.CheckDoctorAvailability(appointment_Entity.DoctorInChargeID, appointment_Entity.AppointmentDate, appointment_Entity.StartTime, appointment_Entity.EndTime);
+                    if (!isAvailable)
+                    {
+                        Response.Write("<script>alert('This doctor is already booked for the selected date and time. Please choose another time.');</script>");
+                        return;
+                    }
+
                     if (btnSave.Text == "Save")
                     {
                         appointment_Entity.CreatedDate = DateTime.Now;
@@ -73,9 +79,8 @@ namespace CMS_Web
                         btnSearch.Enabled = true;
                     }
                     clearForm();
-                    //txtSearch.ReadOnly = false;
                     ShowGridViewDetails();
-                    
+                  
                 }
                 catch (Exception ex)
                 {
@@ -119,7 +124,11 @@ namespace CMS_Web
                 DentistDD.Dispose();
             }
         }
-
+        /// <summary>
+        /// Function used to bind the branch dropdown
+        /// Created By:Diptimayee
+        /// Created On:24/07/2024
+        /// </summary>
         public void BindBranchDropdown()
         {
             DataSet BranchDD = new DataSet();
@@ -151,6 +160,11 @@ namespace CMS_Web
                 BranchDD.Dispose();
             }
         }
+        /// <summary>
+        /// Function used to bind the treatment details dropdown
+        /// Created By:Diptimayee
+        /// Created On:24/07/2024
+        /// </summary>
         public void BindTreatmentDetailsDrodown()
         {
             DataSet ds_Details = new DataSet();
@@ -213,7 +227,13 @@ namespace CMS_Web
             AppointmentGridView.DataBind();
             AppointmentGridView.UseAccessibleHeader = true;
         }
-
+        /// <summary>
+        /// Function used to search the patient by contact no
+        /// Created By:Diptimayee
+        /// Created On:24/07/2024
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         protected void btnSearch_Click(object sender, EventArgs e)
         {
             string contactNumber = txtSearch.Text.Trim();
@@ -232,6 +252,12 @@ namespace CMS_Web
                 Response.Write("<script>alert('An error occurred: " + ex.Message + "');</script>");
             }
         }
+        /// <summary>
+        /// Function used to bind the patient name
+        /// Created By:Diptimayee
+        /// Created On:24/07/2024
+        /// </summary>
+        /// <param name="ContactNo"></param>
         public void BindPatientNameDrodown(string ContactNo)
         {
             DataSet ds_Details = new DataSet();
@@ -240,8 +266,8 @@ namespace CMS_Web
             {
                 ds_Details = appointment_BL.GetPatientByContactNumberBL(ContactNo);
                 ddPName.DataSource = ds_Details;
-                ddPName.DataTextField = "FullName"; // Display full name
-                ddPName.DataValueField = "PatientID"; // Store Patient ID
+                ddPName.DataTextField = "FullName"; 
+                ddPName.DataValueField = "PatientID"; 
                 ddPName.DataBind();
                 ddPName.Items.Insert(0, new ListItem("Select Patient Name", ""));
             }
@@ -256,16 +282,29 @@ namespace CMS_Web
         }
         private void ClearPatientInfo()
         {
-            // Clear dropdown and other patient-related fields
             ddPName.Items.Clear();
             ddPName.Items.Insert(0, new ListItem("Select Patient Name", ""));
             lblPatientId.Text = "";
-            
+           
         }
+        /// <summary>
+        /// Function to redierct the add patient screen
+        /// Created By:Diptimayee
+        /// Created On:24/07/2024
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         protected void btnAddPatient_Click(object sender, EventArgs e)
         {
             Response.Redirect("AddPatients.aspx");
         }
+        /// <summary>
+        /// Function used to go to the treatment screen
+        /// Created By:Diptimayee
+        /// Created On:24/07/2024
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         protected void btnTreatmentDetails_Click(object sender, EventArgs e)
         {
             Add_Appointment_BL add = new Add_Appointment_BL();
@@ -290,7 +329,13 @@ namespace CMS_Web
                 Response.Write("<script>alert('No details found for the selected appointment.');</script>");
             }
         }
-
+        /// <summary>
+        /// Function used to clear the field
+        /// Created By:Diptimayee
+        /// Created On:24/07/2024
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         protected void btnCancel_Click(object sender, EventArgs e)
         {
             clearForm();

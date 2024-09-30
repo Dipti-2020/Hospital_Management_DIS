@@ -27,6 +27,7 @@ namespace CMS_Web
                 txtNewFolder.Visible = false;
                 ddVDocType.Enabled= false;
                 ddVFolder.Enabled= false;
+                SetFieldsEditable(false);
             }
         }
 
@@ -45,6 +46,10 @@ namespace CMS_Web
                 {
                     // Assuming the PatientID is in the first row and you are using a dropdown to select the patient
                     lblPatientId.Text = patientData.Tables[0].Rows[0]["PatientID"].ToString(); // Store PatientID in label
+                }
+                else
+                {
+                    Response.Write("<script>alert('Patient does not exist.');</script>");
                 }
             }
             catch (Exception ex)
@@ -359,8 +364,25 @@ namespace CMS_Web
                 ddVDocType.Enabled = true;
                 ddVFolder.Enabled = true;
             }
+            if (!string.IsNullOrEmpty(ddPName.SelectedValue))
+            {
+                SetFieldsEditable(true);
+            }
+            else
+            {
+                SetFieldsEditable(false);
+            }
         }
-
+        private void SetFieldsEditable(bool isEditable)
+        {
+            ddDType.Enabled = isEditable;
+            //ddExistingFolder.Enabled = isEditable;
+            //txtNewFolder.Enabled = isEditable;
+            txtDocDate.Enabled = isEditable;
+            txtDocName.Enabled = isEditable;
+            //rbNewFolder.Enabled = isEditable;
+            //rbExistingFolder.Enabled = isEditable;
+        }
         public bool ValidateInput()
         {
             lblError.Text = string.Empty;

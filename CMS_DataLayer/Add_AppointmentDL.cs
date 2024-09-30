@@ -303,6 +303,40 @@ namespace CMS_DataLayer
                 }
             }
         }
+        public bool CheckDoctorAvailability(int doctorId, DateTime appointmentDate, TimeSpan startTime, TimeSpan endTime)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("IsDoctorAvailable", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@doctorId", doctorId);
+                    cmd.Parameters.AddWithValue("@appointmentDate", appointmentDate);
+                    cmd.Parameters.AddWithValue("@startTime", startTime);
+                    cmd.Parameters.AddWithValue("@endTime", endTime);
+                    using (var reader = cmd.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            string availabilityMessage = reader.GetString(0);
+                            return availabilityMessage == "Doctor is available"; // Return true if the message indicates availability
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw (ex);
+                }
+                //finally
+                //{
+                //    connection.Dispose();
+                //}
+            }
+            return false;
+        }
         /// <summary>
         /// This function is used to show the grid view details
         /// Created By:Diptimayee
