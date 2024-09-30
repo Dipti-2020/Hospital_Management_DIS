@@ -41,7 +41,9 @@
                     <div class="col-lg-1">
                         <asp:Button ID="btnSearch" runat="server" Text="Search" class="form-group btnStyle" OnClick="btnSearch_Click" />
                     </div>
-
+                    <div class="col-lg-3">
+                        <asp:Label ID="lblShow" runat="server" ForeColor="Red"></asp:Label>
+                    </div>
                     <div class="col text-end">
                         <asp:Button ID="btnAddPatient" runat="server" Text="Add New Patient" class="form-group btnStyle" Width="150px" OnClick="btnAddPatient_Click" />
                     </div>
@@ -58,7 +60,7 @@
                     </div>
                     <div class="col-lg-4">
                         <%--<asp:TextBox ID="txtFName" runat="server" CssClass="form-control textboxCss"></asp:TextBox>--%>
-                        <asp:DropDownList ID="ddPName" runat="server" data-toggle="dropdown" CssClass="form-control form-select textboxCss" AutoPostBack="true" OnSelectedIndexChanged="ddPName_SelectedIndexChanged" ></asp:DropDownList>
+                        <asp:DropDownList ID="ddPName" runat="server" data-toggle="dropdown" CssClass="form-control form-select textboxCss" AutoPostBack="true" OnSelectedIndexChanged="ddPName_SelectedIndexChanged"></asp:DropDownList>
                     </div>
 
                 </div>
@@ -71,7 +73,7 @@
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
-                        <asp:Label ID="lblDate" runat="server" Text="Date"></asp:Label>
+                        <asp:Label ID="lblDate" runat="server" Text="Date:"></asp:Label>
                     </div>
                     <div class="col-lg-2">
                         <asp:TextBox ID="txtDate" runat="server" TextMode="Date" CssClass="form-control textboxCss"></asp:TextBox>
@@ -89,7 +91,7 @@
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
-                        <asp:Label ID="lblStartTime" runat="server" Text="Start Time"></asp:Label>
+                        <asp:Label ID="lblStartTime" runat="server" Text="Start Time:"></asp:Label>
                     </div>
                     <div class="col-lg-2">
                         <asp:TextBox ID="txtStartTime" runat="server" TextMode="Time" CssClass="form-control textboxCss" AutoPostBack="true" OnTextChanged="txtStartTime_TextChanged"></asp:TextBox>
@@ -108,7 +110,7 @@
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
-                        <asp:Label ID="lblEndTime" runat="server" Text="End Time"></asp:Label>
+                        <asp:Label ID="lblEndTime" runat="server" Text="End Time:"></asp:Label>
                     </div>
                     <div class="col-lg-2">
                         <asp:TextBox ID="txtEndTime" runat="server" TextMode="Time" CssClass="form-control textboxCss"></asp:TextBox>
@@ -116,7 +118,7 @@
                     <div class="col-lg-2">
                     </div>
                     <div class="col-lg-2">
-                        <asp:Label ID="lblDentist" runat="server" Text="Doctor In-charge"></asp:Label>
+                        <asp:Label ID="lblDentist" runat="server" Text="Doctor In-charge:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:DropDownList ID="ddDoctor" runat="server" data-toggle="dropdown" CssClass="form-control form-select textboxCss"></asp:DropDownList>
@@ -202,7 +204,7 @@
                             &nbsp;|&nbsp;
                             <asp:LinkButton ID="btnEdit" runat="server" CommandName="EditInfo" CommandArgument='<%# Eval("AppointmentID") %>'>Edit</asp:LinkButton>
                             &nbsp;|&nbsp;
-                            <asp:LinkButton ID="btnDelete" runat="server" CommandName="Delete">Delete</asp:LinkButton>
+                            <asp:LinkButton ID="btnDelete" runat="server" CommandName="Delete" OnClientClick="return confirm('Are you sure you want to delete this record?');">Delete</asp:LinkButton>
                         </ItemTemplate>
                         <ItemStyle HorizontalAlign="Center" />
                     </asp:TemplateField>

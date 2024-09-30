@@ -234,7 +234,7 @@
                             &nbsp;|&nbsp;
                             <asp:LinkButton ID="btnEdit" runat="server" CommandName="Change" CommandArgument='<%# Eval("PaymentID") %>'>Edit</asp:LinkButton>
                             &nbsp;|&nbsp;
-                            <asp:LinkButton ID="btnDelete" runat="server" CommandName="Delete">Delete</asp:LinkButton>
+                            <asp:LinkButton ID="btnDelete" runat="server" CommandName="Delete" OnClientClick="return confirm('Are you sure you want to delete this record?');">Delete</asp:LinkButton>
                             &nbsp;&nbsp;
                         </ItemTemplate>
                         <ItemStyle HorizontalAlign="Center" />

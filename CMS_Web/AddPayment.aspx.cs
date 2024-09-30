@@ -233,6 +233,19 @@ namespace CMS_Web
                         entity.InstallmentPlanID = Convert.ToInt32(ddPlanName.SelectedValue);
                         entity.AmountPaid = Convert.ToDecimal(txtInstallmentAmount.Text);
                     }
+                    if (entity.AmountPaid <= 0)
+                    {
+                        lblError.Text = "Paid amount must be greater than zero.";
+                        lblError.Visible = true;
+                        return;
+                    }
+
+                    if (entity.AmountPaid >= entity.TotalAmountToPay)
+                    {
+                        lblError.Text = "Paid amount cannot exceed the amount to be pay.";
+                        lblError.Visible = true;
+                        return;
+                    }
 
                     entity.PaymentMethodID = Convert.ToInt32(ddPMethod.SelectedValue);
                     entity.TransactionNumber = txtTransactionNo.Text;
@@ -252,7 +265,7 @@ namespace CMS_Web
                         entity.PaymentDate = DateTime.Parse(txtDate.Text);
                         if (entity.PaymentDate <= appointmentDate)
                         {
-                            lblError.Text = "Visit date must be after the appointment date.";
+                            lblError.Text = "Payment date must be same or after the appointment date.";
                             lblError.Visible = true;
                             return;
                         }

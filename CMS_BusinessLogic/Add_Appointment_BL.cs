@@ -159,6 +159,20 @@ namespace CMS_BusinessLogic
                 throw new Exception("Error checking doctor's availability: " + ex.Message);
             }
         }
+        public bool CheckPatientExistenceBL(string contactNumber)
+        {
+            Add_AppointmentDL appointmentDL = new Add_AppointmentDL();
+            try
+            {
+                return appointmentDL.CheckPatientExistence(contactNumber);
+            }
+            catch (Exception ex)
+            {
+                // Log exception
+                throw new Exception("Error checking patient's existence: " + ex.Message);
+            }
+        }
+
         public DataSet ViewAppointmentInfoBL(int AppointmentId)
         {
             DataSet ds_grid = new DataSet();

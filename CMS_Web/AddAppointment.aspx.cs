@@ -244,7 +244,17 @@ namespace CMS_Web
             }
             try
             {
-                BindPatientNameDrodown(contactNumber);
+                Add_Appointment_BL appointment_BL= new Add_Appointment_BL();
+                bool patientExists = appointment_BL.CheckPatientExistenceBL(contactNumber);
+
+                if (!patientExists)
+                {
+                    lblShow.Text = "Patient doesn't exist.";
+                }
+                else
+                {
+                    BindPatientNameDrodown(contactNumber);
+                }
                 
             }
             catch (Exception ex)

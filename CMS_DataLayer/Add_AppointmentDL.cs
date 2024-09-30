@@ -337,6 +337,35 @@ namespace CMS_DataLayer
             }
             return false;
         }
+        public bool CheckPatientExistence(string contactNumber)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Check_ContactNo_Exist", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@p_ConatctNo", contactNumber);
+
+                    using (var reader = cmd.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            int patientExists = reader.GetInt32(0);
+                            return patientExists > 0; // Return true if the count is greater than 0
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw ex; // Optionally log the exception or handle it accordingly
+                }
+            }
+            return false;
+        }
+
         /// <summary>
         /// This function is used to show the grid view details
         /// Created By:Diptimayee
