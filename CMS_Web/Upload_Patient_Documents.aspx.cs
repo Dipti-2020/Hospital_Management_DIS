@@ -41,15 +41,25 @@ namespace CMS_Web
             }
             try
             {
-                DataSet patientData=BindPatientNameDrodown(contactNumber);
-                if (patientData != null && patientData.Tables.Count > 0 && patientData.Tables[0].Rows.Count > 0)
+                Upload_Patient_Document_BL upload =new Upload_Patient_Document_BL();
+                bool patientExists =upload.CheckPatientExistenceBL(contactNumber);
+                if (!patientExists)
                 {
-                    // Assuming the PatientID is in the first row and you are using a dropdown to select the patient
-                    lblPatientId.Text = patientData.Tables[0].Rows[0]["PatientID"].ToString(); // Store PatientID in label
+                    lblShow.Text = "Patient doesn't exist.";
                 }
                 else
                 {
-                    Response.Write("<script>alert('Patient does not exist.');</script>");
+                    BindPatientNameDrodown(contactNumber);
+                    //DataSet patientData = BindPatientNameDrodown(contactNumber);
+                    //if (patientData != null && patientData.Tables.Count > 0 && patientData.Tables[0].Rows.Count > 0)
+                    //{
+                    //    // Assuming the PatientID is in the first row and you are using a dropdown to select the patient
+                    //    lblPatientId.Text = patientData.Tables[0].Rows[0]["PatientID"].ToString(); // Store PatientID in label
+                    //}
+                    //else
+                    //{
+                    //    Response.Write("<script>alert('Patient does not exist.');</script>");
+                    //}
                 }
             }
             catch (Exception ex)
@@ -180,8 +190,9 @@ namespace CMS_Web
             ddExistingFolder.SelectedIndex = -1;
             ddPName.SelectedIndex = -1;
             txtDocName.Text = "";
-            //lblError.Text = "";
+            lblError.Text = "";
             //lblError.Visible = false;
+            lblShow.Text = "";
         }
         public DataSet BindPatientNameDrodown(string ContactNo)
         {

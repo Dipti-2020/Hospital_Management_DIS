@@ -303,9 +303,10 @@ namespace CMS_DataLayer
                 }
             }
         }
-        public bool CheckDoctorAvailability(int doctorId, DateTime appointmentDate, TimeSpan startTime, TimeSpan endTime)
+        public int CheckDoctorAvailability(int doctorId, DateTime appointmentDate, TimeSpan startTime, TimeSpan endTime)
         {
             BaseRepository baserepo = new BaseRepository();
+            int count = 0;
             using (var connection = baserepo.GetDBConnection())
             {
                 try
@@ -313,18 +314,26 @@ namespace CMS_DataLayer
                     connection.Open();
                     MySqlCommand cmd = new MySqlCommand("IsDoctorAvailable", connection);
                     cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.Parameters.AddWithValue("@doctorId", doctorId);
-                    cmd.Parameters.AddWithValue("@appointmentDate", appointmentDate);
-                    cmd.Parameters.AddWithValue("@startTime", startTime);
-                    cmd.Parameters.AddWithValue("@endTime", endTime);
-                    using (var reader = cmd.ExecuteReader())
+                    cmd.Parameters.AddWithValue("@p_doctorId", doctorId);
+                    cmd.Parameters.AddWithValue("@p_appointmentDate", appointmentDate);
+                    cmd.Parameters.AddWithValue("@p_st", startTime);
+                    cmd.Parameters.AddWithValue("@p_et", endTime);
+                    using (MySqlDataReader reader = cmd.ExecuteReader())
                     {
                         if (reader.Read())
                         {
-                            string availabilityMessage = reader.GetString(0);
-                            return availabilityMessage == "Doctor is available"; // Return true if the message indicates availability
+                            count = reader.GetInt32(0);
                         }
                     }
+                    //using (var reader = cmd.ExecuteReader())
+                    //{
+                    //    if (reader.Read())
+                    //    {
+                    //        string availabilityMessage = reader.GetString(0);
+                    //        return availabilityMessage == "Doctor is available"; // Return true if the message indicates availability
+                    //    }
+                    //}
+                    return count;
                 }
                 catch (Exception ex)
                 {
@@ -335,8 +344,11 @@ namespace CMS_DataLayer
                 //    connection.Dispose();
                 //}
             }
-            return false;
+            //return false;
         }
+
+
+        
         public bool CheckPatientExistence(string contactNumber)
         {
             BaseRepository baserepo = new BaseRepository();

@@ -101,6 +101,19 @@ namespace CMS_BusinessLogic
             }
             return ds;
         }
+        public bool CheckPatientExistenceBL(string contactNumber)
+        {
+            Upload_Patient_Document_DL upload_Patient = new Upload_Patient_Document_DL();
+            try
+            {
+                return upload_Patient.CheckPatientExistence(contactNumber);
+            }
+            catch (Exception ex)
+            {
+                // Log exception
+                throw new Exception("Error checking patient's existence: " + ex.Message);
+            }
+        }
         /// <summary>
         /// This function used to get the file details
         /// </summary>

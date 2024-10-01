@@ -5,7 +5,7 @@
     <link href="Css/CommonCss.css" rel="stylesheet" />
     <link href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css" rel="stylesheet">
     <script src="Scripts/DataTables/jquery.dataTables.min.js"></script>
-   <%-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <%-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>--%>
 
     <script src="Scripts/jquery-3.4.1.min.js"></script>
@@ -17,7 +17,7 @@
             $('#docIframe').attr('src', fileUrl);
             $('#docModal').modal('show');
         });
-       
+
         $(document).ready(function () {
             $('#docModal').on('hidden.bs.modal', function () {
                 setTimeout(function () {
@@ -55,7 +55,7 @@
                     <div class="col-lg-2">
                         <asp:Label ID="lblSearch" runat="server" Text="Search for Patient: <span style='color:red'>*</span>"></asp:Label>
                     </div>
-                    <div class="col-lg-3">
+                    <div class="col-lg-2">
                         <asp:TextBox ID="txtSearch" runat="server" CssClass="form-control textboxCss" Placeholder="Enter Mobile Number" MaxLength="10"></asp:TextBox>
                         <asp:RegularExpressionValidator ID="revNumber" runat="server" ControlToValidate="txtSearch" ErrorMessage="Please enter a valid 10-digit mobile number." ValidationExpression="^\d{10}$" Display="Dynamic" ForeColor="Red"></asp:RegularExpressionValidator>
                     </div>
@@ -63,9 +63,12 @@
                         <asp:Button ID="btnSearch" runat="server" Text="Search" class="form-group btnStyle" OnClick="btnSearch_Click" />
                     </div>
                     <div class="col-lg-2">
+                        <asp:Label ID="lblShow" runat="server" ForeColor="Red"></asp:Label>
+                    </div>
+                    <div class="col-lg-2">
                         <asp:Label ID="lblFName" runat="server" Text="Patient Name:<span style='color:red'>*</span>"></asp:Label>
                     </div>
-                    <div class="col-lg-4">
+                    <div class="col-lg-3">
                         <%--<asp:TextBox ID="txtFName" runat="server" CssClass="form-control textboxCss"></asp:TextBox>--%>
                         <asp:DropDownList ID="ddPName" runat="server" data-toggle="dropdown" CssClass="form-control form-select textboxCss" AutoPostBack="true" OnSelectedIndexChanged="ddPName_SelectedIndexChanged"></asp:DropDownList>
                     </div>

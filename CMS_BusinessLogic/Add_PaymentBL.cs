@@ -186,11 +186,11 @@ namespace CMS_BusinessLogic
         /// Created On:06/08/2024
         /// </summary>
         /// <returns></returns>
-        public DataSet ShowGridViewDetailsBL(int PaymentId)
+        public DataSet ShowGridViewDetailsBL()
         {
             DataSet ds_grid = new DataSet();
             Add_PaymentDL paymentDL = new Add_PaymentDL();
-            ds_grid = paymentDL.ShowGridViewDetailsDL(PaymentId);
+            ds_grid = paymentDL.ShowGridViewDetailsDL();
             return ds_grid;
         }
     }

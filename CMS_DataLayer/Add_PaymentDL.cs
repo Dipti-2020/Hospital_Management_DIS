@@ -329,7 +329,7 @@ namespace CMS_DataLayer
         /// Created date:06/08/2024
         /// </summary>
         /// <returns></returns>
-        public DataSet ShowGridViewDetailsDL(int PaymentId)
+        public DataSet ShowGridViewDetailsDL()
         {
             BaseRepository baserepo = new BaseRepository();
             using (var connection = baserepo.GetDBConnection())
@@ -339,7 +339,7 @@ namespace CMS_DataLayer
                     connection.Open();
                     MySqlCommand cmd = new MySqlCommand("Show_Payment_Details", connection);
                     cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.Parameters.AddWithValue("p_paymentid", PaymentId);
+                    //cmd.Parameters.AddWithValue("p_TreatmentDetailsId", TreatmentdetailsId);
                     MySqlDataAdapter da = new MySqlDataAdapter(cmd);
                     DataSet ds_grid = new DataSet();
                     da.Fill(ds_grid);

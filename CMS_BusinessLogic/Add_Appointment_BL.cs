@@ -146,7 +146,7 @@ namespace CMS_BusinessLogic
             }
             return appointmentDetails;
         }
-        public bool CheckDoctorAvailability(int doctorId, DateTime appointmentDate, TimeSpan startTime, TimeSpan endTime)
+        public int CheckDoctorAvailability(int doctorId, DateTime appointmentDate, TimeSpan startTime, TimeSpan endTime)
         {
             Add_AppointmentDL appointmentDL = new Add_AppointmentDL();
             try

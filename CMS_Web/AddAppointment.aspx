@@ -35,11 +35,11 @@
                         <asp:Label ID="lblSearch" runat="server" Text="Search for Patient:"></asp:Label>
                     </div>
                     <div class="col-lg-2">
-                        <asp:TextBox ID="txtSearch" runat="server" CssClass="form-control textboxCss" Placeholder="Enter Mobile Number" MaxLength="10"></asp:TextBox>
+                        <asp:TextBox ID="txtSearch" runat="server" CssClass="form-control textboxCss" Placeholder="Enter Mobile Number" MaxLength="10" TabIndex="1"></asp:TextBox>
                         <asp:RegularExpressionValidator ID="revNumber" runat="server" ControlToValidate="txtSearch" ErrorMessage="Please enter a valid 10-digit mobile number." ValidationExpression="^\d{10}$" Display="Dynamic" ForeColor="Red"></asp:RegularExpressionValidator>
                     </div>
                     <div class="col-lg-1">
-                        <asp:Button ID="btnSearch" runat="server" Text="Search" class="form-group btnStyle" OnClick="btnSearch_Click" />
+                        <asp:Button ID="btnSearch" runat="server" Text="Search" class="form-group btnStyle" OnClick="btnSearch_Click" TabIndex="2" />
                     </div>
                     <div class="col-lg-3">
                         <asp:Label ID="lblShow" runat="server" ForeColor="Red"></asp:Label>
@@ -60,7 +60,7 @@
                     </div>
                     <div class="col-lg-4">
                         <%--<asp:TextBox ID="txtFName" runat="server" CssClass="form-control textboxCss"></asp:TextBox>--%>
-                        <asp:DropDownList ID="ddPName" runat="server" data-toggle="dropdown" CssClass="form-control form-select textboxCss" AutoPostBack="true" OnSelectedIndexChanged="ddPName_SelectedIndexChanged"></asp:DropDownList>
+                        <asp:DropDownList ID="ddPName" runat="server" data-toggle="dropdown" CssClass="form-control form-select textboxCss" AutoPostBack="true" OnSelectedIndexChanged="ddPName_SelectedIndexChanged" TabIndex="3"></asp:DropDownList>
                     </div>
 
                 </div>
@@ -76,7 +76,7 @@
                         <asp:Label ID="lblDate" runat="server" Text="Date:"></asp:Label>
                     </div>
                     <div class="col-lg-2">
-                        <asp:TextBox ID="txtDate" runat="server" TextMode="Date" CssClass="form-control textboxCss"></asp:TextBox>
+                        <asp:TextBox ID="txtDate" runat="server" TextMode="Date" CssClass="form-control textboxCss" TabIndex="4"></asp:TextBox>
                     </div>
                     <div class="col-lg-2">
                     </div>
@@ -84,7 +84,7 @@
                         <asp:Label ID="lblTreatment" runat="server" Text="Treatment Name:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:DropDownList ID="ddTreatment" CssClass="form-control form-select textboxCss" data-toggle="dropdown" runat="server">
+                        <asp:DropDownList ID="ddTreatment" CssClass="form-control form-select textboxCss" data-toggle="dropdown" runat="server" TabIndex="7">
                         </asp:DropDownList>
                     </div>
 
@@ -94,7 +94,7 @@
                         <asp:Label ID="lblStartTime" runat="server" Text="Start Time:"></asp:Label>
                     </div>
                     <div class="col-lg-2">
-                        <asp:TextBox ID="txtStartTime" runat="server" TextMode="Time" CssClass="form-control textboxCss" AutoPostBack="true" OnTextChanged="txtStartTime_TextChanged"></asp:TextBox>
+                        <asp:TextBox ID="txtStartTime" runat="server" TextMode="Time" CssClass="form-control textboxCss" AutoPostBack="true" OnTextChanged="txtStartTime_TextChanged" TabIndex="5"></asp:TextBox>
 
                     </div>
                     <div class="col-lg-2">
@@ -103,7 +103,7 @@
                         <asp:Label ID="lblBName" runat="server" Text="Branch Location:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:DropDownList ID="ddBName" CssClass="form-control form-select textboxCss" data-toggle="dropdown" runat="server">
+                        <asp:DropDownList ID="ddBName" CssClass="form-control form-select textboxCss" data-toggle="dropdown" runat="server" TabIndex="8">
                         </asp:DropDownList>
                     </div>
 
@@ -113,7 +113,7 @@
                         <asp:Label ID="lblEndTime" runat="server" Text="End Time:"></asp:Label>
                     </div>
                     <div class="col-lg-2">
-                        <asp:TextBox ID="txtEndTime" runat="server" TextMode="Time" CssClass="form-control textboxCss"></asp:TextBox>
+                        <asp:TextBox ID="txtEndTime" runat="server" TextMode="Time" CssClass="form-control textboxCss" TabIndex="6"></asp:TextBox>
                     </div>
                     <div class="col-lg-2">
                     </div>
@@ -121,15 +121,15 @@
                         <asp:Label ID="lblDentist" runat="server" Text="Doctor In-charge:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:DropDownList ID="ddDoctor" runat="server" data-toggle="dropdown" CssClass="form-control form-select textboxCss"></asp:DropDownList>
+                        <asp:DropDownList ID="ddDoctor" runat="server" data-toggle="dropdown" CssClass="form-control form-select textboxCss" TabIndex="9"></asp:DropDownList>
                     </div>
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-8 offset-lg-2 text-center">
                         <asp:Label ID="lblError" runat="server" ForeColor="Red" Visible="False"></asp:Label>
                         <asp:Button ID="btnAddDentalHistory" runat="server" Text="Add Medical History" class="form-group btnStyle" Width="150px" OnClick="btnAddDentalHistory_Click" />
-                        <asp:Button ID="btnSave" runat="server" Text="Save" class="form-group btnStyle" BorderColor="#028E8E" Width="150px" OnClick="btnSave_Click" OnClientClick="return confirmAction('save');" />
-                        <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="150px" OnClick="btnCancel_Click" OnClientClick="return confirmAction('cancel');" />
+                        <asp:Button ID="btnSave" runat="server" Text="Save" class="form-group btnStyle" BorderColor="#028E8E" Width="150px" OnClick="btnSave_Click" OnClientClick="return confirmAction('save');" TabIndex="10" />
+                        <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="150px" OnClick="btnCancel_Click" OnClientClick="return confirmAction('cancel');" TabIndex="11" />
                     </div>
 
                 </div>

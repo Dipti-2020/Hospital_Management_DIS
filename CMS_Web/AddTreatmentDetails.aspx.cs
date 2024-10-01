@@ -131,7 +131,7 @@ namespace CMS_Web
                         details_Entity.VisitDate = DateTime.Parse(txtDates.Text);
                         if (details_Entity.VisitDate <= appointmentDate)
                         {
-                            lblError.Text = "Visit date must be after the appointment date.";
+                            lblError.Text = "Re-visit date must be after the appointment date.";
                             lblError.Visible = true; 
                             return;
                         }

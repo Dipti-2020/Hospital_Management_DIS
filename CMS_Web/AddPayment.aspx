@@ -112,7 +112,7 @@
                         <asp:Label ID="lblInstallmentAmount" runat="server" Text="Paid Amount:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:TextBox ID="txtInstallmentAmount" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
+                        <asp:TextBox ID="txtInstallmentAmount" runat="server" TextMode="Number" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
                     <div class="col-lg-2">
                         <asp:Label ID="lblDate" runat="server" Text="Date of Payment:<span style='color:red'>*</span>"></asp:Label>

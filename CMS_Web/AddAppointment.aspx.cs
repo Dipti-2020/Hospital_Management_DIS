@@ -55,13 +55,13 @@ namespace CMS_Web
                     appointment_Entity.CreatedBy = "admin";
                     lblPatientId.Text = ddPName.SelectedValue;
                     appointment_Entity.TreatmentStatus = string.IsNullOrEmpty(appointment_Entity.TreatmentStatus) ? "No treatment details" : appointment_Entity.TreatmentStatus;
-                    bool isAvailable = appointment_BL.CheckDoctorAvailability(appointment_Entity.DoctorInChargeID, appointment_Entity.AppointmentDate, appointment_Entity.StartTime, appointment_Entity.EndTime);
-                    if (!isAvailable)
+                    int isAvailable = appointment_BL.CheckDoctorAvailability(appointment_Entity.DoctorInChargeID, appointment_Entity.AppointmentDate, appointment_Entity.StartTime, appointment_Entity.EndTime);
+                    if (isAvailable>0)
                     {
                         Response.Write("<script>alert('This doctor is already booked for the selected date and time. Please choose another time.');</script>");
                         return;
                     }
-
+                    
                     if (btnSave.Text == "Save")
                     {
                         appointment_Entity.CreatedDate = DateTime.Now;
@@ -360,13 +360,15 @@ namespace CMS_Web
             ddBName.SelectedIndex = -1;
             ddDoctor.SelectedIndex = -1;
             ddTreatment.SelectedIndex = -1;
+
             if (btnSave.Text == "Update")
             {
                 btnSave.Text = "Save";
             }
             lblError.Text = "";
             lblError.Visible = false;
-        }
+            lblShow.Text = "";
+            }
             protected void btnAddDentalHistory_Click(object sender, EventArgs e)
             {
             string patientId = ddPName.SelectedValue;
