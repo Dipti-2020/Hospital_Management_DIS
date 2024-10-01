@@ -240,7 +240,7 @@ namespace CMS_Web
                         return;
                     }
 
-                    if (entity.AmountPaid >= entity.TotalAmountToPay)
+                    if (entity.AmountPaid > entity.TotalAmountToPay)
                     {
                         lblError.Text = "Paid amount cannot exceed the amount to be pay.";
                         lblError.Visible = true;
@@ -263,7 +263,7 @@ namespace CMS_Web
                     if (!string.IsNullOrWhiteSpace(txtDate.Text))
                     {
                         entity.PaymentDate = DateTime.Parse(txtDate.Text);
-                        if (entity.PaymentDate <= appointmentDate)
+                        if (entity.PaymentDate < appointmentDate)
                         {
                             lblError.Text = "Payment date must be same or after the appointment date.";
                             lblError.Visible = true;
@@ -345,11 +345,11 @@ namespace CMS_Web
         /// Craeted By:Diptimayee
         /// Created On:06/08/2024
         /// </summary>
-        public void ShowGridViewDetails(int TreatmentId)
+        public void ShowGridViewDetails(int PaymentId)
         {
             DataSet ds_grid = new DataSet();
             Add_PaymentBL paymentBL = new Add_PaymentBL();
-            ds_grid = paymentBL.ShowGridViewDetailsBL(TreatmentId);
+            ds_grid = paymentBL.ShowGridViewDetailsBL(PaymentId);
             PaymentGridView.DataSource = ds_grid;
             PaymentGridView.DataBind();
             PaymentGridView.UseAccessibleHeader = true;
@@ -496,7 +496,7 @@ namespace CMS_Web
                 int PaymentID = Convert.ToInt32(PaymentGridView.DataKeys[rowIndex].Value);
                 //int TreatmentID = Convert.ToInt32(PaymentGridView.DataKeys[rowIndex]["TreatmentDetailsID"]);
                 add_PaymentBL.DeletePaymentDetailsBL(PaymentID);
-                //ShowGridViewDetails(TreatmentID);
+                //ShowGridViewDetails(PaymentID);
             }
             catch (Exception ex)
             {
