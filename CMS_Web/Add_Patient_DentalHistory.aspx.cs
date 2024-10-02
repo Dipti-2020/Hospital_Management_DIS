@@ -36,6 +36,7 @@ namespace CMS_Web
                     if (dataSet.Tables.Count > 0 && dataSet.Tables[0].Rows.Count > 0)
                     {
                         ViewMedicalHistoryInfo(patientId); // Populate fields with existing data
+                        SetFieldsReadOnly();
                         btnSubmit.Enabled = false; // Disable Save button
                         btnEdit.Enabled = true;    // Enable Edit button
                         btnCancel.Enabled = false;
@@ -97,7 +98,7 @@ namespace CMS_Web
                     ClientScript.RegisterStartupScript(this.GetType(), "alert", "alert('Dental history saved successfully.');", true);
                     //ClearFormFields();
                     SetFieldsReadOnly();
-                    btnSubmit.Text = "Edit";
+                    btnSubmit.Text = "Save";
                     btnSubmit.Enabled = false; // Disable Save button
                     btnEdit.Enabled = true;
                 }

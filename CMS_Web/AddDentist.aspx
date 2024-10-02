@@ -136,7 +136,7 @@
                         <asp:Label ID="lblNumber" runat="server" Text="Contact No:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:TextBox ID="txtNumber" runat="server" CssClass="form-control textboxCss" MaxLength="10"></asp:TextBox>
+                        <asp:TextBox ID="txtNumber" runat="server" CssClass="form-control textboxCss" TextMode="Number" MaxLength="10"></asp:TextBox>
                         <asp:RegularExpressionValidator ID="revNumber" runat="server" ControlToValidate="txtNumber" ErrorMessage="Please enter a valid 10-digit mobile number." ValidationExpression="^\d{10}$" Display="Dynamic" ForeColor="Red"></asp:RegularExpressionValidator>
                     </div>
                 </div>

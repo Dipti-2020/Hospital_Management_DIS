@@ -85,14 +85,15 @@
                                         <a class="nav-link ms-4 py-0" href="AddPatients.aspx">- Add/View Patients</a>
                                     </li>
                                     <li class="nav-item">
+                                        <a class="nav-link ms-4 py-0" href="AddTreatmentPlan.aspx">- Add/View Treatment Plan</a>
+                                    </li>
+                                    <li class="nav-item">
                                         <a class="nav-link ms-4 py-0" href="AddAppointment.aspx">- Add/View Appointment</a>
                                     </li>
                                     <li class="nav-item">
                                         <a class="nav-link ms-4 py-0" href="Upload_Patient_Documents.aspx">- Upload/View Document</a>
                                     </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link ms-4 py-0" href="AddTreatmentPlan.aspx">- Add/View Treatment Plan</a>
-                                    </li>
+
                                 </ul>
                             </li>
                         </ul>

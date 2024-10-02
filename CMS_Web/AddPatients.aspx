@@ -102,7 +102,7 @@
                         <asp:Label ID="lblNumber" runat="server" Text="Contact Number:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:TextBox ID="txtNumber" runat="server" CssClass="form-control textboxCss" MaxLength="10"></asp:TextBox>
+                        <asp:TextBox ID="txtNumber" runat="server" TextMode="Number" CssClass="form-control textboxCss" MaxLength="10"></asp:TextBox>
                         <asp:RegularExpressionValidator ID="revNumber" runat="server" ControlToValidate="txtNumber" ErrorMessage="Please enter a valid 10-digit mobile number." ValidationExpression="^\d{10}$" Display="Dynamic" ForeColor="Red"></asp:RegularExpressionValidator>
                     </div>
                 </div>
@@ -117,7 +117,7 @@
                         <asp:Label ID="lblAge" runat="server" Text="Age:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:TextBox ID="txtAge" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
+                        <asp:TextBox ID="txtAge" runat="server" TextMode="Number" CssClass="form-control textboxCss"></asp:TextBox>
                         <asp:RangeValidator ID="rvAge" runat="server" ControlToValidate="txtAge"
                             MinimumValue="-12" MaximumValue="120" Type="Integer"
                             ErrorMessage="Please enter a valid age"
@@ -207,7 +207,7 @@
                         <asp:Label ID="lblENumber" runat="server" Text="Contact Number:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:TextBox ID="txtENumber" runat="server" CssClass="form-control textboxCss" MaxLength="10"></asp:TextBox>
+                        <asp:TextBox ID="txtENumber" runat="server" TextMode="Number" CssClass="form-control textboxCss" MaxLength="10"></asp:TextBox>
                         <asp:RegularExpressionValidator ID="RegularExpressionValidator1" runat="server" ControlToValidate="txtENumber" ErrorMessage="Please enter a valid 10-digit mobile number." ValidationExpression="^\d{10}$" Display="Dynamic" ForeColor="Red"></asp:RegularExpressionValidator>
                     </div>
                 </div>

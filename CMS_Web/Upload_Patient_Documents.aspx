@@ -56,7 +56,7 @@
                         <asp:Label ID="lblSearch" runat="server" Text="Search for Patient: <span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-2">
-                        <asp:TextBox ID="txtSearch" runat="server" CssClass="form-control textboxCss" Placeholder="Enter Mobile Number" MaxLength="10"></asp:TextBox>
+                        <asp:TextBox ID="txtSearch" runat="server" CssClass="form-control textboxCss" TextMode="Number" Placeholder="Enter Mobile Number" MaxLength="10"></asp:TextBox>
                         <asp:RegularExpressionValidator ID="revNumber" runat="server" ControlToValidate="txtSearch" ErrorMessage="Please enter a valid 10-digit mobile number." ValidationExpression="^\d{10}$" Display="Dynamic" ForeColor="Red"></asp:RegularExpressionValidator>
                     </div>
                     <div class="col-lg-1">
