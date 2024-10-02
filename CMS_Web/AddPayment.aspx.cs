@@ -234,7 +234,7 @@ namespace CMS_Web
                     }
 
                     entity.PaymentMethodID = Convert.ToInt32(ddPMethod.SelectedValue);
-                    entity.TransactionNumber = txtTransactionNo.Text;
+                    
                     DataSet appointmentData = payBL.GetAppointmentDateBL(entity.AppointmentID);
                     DateTime appointmentDate = DateTime.MinValue;
                     if (appointmentData != null && appointmentData.Tables.Count > 0 && appointmentData.Tables[0].Rows.Count > 0)
@@ -260,7 +260,14 @@ namespace CMS_Web
                     {
                         entity.PaymentDate = null;
                     }
-                   
+                    if (ddPMethod.SelectedItem != null && ddPMethod.SelectedItem.Text == "Cash")
+                    {
+                        entity.TransactionNumber = null; // Set to null for Cash payment
+                    }
+                    else
+                    {
+                        entity.TransactionNumber = !string.IsNullOrWhiteSpace(txtTransactionNo.Text) ? txtTransactionNo.Text : null;
+                    }
                     entity.Remark = txtRemarks.Text;
                     entity.BalanceAmountToPay = (entity.TotalAmountToPay) - (entity.AmountPaid ?? 0);
                     if (btnSave.Text == "Save")
@@ -408,6 +415,7 @@ namespace CMS_Web
                 ex.ToString();
             }
         }
+        
         private void SetFieldsReadOnly(bool isReadOnly)
         {
             txtAId.ReadOnly = true;
@@ -490,6 +498,11 @@ namespace CMS_Web
                 isValid = false;
                 lblError.Text += "Please enter the amount.<br/>";
             }
+            if (ddPMethod.SelectedItem != null && ddPMethod.SelectedItem.Text != "Cash" && string.IsNullOrWhiteSpace(txtTransactionNo.Text))
+            {
+                isValid = false;
+                lblError.Text += "Please enter the transaction no.<br/>";
+            }
 
             if (ddPMethod.SelectedIndex <= 0)
             {
@@ -508,5 +521,18 @@ namespace CMS_Web
             return isValid;
         }
 
+        protected void ddPMethod_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (ddPMethod.SelectedItem != null && ddPMethod.SelectedItem.Text == "Cash")
+            {
+                txtTransactionNo.Visible = false;
+                lblTransactionNo.Visible = false;
+            }
+            else
+            {
+                txtTransactionNo.Visible = true;
+                lblTransactionNo.Visible=true;
+            }
+        }
     }
 }

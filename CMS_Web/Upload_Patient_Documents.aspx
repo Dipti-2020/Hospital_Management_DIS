@@ -157,7 +157,7 @@
                         </asp:DropDownList>
                     </div>
                     <div class="col-lg-2">
-                        <button type="button" class="form-group btnStyle mb-2 me-2" data-bs-toggle="modal" data-bs-target="#viewreport" style="width: 150px">View Document</button>
+                        <button id="btnViewDocument" type="button" class="form-group btnStyle mb-2 me-2" data-bs-toggle="modal" data-bs-target="#viewreport" style="width: 150px">View Document</button>
                     </div>
                 </div>
             </div>

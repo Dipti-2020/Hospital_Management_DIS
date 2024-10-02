@@ -236,7 +236,9 @@ namespace CMS_Web
         /// <param name="e"></param>
         protected void btnSearch_Click(object sender, EventArgs e)
         {
+            
             string contactNumber = txtSearch.Text.Trim();
+
             if (string.IsNullOrEmpty(contactNumber))
             {
                 Response.Write("<script>alert('Please enter a contact number to search.');</script>");
@@ -249,14 +251,26 @@ namespace CMS_Web
 
                 if (!patientExists)
                 {
+
                     lblShow.Text = "Patient doesn't exist.";
+                    lblShow.Visible = true;
+                    ddPName.SelectedIndex = 0;
+                    ddPName.Enabled = false;
+                    btnAddDentalHistory.Enabled = false;
+                    btnSave.Enabled = false;
+                    btnCancel.Enabled = false;
                 }
                 else
                 {
+                    lblShow.Visible = false;
+                    ddPName.Enabled = true;
+                    btnSave.Enabled = true;
+                    btnCancel.Enabled = true;
                     BindPatientNameDrodown(contactNumber);
                 }
                 
             }
+            
             catch (Exception ex)
             {
                 Response.Write("<script>alert('An error occurred: " + ex.Message + "');</script>");
@@ -368,7 +382,7 @@ namespace CMS_Web
             lblError.Text = "";
             lblError.Visible = false;
             lblShow.Text = "";
-            }
+         }
             protected void btnAddDentalHistory_Click(object sender, EventArgs e)
             {
             string patientId = ddPName.SelectedValue;

@@ -33,6 +33,7 @@ namespace CMS_Web
 
         protected void btnSearch_Click(object sender, EventArgs e)
         {
+            
             string contactNumber = txtSearch.Text.Trim();
             if (string.IsNullOrEmpty(contactNumber))
             {
@@ -46,26 +47,76 @@ namespace CMS_Web
                 if (!patientExists)
                 {
                     lblShow.Text = "Patient doesn't exist.";
+                    lblShow.Visible = true;
+                    DisableAllControls();
                 }
                 else
                 {
+                    lblShow.Visible = false;
+                    ddPName.Enabled = true;
                     BindPatientNameDrodown(contactNumber);
-                    //DataSet patientData = BindPatientNameDrodown(contactNumber);
-                    //if (patientData != null && patientData.Tables.Count > 0 && patientData.Tables[0].Rows.Count > 0)
-                    //{
-                    //    // Assuming the PatientID is in the first row and you are using a dropdown to select the patient
-                    //    lblPatientId.Text = patientData.Tables[0].Rows[0]["PatientID"].ToString(); // Store PatientID in label
-                    //}
-                    //else
-                    //{
-                    //    Response.Write("<script>alert('Patient does not exist.');</script>");
-                    //}
+                    //ddPName.Enabled = true;
+                    //ddDType.SelectedIndex = 0;
+                    //ddDType.Enabled = false;
+
+                    //txtDocName.ReadOnly = true;
+                    //txtDocName.Text = "";
+
+                    //ddExistingFolder.Enabled = false;
+                    //ddExistingFolder.SelectedIndex = -1;
+
+                    //txtNewFolder.ReadOnly = true;
+                    //txtNewFolder.Text = "";
+
+                    //fileUplaodAttached.Enabled = false;
+
+                    //txtDocDate.ReadOnly = true;
+                    //txtDocDate.Text = "";
+
+                    //ddVDocType.Enabled = false;
+                    //ddVFolder.Enabled = false;
+
+                    btnSave.Enabled = true;
+                    btnCancel.Enabled = true;
+
+
                 }
             }
             catch (Exception ex)
             {
                 Response.Write("<script>alert('An error occurred: " + ex.Message + "');</script>");
             }
+        }
+        private void DisableAllControls()
+        {
+            ddPName.SelectedIndex = 0;
+            ddPName.Enabled = false;
+
+            ddDType.SelectedIndex = 0;
+            ddDType.Enabled = false;
+
+            txtDocName.ReadOnly = true;
+            txtDocName.Text = "";
+
+            ddExistingFolder.Enabled = false;
+            ddExistingFolder.SelectedIndex = -1;
+
+            txtNewFolder.ReadOnly = true;
+            txtNewFolder.Text = "";
+
+            fileUplaodAttached.Enabled = false;
+
+            txtDocDate.ReadOnly = true;
+            txtDocDate.Text = "";
+
+            ddVDocType.Enabled = false;
+            ddVFolder.Enabled = false;
+
+            btnSave.Enabled = false;
+            btnCancel.Enabled = false;
+
+            // Disable the view documents button
+            ScriptManager.RegisterStartupScript(this, GetType(), "disableViewDocumentsButton", "document.getElementById('btnViewDocument').disabled = true;", true);
         }
 
         protected void btnSave_Click(object sender, EventArgs e)
@@ -374,11 +425,17 @@ namespace CMS_Web
             {
                 ddVDocType.Enabled = true;
                 ddVFolder.Enabled = true;
+                txtDocName.Enabled = true;
+                txtDocDate.Enabled= true;
+                ddDType.Enabled = true;
+                fileUplaodAttached.Enabled= true;
+
+                
             }
-            if (!string.IsNullOrEmpty(ddPName.SelectedValue))
-            {
-                SetFieldsEditable(true);
-            }
+            //if (!string.IsNullOrEmpty(ddPName.SelectedValue))
+            //{
+            //    SetFieldsEditable(true);
+            //}
             else
             {
                 SetFieldsEditable(false);
@@ -387,12 +444,15 @@ namespace CMS_Web
         private void SetFieldsEditable(bool isEditable)
         {
             ddDType.Enabled = isEditable;
-            //ddExistingFolder.Enabled = isEditable;
-            //txtNewFolder.Enabled = isEditable;
+            ddExistingFolder.Enabled = isEditable;
+            txtNewFolder.Enabled = isEditable;
             txtDocDate.Enabled = isEditable;
             txtDocName.Enabled = isEditable;
-            //rbNewFolder.Enabled = isEditable;
-            //rbExistingFolder.Enabled = isEditable;
+            rbNewFolder.Enabled = isEditable;
+            rbExistingFolder.Enabled = isEditable;
+            btnSave.Enabled = isEditable; 
+            btnCancel.Enabled = isEditable; 
+            fileUplaodAttached.Enabled = isEditable;
         }
         public bool ValidateInput()
         {

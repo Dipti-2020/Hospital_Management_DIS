@@ -83,7 +83,7 @@
                         <asp:Label ID="lblPMethod" runat="server" Text="Payment Method:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:DropDownList ID="ddPMethod" CssClass="form-control form-select ddStyle" data-toggle="dropdown" runat="server">
+                        <asp:DropDownList ID="ddPMethod" CssClass="form-control form-select ddStyle" data-toggle="dropdown" AutoPostBack="true" OnSelectedIndexChanged="ddPMethod_SelectedIndexChanged" runat="server">
                             <asp:ListItem Text="Select Payment Method"></asp:ListItem>
                         </asp:DropDownList>
                     </div>
@@ -123,7 +123,7 @@
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
-                        <asp:Label ID="lblTransactionNo" runat="server" Text="Transaction No.:"></asp:Label>
+                        <asp:Label ID="lblTransactionNo" runat="server" Text="Transaction No:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtTransactionNo" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
