@@ -230,7 +230,7 @@
                 </div>
             </div>
         </div>
-                <div class="row overflow-auto" style="margin-top: 20px;">
+                <div class="row overflow-auto mt-0">
             <asp:Label ID="lblGridView" runat="server" Text="VIEW DETAILS" CssClass="HeadingLabel"></asp:Label>
 
             <asp:GridView ID="PatientGridView" runat="server" CssClass="p-5 table table-bordered table-striped" DataKeyNames="PatientID"
