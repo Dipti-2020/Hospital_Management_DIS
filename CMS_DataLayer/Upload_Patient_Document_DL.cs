@@ -189,8 +189,11 @@ namespace CMS_DataLayer
                 }
             }
         }
-        public bool CheckPatientExistence(string contactNumber)
+        public (bool exists, int? patientId) CheckPatientExistence(string contactNumber)
         {
+            int? patientId = null;
+            int existingCount = 0;
+
             BaseRepository baserepo = new BaseRepository();
             using (var connection = baserepo.GetDBConnection())
             {
@@ -201,12 +204,23 @@ namespace CMS_DataLayer
                     cmd.CommandType = CommandType.StoredProcedure;
                     cmd.Parameters.AddWithValue("@p_ConatctNo", contactNumber);
 
+                    //using (var reader = cmd.ExecuteReader())
+                    //{
+                    //    if (reader.Read())
+                    //    {
+                    //        int patientExists = reader.GetInt32(0);
+                    //        return patientExists > 0; // Return true if the count is greater than 0
+                    //    }
+                    //}
                     using (var reader = cmd.ExecuteReader())
                     {
                         if (reader.Read())
                         {
-                            int patientExists = reader.GetInt32(0);
-                            return patientExists > 0; // Return true if the count is greater than 0
+                            existingCount = reader.GetInt32(0); // PatientExists
+                            if (!reader.IsDBNull(1))
+                            {
+                                patientId = reader.GetInt32(1); // PatientIdenti
+                            }
                         }
                     }
                 }
@@ -215,7 +229,8 @@ namespace CMS_DataLayer
                     throw ex; // Optionally log the exception or handle it accordingly
                 }
             }
-            return false;
+            //return false;
+            return (existingCount > 0, patientId);
         }
 
         public DataSet GetFileDetailsByFolderNameDL(int patientId, int documentTypeId, int folderNameId)

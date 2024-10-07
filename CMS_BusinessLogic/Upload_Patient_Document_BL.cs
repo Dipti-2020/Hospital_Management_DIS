@@ -101,7 +101,7 @@ namespace CMS_BusinessLogic
             }
             return ds;
         }
-        public bool CheckPatientExistenceBL(string contactNumber)
+        public (bool exists, int? patientId) CheckPatientExistenceBL(string contactNumber)
         {
             Upload_Patient_Document_DL upload_Patient = new Upload_Patient_Document_DL();
             try

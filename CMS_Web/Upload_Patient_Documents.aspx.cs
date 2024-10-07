@@ -43,7 +43,8 @@ namespace CMS_Web
             try
             {
                 Upload_Patient_Document_BL upload =new Upload_Patient_Document_BL();
-                bool patientExists =upload.CheckPatientExistenceBL(contactNumber);
+                //bool patientExists =upload.CheckPatientExistenceBL(contactNumber);
+                var (patientExists, patientId) = upload.CheckPatientExistenceBL(contactNumber);
                 if (!patientExists)
                 {
                     lblShow.Text = "Patient doesn't exist.";
@@ -53,6 +54,8 @@ namespace CMS_Web
                 else
                 {
                     lblShow.Visible = false;
+                    ddPName.Enabled = true;
+                    lblPatientId.Text = patientId.HasValue ? patientId.Value.ToString() : "ID not found"; // Store PatientID in lblPatientID
                     ddPName.Enabled = true;
                     BindPatientNameDrodown(contactNumber);
                     //ddPName.Enabled = true;
@@ -377,6 +380,11 @@ namespace CMS_Web
                 rbExistingFolder.Visible = true;
                 ddExistingFolder.Visible = true;
                 rbNewFolder.Visible = true;
+                //txtNewFolder.Visible = true;    
+                rbExistingFolder.Enabled= true;
+                ddExistingFolder.Enabled=true;
+                rbNewFolder.Enabled=true;
+                //txtNewFolder.Enabled = true;
                 int patientId;
                 if (int.TryParse(lblPatientId.Text, out patientId))
                 {
@@ -398,6 +406,7 @@ namespace CMS_Web
             if (rbNewFolder.Checked)
             {
                 txtNewFolder.Visible = true;
+                txtNewFolder.Enabled = true;
                 ddExistingFolder.Visible = false;
             }
             else
