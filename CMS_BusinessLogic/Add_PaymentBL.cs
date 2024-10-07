@@ -153,6 +153,19 @@ namespace CMS_BusinessLogic
             ds_grid = paymentDL.ViewPaymentDetailsDL(PaymentID);
             return ds_grid;
         }
+        public decimal GetTotalPaymentAmountBL(int patientId, int Treatmentid, int tretamentPlanId)
+        {
+            Add_PaymentDL paymentDL = new Add_PaymentDL();
+            try
+            {
+                return paymentDL.GetTotalPaymentAmountDL(patientId, Treatmentid, tretamentPlanId);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("An error occurred while retrieving the total payment amount.", ex);
+            }
+
+        }
         //public decimal CalculateTotalAmountBL(decimal Charges, int treatmentDetailsID)
         //{
         //    Add_PaymentDL paymentDL = new Add_PaymentDL();
@@ -167,7 +180,7 @@ namespace CMS_BusinessLogic
         //    }
         //    return T_amt;
         //}
-        
+
         public void DeletePaymentDetailsBL(int PaymentId)
         {
             try

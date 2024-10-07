@@ -54,13 +54,13 @@
                         <asp:Label ID="lblDCharge" runat="server" Text="Doctor Charges:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:TextBox ID="txtDCharge" runat="server" TextMode="Number" CssClass="form-control textboxCss"></asp:TextBox>
+                        <asp:TextBox ID="txtDCharge" runat="server" TextMode="Number" CssClass="form-control textboxCss" AutoPostBack="true" OnTextChanged="txtDCharge_TextChanged"></asp:TextBox>
                     </div>
                     <div class="col-lg-2">
                         <asp:Label ID="lblTCharges" runat="server" Text="Treatment Charges:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:TextBox ID="txtTCharges" runat="server" TextMode="Number" CssClass="form-control textboxCss"></asp:TextBox>
+                        <asp:TextBox ID="txtTCharges" runat="server" TextMode="Number" CssClass="form-control textboxCss" AutoPostBack="true" OnTextChanged="txtTCharges_TextChanged"></asp:TextBox>
                     </div>
                 </div>
                 <div class="row mb-2">

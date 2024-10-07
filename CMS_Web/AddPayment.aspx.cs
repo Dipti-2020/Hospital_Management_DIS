@@ -285,6 +285,10 @@ namespace CMS_Web
                         ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Payment updated successfully!');", true);
                         btnSave.Text = "Save";
                     }
+                    decimal updatedTotalAmount = payBL.GetTotalPaymentAmountBL(entity.PatientID, entity.TreatmentDetailslID, entity.TreatmentPlanID);
+                    txtAmount.Text = updatedTotalAmount.ToString("0.00");
+                    ddPlanName.Visible = false;
+                    lblPlanName.Visible = false;
                     clearForm();
                     //ShowGridViewDetails(entity.TreatmentDetailslID);
                     ShowGridViewDetails();
@@ -319,6 +323,7 @@ namespace CMS_Web
             ddPMethod.SelectedIndex = -1;
             ddPType.SelectedIndex = -1;
             ddPMethod.SelectedIndex = -1;
+           
             if (btnSave.Text == "Update")
             {
                 btnSave.Text = "Save";

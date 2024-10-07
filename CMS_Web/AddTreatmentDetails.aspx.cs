@@ -276,63 +276,6 @@ namespace CMS_Web
             }
         }
         /// <summary>
-        /// This function is used to bind the dropdwon inside modal
-        /// </summary>
-        //public void BindDocumentTypeDropdown()
-        //{
-        //    DataSet ds_Details = new DataSet();
-        //    Add_Treatment_Details_BL details_BL = new Add_Treatment_Details_BL();
-        //    try
-        //    {
-        //        ds_Details = details_BL.BindDocumentTypeBL();
-        //        ddDType.DataSource = ds_Details;
-        //        ddDType.DataTextField = "DocumentType";
-        //        ddDType.DataValueField = "TypeId";
-        //        ddDType.DataBind();
-        //        ddDType.Items.Insert(0, new ListItem("Select Document Type", ""));
-
-        //        //bind the docuemnt type dropdown for view modal
-        //        ddVDocType.DataSource = ds_Details;
-        //        ddVDocType.DataTextField = "DocumentType";
-        //        ddVDocType.DataValueField = "TypeId";
-        //        ddVDocType.DataBind();
-        //        ddVDocType.Items.Insert(0, new ListItem("Select Document Type", ""));
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        ex.ToString();
-        //    }
-        //    finally
-        //    {
-        //        ds_Details.Dispose();
-        //    }
-        //}
-        /// <summary>
-        /// This function is used to bind the folder name insdie the modal
-        /// </summary>
-        //public void BindExistingFolderDropdown()
-        //{
-        //    DataSet ds_Details = new DataSet();
-        //    Add_Treatment_Details_BL details_BL = new Add_Treatment_Details_BL();
-        //    try
-        //    {
-        //        ds_Details = details_BL.BindExistingFolderBL();
-        //        ddExistingFolder.DataSource = ds_Details;
-        //        ddExistingFolder.DataTextField = "FolderName";
-        //        ddExistingFolder.DataValueField = "FolderId";
-        //        ddExistingFolder.DataBind();
-        //        ddExistingFolder.Items.Insert(0, new ListItem("Select Folder Name", ""));
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        ex.ToString();
-        //    }
-        //    finally
-        //    {
-        //        ds_Details.Dispose();
-        //    }
-        //}
-        /// <summary>
         /// This function is used to bind the treatment status dropdown
         /// Created By:Diptimayee
         /// </summary>
@@ -404,123 +347,7 @@ namespace CMS_Web
             TreatmentDetailsGridView.DataBind();
             TreatmentDetailsGridView.UseAccessibleHeader = true;
         }
-        /// <summary>
-        /// This function used to save the medical document
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        //protected void btnSaveModal_Click(object sender, EventArgs e)
-        //{
-        //    if (fileUplaodAttached.HasFiles)
-        //    {
-        //        try
-        //        {
-        //            string patientId = ViewState["PatientId"]?.ToString() ?? "UnknownPatient";
-        //            string documentTypeName = ddDType.SelectedItem.Text;
-        //            int documentTypeId = int.Parse(ddDType.SelectedValue);
-        //            string documentDate = txtDocDate.Text;
-        //            string documentName = txtDocName.Text;
-        //            string createdBy = "Admin";
-        //            DateTime createdDate = DateTime.Now;
-        //            int folderNameId;
-        //            string folderName;
-
-        //            if (rbNewFolder.Checked)
-        //            {
-        //                folderName = txtNewFolder.Text;
-        //                if (string.IsNullOrEmpty(folderName))
-        //                {
-        //                    throw new Exception("Please provide a new folder name.");
-        //                }
-        //                Add_Treatment_Details_BL details = new Add_Treatment_Details_BL();
-        //                folderNameId = details.InsertNewFolderBL(folderName);
-        //            }
-        //            else if (rbExistingFolder.Checked)
-        //            {
-        //                folderNameId = int.Parse(ddExistingFolder.SelectedValue);
-        //                folderName = ddExistingFolder.SelectedItem.Text;
-        //            }
-        //            else
-        //            {
-        //                throw new Exception("Please select or create a folder.");
-        //            }
-        //            if (folderNameId <= 0)
-        //            {
-        //                throw new Exception("Please select or create a folder.");
-        //            }
-        //            string baseFolderPath = Server.MapPath("~/PatientDocuments/" + patientId);
-        //            string documentTypePath = Path.Combine(baseFolderPath, documentTypeName);
-        //            string folderPath = Path.Combine(documentTypePath, folderName);
-
-        //            if (!Directory.Exists(folderPath))
-        //            {
-        //                Directory.CreateDirectory(folderPath);
-        //            }
-        //            List<string> fileLinks = new List<string>();
-        //            string attachDocumentLink = string.Empty;
-        //            foreach (HttpPostedFile file in fileUplaodAttached.PostedFiles)
-        //            {
-        //                if (file != null && file.ContentLength > 0)
-        //                {
-        //                    string fileExtension = Path.GetExtension(file.FileName).ToLower();
-        //                    string[] allowedExtensions = { ".pdf", ".doc", ".docx", ".jpg", ".jpeg", ".png" };
-
-        //                    if (allowedExtensions.Contains(fileExtension))
-        //                    {
-        //                        string fileName = Path.GetFileName(file.FileName);
-        //                        string filePath = Path.Combine(folderPath, fileName);
-
-        //                        int counter = 1;
-        //                        while (File.Exists(filePath))
-        //                        {
-        //                            filePath = Path.Combine(folderPath, Path.GetFileNameWithoutExtension(file.FileName) + "_" + counter + fileExtension);
-        //                            counter++;
-        //                        }
-
-        //                        file.SaveAs(filePath);
-        //                        string relativePath = "~/PatientDocuments/" + patientId + "/" + documentTypeName + "/" + folderName + "/" + Path.GetFileName(filePath);
-        //                        attachDocumentLink = ResolveUrl(relativePath);
-        //                        fileLinks.Add($"<div><strong>{fileName}</strong><br/>" +
-        //                             $"<a href='#' class='btn btn-info btn-sm' data-bs-toggle='modal' data-bs-target='#docModal' data-url='{attachDocumentLink}'>View</a></div>");
-        //                        Add_TreatmentDetails_Entity entity = new Add_TreatmentDetails_Entity
-        //                        {
-        //                            DoctorID = ViewState["DoctorId"] != null ? Convert.ToInt32(ViewState["DoctorId"]) : 0,
-        //                            PatientID = Convert.ToInt32(patientId),
-        //                            DocumentTypeID = documentTypeId,
-        //                            MedicalDocumentName = documentName,
-        //                            FolderNameID = folderNameId,
-        //                            DocumentDate = DateTime.Parse(documentDate),
-        //                            AttachedReport = attachDocumentLink,
-        //                            CreatedBy = createdBy,
-        //                            CreatedDate = createdDate
-        //                        };
-        //                        Add_Treatment_Details_BL details_BL = new Add_Treatment_Details_BL();
-        //                        details_BL.SaveMedicalHistoryBL(entity);
-        //                        ScriptManager.RegisterStartupScript(this, GetType(), "ShowSuccessMessage", "alert('Document uploaded successfully.');", true);
-        //                    }
-        //                }
-        //            }
-        //            string folName = txtNewFolder.Text;
-        //            }
-        //        catch (Exception ex)
-        //        {
-        //            Response.Write("<script>alert('Error: " + ex.Message + "');</script>");
-        //        }
-        //    }
-        //}
-        /// <summary>
-        /// This function used to cancel the enter value in modal
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        //protected void btnCancelModal_Click(object sender, EventArgs e)
-        //{
-        //    txtDocDate.Text = "";
-        //    txtDocName.Text = "";
-        //    txtNewFolder.Text = "";
-        //    ddExistingFolder.SelectedIndex = -1;
-        //    ddDType.SelectedIndex = -1;
-        //}
+        
         /// <summary>
         /// This function used to view the details
         /// </summary>
@@ -618,85 +445,6 @@ namespace CMS_Web
             txtTotalAmt.Enabled = !isReadOnly;
             txtTax.Enabled = !isReadOnly;
         }
-        /// <summary>
-        /// This function used to bind the existing folder name
-        /// </summary>
-        /// <param name="patientId"></param>
-        /// <param name="documentTypeId"></param>
-        //private void BindViewExistingFolderDropdown(int patientId, int documentTypeId)
-        //{
-        //    DataSet ds_Details = new DataSet();
-        //    Add_Treatment_Details_BL details_BL = new Add_Treatment_Details_BL();
-        //    try
-        //    {
-        //        ds_Details = details_BL.GetFoldersByPatientAndDocumentTypeBL(patientId, documentTypeId);
-        //        ddVFolder.DataSource = ds_Details;
-        //        ddVFolder.DataTextField = "FolderName";
-        //        ddVFolder.DataValueField = "FolderNameID";
-        //        ddVFolder.DataBind();
-        //        ddVFolder.Items.Insert(0, new ListItem("Select Folder Name", ""));
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        Response.Write("<script>alert('Error: " + ex.Message + "');</script>");
-        //    }
-        //    finally
-        //    {
-        //        ds_Details.Dispose();
-        //    }
-        //}
-        /// <summary>
-        /// Thus function used to show the folder details by selecting the docuemnttype
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        //protected void ddVDocType_SelectedIndexChanged(object sender, EventArgs e)
-        //{
-        //    int documentTypeID;
-        //    int patientId;
-
-        //    if (int.TryParse(ddVDocType.SelectedValue, out documentTypeID) &&
-        //        ViewState["PatientId"] != null &&
-        //        int.TryParse(ViewState["PatientId"].ToString(), out patientId))
-        //    {
-        //        BindViewExistingFolderDropdown(patientId, documentTypeID);
-        //    }
-        //    else
-        //    {
-        //        ddVFolder.Items.Clear();
-        //        ddVFolder.Items.Add(new ListItem("Select Folder", ""));
-        //    }
-        //}
-   /// <summary>
-   /// This function used to bind all the files inside the folder
-   /// </summary>
-   /// <param name="sender"></param>
-   /// <param name="e"></param>
-        //protected void ddVFolder_SelectedIndexChanged(object sender, EventArgs e)
-        //{
-        //    if (IsPostBack)
-        //    {
-        //        int patientId = Convert.ToInt32(ViewState["PatientId"]);
-        //        int documentTypeId = int.Parse(ddVDocType.SelectedValue);
-        //        int folderNameId = int.Parse(ddVFolder.SelectedValue);
-        //        string documentTypeName = ddVDocType.SelectedItem.Text;
-        //        string folderName = ddVFolder.SelectedItem.Text;
-        //        Add_Treatment_Details_BL treatment_Details_BL = new Add_Treatment_Details_BL();
-        //        DataSet fileDetails = treatment_Details_BL.GetFileDetailsByFolderNameBL(patientId, documentTypeId, folderNameId);
-        //        DataTable fileTable = fileDetails.Tables[0];
-        //        StringBuilder sb = new StringBuilder();
-        //        foreach (DataRow row in fileTable.Rows)
-        //        {
-        //            string fileName = row["FileName"].ToString();
-        //            string fileUrl = ResolveUrl("~/PatientDocuments/" + patientId + "/" + documentTypeName + "/" + folderName + "/" + fileName);
-        //            sb.AppendFormat("<div><strong>{0}</strong><br/>", fileName);
-        //            sb.AppendFormat("<a href='#' class='btn btn-info btn-sm btn-view' data-url='{0}'>View</a>", ResolveUrl(fileUrl));
-        //        }
-        //        litFileLinks.Text = sb.ToString();
-        //    }
-        //}
-
-        
          /// <summary>
         /// This function used to delete the row
         /// </summary>
@@ -728,27 +476,35 @@ namespace CMS_Web
 
         protected void txtTax_TextChanged(object sender, EventArgs e)
         {
-            decimal taxRate = 0;
-            decimal doctorCharges = decimal.TryParse(txtDCharge.Text, out decimal tempDocCharge) ? tempDocCharge : 0;
-            decimal treatmentCharges = decimal.TryParse(txtTCharges.Text, out decimal tempTreatCharge) ? tempTreatCharge : 0;
-            if (decimal.TryParse(txtTax.Text, out taxRate))
-            {
-                taxRate = taxRate / 100; 
-                decimal totalCharges = doctorCharges + treatmentCharges;
-                decimal taxAmount = totalCharges * taxRate;
-                decimal totalAmount = totalCharges + taxAmount;
-                txtTotalAmt.Text = totalAmount.ToString("0.00"); 
-            }
-            else
-            {
-                decimal totalAmount = doctorCharges + treatmentCharges;
-                txtTotalAmt.Text = totalAmount.ToString("0.00"); 
-            }
+            CalculateTotalAmount();
         }
 
+        private void CalculateTotalAmount()
+        {
+            decimal doctorCharges = decimal.TryParse(txtDCharge.Text, out decimal tempDocCharge) ? tempDocCharge : 0;
+            decimal treatmentCharges = decimal.TryParse(txtTCharges.Text, out decimal tempTreatCharge) ? tempTreatCharge : 0;
+            decimal totalCharges = doctorCharges + treatmentCharges;
+            if (decimal.TryParse(txtTax.Text, out decimal taxRate))
+            {
+                taxRate /= 100; 
+                decimal taxAmount = totalCharges * taxRate;
+                totalCharges += taxAmount; 
+            }
+            txtTotalAmt.Text = totalCharges.ToString("0.00");
+        }
         protected void btnUpload_Click(object sender, EventArgs e)
         {
             Response.Redirect("Upload_Patient_Documents.aspx");
+        }
+
+        protected void txtDCharge_TextChanged(object sender, EventArgs e)
+        {
+            CalculateTotalAmount();
+        }
+
+        protected void txtTCharges_TextChanged(object sender, EventArgs e)
+        {
+            CalculateTotalAmount();
         }
     }
 }

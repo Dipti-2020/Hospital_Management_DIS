@@ -146,12 +146,12 @@ namespace CMS_BusinessLogic
             }
             return appointmentDetails;
         }
-        public int CheckDoctorAvailability(int doctorId, DateTime appointmentDate, TimeSpan startTime, TimeSpan endTime)
+        public int CheckDoctorAvailability(int doctorId, DateTime appointmentDate, TimeSpan startTime, TimeSpan endTime, int currentAppointmentId)
         {
             Add_AppointmentDL appointmentDL = new Add_AppointmentDL();
             try
             {
-                return appointmentDL.CheckDoctorAvailability(doctorId, appointmentDate, startTime, endTime);
+                return appointmentDL.CheckDoctorAvailability(doctorId, appointmentDate, startTime, endTime, currentAppointmentId);
             }
             catch (Exception ex)
             {

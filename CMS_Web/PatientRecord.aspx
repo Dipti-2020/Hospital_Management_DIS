@@ -199,10 +199,11 @@
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="container p-3">
         <div class="row">
-            <div class="print-button text-end">
-                <button onclick="printReceipt()">Print Record</button>
-            </div>
-        </div>
+            <div class="col text-end">
+                       <button onclick="printReceipt()" style="background-color: #157ede; color: white;">Print Record</button>
+                    <asp:Button ID="btnAppointment" runat="server" Text="Back to Appointment" class="form-group btnStyle" Width="180px" BackColor="#157ede" ForeColor="White" OnClick="btnAppointment_Click" />
+                </div>
+                </div>
         <asp:Panel ID="PrintPanel" runat="server">
             <div class="logo-container">
                 <img src="Images/LogoofAura.png" alt="Clinic Logo" class="clinic-logo" />

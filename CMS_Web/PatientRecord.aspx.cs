@@ -191,6 +191,10 @@ namespace CMS_Web
         {
             PrintHelper.PrintWebControl(PrintPanel);
         }
-        
+
+        protected void btnAppointment_Click(object sender, EventArgs e)
+        {
+            Response.Redirect("AddAppointment.aspx");
+        }
     }
 }

@@ -303,7 +303,7 @@ namespace CMS_DataLayer
                 }
             }
         }
-        public int CheckDoctorAvailability(int doctorId, DateTime appointmentDate, TimeSpan startTime, TimeSpan endTime)
+        public int CheckDoctorAvailability(int doctorId, DateTime appointmentDate, TimeSpan startTime, TimeSpan endTime, int currentappointmentId)
         {
             BaseRepository baserepo = new BaseRepository();
             int count = 0;
@@ -318,6 +318,7 @@ namespace CMS_DataLayer
                     cmd.Parameters.AddWithValue("@p_appointmentDate", appointmentDate);
                     cmd.Parameters.AddWithValue("@p_st", startTime);
                     cmd.Parameters.AddWithValue("@p_et", endTime);
+                    cmd.Parameters.AddWithValue("@p_currentAppointmentId", currentappointmentId);
                     using (MySqlDataReader reader = cmd.ExecuteReader())
                     {
                         if (reader.Read())

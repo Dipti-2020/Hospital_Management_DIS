@@ -55,28 +55,34 @@ namespace CMS_Web
                     appointment_Entity.CreatedBy = "admin";
                     lblPatientId.Text = ddPName.SelectedValue;
                     appointment_Entity.TreatmentStatus = string.IsNullOrEmpty(appointment_Entity.TreatmentStatus) ? "No treatment details" : appointment_Entity.TreatmentStatus;
-                    int isAvailable = appointment_BL.CheckDoctorAvailability(appointment_Entity.DoctorInChargeID, appointment_Entity.AppointmentDate, appointment_Entity.StartTime, appointment_Entity.EndTime);
+                    bool isEditing = btnSave.Text != "Save";
+                    int currentAppointmentId = isEditing ? Convert.ToInt32(ViewState["AppointmentID"]) : 0;
+
+                    int isAvailable = appointment_BL.CheckDoctorAvailability(appointment_Entity.DoctorInChargeID, appointment_Entity.AppointmentDate, appointment_Entity.StartTime, appointment_Entity.EndTime, currentAppointmentId);
                     if (isAvailable>0)
                     {
                         Response.Write("<script>alert('This doctor is already booked for the selected date and time. Please choose another time.');</script>");
                         return;
                     }
                     
-                    if (btnSave.Text == "Save")
+                    if (!isEditing)
                     {
                         appointment_Entity.CreatedDate = DateTime.Now;
                         appointment_BL.SaveAppointmentDetailsBL(appointment_Entity);
                         ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Appointment added succsessfully!');", true);
+                        btnAddDentalHistory.Enabled = false;
                     }
                     else
                     {
-                        appointment_Entity.AppointmentID = Convert.ToInt32(ViewState["AppointmentID"]);
+
+                        appointment_Entity.AppointmentID = currentAppointmentId;
                         appointment_Entity.UpdatedDate = DateTime.Now;
                         appointment_BL.UpdateAppointmentDetailsBL(appointment_Entity);
                         ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Appointment updated successfully!');", true);
                         btnSave.Text = "Save";
                         txtSearch.Enabled = true;
                         btnSearch.Enabled = true;
+                        
                     }
                     clearForm();
                     ShowGridViewDetails();
@@ -422,6 +428,7 @@ namespace CMS_Web
                 btnCancel.Enabled = true;
                 btnSearch.Enabled = false;
                 txtSearch.Enabled = false;
+                btnAddDentalHistory.Enabled = true;
             }
             if (e.CommandName == "PatientRecord")
             { 

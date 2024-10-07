@@ -22,6 +22,9 @@
                 <div class="col-4">
                     <asp:Label ID="lblPatientInfoValue" runat="server"></asp:Label>
                 </div>
+                <div class="col-4 text-end">
+                    <asp:Button ID="btnAppointment" runat="server" Text="Back to Appointment" class="form-group btnStyle" Width="150px" OnClick="btnAppointment_Click"/>
+                </div>
             </div>
             <div class="row">
                 <asp:Label ID="lblDental" runat="server" Text="Dental History" CssClass="sub-heading"></asp:Label>

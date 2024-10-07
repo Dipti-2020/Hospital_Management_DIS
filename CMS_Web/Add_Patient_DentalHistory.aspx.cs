@@ -327,5 +327,9 @@ namespace CMS_Web
             rbtnMedicationYes.Enabled = true;
             rbtnMedicationNo.Enabled = true;
         }
+        protected void btnAppointment_Click(object sender, EventArgs e)
+        {
+            Response.Redirect("AddAppointment.aspx");
+        }
     }
 }

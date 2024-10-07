@@ -4,6 +4,7 @@
     <link href="Content/bootstrap.min.css" rel="stylesheet" />
     <link href="Css/CommonCss.css" rel="stylesheet" />
     <link href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css" rel="stylesheet">
+        <script src="Scripts/DataTables/jquery.dataTables.min.js"></script>
     <script src="Scripts/jquery-3.4.1.min.js"></script>
     <script>
         $(document).ready(function () {
@@ -229,11 +230,11 @@
                 </div>
             </div>
         </div>
-        <div class="row overflow-auto">
+                <div class="row overflow-auto" style="margin-top: 20px;">
             <asp:Label ID="lblGridView" runat="server" Text="VIEW DETAILS" CssClass="HeadingLabel"></asp:Label>
 
             <asp:GridView ID="PatientGridView" runat="server" CssClass="p-5 table table-bordered table-striped" DataKeyNames="PatientID"
-                AutoGenerateColumns="False" OnRowCommand="PatientGridView_RowCommand" Width="100%">
+                Width="100%" AutoGenerateColumns="false" OnRowCommand="PatientGridView_RowCommand">
                 <Columns>
                     <asp:TemplateField HeaderText="First Name">
                         <EditItemTemplate>
