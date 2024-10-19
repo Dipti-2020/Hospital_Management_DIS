@@ -80,6 +80,20 @@ namespace CMS_BusinessLogic
             }
             return dropdown;
         }
+        public DataSet BindDurationDrodownBL()
+        {
+            DataSet dropdown = new DataSet();
+            Add_AppointmentDL appointmentDL = new Add_AppointmentDL();
+            try
+            {
+                dropdown = appointmentDL.BindDurationDropdownDL();
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            return dropdown;
+        }
         public DataSet BindTreatmentDetailsDrodownBL()
         {
             DataSet dropdown = new DataSet();

@@ -19,6 +19,7 @@ namespace CMS_Web
                 BindDentistDropdown();
                 BindBranchDropdown();
                 BindTreatmentDetailsDrodown();
+                BindDurationDropdown();
                 ShowGridViewDetails();
                 btnAddDentalHistory.Enabled = false;
             }
@@ -57,7 +58,6 @@ namespace CMS_Web
                     appointment_Entity.TreatmentStatus = string.IsNullOrEmpty(appointment_Entity.TreatmentStatus) ? "No treatment details" : appointment_Entity.TreatmentStatus;
                     bool isEditing = btnSave.Text != "Save";
                     int currentAppointmentId = isEditing ? Convert.ToInt32(ViewState["AppointmentID"]) : 0;
-
                     int isAvailable = appointment_BL.CheckDoctorAvailability(appointment_Entity.DoctorInChargeID, appointment_Entity.AppointmentDate, appointment_Entity.StartTime, appointment_Entity.EndTime, currentAppointmentId);
                     if (isAvailable>0)
                     {
@@ -128,6 +128,37 @@ namespace CMS_Web
             finally
             {
                 DentistDD.Dispose();
+            }
+        }
+        public void BindDurationDropdown()
+        {
+            DataSet DurationDD = new DataSet();
+            Add_Appointment_BL appointment_BL = new Add_Appointment_BL();
+            try
+            {
+                DurationDD = appointment_BL.BindDurationDrodownBL();
+                if (DurationDD != null && DurationDD.Tables.Count > 0 && DurationDD.Tables[0].Rows.Count > 0)
+                {
+                    ddDuration.DataSource = DurationDD.Tables[0];
+                    ddDuration.DataTextField = "duration";
+                    ddDuration.DataValueField = "duration";
+                    ddDuration.DataBind();
+                    ddDuration.Items.Insert(0, new ListItem("Duration(min)", ""));
+                }
+                else
+                {
+                    ddDuration.Items.Clear();
+                    ddDuration.Items.Insert(0, new ListItem("Not avaiable", ""));
+                }
+
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();  
+            }
+            finally
+            {
+                DurationDD.Dispose();
             }
         }
         /// <summary>
@@ -260,27 +291,57 @@ namespace CMS_Web
 
                     lblShow.Text = "Patient doesn't exist.";
                     lblShow.Visible = true;
-                    ddPName.SelectedIndex = 0;
+                    ddPName.SelectedIndex = -1;
                     ddPName.Enabled = false;
-                    btnAddDentalHistory.Enabled = false;
-                    btnSave.Enabled = false;
-                    btnCancel.Enabled = false;
+                    DisableControls();
+                    
                 }
                 else
                 {
                     lblShow.Visible = false;
                     ddPName.Enabled = true;
-                    btnSave.Enabled = true;
-                    btnCancel.Enabled = true;
+                    DisableControls();
                     BindPatientNameDrodown(contactNumber);
                 }
-                
-            }
             
+            }
+          
             catch (Exception ex)
             {
                 Response.Write("<script>alert('An error occurred: " + ex.Message + "');</script>");
             }
+        }
+
+        private void DisableControls()
+        {
+          
+            btnAddDentalHistory.Enabled = false;
+            btnSave.Enabled = false;
+            btnCancel.Enabled = false;
+            txtDate.Enabled = false;
+            txtStartTime.Enabled = false;
+            txtEndTime.Enabled = false;
+            ddBName.SelectedIndex = 0;
+            ddBName.Enabled = false;
+            ddDuration.Enabled = false;
+            ddDuration.SelectedIndex = 0;
+            ddDoctor.SelectedIndex = 0;
+            ddDoctor.Enabled = false;
+            ddTreatment.SelectedIndex = 0;
+            ddTreatment.Enabled = false;
+        }
+        private void EnableControls()
+        {
+            btnAddDentalHistory.Enabled = true;
+            txtDate.Enabled = true;
+            txtStartTime.Enabled = true;
+            txtEndTime.Enabled = true;
+            ddBName.Enabled = true;
+            ddDoctor.Enabled = true;
+            ddDuration.Enabled= true;
+            ddTreatment.Enabled = true;
+            btnSave.Enabled = true;
+            btnCancel.Enabled = true;
         }
         /// <summary>
         /// Function used to bind the patient name
@@ -544,19 +605,66 @@ namespace CMS_Web
 
         protected void ddPName_SelectedIndexChanged(object sender, EventArgs e)
         {
-            btnAddDentalHistory.Enabled = true;
+            //if (ddPName.SelectedValue == "")
+            //{
+            //    // Disable the button if "Select Patient Name" is selected
+            //    btnAddDentalHistory.Enabled = false;
+            //    DisableControls();
+            //}
+            //else
+            //{
+            //    // Enable the button for any valid selection
+            //    btnAddDentalHistory.Enabled = true;
+            //    EnableControls();
+            //}
+            if (string.IsNullOrEmpty(ddPName.SelectedValue))
+            {
+                DisableControls(); // Disable all controls
+            }
+            else
+            {
+
+                EnableControls(); // Enable all controls
+            }
         }
 
-        protected void txtStartTime_TextChanged(object sender, EventArgs e)
+        //protected void txtStartTime_TextChanged(object sender, EventArgs e)
+        //{
+        //    string startTimeInput = txtStartTime.Text.Trim();
+        //    DateTime startTime;
+        //    if (startTimeInput.Length == 5 && startTimeInput[2] == ':')
+        //    {
+        //        if (DateTime.TryParse(startTimeInput, out startTime))
+        //        {
+        //            DateTime endTime = startTime.AddMinutes(30);
+        //            txtEndTime.Text = endTime.ToString("HH:mm");
+        //        }
+        //        else
+        //        {
+        //            txtEndTime.Text = string.Empty;
+        //            ClientScript.RegisterStartupScript(this.GetType(), "alert", "alert('Please enter a valid start time.');", true);
+        //        }
+        //    }
+        //}
+
+        protected void ddDuration_SelectedIndexChanged(object sender, EventArgs e)
         {
             string startTimeInput = txtStartTime.Text.Trim();
             DateTime startTime;
+
+            // Validate the start time input
             if (startTimeInput.Length == 5 && startTimeInput[2] == ':')
             {
                 if (DateTime.TryParse(startTimeInput, out startTime))
                 {
-                    DateTime endTime = startTime.AddMinutes(30);
-                    txtEndTime.Text = endTime.ToString("HH:mm");
+                    // Get selected duration from dropdown
+                    int duration = 0;
+                    if (int.TryParse(ddDuration.SelectedValue, out duration))
+                    {
+                        // Calculate end time
+                        DateTime endTime = startTime.AddMinutes(duration);
+                        txtEndTime.Text = endTime.ToString("HH:mm");
+                    }
                 }
                 else
                 {

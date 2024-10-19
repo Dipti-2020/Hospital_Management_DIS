@@ -168,6 +168,15 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.TextBox txtStartTime;
 
         /// <summary>
+        /// ddDuration control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.DropDownList ddDuration;
+
+        /// <summary>
         /// lblBName control.
         /// </summary>
         /// <remarks>
@@ -231,15 +240,6 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.Label lblError;
 
         /// <summary>
-        /// btnAddDentalHistory control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnAddDentalHistory;
-
-        /// <summary>
         /// btnSave control.
         /// </summary>
         /// <remarks>
@@ -256,6 +256,15 @@ namespace CMS_Web
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnCancel;
+
+        /// <summary>
+        /// btnAddDentalHistory control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnAddDentalHistory;
 
         /// <summary>
         /// lblGridView control.

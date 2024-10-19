@@ -190,6 +190,31 @@ namespace CMS_DataLayer
                 }
             }
         }
+        public DataSet BindDurationDropdownDL()
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Get_Time_Duration", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                    DataSet dentist = new DataSet();
+                    da.Fill(dentist);
+                    return dentist;
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
         /// <summary>
         /// This function used to bind the branch name
         /// Craeted By:Diptimayee

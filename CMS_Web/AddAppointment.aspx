@@ -94,10 +94,10 @@
                         <asp:Label ID="lblStartTime" runat="server" Text="Start Time:"></asp:Label>
                     </div>
                     <div class="col-lg-2">
-                        <asp:TextBox ID="txtStartTime" runat="server" TextMode="Time" CssClass="form-control textboxCss" AutoPostBack="true" OnTextChanged="txtStartTime_TextChanged" TabIndex="5"></asp:TextBox>
-
-                    </div>
+                        <asp:TextBox ID="txtStartTime" runat="server" TextMode="Time" CssClass="form-control textboxCss" TabIndex="5"></asp:TextBox>
+                                            </div>
                     <div class="col-lg-2">
+                        <asp:DropDownList ID="ddDuration" runat="server" CssClass="form-control form-select textboxCss" data-toggle="dropdown" TabIndex="6" OnSelectedIndexChanged="ddDuration_SelectedIndexChanged" AutoPostBack="true"></asp:DropDownList>
                     </div>
                     <div class="col-lg-2">
                         <asp:Label ID="lblBName" runat="server" Text="Branch Location:"></asp:Label>
@@ -113,7 +113,7 @@
                         <asp:Label ID="lblEndTime" runat="server" Text="End Time:"></asp:Label>
                     </div>
                     <div class="col-lg-2">
-                        <asp:TextBox ID="txtEndTime" runat="server" TextMode="Time" CssClass="form-control textboxCss" TabIndex="6"></asp:TextBox>
+                        <asp:TextBox ID="txtEndTime" runat="server" TextMode="Time" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
                     <div class="col-lg-2">
                     </div>
@@ -127,9 +127,11 @@
                 <div class="row mb-2">
                     <div class="col-lg-8 offset-lg-2 text-center">
                         <asp:Label ID="lblError" runat="server" ForeColor="Red" Visible="False"></asp:Label>
+                        <asp:Button ID="btnSave" runat="server" Text="Save" class="form-group btnStyle" BorderColor="#028E8E" Width="150px" OnClick="btnSave_Click" OnClientClick="return confirmAction('save');" TabIndex="10"/>
+                        <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="150px" OnClick="btnCancel_Click" OnClientClick="return confirmAction('cancel');" TabIndex="11"/>
+                    </div>
+                    <div class="col-lg-2 text-end">
                         <asp:Button ID="btnAddDentalHistory" runat="server" Text="Add Medical History" class="form-group btnStyle" Width="150px" OnClick="btnAddDentalHistory_Click" />
-                        <asp:Button ID="btnSave" runat="server" Text="Save" class="form-group btnStyle" BorderColor="#028E8E" Width="150px" OnClick="btnSave_Click" OnClientClick="return confirmAction('save');" TabIndex="10" />
-                        <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="150px" OnClick="btnCancel_Click" OnClientClick="return confirmAction('cancel');" TabIndex="11" />
                     </div>
 
                 </div>
