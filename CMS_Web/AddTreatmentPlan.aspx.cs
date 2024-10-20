@@ -36,6 +36,14 @@ namespace CMS_Web
                 add_entity.TreatmentPlanDescription = TxtDesc.Text;
                 add_entity.CreatedBy = "admin";
                 add_entity.CreatedDate = DateTime.Now;
+                string message = plan_BL.CheckPlanExistenceBL(add_entity.TreatmentPlanName);
+                if (message.Contains("Treatment Plan already exists"))
+                {
+
+                    lblError.Text = message;
+                    lblError.Visible = true;
+                    return;
+                }
                 plan_BL.SaveTreatmentPlanBL(add_entity);
                 clearForm();
                 ShowGridViewDetails();

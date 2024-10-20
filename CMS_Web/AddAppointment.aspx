@@ -35,12 +35,12 @@
                         <asp:Label ID="lblSearch" runat="server" Text="Search for Patient:"></asp:Label>
                     </div>
                     <div class="col-lg-2">
-                        <asp:TextBox ID="txtSearch" runat="server" CssClass="form-control textboxCss" TextMode="Number" Placeholder="Enter Mobile Number" MaxLength="10" TabIndex="1"></asp:TextBox>
+                        <asp:TextBox ID="txtSearch" runat="server" CssClass="form-control textboxCss" OnTextChanged="txtSearch_TextChanged" AutoPostBack="true"  TextMode="Number" Placeholder="Enter Mobile Number" MaxLength="10" TabIndex="1"></asp:TextBox>
                         <asp:RegularExpressionValidator ID="revNumber" runat="server" ControlToValidate="txtSearch" ErrorMessage="Please enter a valid 10-digit mobile number." ValidationExpression="^\d{10}$" Display="Dynamic" ForeColor="Red"></asp:RegularExpressionValidator>
                     </div>
-                    <div class="col-lg-1">
+                    <%--<div class="col-lg-1">
                         <asp:Button ID="btnSearch" runat="server" Text="Search" class="form-group btnStyle" OnClick="btnSearch_Click" TabIndex="2" />
-                    </div>
+                    </div>--%>
                     <div class="col-lg-3">
                         <asp:Label ID="lblShow" runat="server" ForeColor="Red"></asp:Label>
                     </div>
@@ -97,7 +97,7 @@
                         <asp:TextBox ID="txtStartTime" runat="server" TextMode="Time" CssClass="form-control textboxCss" TabIndex="5"></asp:TextBox>
                                             </div>
                     <div class="col-lg-2">
-                        <asp:DropDownList ID="ddDuration" runat="server" CssClass="form-control form-select textboxCss" data-toggle="dropdown" TabIndex="6" OnSelectedIndexChanged="ddDuration_SelectedIndexChanged" AutoPostBack="true"></asp:DropDownList>
+                        <asp:DropDownList ID="ddDuration" runat="server" CssClass="form-control form-select textboxCss" data-toggle="dropdown" TabIndex="6"></asp:DropDownList>
                     </div>
                     <div class="col-lg-2">
                         <asp:Label ID="lblBName" runat="server" Text="Branch Location:"></asp:Label>
@@ -110,10 +110,10 @@
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
-                        <asp:Label ID="lblEndTime" runat="server" Text="End Time:"></asp:Label>
+                        <asp:Label ID="lblEndTime" runat="server" Visible="false" Text="End Time:"></asp:Label>
                     </div>
                     <div class="col-lg-2">
-                        <asp:TextBox ID="txtEndTime" runat="server" TextMode="Time" CssClass="form-control textboxCss"></asp:TextBox>
+                        <asp:TextBox ID="txtEndTime" runat="server" TextMode="Time" Visible="false" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
                     <div class="col-lg-2">
                     </div>

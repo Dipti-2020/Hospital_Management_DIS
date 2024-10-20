@@ -65,6 +65,19 @@ namespace CMS_BusinessLogic
                 ex.ToString();
             }
         }
+        public string CheckPlanExistenceBL(string PlanName)
+        {
+            Add_Treatment_Plan_DL plan_DL = new Add_Treatment_Plan_DL();
+            try
+            {
+                return plan_DL.CheckPlanExistence(PlanName);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.ToString());
+                throw;
+            }
+        }
         /// <summary>
         /// This function is used to show the grid view
         /// Created On:Diptimayee

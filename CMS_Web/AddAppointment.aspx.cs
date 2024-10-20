@@ -44,13 +44,56 @@ namespace CMS_Web
                         Response.Write("<script>alert('Patient ID not found. Please search for a patient first.');</script>");
                         return;
                     }
+                    //string startTimeInput = txtStartTime.Text.Trim();
+                    //TimeSpan startTime;
+                    //if (!TimeSpan.TryParse(startTimeInput, out startTime))
+                    //{
+                    //    Response.Write("<script>alert('Please enter a valid start time.');</script>");
+                    //    return;
+                    //}
+
+                    //// Get selected duration from dropdown
+                    //int duration = 0;
+                    //if (!int.TryParse(ddDuration.SelectedValue, out duration))
+                    //{
+                    //    Response.Write("<script>alert('Please select a valid duration.');</script>");
+                    //    return;
+                    //}
+
+                    //// Calculate end time
+                    //TimeSpan endTime = startTime.Add(TimeSpan.FromMinutes(duration));
+                    //appointment_Entity.StartTime = startTime;
+                    //appointment_Entity.EndTime = endTime;
+                    TimeSpan startTime, endTime;
+
+                    if (TimeSpan.TryParse(txtStartTime.Text, out startTime))
+                    {
+                        appointment_Entity.StartTime = startTime;
+
+                        // Calculate end time if duration is set
+                        if (ddDuration.SelectedIndex > 0 && int.TryParse(ddDuration.SelectedValue, out int duration))
+                        {
+                            endTime = startTime.Add(TimeSpan.FromMinutes(duration));
+                            appointment_Entity.EndTime = endTime;
+                        }
+                        else
+                        {
+                            // If no duration is selected, you can set a default or keep it empty
+                            appointment_Entity.EndTime = TimeSpan.Zero; // or set to a default value
+                        }
+                    }
+                    else
+                    {
+                        Response.Write("<script>alert('Please enter a valid start time.');</script>");
+                        return;
+                    }
                     appointment_Entity.patientID = Convert.ToInt32(ddPName.SelectedValue);
                     appointment_Entity.BranchLocation = ddBName.SelectedValue;
                     appointment_Entity.FirstName = ddPName.SelectedValue;
                     appointment_Entity.ContactNumber = txtSearch.Text;
                     appointment_Entity.AppointmentDate = DateTime.Parse(txtDate.Text);
-                    appointment_Entity.StartTime = TimeSpan.Parse(txtStartTime.Text);
-                    appointment_Entity.EndTime = TimeSpan.Parse(txtEndTime.Text);
+                    //appointment_Entity.StartTime = TimeSpan.Parse(txtStartTime.Text);
+                    //appointment_Entity.EndTime = TimeSpan.Parse(txtEndTime.Text);
                     appointment_Entity.TreatmentNameID = Convert.ToInt32(ddTreatment.SelectedValue);
                     appointment_Entity.DoctorInChargeID = Convert.ToInt32(ddDoctor.SelectedValue);
                     appointment_Entity.CreatedBy = "admin";
@@ -81,10 +124,12 @@ namespace CMS_Web
                         ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Appointment updated successfully!');", true);
                         btnSave.Text = "Save";
                         txtSearch.Enabled = true;
-                        btnSearch.Enabled = true;
+                        //btnSearch.Enabled = true;
                         
                     }
                     clearForm();
+                    //ddPName.SelectedIndex = -1; // Or set to 0 if you have a default item
+                    ddPName.Enabled = false;
                     ShowGridViewDetails();
                   
                 }
@@ -271,46 +316,46 @@ namespace CMS_Web
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        protected void btnSearch_Click(object sender, EventArgs e)
-        {
-            
-            string contactNumber = txtSearch.Text.Trim();
+        //protected void btnSearch_Click(object sender, EventArgs e)
+        //{
 
-            if (string.IsNullOrEmpty(contactNumber))
-            {
-                Response.Write("<script>alert('Please enter a contact number to search.');</script>");
-                return;
-            }
-            try
-            {
-                Add_Appointment_BL appointment_BL= new Add_Appointment_BL();
-                bool patientExists = appointment_BL.CheckPatientExistenceBL(contactNumber);
+        //    string contactNumber = txtSearch.Text.Trim();
 
-                if (!patientExists)
-                {
+        //    if (string.IsNullOrEmpty(contactNumber))
+        //    {
+        //        Response.Write("<script>alert('Please enter a contact number to search.');</script>");
+        //        return;
+        //    }
+        //    try
+        //    {
+        //        Add_Appointment_BL appointment_BL = new Add_Appointment_BL();
+        //        bool patientExists = appointment_BL.CheckPatientExistenceBL(contactNumber);
 
-                    lblShow.Text = "Patient doesn't exist.";
-                    lblShow.Visible = true;
-                    ddPName.SelectedIndex = -1;
-                    ddPName.Enabled = false;
-                    DisableControls();
-                    
-                }
-                else
-                {
-                    lblShow.Visible = false;
-                    ddPName.Enabled = true;
-                    DisableControls();
-                    BindPatientNameDrodown(contactNumber);
-                }
-            
-            }
-          
-            catch (Exception ex)
-            {
-                Response.Write("<script>alert('An error occurred: " + ex.Message + "');</script>");
-            }
-        }
+        //        if (!patientExists)
+        //        {
+
+        //            lblShow.Text = "Patient doesn't exist.";
+        //            lblShow.Visible = true;
+        //            ddPName.SelectedIndex = -1;
+        //            ddPName.Enabled = false;
+        //            DisableControls();
+
+        //        }
+        //        else
+        //        {
+        //            lblShow.Visible = false;
+        //            ddPName.Enabled = true;
+        //            DisableControls();
+        //            BindPatientNameDrodown(contactNumber);
+        //        }
+
+        //    }
+
+        //    catch (Exception ex)
+        //    {
+        //        Response.Write("<script>alert('An error occurred: " + ex.Message + "');</script>");
+        //    }
+        //}
 
         private void DisableControls()
         {
@@ -433,6 +478,7 @@ namespace CMS_Web
         }
         private void clearForm()
         {
+            ddDuration.SelectedIndex = -1;
             txtDate.Text = "";
             txtEndTime.Text = "";
             txtStartTime.Text = "";
@@ -475,7 +521,8 @@ namespace CMS_Web
                 SetFieldsReadOnly(true);
                 btnSave.Enabled = false;
                 btnCancel.Enabled = false;
-                btnSearch.Enabled = false;
+                //btnSearch.Enabled = false;
+                ddDuration.Visible = false;
                 btnAddDentalHistory.Enabled = false;
             }
             if (e.CommandName == "EditInfo")
@@ -487,7 +534,8 @@ namespace CMS_Web
                 btnSave.Text = "Update";
                 btnSave.Enabled = true;
                 btnCancel.Enabled = true;
-                btnSearch.Enabled = false;
+                //btnSearch.Enabled = false;
+                ddDuration.Visible = true;
                 txtSearch.Enabled = false;
                 btnAddDentalHistory.Enabled = true;
             }
@@ -532,7 +580,7 @@ namespace CMS_Web
                    
                     SetFieldsReadOnly(true);
                     //txtSearch.ReadOnly = true;
-                    btnSearch.Enabled = false;
+                    //btnSearch.Enabled = false;
                 }
             }
             catch (Exception ex)
@@ -574,11 +622,11 @@ namespace CMS_Web
                 isValid = false;
                 lblError.Text += "Please enter start time.<br/>";
             }
-            if (string.IsNullOrWhiteSpace(txtEndTime.Text))
-            {
-                isValid = false;
-                lblError.Text += "Please enter start time.<br/>";
-            }
+            //if (string.IsNullOrWhiteSpace(txtEndTime.Text))
+            //{
+            //    isValid = false;
+            //    lblError.Text += "Please enter end time.<br/>";
+            //}
 
             if (ddBName.SelectedIndex <= 0)
             {
@@ -647,30 +695,70 @@ namespace CMS_Web
         //    }
         //}
 
-        protected void ddDuration_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            string startTimeInput = txtStartTime.Text.Trim();
-            DateTime startTime;
+        //protected void ddDuration_SelectedIndexChanged(object sender, EventArgs e)
+        //{
+        //    string startTimeInput = txtStartTime.Text.Trim();
+        //    DateTime startTime;
 
-            // Validate the start time input
-            if (startTimeInput.Length == 5 && startTimeInput[2] == ':')
+        //    // Validate the start time input
+        //    if (startTimeInput.Length == 5 && startTimeInput[2] == ':')
+        //    {
+        //        if (DateTime.TryParse(startTimeInput, out startTime))
+        //        {
+        //            // Get selected duration from dropdown
+        //            int duration = 0;
+        //            if (int.TryParse(ddDuration.SelectedValue, out duration))
+        //            {
+        //                // Calculate end time
+        //                DateTime endTime = startTime.AddMinutes(duration);
+        //                txtEndTime.Text = endTime.ToString("HH:mm");
+        //            }
+        //        }
+        //        else
+        //        {
+        //            txtEndTime.Text = string.Empty;
+        //            ClientScript.RegisterStartupScript(this.GetType(), "alert", "alert('Please enter a valid start time.');", true);
+        //        }
+        //    }
+        //}
+
+        protected void txtSearch_TextChanged(object sender, EventArgs e)
+        {
+            string contactNumber = txtSearch.Text.Trim();
+
+            if (string.IsNullOrEmpty(contactNumber))
             {
-                if (DateTime.TryParse(startTimeInput, out startTime))
+                Response.Write("<script>alert('Please enter a contact number to search.');</script>");
+                return;
+            }
+            try
+            {
+                Add_Appointment_BL appointment_BL = new Add_Appointment_BL();
+                bool patientExists = appointment_BL.CheckPatientExistenceBL(contactNumber);
+
+                if (!patientExists)
                 {
-                    // Get selected duration from dropdown
-                    int duration = 0;
-                    if (int.TryParse(ddDuration.SelectedValue, out duration))
-                    {
-                        // Calculate end time
-                        DateTime endTime = startTime.AddMinutes(duration);
-                        txtEndTime.Text = endTime.ToString("HH:mm");
-                    }
+
+                    lblShow.Text = "Patient doesn't exist.";
+                    lblShow.Visible = true;
+                    ddPName.SelectedIndex = -1;
+                    ddPName.Enabled = false;
+                    DisableControls();
+
                 }
                 else
                 {
-                    txtEndTime.Text = string.Empty;
-                    ClientScript.RegisterStartupScript(this.GetType(), "alert", "alert('Please enter a valid start time.');", true);
+                    lblShow.Visible = false;
+                    ddPName.Enabled = true;
+                    DisableControls();
+                    BindPatientNameDrodown(contactNumber);
                 }
+
+            }
+
+            catch (Exception ex)
+            {
+                Response.Write("<script>alert('An error occurred: " + ex.Message + "');</script>");
             }
         }
     }

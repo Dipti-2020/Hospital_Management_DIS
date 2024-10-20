@@ -252,6 +252,39 @@ namespace CMS_DataLayer
                 }
             }
         }
+        public string CheckPlanExistence(string PlanName)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+
+                    using (var cmd = new MySqlCommand("Duplicate_TreatmentPlan", connection))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.AddWithValue("p_treatmentPlan", PlanName);
+                        MySqlParameter messageParam = new MySqlParameter("p_Message", MySqlDbType.VarChar, 255)
+                        {
+                            Direction = ParameterDirection.Output
+                        };
+                        cmd.Parameters.Add(messageParam);
+                        cmd.ExecuteNonQuery();
+                        string message = messageParam.Value.ToString();
+                        return message;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
         /// <summary>
         /// This function is used to show the grid view
         /// Created On:Diptimayee
