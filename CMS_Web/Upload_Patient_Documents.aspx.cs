@@ -33,7 +33,7 @@ namespace CMS_Web
 
         protected void btnSearch_Click(object sender, EventArgs e)
         {
-            
+            //clearForm();
             string contactNumber = txtSearch.Text.Trim();
             if (string.IsNullOrEmpty(contactNumber))
             {
@@ -247,6 +247,7 @@ namespace CMS_Web
             lblError.Text = "";
             //lblError.Visible = false;
             lblShow.Text = "";
+            
         }
         public DataSet BindPatientNameDrodown(string ContactNo)
         {

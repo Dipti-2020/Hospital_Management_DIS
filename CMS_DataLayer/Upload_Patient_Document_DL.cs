@@ -99,33 +99,33 @@ namespace CMS_DataLayer
                 }
             }
         }
-        public DataSet BindExistingFolderDL()
-        {
-            BaseRepository baserepo = new BaseRepository();
-            using (var connection = baserepo.GetDBConnection())
-            {
-                try
-                {
-                    connection.Open();
-                    using (MySqlCommand cmd = new MySqlCommand("Get_Document_Folder_Name", connection))
-                    {
-                        cmd.CommandType = CommandType.StoredProcedure;
-                        MySqlDataAdapter da = new MySqlDataAdapter(cmd);
-                        DataSet ds = new DataSet();
-                        da.Fill(ds);
-                        return ds;
-                    }
-                }
-                catch (Exception ex)
-                {
-                    throw ex;
-                }
-                finally
-                {
-                    connection.Dispose();
-                }
-            }
-        }
+        //public DataSet BindExistingFolderDL()
+        //{
+        //    BaseRepository baserepo = new BaseRepository();
+        //    using (var connection = baserepo.GetDBConnection())
+        //    {
+        //        try
+        //        {
+        //            connection.Open();
+        //            using (MySqlCommand cmd = new MySqlCommand("Get_Document_Folder_Name", connection))
+        //            {
+        //                cmd.CommandType = CommandType.StoredProcedure;
+        //                MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+        //                DataSet ds = new DataSet();
+        //                da.Fill(ds);
+        //                return ds;
+        //            }
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            throw ex;
+        //        }
+        //        finally
+        //        {
+        //            connection.Dispose();
+        //        }
+        //    }
+        //}
         public DataSet GetFoldersByPatientAndDocumentType(int patientId, int documentTypeId)
         {
             BaseRepository baserepo = new BaseRepository();
