@@ -67,20 +67,20 @@ namespace CMS_BusinessLogic
         /// This function is sued to bind the folder dropdown
         /// </summary>
         /// <returns></returns>
-        public DataSet BindExistingFolderBL()
-        {
-            DataSet dropdown = new DataSet();
-            Upload_Patient_Document_DL upload = new Upload_Patient_Document_DL();
-            try
-            {
-                dropdown = upload.BindExistingFolderDL();
-            }
-            catch (Exception ex)
-            {
-                ex.ToString();
-            }
-            return dropdown;
-        }
+        //public DataSet BindExistingFolderBL()
+        //{
+        //    DataSet dropdown = new DataSet();
+        //    Upload_Patient_Document_DL upload = new Upload_Patient_Document_DL();
+        //    try
+        //    {
+        //        dropdown = upload.BindExistingFolderDL();
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        ex.ToString();
+        //    }
+        //    return dropdown;
+        //}
         /// <summary>
         /// This function used to bind the existing folder anme dropdown based on the document type
         /// </summary>
