@@ -58,27 +58,7 @@ namespace CMS_Web
                     lblPatientId.Text = patientId.HasValue ? patientId.Value.ToString() : "ID not found"; // Store PatientID in lblPatientID
                     ddPName.Enabled = true;
                     BindPatientNameDrodown(contactNumber);
-                    //ddPName.Enabled = true;
-                    //ddDType.SelectedIndex = 0;
-                    //ddDType.Enabled = false;
-
-                    //txtDocName.ReadOnly = true;
-                    //txtDocName.Text = "";
-
-                    //ddExistingFolder.Enabled = false;
-                    //ddExistingFolder.SelectedIndex = -1;
-
-                    //txtNewFolder.ReadOnly = true;
-                    //txtNewFolder.Text = "";
-
-                    //fileUplaodAttached.Enabled = false;
-
-                    //txtDocDate.ReadOnly = true;
-                    //txtDocDate.Text = "";
-
-                    //ddVDocType.Enabled = false;
-                    //ddVFolder.Enabled = false;
-
+                    
                     btnSave.Enabled = true;
                     btnCancel.Enabled = true;
 
@@ -228,7 +208,7 @@ namespace CMS_Web
                 }
             }
         }
-    
+ 
 
         protected void btnCancel_Click(object sender, EventArgs e)
         {
