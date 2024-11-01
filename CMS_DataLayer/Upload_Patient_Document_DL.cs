@@ -189,9 +189,53 @@ namespace CMS_DataLayer
                 }
             }
         }
-        public (bool exists, int? patientId) CheckPatientExistence(string contactNumber)
+        //public (bool exists, int? patientId) CheckPatientExistence(string contactNumber)
+        //{
+        //    int? patientId = null;
+        //    int existingCount = 0;
+
+        //    BaseRepository baserepo = new BaseRepository();
+        //    using (var connection = baserepo.GetDBConnection())
+        //    {
+        //        try
+        //        {
+        //            connection.Open();
+        //            MySqlCommand cmd = new MySqlCommand("Check_ContactNo_Exist", connection);
+        //            cmd.CommandType = CommandType.StoredProcedure;
+        //            cmd.Parameters.AddWithValue("@p_ConatctNo", contactNumber);
+
+        //            //using (var reader = cmd.ExecuteReader())
+        //            //{
+        //            //    if (reader.Read())
+        //            //    {
+        //            //        int patientExists = reader.GetInt32(0);
+        //            //        return patientExists > 0; // Return true if the count is greater than 0
+        //            //    }
+        //            //}
+        //            using (var reader = cmd.ExecuteReader())
+        //            {
+        //                if (reader.Read())
+        //                {
+        //                    existingCount = reader.GetInt32(0); // PatientExists
+        //                    if (!reader.IsDBNull(1))
+        //                    {
+        //                        patientId = reader.GetInt32(1); // PatientIdenti
+        //                    }
+        //                }
+        //            }
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            throw ex; // Optionally log the exception or handle it accordingly
+        //        }
+        //    }
+        //    //return false;
+        //    return (existingCount > 0, patientId);
+        //}
+
+        public (bool exists, List<int> patientIds) CheckPatientExistence(string contactNumber)
         {
-            int? patientId = null;
+            List<int> patientIds = new List<int>();
             int existingCount = 0;
 
             BaseRepository baserepo = new BaseRepository();
@@ -204,22 +248,14 @@ namespace CMS_DataLayer
                     cmd.CommandType = CommandType.StoredProcedure;
                     cmd.Parameters.AddWithValue("@p_ConatctNo", contactNumber);
 
-                    //using (var reader = cmd.ExecuteReader())
-                    //{
-                    //    if (reader.Read())
-                    //    {
-                    //        int patientExists = reader.GetInt32(0);
-                    //        return patientExists > 0; // Return true if the count is greater than 0
-                    //    }
-                    //}
                     using (var reader = cmd.ExecuteReader())
                     {
-                        if (reader.Read())
+                        while (reader.Read()) // Read all rows
                         {
-                            existingCount = reader.GetInt32(0); // PatientExists
+                            existingCount = reader.GetInt32(0); // Get the count
                             if (!reader.IsDBNull(1))
                             {
-                                patientId = reader.GetInt32(1); // PatientIdenti
+                                patientIds.Add(reader.GetInt32(1)); // Add each PatientID to the list
                             }
                         }
                     }
@@ -229,8 +265,8 @@ namespace CMS_DataLayer
                     throw ex; // Optionally log the exception or handle it accordingly
                 }
             }
-            //return false;
-            return (existingCount > 0, patientId);
+
+            return (existingCount > 0, patientIds);
         }
 
         public DataSet GetFileDetailsByFolderNameDL(int patientId, int documentTypeId, int folderNameId)

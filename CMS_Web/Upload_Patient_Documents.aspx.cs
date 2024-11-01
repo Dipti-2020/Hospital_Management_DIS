@@ -19,7 +19,6 @@ namespace CMS_Web
         {
             if (!IsPostBack)
             {
-                //BindExistingFolderDropdown();
                 BindDocumentTypeDropdown();
                 rbExistingFolder.Visible = false;
                 ddExistingFolder.Visible = false;
@@ -44,7 +43,7 @@ namespace CMS_Web
             {
                 Upload_Patient_Document_BL upload =new Upload_Patient_Document_BL();
                 //bool patientExists =upload.CheckPatientExistenceBL(contactNumber);
-                var (patientExists, patientId) = upload.CheckPatientExistenceBL(contactNumber);
+                var (patientExists, patientIds) = upload.CheckPatientExistenceBL(contactNumber);
                 if (!patientExists)
                 {
                     lblShow.Text = "Patient doesn't exist.";
@@ -55,7 +54,7 @@ namespace CMS_Web
                 {
                     lblShow.Visible = false;
                     ddPName.Enabled = true;
-                    lblPatientId.Text = patientId.HasValue ? patientId.Value.ToString() : "ID not found"; // Store PatientID in lblPatientID
+                    //lblPatientId.Text = patientId.HasValue ? patientId.Value.ToString() : "ID not found"; // Store PatientID in lblPatientID
                     ddPName.Enabled = true;
                     BindPatientNameDrodown(contactNumber);
                     
@@ -109,7 +108,8 @@ namespace CMS_Web
             {
                 try
                 {
-                    string patientId = lblPatientId.Text; 
+                    //string patientId = lblPatientId.Text; 
+                    string patientId = ddPName.SelectedValue;
                     if (string.IsNullOrEmpty(patientId))
                     {
                         throw new Exception("Patient ID is not set. Please search for a patient first.");
@@ -312,7 +312,7 @@ namespace CMS_Web
             int patientId;
 
             if (int.TryParse(ddVDocType.SelectedValue, out documentTypeID) &&
-                int.TryParse(lblPatientId.Text, out patientId))
+                int.TryParse(ddPName.SelectedValue, out patientId))
             {
                 BindViewExistingFolderDropdown(patientId, documentTypeID);
             }
@@ -326,7 +326,7 @@ namespace CMS_Web
         protected void ddVFolder_SelectedIndexChanged(object sender, EventArgs e)
         {
                 int patientId;
-                if (int.TryParse(lblPatientId.Text, out patientId))
+                if (int.TryParse(ddPName.SelectedValue, out patientId))
                 {
                     int documentTypeId = int.Parse(ddVDocType.SelectedValue);
                     int folderNameId = int.Parse(ddVFolder.SelectedValue);
@@ -367,7 +367,7 @@ namespace CMS_Web
                 rbNewFolder.Enabled=true;
                 //txtNewFolder.Enabled = true;
                 int patientId;
-                if (int.TryParse(lblPatientId.Text, out patientId))
+                if (int.TryParse(ddPName.SelectedValue, out patientId))
                 {
                     int documentTypeId = int.Parse(ddDType.SelectedValue);
                     BindViewExistingFolderDropdown(patientId, documentTypeId);
