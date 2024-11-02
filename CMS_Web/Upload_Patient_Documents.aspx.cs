@@ -19,13 +19,13 @@ namespace CMS_Web
         {
             if (!IsPostBack)
             {
+                ddVFolder.Items.Insert(0, new ListItem("Select Folder Name", ""));
+                ddPName.Items.Insert(0, new ListItem("Select Patient Name", ""));
                 BindDocumentTypeDropdown();
                 rbExistingFolder.Visible = false;
                 ddExistingFolder.Visible = false;
                 rbNewFolder.Visible = false;
                 txtNewFolder.Visible = false;
-                ddVDocType.Enabled= false;
-                ddVFolder.Enabled= false;
                 SetFieldsEditable(false);
             }
         }
@@ -48,20 +48,16 @@ namespace CMS_Web
                 {
                     lblShow.Text = "Patient doesn't exist.";
                     lblShow.Visible = true;
+                    ddPName.SelectedIndex = 0;
+                    ddPName.Enabled = false;
                     DisableAllControls();
                 }
                 else
                 {
                     lblShow.Visible = false;
                     ddPName.Enabled = true;
-                    //lblPatientId.Text = patientId.HasValue ? patientId.Value.ToString() : "ID not found"; // Store PatientID in lblPatientID
-                    ddPName.Enabled = true;
+                    DisableAllControls();
                     BindPatientNameDrodown(contactNumber);
-                    
-                    btnSave.Enabled = true;
-                    btnCancel.Enabled = true;
-
-
                 }
             }
             catch (Exception ex)
@@ -71,24 +67,27 @@ namespace CMS_Web
         }
         private void DisableAllControls()
         {
-            ddPName.SelectedIndex = 0;
-            ddPName.Enabled = false;
-
             ddDType.SelectedIndex = 0;
             ddDType.Enabled = false;
 
-            txtDocName.ReadOnly = true;
+            //txtDocName.ReadOnly = true;
+            //txtDocName.Text = "";
+            txtDocName.Enabled = false;
             txtDocName.Text = "";
 
             ddExistingFolder.Enabled = false;
             ddExistingFolder.SelectedIndex = -1;
 
-            txtNewFolder.ReadOnly = true;
+            //txtNewFolder.ReadOnly = true;
+            //txtNewFolder.Text = "";
+            txtNewFolder.Enabled = false;
             txtNewFolder.Text = "";
 
             fileUplaodAttached.Enabled = false;
 
-            txtDocDate.ReadOnly = true;
+            //txtDocDate.ReadOnly = true;
+            //txtDocDate.Text = "";
+            txtDocDate.Enabled = false;
             txtDocDate.Text = "";
 
             ddVDocType.Enabled = false;
@@ -103,7 +102,7 @@ namespace CMS_Web
 
         protected void btnSave_Click(object sender, EventArgs e)
         {
-            
+          
             if (fileUplaodAttached.HasFiles)
             {
                 try
@@ -197,6 +196,8 @@ namespace CMS_Web
                                 details_BL.SaveMedicalHistoryBL(entity);
                                 ScriptManager.RegisterStartupScript(this, GetType(), "ShowSuccessMessage", "alert('Document uploaded successfully.');", true);
                                 clearForm();
+                                SetFieldsEditable(false);
+                                ddPName.Enabled = false;
                             }
                         }
                     }
@@ -328,25 +329,49 @@ namespace CMS_Web
                 int patientId;
                 if (int.TryParse(ddPName.SelectedValue, out patientId))
                 {
-                    int documentTypeId = int.Parse(ddVDocType.SelectedValue);
-                    int folderNameId = int.Parse(ddVFolder.SelectedValue);
-                    string documentTypeName = ddVDocType.SelectedItem.Text;
-                    string folderName = ddVFolder.SelectedItem.Text;
+                  if (!string.IsNullOrEmpty(ddVDocType.SelectedValue) && !string.IsNullOrEmpty(ddVFolder.SelectedValue))
+                  {
+                    int documentTypeId;
+                    int folderNameId;
 
-                    Upload_Patient_Document_BL treatment_Details_BL = new Upload_Patient_Document_BL();
-                    DataSet fileDetails = treatment_Details_BL.GetFileDetailsByFolderNameBL(patientId, documentTypeId, folderNameId);
-                    DataTable fileTable = fileDetails.Tables[0];
-                    StringBuilder sb = new StringBuilder();
-
-                    foreach (DataRow row in fileTable.Rows)
+                    // Try to parse document type and folder name
+                    if (int.TryParse(ddVDocType.SelectedValue, out documentTypeId) &&
+                        int.TryParse(ddVFolder.SelectedValue, out folderNameId))
                     {
-                        string fileName = row["FileName"].ToString();
-                        string fileUrl = ResolveUrl("~/PatientDocuments/" + patientId + "/" + documentTypeName + "/" + folderName + "/" + fileName);
-                        sb.AppendFormat("<div><strong>{0}</strong><br/>", fileName);
-                        sb.AppendFormat("<a href='#' class='btn btn-info btn-sm btn-view' data-url='{0}'>View</a>", ResolveUrl(fileUrl));
-                    }
+                        string documentTypeName = ddVDocType.SelectedItem.Text;
+                        string folderName = ddVFolder.SelectedItem.Text;
 
-                    litFileLinks.Text = sb.ToString();
+                        Upload_Patient_Document_BL treatment_Details_BL = new Upload_Patient_Document_BL();
+                        DataSet fileDetails = treatment_Details_BL.GetFileDetailsByFolderNameBL(patientId, documentTypeId, folderNameId);
+                        DataTable fileTable = fileDetails.Tables[0];
+                        StringBuilder sb = new StringBuilder();
+
+                        if (fileTable.Rows.Count > 0)
+                        {
+                            foreach (DataRow row in fileTable.Rows)
+                            {
+                                string fileName = row["FileName"].ToString();
+                                string fileUrl = ResolveUrl("~/PatientDocuments/" + patientId + "/" + documentTypeName + "/" + folderName + "/" + fileName);
+                                sb.AppendFormat("<div><strong>{0}</strong><br/>", fileName);
+                                sb.AppendFormat("<a href='#' class='btn btn-info btn-sm btn-view' data-url='{0}'>View</a></div>", ResolveUrl(fileUrl));
+                            }
+                        }
+                        else
+                        {
+                            sb.Append("<div>No files found for this folder.</div>");
+                        }
+
+                        litFileLinks.Text = sb.ToString();
+                    }
+                    else
+                    {
+                        litFileLinks.Text = "<div>Please select a valid document type and folder.</div>";
+                    }
+                  }
+                else
+                {
+                    litFileLinks.Text = "<div>Please select a valid document type and folder.</div>";
+                }
                 }
                 else
                 {
@@ -361,11 +386,9 @@ namespace CMS_Web
                 rbExistingFolder.Visible = true;
                 ddExistingFolder.Visible = true;
                 rbNewFolder.Visible = true;
-                //txtNewFolder.Visible = true;    
                 rbExistingFolder.Enabled= true;
                 ddExistingFolder.Enabled=true;
                 rbNewFolder.Enabled=true;
-                //txtNewFolder.Enabled = true;
                 int patientId;
                 if (int.TryParse(ddPName.SelectedValue, out patientId))
                 {
@@ -411,38 +434,57 @@ namespace CMS_Web
 
         protected void ddPName_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (ddPName.SelectedValue != "")
+            if (ddPName.SelectedValue == "")
             {
-                ddVDocType.Enabled = true;
-                ddVFolder.Enabled = true;
-                txtDocName.Enabled = true;
-                txtDocDate.Enabled= true;
-                ddDType.Enabled = true;
-                fileUplaodAttached.Enabled= true;
-
-                
+                // Disable all fields
+                ResetAllFields();
+                SetFieldsEditable(false);
             }
-            //if (!string.IsNullOrEmpty(ddPName.SelectedValue))
-            //{
-            //    SetFieldsEditable(true);
-            //}
             else
             {
-                SetFieldsEditable(false);
+                // Enable all fields
+                SetFieldsEditable(true);
+                
             }
         }
         private void SetFieldsEditable(bool isEditable)
         {
             ddDType.Enabled = isEditable;
+            ddVDocType.Enabled = isEditable;
             ddExistingFolder.Enabled = isEditable;
             txtNewFolder.Enabled = isEditable;
-            txtDocDate.Enabled = isEditable;
-            txtDocName.Enabled = isEditable;
-            rbNewFolder.Enabled = isEditable;
+            ddVFolder.Enabled = isEditable;
+            txtDocName.Enabled= isEditable;
+            txtDocDate.Enabled= isEditable;         
             rbExistingFolder.Enabled = isEditable;
-            btnSave.Enabled = isEditable; 
-            btnCancel.Enabled = isEditable; 
+            rbNewFolder.Enabled = isEditable;
+            btnSave.Enabled = isEditable;
+            btnCancel.Enabled = isEditable;
             fileUplaodAttached.Enabled = isEditable;
+        }
+        private void ResetAllFields()
+        {
+            // Reset all dropdowns to "Select ..." option
+            ddDType.SelectedIndex = -1; // Or set to the index of "Select ..."
+            ddVDocType.SelectedIndex = -1;
+            ddExistingFolder.SelectedIndex = -1;
+            ddVFolder.SelectedIndex = -1;
+
+            // Clear all textboxes
+            txtDocName.Text = string.Empty;
+            txtDocDate.Text = string.Empty;
+            txtNewFolder.Text = string.Empty;
+
+            // Reset radio buttons if applicable
+            rbNewFolder.Checked = false;
+            rbExistingFolder.Checked = false;
+
+            // Optionally, reset file upload control
+            fileUplaodAttached.Attributes.Clear(); // Clears any uploaded files
+
+            // Clear any labels or messages
+            lblError.Text = string.Empty;
+            lblShow.Text = string.Empty;
         }
         public bool ValidateInput()
         {

@@ -5,9 +5,6 @@
     <link href="Css/CommonCss.css" rel="stylesheet" />
     <link href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css" rel="stylesheet">
     <script src="Scripts/DataTables/jquery.dataTables.min.js"></script>
-    <%-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>--%>
-
     <script src="Scripts/jquery-3.4.1.min.js"></script>
     <script>
         // Handle button click to show modal
@@ -26,6 +23,14 @@
             });
         });
     </script>
+    <script type="text/javascript">
+        function disableButton() {
+            var btn = document.getElementById('<%= btnViewDocument.ClientID %>');
+            if (btn) {
+                btn.disabled = true; // Disable the button
+            }
+        }
+</script>
     <style>
         body, .modal-title, .modal-body {
             font-family: 'Open Sans', sans-serif;
@@ -157,7 +162,7 @@
                         </asp:DropDownList>
                     </div>
                     <div class="col-lg-2">
-                        <button id="btnViewDocument" type="button" class="form-group btnStyle mb-2 me-2" data-bs-toggle="modal" data-bs-target="#viewreport" style="width: 150px">View Document</button>
+                        <button id="btnViewDocument" runat="server" type="button" class="form-group btnStyle mb-2 me-2" data-bs-toggle="modal" data-bs-target="#viewreport" style="width: 150px">View Document</button>
                     </div>
                 </div>
             </div>
