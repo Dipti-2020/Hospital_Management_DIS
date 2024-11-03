@@ -150,5 +150,21 @@ namespace CMS_BusinessLogic
             }
             return ds;
         }
+
+
+        public int CheckFolderExistsBL(string folderName,int documentTypeId)
+        {
+            Upload_Patient_Document_DL uploadPatient = new Upload_Patient_Document_DL();
+            try
+            {
+                return uploadPatient.CheckFolderExistsDL(folderName,documentTypeId);
+            }
+            catch (Exception ex)
+            {
+                // Log the exception (you can implement logging here)
+                throw new Exception("Error checking folder existence: " + ex.Message);
+            }
+        }
+
     }
 }

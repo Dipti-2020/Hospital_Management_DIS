@@ -99,7 +99,7 @@ namespace CMS_Web
             // Disable the view documents button
             ScriptManager.RegisterStartupScript(this, GetType(), "disableViewDocumentsButton", "document.getElementById('btnViewDocument').disabled = true;", true);
         }
-
+        
         protected void btnSave_Click(object sender, EventArgs e)
         {
           
@@ -131,7 +131,13 @@ namespace CMS_Web
                             throw new Exception("Please provide a new folder name.");
                         }
                         Upload_Patient_Document_BL details = new Upload_Patient_Document_BL();
-                        folderNameId = details.InsertNewFolderBL(folderName,documentTypeId);
+                        folderNameId = details.CheckFolderExistsBL(folderName, documentTypeId);
+
+                        if (folderNameId == 0) // If it doesn't exist, create it
+                        {
+                            //Upload_Patient_Document_BL details = new Upload_Patient_Document_BL();
+                            folderNameId = details.InsertNewFolderBL(folderName, documentTypeId);
+                        }
                     }
                     else if (rbExistingFolder.Checked)
                     {

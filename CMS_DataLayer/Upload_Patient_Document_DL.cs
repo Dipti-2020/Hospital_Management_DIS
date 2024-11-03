@@ -299,5 +299,48 @@ namespace CMS_DataLayer
                 }
             }
         }
+
+
+
+        public int CheckFolderExistsDL(string folderName, int documentTypeId)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    using (MySqlCommand cmd = new MySqlCommand("check_Folder_Existance", connection))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.AddWithValue("@p_FolderName", folderName);
+                        cmd.Parameters.AddWithValue("@p_DocumentTypeId", documentTypeId);
+
+                        // Execute the command and read the result
+                        using (var reader = cmd.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                // Return the FolderId if it exists
+                                return reader.GetInt32(0);
+                            }
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw new Exception("Error checking folder existence.", ex);
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+
+            // Return 0 if no folder was found
+            return 0;
+        }
+
+
     }
 }
