@@ -160,5 +160,10 @@ namespace CMS_Web
         {
             PrintHelper.PrintWebControl(PrintPanel);
         }
+
+        protected void btnPayment_Click(object sender, EventArgs e)
+        {
+            Response.Redirect("AddPayment.aspx");
+        }
     }
 }

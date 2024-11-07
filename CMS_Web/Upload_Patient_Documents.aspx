@@ -52,6 +52,7 @@
     </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+    <asp:HiddenField ID="hiddenSelectedFolderPath" runat="server" />
     <div class="container p-3">
         <div class="row">
             <asp:Label ID="lblAppoinment" runat="server" Text="UPLOAD DOCUMENT" CssClass="HeadingLabel"></asp:Label>
@@ -163,6 +164,7 @@
                     </div>
                     <div class="col-lg-2">
                         <button id="btnViewDocument" runat="server" type="button" class="form-group btnStyle mb-2 me-2" data-bs-toggle="modal" data-bs-target="#viewreport" style="width: 150px">View Document</button>
+                        <asp:Button ID="btnOpenFolder" runat="server" Text="Open Folder" class="form-group btnStyle mb-2 me-2" OnClick="btnOpenFolder_Click" style="width: 150px" />
                     </div>
                 </div>
             </div>

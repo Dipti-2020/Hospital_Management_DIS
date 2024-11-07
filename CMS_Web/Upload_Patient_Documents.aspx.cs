@@ -368,6 +368,11 @@ namespace CMS_Web
                         }
 
                         litFileLinks.Text = sb.ToString();
+
+                        string baseFolderPath = Server.MapPath("~/PatientDocuments/" + patientId);
+                        string documentTypePath = Path.Combine(baseFolderPath, documentTypeName); 
+                        string folderPath = Path.Combine(documentTypePath, folderName); 
+                        hiddenSelectedFolderPath.Value = folderPath;
                     }
                     else
                     {
@@ -535,6 +540,27 @@ namespace CMS_Web
                 lblError.Visible = !isValid;
 
             return isValid;
+        }
+
+        protected void btnOpenFolder_Click(object sender, EventArgs e)
+        {
+            if (sender == btnOpenFolder)
+            {
+                string folderPath = hiddenSelectedFolderPath.Value;
+                if (!string.IsNullOrEmpty(folderPath) && Directory.Exists(folderPath))
+                {
+                    System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo()
+                    {
+                        FileName = folderPath,
+                        UseShellExecute = true,
+                        Verb = "open"
+                    });
+                }
+                else
+                {
+                    ScriptManager.RegisterStartupScript(this, GetType(), "ShowErrorMessage", "alert('Folder does not exist.');", true);
+                }
+            }
         }
     }
 }

@@ -492,10 +492,10 @@ namespace CMS_Web
             }
             txtTotalAmt.Text = totalCharges.ToString("0.00");
         }
-        protected void btnUpload_Click(object sender, EventArgs e)
-        {
-            Response.Redirect("Upload_Patient_Documents.aspx");
-        }
+        //protected void btnUpload_Click(object sender, EventArgs e)
+        //{
+        //    Response.Redirect("Upload_Patient_Documents.aspx");
+        //}
 
         protected void txtDCharge_TextChanged(object sender, EventArgs e)
         {

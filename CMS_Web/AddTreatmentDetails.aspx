@@ -111,7 +111,7 @@
                 <div class="row mb-2">
                     <div class="col-lg-12 text-end">
                         <asp:Label ID="lblError" runat="server" ForeColor="Red" Visible="False"></asp:Label>
-                        <asp:Button ID="btnUpload" runat="server" Text="Upload Document" class="form-group btnStyle" BorderColor="#028E8E" Width="150px" OnClick="btnUpload_Click" />
+                        <%--<asp:Button ID="btnUpload" runat="server" Text="Upload Document" class="form-group btnStyle" BorderColor="#028E8E" Width="150px" OnClick="btnUpload_Click" />--%>
                         <asp:Button ID="btnSubmit" runat="server" Text="Save" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnSubmit_Click" OnClientClick="return confirmAction('save');" />
                         &nbsp;&nbsp;
                         <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="90px" OnClick="btnCancel_Click" OnClientClick="return confirmAction('cancel');" />
@@ -125,73 +125,73 @@
 
             <asp:GridView ID="TreatmentDetailsGridView" runat="server" CssClass="p-5 table table-bordered table-striped" DataKeyNames="TreatmentDetailsID"
                 Width="100%" AutoGenerateColumns="false" OnRowCommand="TreatmentDetailsGridView_RowCommand" OnRowDeleting="TreatmentDetailsGridView_RowDeleting">
-                <columns>
+                <Columns>
                     <asp:TemplateField HeaderText="Patient Name">
-                        <edititemtemplate>
+                        <EditItemTemplate>
                             <asp:TextBox ID="txtGridPName" runat="server" Text='<%# Bind("PatientName") %>' ReadOnly="true"></asp:TextBox>
-                        </edititemtemplate>
-                        <itemtemplate>
+                        </EditItemTemplate>
+                        <ItemTemplate>
                             <asp:Label ID="lblGridPName" runat="server" Text='<%# Bind("PatientName") %>'></asp:Label>
-                        </itemtemplate>
+                        </ItemTemplate>
                     </asp:TemplateField>
                     <asp:TemplateField HeaderText="Doctor Charges">
-                        <edititemtemplate>
+                        <EditItemTemplate>
                             <asp:TextBox ID="txtGridDCharge" runat="server" Text='<%# Bind("DoctorCharges") %>'></asp:TextBox>
-                        </edititemtemplate>
-                        <itemtemplate>
+                        </EditItemTemplate>
+                        <ItemTemplate>
                             <asp:Label ID="lblGridDCharge" runat="server" Text='<%# Bind("DoctorCharges") %>'></asp:Label>
-                        </itemtemplate>
+                        </ItemTemplate>
                     </asp:TemplateField>
                     <asp:TemplateField HeaderText="Treatment Charges">
-                        <edititemtemplate>
+                        <EditItemTemplate>
                             <asp:TextBox ID="txtGridTCharges" runat="server" Text='<%# Bind("TreatmentCharges") %>'></asp:TextBox>
-                        </edititemtemplate>
-                        <itemtemplate>
+                        </EditItemTemplate>
+                        <ItemTemplate>
                             <asp:Label ID="lblGridTCharges" runat="server" Text='<%# Bind("TreatmentCharges") %>'></asp:Label>
-                        </itemtemplate>
+                        </ItemTemplate>
                     </asp:TemplateField>
                     <asp:TemplateField HeaderText="Total Charges">
-                        <edititemtemplate>
+                        <EditItemTemplate>
                             <asp:TextBox ID="txtGridCharges" runat="server" Text='<%# Bind("TotalAmount") %>'></asp:TextBox>
-                        </edititemtemplate>
-                        <itemtemplate>
+                        </EditItemTemplate>
+                        <ItemTemplate>
                             <asp:Label ID="lblGridCharges" runat="server" Text='<%# Bind("TotalAmount") %>'></asp:Label>
-                        </itemtemplate>
-                        <itemstyle horizontalalign="Center" />
+                        </ItemTemplate>
+                        <ItemStyle HorizontalAlign="Center" />
                     </asp:TemplateField>
                     <asp:TemplateField HeaderText="Treatment Plan">
-                        <edititemtemplate>
+                        <EditItemTemplate>
                             <asp:TextBox ID="txtGridplan" runat="server" Text='<%# Bind("TreatmentPlanName") %>'></asp:TextBox>
-                        </edititemtemplate>
-                        <itemtemplate>
+                        </EditItemTemplate>
+                        <ItemTemplate>
                             <asp:Label ID="lblGridplan" runat="server" Text='<%# Bind("TreatmentPlanName") %>'></asp:Label>
-                        </itemtemplate>
+                        </ItemTemplate>
                     </asp:TemplateField>
                     <asp:TemplateField HeaderText="Action">
-                        <edititemtemplate>
+                        <EditItemTemplate>
                             <%--<asp:LinkButton ID="btnUpdate" runat="server" CommandName="Update">Update</asp:LinkButton>
                             &nbsp;|&nbsp;<asp:LinkButton ID="btnCan" runat="server" CommandName="cancel">Cancel</asp:LinkButton>--%>
-                        </edititemtemplate>
-                        <itemtemplate>
+                        </EditItemTemplate>
+                        <ItemTemplate>
                             <asp:LinkButton ID="btnView" runat="server" CommandName="View" CommandArgument='<%# Eval("TreatmentDetailsID") %>'>View</asp:LinkButton>
                             &nbsp;|&nbsp;
                             <asp:LinkButton ID="btnEdit" runat="server" CommandName="EditInfo" CommandArgument='<%# Eval("TreatmentDetailsID") %>'>Edit</asp:LinkButton>
                             <%--&nbsp;|&nbsp;
                         <asp:LinkButton ID="btnDelete" runat="server" CommandName="Delete">Delete</asp:LinkButton>
                             &nbsp;&nbsp;--%>
-                        </itemtemplate>
-                        <itemstyle horizontalalign="Center" />
+                        </ItemTemplate>
+                        <ItemStyle HorizontalAlign="Center" />
                     </asp:TemplateField>
                     <asp:TemplateField HeaderText="Payment Screen">
-                        <itemtemplate>
+                        <ItemTemplate>
                             <asp:LinkButton ID="btnPaymentDetails" runat="server"
                                 CommandName="PaymentStatus"
                                 CommandArgument='<%# Eval("TreatmentDetailsID") %>'
                                 OnClick="btnPaymentDetails_Click">
                                 Payment Status</asp:LinkButton>
-                        </itemtemplate>
+                        </ItemTemplate>
                     </asp:TemplateField>
-                </columns>
+                </Columns>
             </asp:GridView>
         </div>
     </div>

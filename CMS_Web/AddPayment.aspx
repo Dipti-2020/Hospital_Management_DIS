@@ -66,17 +66,11 @@
                         <asp:TextBox ID="txtTPlan" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
                     <div class="col-lg-2">
-                        <asp:Label ID="lblPType" runat="server" Text="Payment Type:<span style='color:red'>*</span>"></asp:Label>
+                        <asp:Label ID="lblAmount" runat="server" Text="Amount to be paid:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:DropDownList ID="ddPType" CssClass="form-control form-select ddStyle" data-toggle="dropdown" runat="server" AutoPostBack="True" OnSelectedIndexChanged="ddPType_SelectedIndexChanged">
-                            <asp:ListItem Text="Select Payment Type"></asp:ListItem>
-                            <asp:ListItem Text="Full Payment"></asp:ListItem>
-                            <asp:ListItem Text="Installment"></asp:ListItem>
-                            <asp:ListItem Text="Partial Payment"></asp:ListItem>
-                        </asp:DropDownList>
+                        <asp:TextBox ID="txtAmount" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
-
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
@@ -88,12 +82,16 @@
                         </asp:DropDownList>
                     </div>
                     <div class="col-lg-2">
-                        <asp:Label ID="lblAmount" runat="server" Text="Amount to be paid:"></asp:Label>
+                        <asp:Label ID="lblPType" runat="server" Text="Payment Type:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:TextBox ID="txtAmount" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
+                        <asp:DropDownList ID="ddPType" CssClass="form-control form-select ddStyle" data-toggle="dropdown" runat="server" AutoPostBack="True" OnSelectedIndexChanged="ddPType_SelectedIndexChanged">
+                            <asp:ListItem Text="Select Payment Type"></asp:ListItem>
+                            <asp:ListItem Text="Full Payment"></asp:ListItem>
+                            <asp:ListItem Text="Installment"></asp:ListItem>
+                            <asp:ListItem Text="Partial Payment"></asp:ListItem>
+                        </asp:DropDownList>
                     </div>
-
                 </div>
                 <div class="row mb-2">
                     <%--<div class="col-lg-2">

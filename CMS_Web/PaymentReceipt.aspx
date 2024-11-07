@@ -52,6 +52,7 @@
         <div class="print-button">
             <hr />
             <button onclick="printReceipt()">Print Receipt</button>
+            <asp:Button ID="btnPayment" runat="server" Text="Back to Add Payment" class="form-group btnStyle" Width="180px" BackColor="#157ede" ForeColor="White" OnClick="btnPayment_Click"/>
         </div>
     </div>
     <asp:Panel ID="PrintPanel" runat="server">

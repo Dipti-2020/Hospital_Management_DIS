@@ -35,7 +35,7 @@
                         <asp:Label ID="lblSearch" runat="server" Text="Search for Patient:"></asp:Label>
                     </div>
                     <div class="col-lg-2">
-                        <asp:TextBox ID="txtSearch" runat="server" CssClass="form-control textboxCss" OnTextChanged="txtSearch_TextChanged" AutoPostBack="true"  TextMode="Number" Placeholder="Enter Mobile Number" MaxLength="10" TabIndex="1"></asp:TextBox>
+                        <asp:TextBox ID="txtSearch" runat="server" CssClass="form-control textboxCss" OnTextChanged="txtSearch_TextChanged" AutoPostBack="true" TextMode="Number" Placeholder="Enter Mobile Number" MaxLength="10" TabIndex="1"></asp:TextBox>
                         <asp:RegularExpressionValidator ID="revNumber" runat="server" ControlToValidate="txtSearch" ErrorMessage="Please enter a valid 10-digit mobile number." ValidationExpression="^\d{10}$" Display="Dynamic" ForeColor="Red"></asp:RegularExpressionValidator>
                     </div>
                     <%--<div class="col-lg-1">
@@ -95,7 +95,7 @@
                     </div>
                     <div class="col-lg-2">
                         <asp:TextBox ID="txtStartTime" runat="server" TextMode="Time" CssClass="form-control textboxCss" TabIndex="5"></asp:TextBox>
-                                            </div>
+                    </div>
                     <div class="col-lg-2">
                         <asp:DropDownList ID="ddDuration" runat="server" CssClass="form-control form-select textboxCss" data-toggle="dropdown" TabIndex="6"></asp:DropDownList>
                     </div>
@@ -124,113 +124,115 @@
                         <asp:DropDownList ID="ddDoctor" runat="server" data-toggle="dropdown" CssClass="form-control form-select textboxCss" TabIndex="9"></asp:DropDownList>
                     </div>
                 </div>
+               
                 <div class="row mb-2">
-                    <div class="col-lg-8 offset-lg-2 text-center">
+                    <div class="col-lg-8 offset-lg-2 d-flex justify-content-center">
                         <asp:Label ID="lblError" runat="server" ForeColor="Red" Visible="False"></asp:Label>
-                        <asp:Button ID="btnSave" runat="server" Text="Save" class="form-group btnStyle" BorderColor="#028E8E" Width="150px" OnClick="btnSave_Click" OnClientClick="return confirmAction('save');" TabIndex="10"/>
-                        <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="150px" OnClick="btnCancel_Click" OnClientClick="return confirmAction('cancel');" TabIndex="11"/>
+                        <asp:Button ID="btnSave" runat="server" Text="Save" class="form-group btnStyle me-2" BorderColor="#028E8E" Width="150px" OnClick="btnSave_Click" OnClientClick="return confirmAction('save');" TabIndex="10" />
+                        <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle ms-2" BorderColor="#028E8E" Width="150px" OnClick="btnCancel_Click" OnClientClick="return confirmAction('cancel');" TabIndex="11" />
                     </div>
-                    <div class="col-lg-2 text-end">
-                        <asp:Button ID="btnAddDentalHistory" runat="server" Text="Add Medical History" class="form-group btnStyle" Width="150px" OnClick="btnAddDentalHistory_Click" />
+                    <div class="col-lg-2 d-flex justify-content-end">
+                        <asp:Button ID="btnAddConsetForm" runat="server" Text="Add Consent Form" class="form-group btnStyle me-2" Width="150px" />
+                        <asp:Button ID="btnAddDentalHistory" runat="server" Text="Add Medical History" class="form-group btnStyle ms-2" Width="150px" OnClick="btnAddDentalHistory_Click" />
+
                     </div>
 
                 </div>
             </div>
-        </div>
+            <div class="row overflow-auto">
+                <asp:Label ID="lblGridView" runat="server" Text="VIEW DETAILS" CssClass="HeadingLabel"></asp:Label>
 
-        <div class="row overflow-auto">
-            <asp:Label ID="lblGridView" runat="server" Text="VIEW DETAILS" CssClass="HeadingLabel"></asp:Label>
+                <asp:GridView ID="AppointmentGridView" runat="server" CssClass="p-5 table table-bordered table-striped" DataKeyNames="AppointmentID"
+                    OnRowDeleting="AppointmentGridView_RowDeleting" OnRowCommand="AppointmentGridView_RowCommand" AutoGenerateColumns="False" Width="100%">
+                    <Columns>
+                        <asp:TemplateField HeaderText="App No.">
+                            <ItemTemplate>
+                                <asp:Label ID="lblGridAId" runat="server" Text='<%# Bind("AppointmentID") %>'></asp:Label>
+                            </ItemTemplate>
+                            <EditItemTemplate>
+                                <asp:Label ID="lblGridAId" runat="server" Text='<%# Bind("AppointmentID") %>'></asp:Label>
+                            </EditItemTemplate>
+                        </asp:TemplateField>
+                        <asp:TemplateField HeaderText="Patient Name">
+                            <ItemTemplate>
+                                <asp:Label ID="lblGridPName" runat="server" Text='<%# Bind("PatientName") %>'></asp:Label>
+                            </ItemTemplate>
+                            <EditItemTemplate>
+                                <asp:Label ID="lblGridPName" runat="server" Text='<%# Bind("PatientName") %>'></asp:Label>
+                            </EditItemTemplate>
+                        </asp:TemplateField>
+                        <asp:TemplateField HeaderText="Doctor Name">
+                            <ItemTemplate>
+                                <asp:Label ID="lblGridDName" runat="server" Text='<%# Bind("DoctorName") %>'></asp:Label>
+                            </ItemTemplate>
+                            <EditItemTemplate>
+                                <asp:Label ID="lblGridDName" runat="server" Text='<%# Bind("DoctorName") %>'></asp:Label>
+                            </EditItemTemplate>
+                        </asp:TemplateField>
 
-            <asp:GridView ID="AppointmentGridView" runat="server" CssClass="p-5 table table-bordered table-striped" DataKeyNames="AppointmentID"
-                OnRowDeleting="AppointmentGridView_RowDeleting" OnRowCommand="AppointmentGridView_RowCommand" AutoGenerateColumns="False" Width="100%">
-                <Columns>
-                    <asp:TemplateField HeaderText="App No.">
-                        <ItemTemplate>
-                            <asp:Label ID="lblGridAId" runat="server" Text='<%# Bind("AppointmentID") %>'></asp:Label>
-                        </ItemTemplate>
-                        <EditItemTemplate>
-                            <asp:Label ID="lblGridAId" runat="server" Text='<%# Bind("AppointmentID") %>'></asp:Label>
-                        </EditItemTemplate>
-                    </asp:TemplateField>
-                    <asp:TemplateField HeaderText="Patient Name">
-                        <ItemTemplate>
-                            <asp:Label ID="lblGridPName" runat="server" Text='<%# Bind("PatientName") %>'></asp:Label>
-                        </ItemTemplate>
-                        <EditItemTemplate>
-                            <asp:Label ID="lblGridPName" runat="server" Text='<%# Bind("PatientName") %>'></asp:Label>
-                        </EditItemTemplate>
-                    </asp:TemplateField>
-                    <asp:TemplateField HeaderText="Doctor Name">
-                        <ItemTemplate>
-                            <asp:Label ID="lblGridDName" runat="server" Text='<%# Bind("DoctorName") %>'></asp:Label>
-                        </ItemTemplate>
-                        <EditItemTemplate>
-                            <asp:Label ID="lblGridDName" runat="server" Text='<%# Bind("DoctorName") %>'></asp:Label>
-                        </EditItemTemplate>
-                    </asp:TemplateField>
-
-                    <asp:TemplateField HeaderText="Contact No.">
-                        <EditItemTemplate>
-                            <asp:Label ID="lblGridNumber" runat="server" Text='<%# Bind("ContactNumber") %>'></asp:Label>
-                        </EditItemTemplate>
-                        <ItemTemplate>
-                            <asp:Label ID="lblGridNumber" runat="server" Text='<%# Bind("ContactNumber") %>'></asp:Label>
-                        </ItemTemplate>
-                        <ItemStyle HorizontalAlign="Center" />
-                    </asp:TemplateField>
-                    <asp:TemplateField HeaderText="Date">
-                        <EditItemTemplate>
-                            <asp:TextBox ID="txtGridDate" runat="server" Text='<%# Bind("AppointmentDate","{0:dd-MM-yyyy}") %>'></asp:TextBox>
-                        </EditItemTemplate>
-                        <ItemTemplate>
-                            <asp:Label ID="lblGridDate" runat="server" Text='<%# Bind("AppointmentDate","{0:dd-MM-yyyy}") %>'></asp:Label>
-                        </ItemTemplate>
-                        <ItemStyle HorizontalAlign="Center" />
-                    </asp:TemplateField>
-                    <asp:TemplateField HeaderText="Time">
-                        <EditItemTemplate>
-                            <asp:TextBox ID="txtGridTime" runat="server" Text='<%# Bind("StartTime") %>'></asp:TextBox>
-                        </EditItemTemplate>
-                        <ItemTemplate>
-                            <asp:Label ID="lblGridTime" runat="server" Text='<%# Bind("StartTime") %>'></asp:Label>
-                        </ItemTemplate>
-                        <ItemStyle HorizontalAlign="Center" />
-                    </asp:TemplateField>
-                    <asp:TemplateField HeaderText="Action">
-                        <EditItemTemplate>
-                            <%--<asp:LinkButton ID="btnUpdate" runat="server" CommandName="Update">Update</asp:LinkButton>
+                        <asp:TemplateField HeaderText="Contact No.">
+                            <EditItemTemplate>
+                                <asp:Label ID="lblGridNumber" runat="server" Text='<%# Bind("ContactNumber") %>'></asp:Label>
+                            </EditItemTemplate>
+                            <ItemTemplate>
+                                <asp:Label ID="lblGridNumber" runat="server" Text='<%# Bind("ContactNumber") %>'></asp:Label>
+                            </ItemTemplate>
+                            <ItemStyle HorizontalAlign="Center" />
+                        </asp:TemplateField>
+                        <asp:TemplateField HeaderText="Date">
+                            <EditItemTemplate>
+                                <asp:TextBox ID="txtGridDate" runat="server" Text='<%# Bind("AppointmentDate","{0:dd-MM-yyyy}") %>'></asp:TextBox>
+                            </EditItemTemplate>
+                            <ItemTemplate>
+                                <asp:Label ID="lblGridDate" runat="server" Text='<%# Bind("AppointmentDate","{0:dd-MM-yyyy}") %>'></asp:Label>
+                            </ItemTemplate>
+                            <ItemStyle HorizontalAlign="Center" />
+                        </asp:TemplateField>
+                        <asp:TemplateField HeaderText="Time">
+                            <EditItemTemplate>
+                                <asp:TextBox ID="txtGridTime" runat="server" Text='<%# Bind("StartTime") %>'></asp:TextBox>
+                            </EditItemTemplate>
+                            <ItemTemplate>
+                                <asp:Label ID="lblGridTime" runat="server" Text='<%# Bind("StartTime") %>'></asp:Label>
+                            </ItemTemplate>
+                            <ItemStyle HorizontalAlign="Center" />
+                        </asp:TemplateField>
+                        <asp:TemplateField HeaderText="Action">
+                            <EditItemTemplate>
+                                <%--<asp:LinkButton ID="btnUpdate" runat="server" CommandName="Update">Update</asp:LinkButton>
                             &nbsp;|&nbsp;<asp:LinkButton ID="btnCan" runat="server" CommandName="cancel">Cancel</asp:LinkButton>--%>
-                        </EditItemTemplate>
-                        <ItemTemplate>
-                            <asp:LinkButton ID="btnView" runat="server" CommandName="View" CommandArgument='<%# Eval("AppointmentID") %>'>View</asp:LinkButton>
-                            &nbsp;|&nbsp;
+                            </EditItemTemplate>
+                            <ItemTemplate>
+                                <asp:LinkButton ID="btnView" runat="server" CommandName="View" CommandArgument='<%# Eval("AppointmentID") %>'>View</asp:LinkButton>
+                                &nbsp;|&nbsp;
                             <asp:LinkButton ID="btnEdit" runat="server" CommandName="EditInfo" CommandArgument='<%# Eval("AppointmentID") %>'>Edit</asp:LinkButton>
-                            &nbsp;|&nbsp;
+                                &nbsp;|&nbsp;
                             <asp:LinkButton ID="btnDelete" runat="server" CommandName="Delete" OnClientClick="return confirm('Are you sure you want to delete this record?');">Delete</asp:LinkButton>
-                        </ItemTemplate>
-                        <ItemStyle HorizontalAlign="Center" />
-                    </asp:TemplateField>
-                    <asp:TemplateField HeaderText="Patient Record">
-                        <ItemTemplate>
-                            <asp:LinkButton ID="btnPatientRecord" runat="server"
-                                CommandName="PatientRecord"
-                                CommandArgument='<%# Eval("PatientId")%>'>View Patient Record</asp:LinkButton>
-                        </ItemTemplate>
-                    </asp:TemplateField>
-                    <asp:TemplateField HeaderText="Treatment Page">
-                        <ItemTemplate>
-                            <asp:LinkButton ID="btnTreatmentDetails" runat="server"
-                                CommandName="TreatmentStatus"
-                                CommandArgument='<%# Eval("AppointmentID") %>'
-                                OnClick="btnTreatmentDetails_Click">Treatment Status</asp:LinkButton>
-                        </ItemTemplate>
-                    </asp:TemplateField>
+                            </ItemTemplate>
+                            <ItemStyle HorizontalAlign="Center" />
+                        </asp:TemplateField>
+                        <asp:TemplateField HeaderText="Patient Record">
+                            <ItemTemplate>
+                                <asp:LinkButton ID="btnPatientRecord" runat="server"
+                                    CommandName="PatientRecord"
+                                    CommandArgument='<%# Eval("PatientId")%>'>
+                                View Patient Record</asp:LinkButton>
+                            </ItemTemplate>
+                        </asp:TemplateField>
+                        <asp:TemplateField HeaderText="Treatment Page">
+                            <ItemTemplate>
+                                <asp:LinkButton ID="btnTreatmentDetails" runat="server"
+                                    CommandName="TreatmentStatus"
+                                    CommandArgument='<%# Eval("AppointmentID") %>'
+                                    OnClick="btnTreatmentDetails_Click">
+                                Treatment Status</asp:LinkButton>
+                            </ItemTemplate>
+                        </asp:TemplateField>
 
-                </Columns>
-                <HeaderStyle BackColor="#CCCCCC" />
+                    </Columns>
+                    <HeaderStyle BackColor="#CCCCCC" />
 
-            </asp:GridView>
+                </asp:GridView>
+            </div>
         </div>
-    </div>
-
 </asp:Content>

@@ -114,22 +114,22 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.TextBox txtTPlan;
 
         /// <summary>
-        /// lblPType control.
+        /// lblAmount control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblPType;
+        protected global::System.Web.UI.WebControls.Label lblAmount;
 
         /// <summary>
-        /// ddPType control.
+        /// txtAmount control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddPType;
+        protected global::System.Web.UI.WebControls.TextBox txtAmount;
 
         /// <summary>
         /// lblPMethod control.
@@ -150,22 +150,22 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.DropDownList ddPMethod;
 
         /// <summary>
-        /// lblAmount control.
+        /// lblPType control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblAmount;
+        protected global::System.Web.UI.WebControls.Label lblPType;
 
         /// <summary>
-        /// txtAmount control.
+        /// ddPType control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtAmount;
+        protected global::System.Web.UI.WebControls.DropDownList ddPType;
 
         /// <summary>
         /// lblInstallmentAmount control.

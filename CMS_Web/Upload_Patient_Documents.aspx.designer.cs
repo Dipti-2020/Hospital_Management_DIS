@@ -15,6 +15,15 @@ namespace CMS_Web
     {
 
         /// <summary>
+        /// hiddenSelectedFolderPath control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hiddenSelectedFolderPath;
+
+        /// <summary>
         /// lblAppoinment control.
         /// </summary>
         /// <remarks>
@@ -292,6 +301,15 @@ namespace CMS_Web
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlButton btnViewDocument;
+
+        /// <summary>
+        /// btnOpenFolder control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnOpenFolder;
 
         /// <summary>
         /// litFileLinks control.

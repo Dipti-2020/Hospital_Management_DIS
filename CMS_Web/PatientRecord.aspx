@@ -438,7 +438,7 @@
                     </asp:Repeater>
                 </div>
             </div>
-            <div class="row mb-2">
+            <%--<div class="row mb-2">
                 <div class="col">
                     <asp:Label ID="lblConsent" runat="server" Text="CONSENT FORM:" Font-Bold="true" Font-Size="Larger"></asp:Label>
                 </div>
@@ -470,7 +470,7 @@ treatment, will not hold either the treating doctor or the hospital authority re
                 <div class="col">
                     <asp:Label ID="lblPoint5" runat="server" Text="I hereby specify that the medical information provided to the doctor is the best of my knowledge"></asp:Label>
                 </div>
-            </div>
+            </div>--%>
             <div class="container">
 
                 <div class="row mb-2 custom-spacing">
