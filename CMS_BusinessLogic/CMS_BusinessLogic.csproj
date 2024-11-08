@@ -99,6 +99,7 @@
     <Compile Include="Add_Appointment_BL.cs" />
     <Compile Include="Add_Clinic_BL.cs" />
     <Compile Include="Add_Dentist_BL.cs" />
+    <Compile Include="PatientReportFileBL.cs" />
     <Compile Include="Upload_Patient_Document_BL.cs" />
     <Compile Include="Add_Patient_BL.cs" />
     <Compile Include="Add_Patient_DentalHistory_BL.cs" />
