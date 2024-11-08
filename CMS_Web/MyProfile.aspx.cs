@@ -25,7 +25,7 @@ namespace CMS_Web
                 show_Doctorprofile_data(email);
                 lblGridView.Text = $"Appointment Today - {DateTime.Now.ToString("MMMM d, yyyy")}";
                 BindDentistDropdown();
-                ShowGridViewDetails();
+                ShowGridViewDetails(DateTime.Now);
             }
         }
         public void show_Doctorprofile_data(string MailID)
@@ -91,11 +91,11 @@ namespace CMS_Web
                 DentistDD.Dispose();
             }
         }
-        public void ShowGridViewDetails()
+        public void ShowGridViewDetails(DateTime Appointmentdate)
         {
             DataSet ds_grid = new DataSet();
             My_Profile_BL profile_BL=new My_Profile_BL();
-            ds_grid = profile_BL.GetAppointmentsForDateBL();
+            ds_grid = profile_BL.GetAppointmentsForDateBL(Appointmentdate);
             if (ds_grid.Tables.Count > 0)
             {
                 ProfileGridView.DataSource = ds_grid.Tables[0]; 
@@ -202,12 +202,20 @@ namespace CMS_Web
             }
             catch (Exception ex)
             {
+                
             }
         }
 
         protected void btnAllAppointments_Click(object sender, EventArgs e)
         {
-            ShowGridViewDetails();
+            ShowGridViewDetails(DateTime.Now);
         }
+
+        //protected void AppointmentCalendar_SelectionChanged(object sender, EventArgs e)
+        //{
+        //    DateTime selectedDate = AppointmentCalendar.SelectedDate; 
+        //    lblGridView.Text = $"Appointments for {selectedDate.ToString("MMMM d, yyyy")}"; 
+        //    ShowGridViewDetails(selectedDate);
+        //}
     }
 }
