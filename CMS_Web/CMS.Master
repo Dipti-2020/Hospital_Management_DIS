@@ -8,6 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CMS</title>
     <link href="../Content/bootstrap.min.css" rel="stylesheet" />
+
     <link href="../Content/all.css" rel="stylesheet" />
     <link href="../Css/MasterCSS.css" rel="stylesheet" />
     <link href="../Content/fontawesome.min.css" rel="stylesheet" />
@@ -94,6 +95,19 @@
                                         <a class="nav-link ms-4 py-0" href="Upload_Patient_Documents.aspx">- Upload/View Document</a>
                                     </li>
 
+                                </ul>
+                            </li>
+
+                            <li class="nav-item">
+                                <a href="#s1menu" data-bs-toggle="collapse" class="nav-link text-center text-sm-start" role="button" aria-expanded="false" aria-controls="s1menu">
+                                    <i class="fas fa-clinic-medical"></i>
+                                    <span class="ms-3 d-none d-sm-inline">Reports</span>
+                                    <i class="fa fa-caret-down"></i>
+                                </a>
+                                <ul class="nav collapse ms-1 flex-column" id="s1menu" data-bs-parent="#menu">
+                                    <li class="nav-item">
+                                        <a class="nav-link ms-4 py-0" href="PatientReportFile">- Patient Reports</a>
+                                    </li>
                                 </ul>
                             </li>
                         </ul>
