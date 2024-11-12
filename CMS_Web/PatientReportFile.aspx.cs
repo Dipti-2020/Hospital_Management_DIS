@@ -141,22 +141,24 @@ namespace CMS_Web
             if (ddReportType.SelectedIndex > 0)  
             {
                 string selectedPatientId = ddPName.SelectedValue;
-                string selectedReportType = ddReportType.SelectedItem.Text;
-                Response.Write($"<script>alert('Selected Report Type: {selectedReportType}');</script>");
+                string selectedReportTypeId = ddReportType.SelectedValue;
+                Response.Write($"<script>alert('Selected Report Type ID: {selectedReportTypeId}');</script>");
+
                 if (!string.IsNullOrEmpty(selectedPatientId))
                 {
-                    if (selectedReportType == "Patient Dental report")
+                    // Use the selected report type ID to decide which report to generate
+                    if (selectedReportTypeId == "1")  // Assuming ID 1 is for "Patient Dental report"
                     {
                         Response.Redirect($"PatientRecord.aspx?PatientID={selectedPatientId}");
                     }
-                    //else if (selectedReportType == "Patient Consent form report")
-                    //{
-                    //    Response.Redirect($"ConsentForm.aspx?PatientID={selectedPatientId}");
-                    //}
-                    //else if (selectedReportType == "Patient consolidated Invoice report")
-                    //{
-                    //    Response.Redirect($"Receipt.aspx?PatientID={selectedPatientId}");
-                    //}
+                    else if (selectedReportTypeId == "2")  // Assuming ID 2 is for "Patient Consent form report"
+                    {
+                        Response.Redirect($"ConsentForm.aspx?PatientID={selectedPatientId}");
+                    }
+                    else if (selectedReportTypeId == "3")  // Assuming ID 3 is for "Patient consolidated Invoice report"
+                    {
+                        Response.Redirect($"ConsolidatedPayment_Receipt.aspx?PatientID={selectedPatientId}");
+                    }
                     else
                     {
                         Response.Write("<script>alert('Invalid report type selected.');</script>");

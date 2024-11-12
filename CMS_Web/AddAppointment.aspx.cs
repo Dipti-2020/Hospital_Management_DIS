@@ -394,22 +394,59 @@ namespace CMS_Web
         /// Created On:24/07/2024
         /// </summary>
         /// <param name="ContactNo"></param>
-        public void BindPatientNameDrodown(string ContactNo)
+        //public void BindPatientNameDrodown(string ContactNo)
+        //{
+        //    DataSet ds_Details = new DataSet();
+        //    Add_Appointment_BL appointment_BL = new Add_Appointment_BL();
+        //    try
+        //    {
+        //        ds_Details = appointment_BL.GetPatientByContactNumberBL(ContactNo);
+        //        ddPName.DataSource = ds_Details;
+        //        ddPName.DataTextField = "FullName"; 
+        //        ddPName.DataValueField = "PatientID"; 
+        //        ddPName.DataBind();
+        //        ddPName.Items.Insert(0, new ListItem("Select Patient Name", ""));
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        ex.ToString();
+        //    }
+        //    finally
+        //    {
+        //        ds_Details.Dispose();
+        //    }
+        //}
+
+        public void BindPatientDetailsDropdown(string contactNo, string firstName, string middleName, string lastName)
         {
             DataSet ds_Details = new DataSet();
-            Add_Appointment_BL appointment_BL = new Add_Appointment_BL();
+            Add_Appointment_BL fileBL = new Add_Appointment_BL();
             try
             {
-                ds_Details = appointment_BL.GetPatientByContactNumberBL(ContactNo);
+                //DataTable dt = new DataTable();
+                //dt.Columns.Add("FullNameContact", typeof(string));
+                //dt.Columns.Add("PatientID", typeof(int));  // Assuming PatientID is an integer
+
+                //// Concatenate the patient name and contact number
+                //string fullNameContact = $"{firstName} {middleName} {lastName} - {contactNo}";
+
+                //// Create a new row for the DataTable
+                //DataRow row = dt.NewRow();
+                //row["FullNameContact"] = fullNameContact;
+                //row["PatientID"] = lblPatientId.Text;  // Assuming you have the PatientID already set
+                //dt.Rows.Add(row);
+
+                ds_Details = fileBL.BindPatientDetailsBL(contactNo, firstName, middleName, lastName);
+
                 ddPName.DataSource = ds_Details;
-                ddPName.DataTextField = "FullName"; 
-                ddPName.DataValueField = "PatientID"; 
+                ddPName.DataTextField = "FullNameContact";  
+                ddPName.DataValueField = "PatientID";    
                 ddPName.DataBind();
                 ddPName.Items.Insert(0, new ListItem("Select Patient Name", ""));
             }
             catch (Exception ex)
             {
-                ex.ToString();
+                Response.Write("<script>alert('An error occurred: " + ex.Message + "');</script>");
             }
             finally
             {
@@ -556,6 +593,12 @@ namespace CMS_Web
                 if (ds.Tables.Count > 0)
                 {
                     DataRow row = ds.Tables[0].Rows[0];
+
+                    string firstName = row.Table.Columns.Contains("FirstName") ? row["FirstName"].ToString() : string.Empty;
+                    string middleName = row.Table.Columns.Contains("MiddleName") ? row["MiddleName"].ToString() : string.Empty;
+                    string lastName = row.Table.Columns.Contains("LastName") ? row["LastName"].ToString() : string.Empty;
+                    string contactNumber = row.Table.Columns.Contains("ContactNumber") ? row["ContactNumber"].ToString() : string.Empty;
+
                     txtSearch.Text= row["ContactNumber"].ToString();
                     lblPatientId.Text = row["PatientId"].ToString();
                     txtDate.Text =  Convert.ToDateTime(row["AppointmentDate"]).ToString("yyyy-MM-dd");
@@ -568,16 +611,22 @@ namespace CMS_Web
                     ddDoctor.Text= row["DoctorId"].ToString();
                     BindBranchDropdown();
                     ddBName.Text = row["BranchLocation"].ToString();
-                    BindPatientNameDrodown(txtSearch.Text);
+                    //BindPatientNameDrodown(txtSearch.Text);
                     //if (row["PatientId"] != DBNull.Value)
                     //{
                     //    // Ensure the dropdown list is populated before setting the value
                     //    if (ddPName.Items.Count > 1)
                     //    {
-                            ddPName.SelectedValue = row["PatientId"].ToString();
+                    //ddPName.SelectedValue = row["PatientId"].ToString();
                     //    }
                     //}
-                   
+                    BindPatientDetailsDropdown(contactNumber,firstName, middleName, lastName);
+
+                    // Set the selected value of the patient dropdown
+                    //if (row["PatientId"] != DBNull.Value)
+                    //{
+                    ddPName.SelectedValue = row["PatientID"].ToString();
+                    //}
                     SetFieldsReadOnly(true);
                     //txtSearch.ReadOnly = true;
                     //btnSearch.Enabled = false;
@@ -724,42 +773,104 @@ namespace CMS_Web
 
         protected void txtSearch_TextChanged(object sender, EventArgs e)
         {
-            string contactNumber = txtSearch.Text.Trim();
+            //string contactNumber = txtSearch.Text.Trim();
 
-            if (string.IsNullOrEmpty(contactNumber))
+            //if (string.IsNullOrEmpty(contactNumber))
+            //{
+            //    Response.Write("<script>alert('Please enter a contact number to search.');</script>");
+            //    return;
+            //}
+            //try
+            //{
+            //    Add_Appointment_BL appointment_BL = new Add_Appointment_BL();
+            //    bool patientExists = appointment_BL.CheckPatientExistenceBL(contactNumber);
+
+            //    if (!patientExists)
+            //    {
+
+            //        lblShow.Text = "Patient doesn't exist.";
+            //        lblShow.Visible = true;
+            //        ddPName.SelectedIndex = -1;
+            //        ddPName.Enabled = false;
+            //        DisableControls();
+
+            //    }
+            //    else
+            //    {
+            //        lblShow.Visible = false;
+            //        ddPName.Enabled = true;
+            //        DisableControls();
+            //        BindPatientNameDrodown(contactNumber);
+            //    }
+
+            //}
+
+            //catch (Exception ex)
+            //{
+            //    Response.Write("<script>alert('An error occurred: " + ex.Message + "');</script>");
+            //}
+
+            string searchText = txtSearch.Text.Trim();
+            if (string.IsNullOrEmpty(searchText))
             {
-                Response.Write("<script>alert('Please enter a contact number to search.');</script>");
+                Response.Write("<script>alert('Please enter a search term.');</script>");
                 return;
             }
+
             try
             {
-                Add_Appointment_BL appointment_BL = new Add_Appointment_BL();
-                bool patientExists = appointment_BL.CheckPatientExistenceBL(contactNumber);
+                Add_Appointment_BL fileBL = new Add_Appointment_BL();
 
+                bool patientExists = false;
+                if (IsValidContactNumber(searchText))
+                {
+                    patientExists = fileBL.CheckPatientExistenceBL(searchText, null, null, null);
+                }
+                else
+                {
+                    string[] nameParts = searchText.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                    string firstName = nameParts.Length > 0 ? nameParts[0] : null;
+                    string middleName = nameParts.Length > 1 ? nameParts[1] : null;
+                    string lastName = nameParts.Length > 2 ? nameParts[2] : null;
+                    patientExists = fileBL.CheckPatientExistenceBL(null, firstName, middleName, lastName);
+                }
                 if (!patientExists)
                 {
-
                     lblShow.Text = "Patient doesn't exist.";
                     lblShow.Visible = true;
                     ddPName.SelectedIndex = -1;
                     ddPName.Enabled = false;
                     DisableControls();
-
                 }
                 else
                 {
                     lblShow.Visible = false;
                     ddPName.Enabled = true;
+                    if (IsValidContactNumber(searchText))
+                    {
+                        BindPatientDetailsDropdown(searchText, null, null, null);
+                    }
+
+                    else
+                    {
+                        string[] nameParts = searchText.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                        string firstName = nameParts.Length > 0 ? nameParts[0] : null;
+                        string middleName = nameParts.Length > 1 ? nameParts[1] : null;
+                        string lastName = nameParts.Length > 2 ? nameParts[2] : null;
+                        BindPatientDetailsDropdown(null, firstName, middleName, lastName);
+                    }
                     DisableControls();
-                    BindPatientNameDrodown(contactNumber);
                 }
-
             }
-
             catch (Exception ex)
             {
                 Response.Write("<script>alert('An error occurred: " + ex.Message + "');</script>");
             }
+        }
+
+        private bool IsValidContactNumber(string searchText)
+        {
+            return searchText.All(char.IsDigit);
         }
     }
 }

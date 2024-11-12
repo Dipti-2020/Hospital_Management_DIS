@@ -6,11 +6,11 @@ body {
 
 /* Container for the receipt */
 .receipt-container {
-    width: 20cm; /* Set width */
+    width: 25cm; /* Set width */
     height: 30cm; /* Set height */
     margin: 0 auto;
     /*background-color: #f9f9f9;*/
-    background-color:whitesmoke;
+    background-color: whitesmoke;
     color: #333;
     border: 3px solid #000;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
@@ -19,6 +19,7 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    overflow: auto;
 }
 
 /* Header styling */
@@ -207,5 +208,14 @@ hr {
 @media print {
     .print-button {
         display: none; /* Hide the print button during print */
+    }
+    .receipt-container {
+        width: 21cm;
+        height: 29.7cm; /* A4 height */
+        margin: 0;
+        box-shadow: none; /* Remove shadow for print */
+        border: none; /* Remove border for print */
+        padding: 0; /* Remove padding for print */
+        background-color: white; /* Set background color for print */
     }
 }
