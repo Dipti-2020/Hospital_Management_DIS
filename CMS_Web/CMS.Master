@@ -106,7 +106,7 @@
                                 </a>
                                 <ul class="nav collapse ms-1 flex-column" id="s1menu" data-bs-parent="#menu">
                                     <li class="nav-item">
-                                        <a class="nav-link ms-4 py-0" href="PatientReportFile">- Patient Reports</a>
+                                        <a class="nav-link ms-4 py-0" href="PatientReportFile.aspx">- Patient Reports</a>
                                     </li>
                                 </ul>
                             </li>
