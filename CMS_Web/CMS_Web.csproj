@@ -184,6 +184,7 @@
     <Content Include="AddTreatmentPlan.aspx" />
     <Content Include="ConsolidatedPayment_Receipt.aspx" />
     <Content Include="PatientReportFile.aspx" />
+    <Content Include="Patient_Examination_Details.aspx" />
     <Content Include="Upload_Patient_Documents.aspx" />
     <Content Include="Add_Patient_DentalHistory.aspx" />
     <Content Include="Contact.aspx" />
@@ -406,6 +407,13 @@
     </Compile>
     <Compile Include="PatientReportFile.aspx.designer.cs">
       <DependentUpon>PatientReportFile.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Patient_Examination_Details.aspx.cs">
+      <DependentUpon>Patient_Examination_Details.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Patient_Examination_Details.aspx.designer.cs">
+      <DependentUpon>Patient_Examination_Details.aspx</DependentUpon>
     </Compile>
     <Compile Include="Upload_Patient_Documents.aspx.cs">
       <DependentUpon>Upload_Patient_Documents.aspx</DependentUpon>

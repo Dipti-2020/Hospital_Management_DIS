@@ -101,6 +101,7 @@
     <Compile Include="Add_Dentist_BL.cs" />
     <Compile Include="ConsolidatedPayemntReceiptBL.cs" />
     <Compile Include="PatientReportFileBL.cs" />
+    <Compile Include="Patients_Examination_DetailsBL.cs" />
     <Compile Include="Upload_Patient_Document_BL.cs" />
     <Compile Include="Add_Patient_BL.cs" />
     <Compile Include="Add_Patient_DentalHistory_BL.cs" />

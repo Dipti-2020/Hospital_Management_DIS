@@ -200,10 +200,10 @@
     <div class="container p-3">
         <div class="row">
             <div class="col text-end">
-                       <button onclick="printReceipt()" style="background-color: #157ede; color: white;">Print Record</button>
-                    <asp:Button ID="btnAppointment" runat="server" Text="Back to Appointment" class="form-group btnStyle" Width="180px" BackColor="#157ede" ForeColor="White" OnClick="btnAppointment_Click" />
-                </div>
-                </div>
+                <button onclick="printReceipt()" style="background-color: #157ede; color: white;">Print Record</button>
+                <asp:Button ID="btnAppointment" runat="server" Text="Back to Appointment" class="form-group btnStyle" Width="180px" BackColor="#157ede" ForeColor="White" OnClick="btnAppointment_Click" />
+            </div>
+        </div>
         <asp:Panel ID="PrintPanel" runat="server">
             <div class="logo-container">
                 <img src="Images/LogoofAura.png" alt="Clinic Logo" class="clinic-logo" />
@@ -397,7 +397,7 @@
                     </table>
                 </div>
             </div>
-            <div class="row mb-2">
+            <%-- <div class="row mb-2">
                 <div class="col">
                     <asp:Label ID="lblPlan" runat="server" Text="TREATMENT DETAILS:" Font-Bold="true" Font-Size="Larger"></asp:Label>
 
@@ -437,8 +437,8 @@
                         </FooterTemplate>
                     </asp:Repeater>
                 </div>
-            </div>
-            <%--<div class="row mb-2">
+            </div>--%>
+            <div class="row mb-2">
                 <div class="col">
                     <asp:Label ID="lblConsent" runat="server" Text="CONSENT FORM:" Font-Bold="true" Font-Size="Larger"></asp:Label>
                 </div>
@@ -470,7 +470,7 @@ treatment, will not hold either the treating doctor or the hospital authority re
                 <div class="col">
                     <asp:Label ID="lblPoint5" runat="server" Text="I hereby specify that the medical information provided to the doctor is the best of my knowledge"></asp:Label>
                 </div>
-            </div>--%>
+            </div>
             <div class="container">
 
                 <div class="row mb-2 custom-spacing">

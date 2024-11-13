@@ -86,6 +86,12 @@
                                         <a class="nav-link ms-4 py-0" href="AddPatients.aspx">- Add/View Patients</a>
                                     </li>
                                     <li class="nav-item">
+                                        <a class="nav-link ms-4 py-0" href="Add_Patient_DentalHistory.aspx">- Add Patients Dental History</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link ms-4 py-0" href="Patient_Examination_Details.aspx">- Add Patients Examination Details</a>
+                                    </li>
+                                    <li class="nav-item">
                                         <a class="nav-link ms-4 py-0" href="AddTreatmentPlan.aspx">- Add/View Treatment Plan</a>
                                     </li>
                                     <li class="nav-item">

@@ -465,22 +465,58 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.Label lblfollowingValue;
 
         /// <summary>
-        /// lblPlan control.
+        /// lblConsent control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblPlan;
+        protected global::System.Web.UI.WebControls.Label lblConsent;
 
         /// <summary>
-        /// rptTreatmentDetails control.
+        /// lblPoint1 control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Repeater rptTreatmentDetails;
+        protected global::System.Web.UI.WebControls.Label lblPoint1;
+
+        /// <summary>
+        /// lblPoint2 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblPoint2;
+
+        /// <summary>
+        /// lblPoint3 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblPoint3;
+
+        /// <summary>
+        /// lblPoint4 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblPoint4;
+
+        /// <summary>
+        /// lblPoint5 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblPoint5;
 
         /// <summary>
         /// lblPoint6 control.
