@@ -131,11 +131,11 @@
                         <asp:Button ID="btnSave" runat="server" Text="Save" class="form-group btnStyle me-2" BorderColor="#028E8E" Width="150px" OnClick="btnSave_Click" OnClientClick="return confirmAction('save');" TabIndex="10" />
                         <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle ms-2" BorderColor="#028E8E" Width="150px" OnClick="btnCancel_Click" OnClientClick="return confirmAction('cancel');" TabIndex="11" />
                     </div>
-                    <div class="col-lg-2 d-flex justify-content-end">
+                    <%--<div class="col-lg-2 d-flex justify-content-end">
                         <asp:Button ID="btnAddConsetForm" runat="server" Text="Add Consent Form" class="form-group btnStyle me-2" Width="150px" />
                         <asp:Button ID="btnAddDentalHistory" runat="server" Text="Add Medical History" class="form-group btnStyle ms-2" Width="150px" OnClick="btnAddDentalHistory_Click" />
 
-                    </div>
+                    </div>--%>
 
                 </div>
             </div>

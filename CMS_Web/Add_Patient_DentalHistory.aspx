@@ -15,16 +15,37 @@
             <asp:Label ID="lblHistory" runat="server" Text="ADD PATIENT DENTAL HISTORY" CssClass="HeadingLabel"></asp:Label>
         </div>
         <div class="card p-3 border-0">
-            <div class="row">
-                <div class="col-2">
+            <div class="row mb-2">
+                <%--<div class="col-2">
                     <asp:Label ID="lblPatientInfo" runat="server" Text="Patient Info:" CssClass="sub-heading"></asp:Label>
                 </div>
                 <div class="col-4">
                     <asp:Label ID="lblPatientInfoValue" runat="server"></asp:Label>
-                </div>
-                <div class="col-4 text-end">
+                </div>--%>
+                <%--<div class="col-4 text-end">
                     <asp:Button ID="btnAppointment" runat="server" Text="Back to Appointment" class="form-group btnStyle" Width="150px" OnClick="btnAppointment_Click"/>
+                </div>--%>
+
+                <div class="col-lg-2">
+                    <asp:Label ID="lblSearch" runat="server" Text="Search for Patient:"></asp:Label>
                 </div>
+                <div class="col-lg-4">
+                    <asp:TextBox ID="txtSearch" runat="server" CssClass="form-control textboxCss" OnTextChanged="txtSearch_TextChanged" AutoPostBack="true" Placeholder="Search Name or Contact Number" MaxLength="10" TabIndex="1"></asp:TextBox>
+                    <asp:RegularExpressionValidator ID="revNumber" runat="server" ControlToValidate="txtSearch" ErrorMessage="Please enter a valid 10-digit mobile number." ValidationExpression="^\d{10}$" Display="Dynamic" ForeColor="Red"></asp:RegularExpressionValidator>
+                </div>
+            </div>
+            <div class="row mb-2">
+                <asp:Label ID="lblPatientId" runat="server" Text="" Visible="false"></asp:Label>
+            </div>
+
+            <div class="row mb-2">
+                <div class="col-lg-2">
+                    <asp:Label ID="lblFName" runat="server" Text="Patient Name:<span style='color:red'>*</span>"></asp:Label>
+                </div>
+                <div class="col-lg-4">
+                    <asp:DropDownList ID="ddPName" runat="server" data-toggle="dropdown" CssClass="form-control form-select textboxCss" AutoPostBack="true" OnSelectedIndexChanged="ddPName_SelectedIndexChanged"></asp:DropDownList>
+                </div>
+
             </div>
             <div class="row">
                 <asp:Label ID="lblDental" runat="server" Text="Dental History" CssClass="sub-heading"></asp:Label>
@@ -169,7 +190,9 @@
             </div>
         </div>
         <div class="row text-end mb-2">
+
             <div class="col-lg">
+                <asp:Label ID="lblShow" runat="server" Visible="false"></asp:Label>
                 <asp:Button ID="btnSubmit" runat="server" Text="Save" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnSubmit_Click" />
                 &nbsp;&nbsp;
                 <asp:Button ID="btnEdit" runat="server" Text="Edit" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnEdit_Click" />

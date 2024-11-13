@@ -21,7 +21,7 @@ namespace CMS_Web
                 BindTreatmentDetailsDrodown();
                 BindDurationDropdown();
                 ShowGridViewDetails();
-                btnAddDentalHistory.Enabled = false;
+                //btnAddDentalHistory.Enabled = false;
             }
         }
         /// <summary>
@@ -113,7 +113,7 @@ namespace CMS_Web
                         appointment_Entity.CreatedDate = DateTime.Now;
                         appointment_BL.SaveAppointmentDetailsBL(appointment_Entity);
                         ScriptManager.RegisterStartupScript(this, GetType(), "alert", "alert('Appointment added succsessfully!');", true);
-                        btnAddDentalHistory.Enabled = false;
+                        //btnAddDentalHistory.Enabled = false;
                     }
                     else
                     {
@@ -360,7 +360,7 @@ namespace CMS_Web
         private void DisableControls()
         {
           
-            btnAddDentalHistory.Enabled = false;
+            //btnAddDentalHistory.Enabled = false;
             btnSave.Enabled = false;
             btnCancel.Enabled = false;
             txtDate.Enabled = false;
@@ -377,7 +377,7 @@ namespace CMS_Web
         }
         private void EnableControls()
         {
-            btnAddDentalHistory.Enabled = true;
+            //btnAddDentalHistory.Enabled = true;
             txtDate.Enabled = true;
             txtStartTime.Enabled = true;
             txtEndTime.Enabled = true;
@@ -560,7 +560,6 @@ namespace CMS_Web
                 btnCancel.Enabled = false;
                 //btnSearch.Enabled = false;
                 ddDuration.Visible = false;
-                btnAddDentalHistory.Enabled = false;
             }
             if (e.CommandName == "EditInfo")
             {
@@ -574,7 +573,6 @@ namespace CMS_Web
                 //btnSearch.Enabled = false;
                 ddDuration.Visible = true;
                 txtSearch.Enabled = false;
-                btnAddDentalHistory.Enabled = true;
             }
             if (e.CommandName == "PatientRecord")
             { 

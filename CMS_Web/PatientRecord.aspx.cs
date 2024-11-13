@@ -27,7 +27,7 @@ namespace CMS_Web
                         lblHDateValue.Text = $"Date: {DateTime.Now.ToShortDateString()}";
                         LoadPatientInformation(patientId);
                         LoadPatientData(patientId);
-                        LoadTreatmentDoneData(patientId);
+                        //LoadTreatmentDoneData(patientId);
                         
                     }
                 }
@@ -162,30 +162,30 @@ namespace CMS_Web
             }
 
         }
-        private void LoadTreatmentDoneData(int patientId)
-        {
-            try
-            { 
-            PatientRecord_BL record_BL = new PatientRecord_BL();
-            DataSet done = record_BL.GetPatientTreatmentDoneBL(patientId);
+        //private void LoadTreatmentDoneData(int patientId)
+        //{
+        //    try
+        //    { 
+        //    PatientRecord_BL record_BL = new PatientRecord_BL();
+        //    DataSet done = record_BL.GetPatientTreatmentDoneBL(patientId);
 
-            if (done != null && done.Tables.Count > 0)
-            {
-                DataTable dt_treatment = done.Tables[0];
-                rptTreatmentDetails.DataSource = dt_treatment;
-                rptTreatmentDetails.DataBind();
-            }
-            else
-            {
-                rptTreatmentDetails.DataSource = null;
-                rptTreatmentDetails.DataBind();
-            }
-        }
-        catch (Exception ex)
-        {
-                ex.ToString();
-        }
-    }
+        //    if (done != null && done.Tables.Count > 0)
+        //    {
+        //        DataTable dt_treatment = done.Tables[0];
+        //        rptTreatmentDetails.DataSource = dt_treatment;
+        //        rptTreatmentDetails.DataBind();
+        //    }
+        //    else
+        //    {
+        //        rptTreatmentDetails.DataSource = null;
+        //        rptTreatmentDetails.DataBind();
+        //    }
+        //}
+        //catch (Exception ex)
+        //{
+        //        ex.ToString();
+        //}
+    //}
 
         protected void btnPrintReport_Click(object sender, EventArgs e)
         {

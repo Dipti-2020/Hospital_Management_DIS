@@ -24,7 +24,7 @@ namespace CMS_Web
                 }
                 show_Doctorprofile_data(email);
                 lblSelectedDate.Text = "";
-                //lblGridView.Text = $"Appointment Today - {DateTime.Now.ToString("MMMM d, yyyy")}";
+                lblSelectedDate.Text = $"Appointment Today - {DateTime.Now.ToString("MMMM d, yyyy")}";
                 BindDentistDropdown();
                 ShowGridViewDetails(DateTime.Now);
             }
@@ -222,10 +222,11 @@ namespace CMS_Web
         protected void Calendar1_SelectionChanged(object sender, EventArgs e)
         {
             // Display the selected date in the label
-            lblSelectedDate.Text = "Selected Date: " + Calendar1.SelectedDate.ToString("dd/MM/yyyy");
+            lblSelectedDate.Text = "Appointment Date: " + Calendar1.SelectedDate.ToString("dd/MM/yyyy");
 
             // Hide the calendar after selection
             Calendar1.Visible = false;
+            ShowGridViewDetails(Calendar1.SelectedDate);
         }
 
 

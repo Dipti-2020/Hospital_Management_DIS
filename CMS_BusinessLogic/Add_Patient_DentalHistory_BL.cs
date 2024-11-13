@@ -35,33 +35,62 @@ namespace CMS_BusinessLogic
                 ex.ToString();
             }
         }
-        public DataSet GetPatientNameBL(int PatientID)
+        //public DataSet GetPatientNameBL(int PatientID)
+        //{
+        //    DataSet Patient = new DataSet();
+        //    Add_Patient_DentalHistory_DL add_Patient = new Add_Patient_DentalHistory_DL();
+        //    try
+        //    {
+        //        Patient = add_Patient.GetPatientNameD(PatientID);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        ex.ToString();
+        //    }
+        //    return Patient;
+        //}
+        public DataSet BindPatientDetailsBL(string contactNumber, string firstName = null, string middleName = null, string lastName = null)
         {
-            DataSet Patient = new DataSet();
-            Add_Patient_DentalHistory_DL add_Patient = new Add_Patient_DentalHistory_DL();
+            DataSet dropdown = new DataSet();
+            Add_Patient_DentalHistory_DL fileDL = new Add_Patient_DentalHistory_DL();
             try
             {
-                Patient = add_Patient.GetPatientNameD(PatientID);
+                dropdown = fileDL.GetPatientByContactNumber(contactNumber, firstName, middleName, lastName);
             }
             catch (Exception ex)
             {
                 ex.ToString();
             }
-            return Patient;
+            return dropdown;
         }
-        public DataSet CheckPatientAvailabilityBL(int PatientID)
+        //public DataSet CheckPatientAvailabilityBL(int PatientID)
+        //{
+        //    DataSet Patient = new DataSet();
+        //    Add_Patient_DentalHistory_DL add_Patient = new Add_Patient_DentalHistory_DL();
+        //    try
+        //    {
+        //        Patient = add_Patient.CheckPatientAvailabilityDL(PatientID);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        ex.ToString();
+        //    }
+        //    return Patient;
+        //}
+
+        public bool CheckPatientExistenceBL(string contactNumber, string firstName = null, string middleName = null, string lastName = null)
         {
-            DataSet Patient = new DataSet();
-            Add_Patient_DentalHistory_DL add_Patient = new Add_Patient_DentalHistory_DL();
+            bool patientExists = false;
+            Add_Patient_DentalHistory_DL fileDL = new Add_Patient_DentalHistory_DL();
             try
             {
-                Patient = add_Patient.CheckPatientAvailabilityDL(PatientID);
+                patientExists = fileDL.CheckPatientExistence(contactNumber, firstName, middleName, lastName);
             }
             catch (Exception ex)
             {
-                ex.ToString();
+                throw new Exception("An error occurred while checking patient existence.", ex);
             }
-            return Patient;
+            return patientExists;
         }
         public DataSet GetDentalHistoryBL(int PatientID)
         {
