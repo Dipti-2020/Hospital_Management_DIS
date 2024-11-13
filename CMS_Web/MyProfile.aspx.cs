@@ -23,7 +23,8 @@ namespace CMS_Web
                     email = Session["Useremail"].ToString();
                 }
                 show_Doctorprofile_data(email);
-                lblGridView.Text = $"Appointment Today - {DateTime.Now.ToString("MMMM d, yyyy")}";
+                lblSelectedDate.Text = "";
+                //lblGridView.Text = $"Appointment Today - {DateTime.Now.ToString("MMMM d, yyyy")}";
                 BindDentistDropdown();
                 ShowGridViewDetails(DateTime.Now);
             }
@@ -210,6 +211,23 @@ namespace CMS_Web
         {
             ShowGridViewDetails(DateTime.Now);
         }
+
+        protected void imgCalendar_Click(object sender, ImageClickEventArgs e)
+        {
+            lblSelectedDate.Text = "";
+            // Toggle the calendar's visibility
+            Calendar1.Visible = !Calendar1.Visible;
+        }
+
+        protected void Calendar1_SelectionChanged(object sender, EventArgs e)
+        {
+            // Display the selected date in the label
+            lblSelectedDate.Text = "Selected Date: " + Calendar1.SelectedDate.ToString("dd/MM/yyyy");
+
+            // Hide the calendar after selection
+            Calendar1.Visible = false;
+        }
+
 
         //protected void AppointmentCalendar_SelectionChanged(object sender, EventArgs e)
         //{

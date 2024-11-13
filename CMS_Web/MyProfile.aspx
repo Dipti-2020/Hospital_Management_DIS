@@ -94,7 +94,7 @@
                     <asp:LinkButton ID="btnAddPatient" runat="server" CssClass="action-button me-2" Width="135px" OnClick="btnAddPatient_Click">
                             Add Patient
                     </asp:LinkButton>
-               <%-- </div>
+                    <%-- </div>
 
                 <div class="col d-flex">--%>
                     <asp:Label ID="Label1" runat="server" CssClass="icon-label" Text='<i class="fas fa-calendar-plus"></i>'></asp:Label>
@@ -110,9 +110,21 @@
                 </div>--%>
             </div>
 
-            <div class="row">
+            <%--<div class="row">
+                <asp:Calendar ID="Calendar1" runat="server"></asp:Calendar>
                 <asp:Label ID="lblGridView" runat="server" CssClass="HeadingLabel"></asp:Label>
+
+            </div>--%>
+            <div class="row">
+                <div style="display: flex; align-items: center; background-color: #dd449b; color: white; border-radius: 4px;">
+                    <asp:ImageButton ID="imgCalendar" runat="server" ImageUrl="~/Images/calendar-icon.png" OnClick="imgCalendar_Click" Style="width: 15px; height: 15px; filter: invert(1); margin-right:10px" />
+                    <div style="position: relative;">
+                        <asp:Calendar ID="Calendar1" runat="server" Visible="false" OnSelectionChanged="Calendar1_SelectionChanged" style="position: absolute; top: 100%; z-index: 10; background-color:#cadaf8;" />
+                    </div>
+                    <asp:Label ID="lblSelectedDate" runat="server" CssClass="HeadingLabel" Text="" Style="align-items:center"></asp:Label>
+                </div>
             </div>
+
             <div class="row mt-1 mb-2">
                 <div class="col-4">
                     <asp:DropDownList ID="ddDoctor" runat="server" data-toggle="dropdown" CssClass="form-select ddStyle" AutoPostBack="true" OnSelectedIndexChanged="ddDoctor_SelectedIndexChanged"></asp:DropDownList>
