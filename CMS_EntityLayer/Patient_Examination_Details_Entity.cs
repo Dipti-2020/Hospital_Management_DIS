@@ -21,5 +21,7 @@ namespace CMS_EntityLayer
         public string MusclesOfMastication { get; set; }   
         public string MouthOpening { get; set; }         
         public string Diagnosis { get; set; }
+        public DateTime CreatedDate { get; set; }
+        public DateTime UpdatedDate { get; set; }
     }
 }

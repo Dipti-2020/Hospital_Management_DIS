@@ -12,7 +12,7 @@
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="container p-3">
         <div class="row">
-            <asp:Label ID="lblAppoinment" runat="server" Text="ADD APPOINMENT" CssClass="HeadingLabel"></asp:Label>
+            <asp:Label ID="lblAppoinment" runat="server" Text="PATIENTS EXAMINATION DETAILS" CssClass="HeadingLabel"></asp:Label>
             <div class="card p-3 border-0">
                 <div class="row mb-2">
                     <div class="col-lg-2">
@@ -36,7 +36,113 @@
                     </div>
                 </div>
 
+                <!-- Examination Details Form -->
+                <div class="row mb-3">
+                    <div class="col-lg-2">
+                        <asp:Label ID="lblChiefComplaint" runat="server" Text="Chief Complaint:"></asp:Label>
+                    </div>
+                    <div class="col-lg-4">
+                        <asp:TextBox ID="txtChiefComplaint" runat="server" CssClass="form-control textboxCss" TextMode="MultiLine" Rows="4" MaxLength="500" Placeholder="Enter chief complaint..."></asp:TextBox>
+                    </div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-6 text-start">
+                        <asp:Label ID="lblOnExamination" runat="server" Text="On Examination:" CssClass="sub-heading"></asp:Label>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-lg-2">
+                        <asp:Label ID="lblSoftTissue" runat="server" Text="1. Soft Tissue Examination:"></asp:Label>
+                    </div>
+                    <div class="col-lg-4">
+                        <asp:TextBox ID="txtSoftTissue" runat="server" CssClass="form-control textboxCss" TextMode="MultiLine" Rows="4" MaxLength="500" Placeholder="Enter soft tissue examination findings..."></asp:TextBox>
+                    </div>
+                </div>
 
+                <div class="row mb-3">
+                    <div class="col-lg-2">
+                        <asp:Label ID="lblHardTissue" runat="server" Text="2. Hard Tissue Examination:"></asp:Label>
+                    </div>
+                    <div class="col-lg-4">
+                        <asp:TextBox ID="txtHardTissue" runat="server" CssClass="form-control textboxCss" TextMode="MultiLine" Rows="4" MaxLength="500" Placeholder="Enter hard tissue examination findings..."></asp:TextBox>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-lg-2"></div>
+                    <div class="col-lg-2">
+                        <asp:Label ID="lblCaries" runat="server" Text="2.1. Caries:"></asp:Label>
+                    </div>
+                    <div class="col-lg-4">
+                        <asp:TextBox ID="txtCaries" runat="server" CssClass="form-control textboxCss" TextMode="MultiLine" Rows="3" MaxLength="500" Placeholder="Describe any caries found..."></asp:TextBox>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-lg-2"></div>
+                    <div class="col-lg-2">
+                        <asp:Label ID="lblCervicalAbrasions" runat="server" Text="2.2. Cervical Abrasions:"></asp:Label>
+                    </div>
+                    <div class="col-lg-4">
+                        <asp:TextBox ID="txtCervicalAbrasions" runat="server" CssClass="form-control textboxCss" TextMode="MultiLine" Rows="3" MaxLength="500" Placeholder="Describe any cervical abrasions..."></asp:TextBox>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-lg-2"></div>
+                    <div class="col-lg-2">
+                        <asp:Label ID="lblAttrition" runat="server" Text="2.3. Attrition:"></asp:Label>
+                    </div>
+                    <div class="col-lg-4">
+                        <asp:TextBox ID="txtAttrition" runat="server" CssClass="form-control textboxCss" TextMode="MultiLine" Rows="3" MaxLength="500" Placeholder="Describe any attrition observed..."></asp:TextBox>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-lg-2">
+                        <asp:Label ID="lblTMJ" runat="server" Text="3. TMJ:"></asp:Label>
+                    </div>
+                    <div class="col-lg-4">
+                        <asp:TextBox ID="txtTMJ" runat="server" CssClass="form-control textboxCss" TextMode="MultiLine" Rows="4" MaxLength="500" Placeholder="Enter TMJ findings..."></asp:TextBox>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-lg-2">
+                        <asp:Label ID="lblMuscles" runat="server" Text="4. Muscles of Mastication:"></asp:Label>
+                    </div>
+                    <div class="col-lg-4">
+                        <asp:TextBox ID="txtMuscles" runat="server" CssClass="form-control textboxCss" TextMode="MultiLine" Rows="4" MaxLength="500" Placeholder="Enter muscles of mastication findings..."></asp:TextBox>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-lg-2">
+                        <asp:Label ID="lblMouthOpening" runat="server" Text="5. Mouth Opening:"></asp:Label>
+                    </div>
+                    <div class="col-lg-4">
+                        <asp:TextBox ID="txtMouthOpening" runat="server" CssClass="form-control textboxCss" TextMode="MultiLine" Rows="4" MaxLength="500" Placeholder="Enter mouth opening findings..."></asp:TextBox>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-lg-2">
+                        <asp:Label ID="lblDiagnosis" runat="server" Text="Diagnosis:"></asp:Label>
+                    </div>
+                    <div class="col-lg-4">
+                        <asp:TextBox ID="txtDiagnosis" runat="server" CssClass="form-control textboxCss" TextMode="MultiLine" Rows="4" MaxLength="500" Placeholder="Enter diagnosis..."></asp:TextBox>
+                    </div>
+                </div>
+                <div class="row text-end mb-2">
+                    <asp:Label ID="lblShow" runat="server" ForeColor="Red" Visible="False"></asp:Label>
+                    <asp:Label ID="lblError" runat="server" ForeColor="Red" Visible="False"></asp:Label>
+                    <div class="col-lg">
+                        <asp:Button ID="btnSubmit" runat="server" Text="Save" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnSubmit_Click" />
+                        &nbsp;&nbsp;
+                        <asp:Button ID="btnEdit" runat="server" Text="Edit" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnEdit_Click"/>
+&nbsp;&nbsp;
+   <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="90px" OnClick="btnCancel_Click" />
+
+                    </div>
+                </div>
             </div>
         </div>
     </div>
