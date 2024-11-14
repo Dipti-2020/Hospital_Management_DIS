@@ -71,7 +71,7 @@ namespace CMS_Web
                     }
                     else
                     {
-                        ClearFormFields();
+                        //ClearFormFields();
                         btnSubmit.Enabled = true;
                         btnEdit.Enabled = false;
                     }
@@ -224,7 +224,7 @@ namespace CMS_Web
             txtMuscles.Text = string.Empty;
             txtMouthOpening.Text = string.Empty;
             txtDiagnosis.Text = string.Empty;
-            ddPName.SelectedIndex = -1;
+            //ddPName.SelectedIndex = -1;
         }
 
         protected void btnEdit_Click(object sender, EventArgs e)

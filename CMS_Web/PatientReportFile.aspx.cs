@@ -149,11 +149,11 @@ namespace CMS_Web
                     // Use the selected report type ID to decide which report to generate
                     if (selectedReportTypeId == "1")  // Assuming ID 1 is for "Patient Dental report"
                     {
-                        Response.Redirect($"PatientRecord.aspx?PatientID={selectedPatientId}");
+                        Response.Redirect($"Patient_Report_Details.aspx?PatientID={selectedPatientId}");
                     }
                     else if (selectedReportTypeId == "2")  // Assuming ID 2 is for "Patient Consent form report"
                     {
-                        Response.Redirect($"ConsentForm.aspx?PatientID={selectedPatientId}");
+                        Response.Redirect($"PatientRecord.aspx?PatientID={selectedPatientId}");
                     }
                     else if (selectedReportTypeId == "3")  // Assuming ID 3 is for "Patient consolidated Invoice report"
                     {

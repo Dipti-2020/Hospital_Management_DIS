@@ -18,24 +18,46 @@ namespace CMS_Web
                 //if (Session["PatientID"] != null)
                 //{
                 //    int patientId = Convert.ToInt32(Session["PatientID"]);
-                if (Request.QueryString["PatientID"] != null)
+                //if (Request.QueryString["PatientID"] != null)
+                //{
+                //    int patientId;
+                //    if (int.TryParse(Request.QueryString["PatientID"], out patientId))
+                //    {
+                //        lblId.Text = $"S.No: {patientId}";
+                //        lblHDateValue.Text = $"Date: {DateTime.Now.ToShortDateString()}";
+                //        LoadPatientInformation(patientId);
+                //        LoadPatientData(patientId);
+                //        //LoadTreatmentDoneData(patientId);
+
+                //    }
+                //}
+                //else
+                //{
+                //    lblPnameValue.Text = "Invalid Patient ID.";
+                //}
+
+                int patientId = GetPatientIdFromQueryString();
+                if (patientId > 0)
                 {
-                    int patientId;
-                    if (int.TryParse(Request.QueryString["PatientID"], out patientId))
-                    {
-                        lblId.Text = $"S.No: {patientId}";
-                        lblHDateValue.Text = $"Date: {DateTime.Now.ToShortDateString()}";
-                        LoadPatientInformation(patientId);
-                        LoadPatientData(patientId);
-                        //LoadTreatmentDoneData(patientId);
-                        
-                    }
+                    lblId.Text = $"S.No: {patientId}";
+                    lblHDateValue.Text = $"Date: {DateTime.Now.ToShortDateString()}";
+                    LoadPatientInformation(patientId);
+                    LoadPatientData(patientId);
+
                 }
                 else
                 {
                     lblPnameValue.Text = "Invalid Patient ID.";
                 }
             }
+        }
+        private int GetPatientIdFromQueryString()
+        {
+            if (Request.QueryString["PatientID"] != null)
+            {
+                return Convert.ToInt32(Request.QueryString["PatientID"]);
+            }
+            return 0;
         }
         private void LoadPatientData(int patientId)
         {

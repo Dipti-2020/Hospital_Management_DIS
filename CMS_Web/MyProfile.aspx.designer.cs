@@ -213,6 +213,15 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.LinkButton btnAddAppointment;
 
         /// <summary>
+        /// lblSelectedDate control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblSelectedDate;
+
+        /// <summary>
         /// imgCalendar control.
         /// </summary>
         /// <remarks>
@@ -229,15 +238,6 @@ namespace CMS_Web
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Calendar Calendar1;
-
-        /// <summary>
-        /// lblSelectedDate control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblSelectedDate;
 
         /// <summary>
         /// ddDoctor control.
