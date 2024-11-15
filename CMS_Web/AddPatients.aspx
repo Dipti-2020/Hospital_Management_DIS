@@ -82,7 +82,7 @@
                         <asp:TextBox ID="txtLName" runat="server" CssClass="form-control textboxCss" placeholder="Enter Last name"></asp:TextBox>
                     </div>
                     <div class="col-lg-2">
-                        <asp:Label ID="lblGender" runat="server" Text="Gender:<span style='color:red'>*</span>"></asp:Label>
+                        <asp:Label ID="lblGender" runat="server" Text="Gender:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:DropDownList ID="ddGender" CssClass="form-control form-select ddStyle" data-toggle="dropdown" runat="server">
@@ -152,7 +152,7 @@
                         <asp:TextBox ID="txtProfession" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
                     <div class="col-lg-2">
-                        <asp:Label ID="lblIdentification" runat="server" Text="Identification No:<span style='color:red'>*</span>"></asp:Label>
+                        <asp:Label ID="lblIdentification" runat="server" Text="Identification No:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtIdentification" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
@@ -168,7 +168,7 @@
                         </asp:DropDownList>
                     </div>
                     <div class="col-lg-2">
-                        <asp:Label ID="lblState" runat="server" Text="State:<span style='color:red'>*</span>"></asp:Label>
+                        <asp:Label ID="lblState" runat="server" Text="State:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:DropDownList ID="ddState" CssClass="form-control form-select ddStyle" data-toggle="dropdown" runat="server" AutoPostBack="true" OnSelectedIndexChanged="ddState_SelectedIndexChanged">
@@ -177,7 +177,7 @@
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
-                        <asp:Label ID="lblCity" runat="server" Text="City:<span style='color:red'>*</span>"></asp:Label>
+                        <asp:Label ID="lblCity" runat="server" Text="City:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:DropDownList ID="ddCity" CssClass="form-control form-select ddStyle" data-toggle="dropdown" runat="server">
@@ -205,7 +205,7 @@
                         <asp:TextBox ID="txtName" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
                     </div>
                     <div class="col-lg-2">
-                        <asp:Label ID="lblENumber" runat="server" Text="Contact Number:<span style='color:red'>*</span>"></asp:Label>
+                        <asp:Label ID="lblENumber" runat="server" Text="Contact Number:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtENumber" runat="server" TextMode="Number" CssClass="form-control textboxCss" MaxLength="10"></asp:TextBox>

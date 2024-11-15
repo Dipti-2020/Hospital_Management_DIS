@@ -248,16 +248,16 @@
                     <div class="col-lg-12">
                         <table class="table table-bordered">
                             <tr>
-                                <td style="width:20%;">Patient Name:</td>
-                                <td style="width:30%;">
+                                <td style="width: 20%;">Patient Name:</td>
+                                <td style="width: 30%;">
                                     <asp:Label ID="lblPnameValue" runat="server" Font-Bold="true"></asp:Label></td>
                             </tr>
                             <tr>
                                 <td>Age/Sex:</td>
                                 <td>
                                     <asp:Label ID="lblAgeValue" runat="server" Font-Bold="true"></asp:Label></td>
-                                <td style="width:20%;">Marital Status:</td>
-                                <td style="width:30%;">
+                                <td style="width: 20%;">Marital Status:</td>
+                                <td style="width: 30%;">
                                     <asp:Label ID="lblMaritalValue" runat="server" Font-Bold="true"></asp:Label></td>
                             </tr>
                             <tr>
@@ -283,35 +283,42 @@
                         </table>
                     </div>
                 </div>
-                <div class="row">
+                <%--<div class="row">
                     <div class="col-lg-12">
-                        <%--<h3 class="section-title">Chief Complaint</h3>--%>
+                        <h3 class="section-title">Chief Complaint</h3>
                         <asp:Label ID="lblComplaint" runat="server" Text="CHIEF COMPLAINT:" Font-Bold="true" Font-Size="Larger"></asp:Label>
                         <table class="table table-bordered">
-                            <tr>
-                                <%--<td><strong>Complaint:</strong></td>--%>
-                                <td>
-                                    <asp:Label ID="lblChiefComplaint" runat="server" Font-Bold="true"></asp:Label></td>
-                            </tr>
                         </table>
                     </div>
-                </div>
+                </div>--%>
 
                 <!-- On Examination -->
                 <div class="row">
                     <div class="col-lg-12">
                         <%--<h3 class="section-title">On Examination</h3>--%>
-                        <asp:Label ID="lblexamination" runat="server" Text="ON EXAMINATION:" Font-Bold="true" Font-Size="Larger"></asp:Label>
+                        <asp:Label ID="lblexamination" runat="server" Text="PATIENT EXAMINATION DETAILS:" Font-Bold="true" Font-Size="Larger"></asp:Label>
                         <table class="table table-bordered">
+                            <tr>
+                                <td>Chief complaint:</td>
+                                <td>
+                                    <asp:Label ID="lblChiefComplaint" runat="server" Font-Bold="true"></asp:Label></td>
+                            </tr>
+                            <tr>
+                                <td>On examination:</td>
+                                <td>
+                                    <asp:Label ID="lblOnexamination" runat="server" Font-Bold="true"></asp:Label></td>
+                            </tr>
                             <!-- Soft Tissue Examination -->
-                            <tr> 
-                                <td style="width: 25%;"><strong>Soft Tissue Examination:</strong></td> 
-                                <td style="width: 75%;"> <asp:Label ID="lblSoftTissueExamination" runat="server" Font-Bold="true"></asp:Label> </td> 
+                            <tr>
+                                <td style="width: 25%;">Soft tissue examination:</td>
+                                <td style="width: 75%;">
+                                    <asp:Label ID="lblSoftTissueExamination" runat="server" Font-Bold="true"></asp:Label>
+                                </td>
 
                             </tr>
                             <!-- Hard Tissue Examination -->
                             <tr>
-                                <td>Hard Tissue Examination:</td>
+                                <td>Hard tissue examination:</td>
                                 <td>
                                     <asp:Label ID="lblHardTissueExamination" runat="server" Font-Bold="true"></asp:Label></td>
                             </tr>
@@ -330,7 +337,7 @@
                                 <td>
                                     <asp:Label ID="lblAttrition" runat="server" Font-Bold="true"></asp:Label></td>
                             </tr>
-                            
+
                             <!-- TMJ, Muscles of Mastication, Mouth Opening -->
                             <tr>
                                 <td>TMJ:</td>
@@ -338,33 +345,34 @@
                                     <asp:Label ID="lblTMJ" runat="server" Font-Bold="true"></asp:Label></td>
                             </tr>
                             <tr>
-                                <td>Muscles of Mastication:</td>
+                                <td>Muscles of mastication:</td>
                                 <td>
                                     <asp:Label ID="lblMusclesOfMastication" runat="server" Font-Bold="true"></asp:Label></td>
                             </tr>
                             <tr>
-                                <td>Mouth Opening:</td>
+                                <td>Mouth opening:</td>
                                 <td>
                                     <asp:Label ID="lblMouthOpening" runat="server" Font-Bold="true"></asp:Label></td>
+                            </tr>
+                            <tr>
+                                <td>Diagnosis:</td>
+                                <td>
+                                    <asp:Label ID="lblDiagnosis" runat="server" Font-Bold="true"></asp:Label>
+                                </td>
                             </tr>
                         </table>
                     </div>
                 </div>
 
                 <!-- Diagnosis -->
-                <div class="row">
+                <%--<div class="row">
                     <div class="col-lg-12">
-                        <%--<h3 class="section-title">Diagnosis</h3>--%>
+                        <h3 class="section-title">Diagnosis</h3>
                         <asp:Label ID="lblDiago" runat="server" Text="DIAGNOSIS:" Font-Bold="true" Font-Size="Larger"></asp:Label>
                         <table class="table table-bordered">
-                            <tr>
-                                <td>
-                                    <asp:Label ID="lblDiagnosis" runat="server"></asp:Label>
-                                </td>
-                            </tr>
                         </table>
                     </div>
-                </div>
+                </div>--%>
                 <div class="row mb-2">
                     <div class="col">
                         <asp:Label ID="lblPlan" runat="server" Text="TREATMENT DETAILS:" Font-Bold="true" Font-Size="Larger"></asp:Label>

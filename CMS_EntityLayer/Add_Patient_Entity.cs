@@ -18,11 +18,11 @@ namespace CMS_EntityLayer
         public string ContactNumber { get; set; }
         public string Profession { get; set; }
         public string Notes { get; set; }
-        public int GenderId { get; set; }
+        public int? GenderId { get; set; }
         public string IdentificationNumber { get; set; }
         public string Address { get; set; }
         public string CityName { get; set; }
-        public int StateID { get; set; }
+        public int? StateID { get; set; }
         public int CountryID { get; set; }
         public string EmerContactNo { get; set; }
         public string EmerContactName { get; set; }

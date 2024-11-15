@@ -99,6 +99,7 @@ namespace CMS_DataLayer
 
                         cmd.Parameters.AddWithValue("@p_PatientID", DetailsEntity.PId);
                         cmd.Parameters.AddWithValue("@p_ChiefComplaint", DetailsEntity.ChiefComplaint);
+                        cmd.Parameters.AddWithValue("@p_OnExamination", DetailsEntity.OnExamination);
                         cmd.Parameters.AddWithValue("@p_SoftTissueExamination", DetailsEntity.SoftTissueExamination);
                         cmd.Parameters.AddWithValue("@p_HardTissueExamination", DetailsEntity.HardTissueExamination);
                         cmd.Parameters.AddWithValue("@p_Caries", DetailsEntity.Caries);
@@ -108,7 +109,7 @@ namespace CMS_DataLayer
                         cmd.Parameters.AddWithValue("@p_MusclesOfMastication", DetailsEntity.MusclesOfMastication);
                         cmd.Parameters.AddWithValue("@p_MouthOpening", DetailsEntity.MouthOpening);
                         cmd.Parameters.AddWithValue("@p_Diagnosis", DetailsEntity.Diagnosis);
-                        cmd.Parameters.AddWithValue("@p_CreatedDate", DetailsEntity.CreatedDate);
+                        cmd.Parameters.AddWithValue("@p_CreatedDate", DateTime.Now.Date);
 
                         cmd.ExecuteNonQuery();
                     }
@@ -136,7 +137,8 @@ namespace CMS_DataLayer
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.AddWithValue("@p_PatientID", DetailsEntity.PId);
-                        cmd.Parameters.AddWithValue("@p_ChiefComplaint", DetailsEntity.ChiefComplaint);
+                        cmd.Parameters.AddWithValue("@p_ChiefComplaint", DetailsEntity.ChiefComplaint); 
+                        cmd.Parameters.AddWithValue("@p_OnExamination", DetailsEntity.OnExamination);
                         cmd.Parameters.AddWithValue("@p_SoftTissueExamination", DetailsEntity.SoftTissueExamination);
                         cmd.Parameters.AddWithValue("@p_HardTissueExamination", DetailsEntity.HardTissueExamination);
                         cmd.Parameters.AddWithValue("@p_Caries", DetailsEntity.Caries);

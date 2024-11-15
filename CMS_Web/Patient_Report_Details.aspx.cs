@@ -84,6 +84,7 @@ namespace CMS_Web
 
                     // Bind values to the respective labels from the DataRow
                     lblChiefComplaint.Text = row["ChiefComplaint"]?.ToString() ?? "N/A";
+                    lblOnexamination.Text=row["OnExamination"]?.ToString() ?? "N/A";
                     lblSoftTissueExamination.Text = row["SoftTissueExamination"]?.ToString() ?? "N/A";
                     lblHardTissueExamination.Text = row["HardTissueExamination"]?.ToString() ?? "N/A";
                     lblCaries.Text = row["Caries"]?.ToString() ?? "N/A";

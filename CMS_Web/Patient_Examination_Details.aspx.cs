@@ -16,6 +16,9 @@ namespace CMS_Web
         {
             if (!IsPostBack)
             {
+                SetFieldsReadOnly();
+                btnSubmit.Enabled = true;
+                btnEdit.Enabled = false;
             }
         }
         public void BindPatientDetailsDropdown(string contactNo, string firstName, string middleName, string lastName)
@@ -46,6 +49,16 @@ namespace CMS_Web
             try
             {
                 int patientId = Convert.ToInt32(ddPName.SelectedValue);
+                if (patientId == 0)
+                {
+                    // If "Select Patient Name" is selected, disable fields and reset the form
+                    ClearFormFields();
+                    SetFieldsReadOnly();
+                    btnSubmit.Enabled = true;
+                    btnEdit.Enabled = false;
+                }
+                else 
+                { 
                 Patients_Examination_DetailsBL patients = new Patients_Examination_DetailsBL();
                 DataSet ds = patients.GetPatientExaminationDetailsByPatientIDBL(patientId);
                 if (ds.Tables.Count > 0)
@@ -55,6 +68,7 @@ namespace CMS_Web
                         // Patient exists, fill the form with the fetched details
                         DataRow row = ds.Tables[0].Rows[0];
                         txtChiefComplaint.Text = row["ChiefComplaint"].ToString();
+                        txtExamination.Text = row["OnExamination"].ToString();
                         txtSoftTissue.Text = row["SoftTissueExamination"].ToString();
                         txtHardTissue.Text = row["HardTissueExamination"].ToString();
                         txtCaries.Text = row["Caries"].ToString();
@@ -71,10 +85,11 @@ namespace CMS_Web
                     }
                     else
                     {
-                        //ClearFormFields();
+                        ClearFormFields();
                         btnSubmit.Enabled = true;
                         btnEdit.Enabled = false;
                     }
+                }
                 }
             }
             catch (Exception ex)
@@ -157,6 +172,7 @@ namespace CMS_Web
                 }
                 details_Entity.PId = Convert.ToInt32(ddPName.SelectedValue); 
                 details_Entity.ChiefComplaint = txtChiefComplaint.Text;
+                details_Entity.OnExamination=txtExamination.Text;
                 details_Entity.SoftTissueExamination = txtSoftTissue.Text;
                 details_Entity.HardTissueExamination = txtHardTissue.Text;
                 details_Entity.Caries = txtCaries.Text;
@@ -201,6 +217,7 @@ namespace CMS_Web
         private void SetFieldsReadOnly()
         {
             txtChiefComplaint.ReadOnly = true;
+            txtExamination.ReadOnly = true;
             txtSoftTissue.ReadOnly = true;
             txtHardTissue.ReadOnly = true;
             txtCaries.ReadOnly = true;
@@ -215,6 +232,7 @@ namespace CMS_Web
         private void ClearFormFields()
         {
             txtChiefComplaint.Text = string.Empty;
+            txtExamination.Text = string.Empty;
             txtSoftTissue.Text = string.Empty;
             txtHardTissue.Text = string.Empty;
             txtCaries.Text = string.Empty;
@@ -238,6 +256,7 @@ namespace CMS_Web
         {
             // Enable the textboxes for editing
             txtChiefComplaint.ReadOnly = false;
+            txtExamination.ReadOnly = false;
             txtSoftTissue.ReadOnly = false;
             txtHardTissue.ReadOnly = false;
             txtCaries.ReadOnly = false;

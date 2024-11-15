@@ -12,6 +12,7 @@ namespace CMS_EntityLayer
         public string PName { get; set; }
         public string ContactNumber { get; set; }  
         public string ChiefComplaint { get; set; }  
+        public string OnExamination { get; set; }
         public string SoftTissueExamination { get; set; }   
         public string HardTissueExamination { get; set; }   
         public string Caries { get; set; }                 

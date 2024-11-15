@@ -12,7 +12,7 @@
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="container p-3">
         <div class="row">
-            <asp:Label ID="lblHistory" runat="server" Text="ADD PATIENT DENTAL HISTORY" CssClass="HeadingLabel"></asp:Label>
+            <asp:Label ID="lblHistory" runat="server" Text="PATIENT CONSENT REPORT" CssClass="HeadingLabel"></asp:Label>
         </div>
         <div class="card p-3 border-0">
             <div class="row mb-2">

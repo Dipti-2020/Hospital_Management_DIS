@@ -94,17 +94,23 @@ namespace CMS_Web
                     patient_Entity.Profession = txtProfession.Text;
                     patient_Entity.Notes = txtNotes.Text;
                     //patient_Entity.Gender = rbMale.Checked ? "Male" : "Female";
-                    patient_Entity.GenderId = Convert.ToInt32(ddGender.SelectedValue);
-                    patient_Entity.IdentificationNumber = txtIdentification.Text;
+                    //patient_Entity.GenderId = Convert.ToInt32(ddGender.SelectedValue);
+                    //patient_Entity.IdentificationNumber = txtIdentification.Text;
                     patient_Entity.Address = txtAddress.Text;
-                    patient_Entity.CityName = ddCity.SelectedValue;
-                    patient_Entity.StateID = Convert.ToInt32(ddState.SelectedValue);
+                    //patient_Entity.CityName = ddCity.SelectedValue;
+                    //patient_Entity.StateID = Convert.ToInt32(ddState.SelectedValue);
                     patient_Entity.CountryID = Convert.ToInt32(ddCountry.SelectedValue);
                     patient_Entity.EmerContactName = txtName.Text;
-                    patient_Entity.EmerContactNo = txtENumber.Text;
+                    //patient_Entity.EmerContactNo = txtENumber.Text;
                     patient_Entity.CreatedBy = "Admin";
                     //patient_Entity.Allergies = cbAllergies.Checked ? "Yes" : "No";
                     //patient_Entity.Marital= Convert.ToInt32(ddMarital.SelectedValue);
+
+                    patient_Entity.GenderId = ddGender.SelectedIndex > 0 ? Convert.ToInt32(ddGender.SelectedValue) : (int?)null;
+                    patient_Entity.IdentificationNumber = string.IsNullOrWhiteSpace(txtIdentification.Text) ? null : txtIdentification.Text;
+                    patient_Entity.CityName = ddCity.SelectedIndex > 0 ? ddCity.SelectedValue : null;
+                    patient_Entity.StateID = ddState.SelectedIndex > 0 ? Convert.ToInt32(ddState.SelectedValue) : (int?)null;
+                    patient_Entity.EmerContactNo = string.IsNullOrWhiteSpace(txtENumber.Text) ? null : txtENumber.Text;
                     if (btnSave.Text == "Save")
                     {
                         string message = patient_BL.CheckPatientExistenceBL(patient_Entity.FirstName, patient_Entity.ContactNumber);
@@ -155,11 +161,11 @@ namespace CMS_Web
                     isValid = false;
                     lblError.Text += "Contact number is required and must be a 10-digit number.<br/>";
                 }
-                if (string.IsNullOrWhiteSpace(txtENumber.Text) || !System.Text.RegularExpressions.Regex.IsMatch(txtENumber.Text, @"^\d{10}$"))
-                {
-                    isValid = false;
-                    lblError.Text += "Emergency contact number is required and must be a 10-digit number.<br/>";
-                }
+                //if (string.IsNullOrWhiteSpace(txtENumber.Text) || !System.Text.RegularExpressions.Regex.IsMatch(txtENumber.Text, @"^\d{10}$"))
+                //{
+                //    isValid = false;
+                //    lblError.Text += "Emergency contact number is required and must be a 10-digit number.<br/>";
+                //}
                 if (txtNumber.Text == txtENumber.Text)
                 {
                     isValid = false;
@@ -170,32 +176,32 @@ namespace CMS_Web
             //isValid = false;
             //lblError.Text += "Gender is required.<br/>";
             //}
-                if (ddGender.SelectedIndex <= 0)
-                {
-                    isValid = false;
-                    lblError.Text += "Please select Gender dropdown.<br/>";
-                }
+                //if (ddGender.SelectedIndex <= 0)
+                //{
+                //    isValid = false;
+                //    lblError.Text += "Please select Gender dropdown.<br/>";
+                //}
                
-                if (string.IsNullOrWhiteSpace(txtIdentification.Text))
-                    {
-                        isValid = false;
-                        lblError.Text += "Identification no is required.<br/>";
-                    }
+                //if (string.IsNullOrWhiteSpace(txtIdentification.Text))
+                //    {
+                //        isValid = false;
+                //        lblError.Text += "Identification no is required.<br/>";
+                //    }
                 if (ddCountry.SelectedIndex <= 0)
                 {
                     isValid = false;
                     lblError.Text += "Please select Country dropdown.<br/>";
                 }
-                if (ddState.SelectedIndex <= 0)
-                {
-                    isValid = false;
-                    lblError.Text += "Please select state dropdown.<br/>";
-                }
-                if (ddCity.SelectedIndex <= 0)
-                {
-                    isValid = false;
-                    lblError.Text += "Please select city dropdown.<br/>";
-                }
+                //if (ddState.SelectedIndex <= 0)
+                //{
+                //    isValid = false;
+                //    lblError.Text += "Please select state dropdown.<br/>";
+                //}
+                //if (ddCity.SelectedIndex <= 0)
+                //{
+                //    isValid = false;
+                //    lblError.Text += "Please select city dropdown.<br/>";
+                //}
                 lblError.Visible = !isValid;
                 return isValid;
         }

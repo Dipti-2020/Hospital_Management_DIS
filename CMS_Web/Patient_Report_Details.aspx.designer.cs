@@ -141,13 +141,13 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.Label lblEmailValue;
 
         /// <summary>
-        /// lblComplaint control.
+        /// lblexamination control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblComplaint;
+        protected global::System.Web.UI.WebControls.Label lblexamination;
 
         /// <summary>
         /// lblChiefComplaint control.
@@ -159,13 +159,13 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.Label lblChiefComplaint;
 
         /// <summary>
-        /// lblexamination control.
+        /// lblOnexamination control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblexamination;
+        protected global::System.Web.UI.WebControls.Label lblOnexamination;
 
         /// <summary>
         /// lblSoftTissueExamination control.
@@ -238,15 +238,6 @@ namespace CMS_Web
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblMouthOpening;
-
-        /// <summary>
-        /// lblDiago control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblDiago;
 
         /// <summary>
         /// lblDiagnosis control.

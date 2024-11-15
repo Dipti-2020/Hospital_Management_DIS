@@ -221,7 +221,7 @@
             </div>
             <div class="row mb-2">
                 <div class="col text-center">
-                    <asp:Label ID="lblPRecord" runat="server" Text="Patient Record" Font-Bold="true" Font-Size="XX-Large"></asp:Label>
+                    <asp:Label ID="lblPRecord" runat="server" Text="Patient Consent Report" Font-Bold="true" Font-Size="XX-Large"></asp:Label>
                 </div>
             </div>
             <div class="row">
