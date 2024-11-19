@@ -30,41 +30,41 @@ namespace CMS_Web
             }
         }
 
-        protected void btnSearch_Click(object sender, EventArgs e)
-        {
-            //clearForm();
-            string contactNumber = txtSearch.Text.Trim();
-            if (string.IsNullOrEmpty(contactNumber))
-            {
-                Response.Write("<script>alert('Please enter a contact number to search.');</script>");
-                return;
-            }
-            try
-            {
-                Upload_Patient_Document_BL upload =new Upload_Patient_Document_BL();
-                //bool patientExists =upload.CheckPatientExistenceBL(contactNumber);
-                var (patientExists, patientIds) = upload.CheckPatientExistenceBL(contactNumber);
-                if (!patientExists)
-                {
-                    lblShow.Text = "Patient doesn't exist.";
-                    lblShow.Visible = true;
-                    ddPName.SelectedIndex = 0;
-                    ddPName.Enabled = false;
-                    DisableAllControls();
-                }
-                else
-                {
-                    lblShow.Visible = false;
-                    ddPName.Enabled = true;
-                    DisableAllControls();
-                    BindPatientNameDrodown(contactNumber);
-                }
-            }
-            catch (Exception ex)
-            {
-                Response.Write("<script>alert('An error occurred: " + ex.Message + "');</script>");
-            }
-        }
+        //protected void btnSearch_Click(object sender, EventArgs e)
+        //{
+        //    //clearForm();
+        //    string contactNumber = txtSearch.Text.Trim();
+        //    if (string.IsNullOrEmpty(contactNumber))
+        //    {
+        //        Response.Write("<script>alert('Please enter a contact number to search.');</script>");
+        //        return;
+        //    }
+        //    try
+        //    {
+        //        Upload_Patient_Document_BL upload =new Upload_Patient_Document_BL();
+        //        //bool patientExists =upload.CheckPatientExistenceBL(contactNumber);
+        //        var (patientExists, patientIds) = upload.CheckPatientExistenceBL(contactNumber);
+        //        if (!patientExists)
+        //        {
+        //            lblShow.Text = "Patient doesn't exist.";
+        //            lblShow.Visible = true;
+        //            ddPName.SelectedIndex = 0;
+        //            ddPName.Enabled = false;
+        //            DisableAllControls();
+        //        }
+        //        else
+        //        {
+        //            lblShow.Visible = false;
+        //            ddPName.Enabled = true;
+        //            DisableAllControls();
+        //            BindPatientNameDrodown(contactNumber);
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        Response.Write("<script>alert('An error occurred: " + ex.Message + "');</script>");
+        //    }
+        //}
         private void DisableAllControls()
         {
             ddDType.SelectedIndex = 0;
@@ -236,24 +236,47 @@ namespace CMS_Web
             lblShow.Text = "";
             
         }
-        public DataSet BindPatientNameDrodown(string ContactNo)
+        //public DataSet BindPatientNameDrodown(string ContactNo)
+        //{
+        //    DataSet ds_Details = new DataSet();
+        //    Upload_Patient_Document_BL upload_Patient=new Upload_Patient_Document_BL();
+        //    try
+        //    {
+        //        ds_Details = upload_Patient.GetPatientByContactNumberBL(ContactNo);
+        //        ddPName.DataSource = ds_Details;
+        //        ddPName.DataTextField = "FullName"; // Display full name
+        //        ddPName.DataValueField = "PatientID"; // Store Patient ID
+        //        ddPName.DataBind();
+        //        ddPName.Items.Insert(0, new ListItem("Select Patient Name", ""));
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        ex.ToString();
+        //    }
+        //    return ds_Details;
+        //}
+        public void BindPatientDetailsDropdown(string contactNo, string firstName, string middleName, string lastName)
         {
             DataSet ds_Details = new DataSet();
-            Upload_Patient_Document_BL upload_Patient=new Upload_Patient_Document_BL();
+            Upload_Patient_Document_BL upload_Patient = new Upload_Patient_Document_BL();
             try
             {
-                ds_Details = upload_Patient.GetPatientByContactNumberBL(ContactNo);
+                ds_Details = upload_Patient.GetPatientDetailsBL(contactNo, firstName, middleName, lastName);
+
                 ddPName.DataSource = ds_Details;
-                ddPName.DataTextField = "FullName"; // Display full name
-                ddPName.DataValueField = "PatientID"; // Store Patient ID
+                ddPName.DataTextField = "FullNameContact";
+                ddPName.DataValueField = "PatientID";
                 ddPName.DataBind();
                 ddPName.Items.Insert(0, new ListItem("Select Patient Name", ""));
             }
             catch (Exception ex)
             {
-                ex.ToString();
+                Response.Write("<script>alert('An error occurred: " + ex.Message + "');</script>");
             }
-            return ds_Details;
+            finally
+            {
+                ds_Details.Dispose();
+            }
         }
         public void BindDocumentTypeDropdown()
         {
@@ -561,6 +584,67 @@ namespace CMS_Web
                     ScriptManager.RegisterStartupScript(this, GetType(), "ShowErrorMessage", "alert('Folder does not exist.');", true);
                 }
             }
+        }
+
+        protected void txtSearch_TextChanged(object sender, EventArgs e)
+        {
+            string searchText = txtSearch.Text.Trim();
+            if (string.IsNullOrEmpty(searchText))
+            {
+                Response.Write("<script>alert('Please enter a search term.');</script>");
+                return;
+            }
+
+            try
+            {
+                Upload_Patient_Document_BL fileBL = new Upload_Patient_Document_BL();
+
+                bool patientExists = false;
+                if (IsValidContactNumber(searchText))
+                {
+                    patientExists = fileBL.CheckPatientExistenceBL(searchText, null, null, null);
+                }
+                else
+                {
+                    string[] nameParts = searchText.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                    string firstName = nameParts.Length > 0 ? nameParts[0] : null;
+                    string middleName = nameParts.Length > 1 ? nameParts[1] : null;
+                    string lastName = nameParts.Length > 2 ? nameParts[2] : null;
+                    patientExists = fileBL.CheckPatientExistenceBL(null, firstName, middleName, lastName);
+                }
+                if (!patientExists)
+                {
+                    lblShow.Text = "Patient doesn't exist.";
+                    lblShow.Visible = true;
+                    ddPName.SelectedIndex = -1;
+                    ddPName.Enabled = false;
+                }
+                else
+                {
+                    ddPName.Enabled = true;
+                    if (IsValidContactNumber(searchText))
+                    {
+                        BindPatientDetailsDropdown(searchText, null, null, null);
+                    }
+
+                    else
+                    {
+                        string[] nameParts = searchText.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                        string firstName = nameParts.Length > 0 ? nameParts[0] : null;
+                        string middleName = nameParts.Length > 1 ? nameParts[1] : null;
+                        string lastName = nameParts.Length > 2 ? nameParts[2] : null;
+                        BindPatientDetailsDropdown(null, firstName, middleName, lastName);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Response.Write("<script>alert('An error occurred: " + ex.Message + "');</script>");
+            }
+        }
+        private bool IsValidContactNumber(string searchText)
+        {
+            return searchText.All(char.IsDigit);
         }
     }
 }

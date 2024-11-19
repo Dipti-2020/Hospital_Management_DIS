@@ -299,18 +299,18 @@
                         <asp:Label ID="lblexamination" runat="server" Text="PATIENT EXAMINATION DETAILS:" Font-Bold="true" Font-Size="Larger"></asp:Label>
                         <table class="table table-bordered">
                             <tr>
-                                <td>Chief complaint:</td>
+                                <td>1. Chief complaint:</td>
                                 <td>
                                     <asp:Label ID="lblChiefComplaint" runat="server" Font-Bold="true"></asp:Label></td>
                             </tr>
                             <tr>
-                                <td>On examination:</td>
+                                <td>2. On examination:</td>
                                 <td>
                                     <asp:Label ID="lblOnexamination" runat="server" Font-Bold="true"></asp:Label></td>
                             </tr>
                             <!-- Soft Tissue Examination -->
                             <tr>
-                                <td style="width: 25%;">Soft tissue examination:</td>
+                                <td style="width: 25%;">2.1 Soft tissue examination:</td>
                                 <td style="width: 75%;">
                                     <asp:Label ID="lblSoftTissueExamination" runat="server" Font-Bold="true"></asp:Label>
                                 </td>
@@ -318,44 +318,44 @@
                             </tr>
                             <!-- Hard Tissue Examination -->
                             <tr>
-                                <td>Hard tissue examination:</td>
+                                <td>2.2 Hard tissue examination:</td>
                                 <td>
                                     <asp:Label ID="lblHardTissueExamination" runat="server" Font-Bold="true"></asp:Label></td>
                             </tr>
                             <tr>
-                                <td>Caries:</td>
+                                <td>2.2.1 Caries:</td>
                                 <td>
                                     <asp:Label ID="lblCaries" runat="server" Font-Bold="true"></asp:Label></td>
                             </tr>
                             <tr>
-                                <td>Cervical Abrasions:</td>
+                                <td>2.2.2 Cervical Abrasions:</td>
                                 <td>
                                     <asp:Label ID="lblCervicalAbrasions" runat="server" Font-Bold="true"></asp:Label></td>
                             </tr>
                             <tr>
-                                <td>Attrition:</td>
+                                <td>2.2.3 Attrition:</td>
                                 <td>
                                     <asp:Label ID="lblAttrition" runat="server" Font-Bold="true"></asp:Label></td>
                             </tr>
 
                             <!-- TMJ, Muscles of Mastication, Mouth Opening -->
                             <tr>
-                                <td>TMJ:</td>
+                                <td>2.3 TMJ:</td>
                                 <td>
                                     <asp:Label ID="lblTMJ" runat="server" Font-Bold="true"></asp:Label></td>
                             </tr>
                             <tr>
-                                <td>Muscles of mastication:</td>
+                                <td>2.4 Muscles of mastication:</td>
                                 <td>
                                     <asp:Label ID="lblMusclesOfMastication" runat="server" Font-Bold="true"></asp:Label></td>
                             </tr>
                             <tr>
-                                <td>Mouth opening:</td>
+                                <td>2.5  Mouth opening:</td>
                                 <td>
                                     <asp:Label ID="lblMouthOpening" runat="server" Font-Bold="true"></asp:Label></td>
                             </tr>
                             <tr>
-                                <td>Diagnosis:</td>
+                                <td> 3. Diagnosis:</td>
                                 <td>
                                     <asp:Label ID="lblDiagnosis" runat="server" Font-Bold="true"></asp:Label>
                                 </td>

@@ -11,19 +11,33 @@ namespace CMS_BusinessLogic
 {
     public class Upload_Patient_Document_BL
     {
-        public DataSet GetPatientByContactNumberBL(string ContactNo)
+        //public DataSet GetPatientByContactNumberBL(string ContactNo)
+        //{
+        //    DataSet patient = new DataSet();
+        //    Upload_Patient_Document_DL upload_Patient=new Upload_Patient_Document_DL();
+        //    try
+        //    {
+        //        patient = upload_Patient.GetPatientByContactNumber(ContactNo);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        ex.ToString();
+        //    }
+        //    return patient;
+        //}
+        public DataSet GetPatientDetailsBL(string contactNumber, string firstName = null, string middleName = null, string lastName = null)
         {
-            DataSet patient = new DataSet();
-            Upload_Patient_Document_DL upload_Patient=new Upload_Patient_Document_DL();
+            DataSet dropdown = new DataSet();
+            Upload_Patient_Document_DL upload_Patient = new Upload_Patient_Document_DL();
             try
             {
-                patient = upload_Patient.GetPatientByContactNumber(ContactNo);
+                dropdown = upload_Patient.GetPatientByContactNumber(contactNumber, firstName, middleName, lastName);
             }
             catch (Exception ex)
             {
                 ex.ToString();
             }
-            return patient;
+            return dropdown;
         }
         public void SaveMedicalHistoryBL(Upload_Patient_Documents_Entity entity)
         {
@@ -115,19 +129,33 @@ namespace CMS_BusinessLogic
         //    }
         //}
 
-        public (bool exists, List<int> patientIds) CheckPatientExistenceBL(string contactNumber)
-        {
-            Upload_Patient_Document_DL upload_Patient = new Upload_Patient_Document_DL();
+        //public (bool exists, List<int> patientIds) CheckPatientExistenceBL(string contactNumber)
+        //{
+        //    Upload_Patient_Document_DL upload_Patient = new Upload_Patient_Document_DL();
 
+        //    try
+        //    {
+        //        return upload_Patient.CheckPatientExistence(contactNumber);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        // Log the exception (you can implement logging here)
+        //        throw new Exception("Error checking patient's existence: " + ex.Message);
+        //    }
+        //}
+        public bool CheckPatientExistenceBL(string contactNumber, string firstName = null, string middleName = null, string lastName = null)
+        {
+            bool patientExists = false;
+            Upload_Patient_Document_DL upload_Patient = new Upload_Patient_Document_DL();
             try
             {
-                return upload_Patient.CheckPatientExistence(contactNumber);
+                patientExists = upload_Patient.CheckPatientExistence(contactNumber, firstName, middleName, lastName);
             }
             catch (Exception ex)
             {
-                // Log the exception (you can implement logging here)
-                throw new Exception("Error checking patient's existence: " + ex.Message);
+                throw new Exception("An error occurred while checking patient existence.", ex);
             }
+            return patientExists;
         }
 
         /// <summary>
@@ -165,6 +193,7 @@ namespace CMS_BusinessLogic
                 throw new Exception("Error checking folder existence: " + ex.Message);
             }
         }
+        
 
     }
 }

@@ -86,7 +86,8 @@ namespace CMS_Web
                     else
                     {
                         ClearFormFields();
-                        btnSubmit.Enabled = true;
+                            MakeFieldsEditable();
+                            btnSubmit.Enabled = true;
                         btnEdit.Enabled = false;
                     }
                 }
@@ -109,7 +110,7 @@ namespace CMS_Web
 
             try
             {
-                Add_Patient_DentalHistory_BL fileBL = new Add_Patient_DentalHistory_BL();
+                Patients_Examination_DetailsBL fileBL = new Patients_Examination_DetailsBL();
 
                 bool patientExists = false;
                 if (IsValidContactNumber(searchText))

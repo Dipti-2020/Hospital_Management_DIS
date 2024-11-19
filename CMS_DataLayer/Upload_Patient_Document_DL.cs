@@ -12,7 +12,34 @@ namespace CMS_DataLayer
 {
     public class Upload_Patient_Document_DL
     {
-        public DataSet GetPatientByContactNumber(string contactNumber)
+        //public DataSet GetPatientByContactNumber(string contactNumber)
+        //{
+        //    BaseRepository baserepo = new BaseRepository();
+        //    using (var connection = baserepo.GetDBConnection())
+        //    {
+        //        try
+        //        {
+        //            connection.Open();
+        //            MySqlCommand cmd = new MySqlCommand("Get_PatientDetails_By_ContactNo", connection);
+        //            cmd.CommandType = CommandType.StoredProcedure;
+        //            cmd.Parameters.AddWithValue("@ContactNo", contactNumber);
+        //            MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+        //            DataSet patient = new DataSet();
+        //            da.Fill(patient);
+        //            return patient;
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            throw ex;
+        //        }
+        //        finally
+        //        {
+        //            connection.Dispose();
+        //        }
+        //    }
+        //}
+
+        public DataSet GetPatientByContactNumber(string contactNumber, string firstName, string middleName, string lastName)
         {
             BaseRepository baserepo = new BaseRepository();
             using (var connection = baserepo.GetDBConnection())
@@ -22,7 +49,10 @@ namespace CMS_DataLayer
                     connection.Open();
                     MySqlCommand cmd = new MySqlCommand("Get_PatientDetails_By_ContactNo", connection);
                     cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.Parameters.AddWithValue("@ContactNo", contactNumber);
+                    cmd.Parameters.AddWithValue("@p_ContactNo", string.IsNullOrEmpty(contactNumber) ? (object)DBNull.Value : contactNumber);
+                    cmd.Parameters.AddWithValue("@p_FirstName", string.IsNullOrEmpty(firstName) ? (object)DBNull.Value : firstName);
+                    cmd.Parameters.AddWithValue("@p_MiddleName", string.IsNullOrEmpty(middleName) ? (object)DBNull.Value : middleName);
+                    cmd.Parameters.AddWithValue("@p_LastName", string.IsNullOrEmpty(lastName) ? (object)DBNull.Value : lastName);
                     MySqlDataAdapter da = new MySqlDataAdapter(cmd);
                     DataSet patient = new DataSet();
                     da.Fill(patient);
@@ -30,7 +60,7 @@ namespace CMS_DataLayer
                 }
                 catch (Exception ex)
                 {
-                    throw ex;
+                    throw ex; 
                 }
                 finally
                 {
@@ -233,11 +263,44 @@ namespace CMS_DataLayer
         //    return (existingCount > 0, patientId);
         //}
 
-        public (bool exists, List<int> patientIds) CheckPatientExistence(string contactNumber)
-        {
-            List<int> patientIds = new List<int>();
-            int existingCount = 0;
+        //public (bool exists, List<int> patientIds) CheckPatientExistence(string contactNumber)
+        //{
+        //    List<int> patientIds = new List<int>();
+        //    int existingCount = 0;
 
+        //    BaseRepository baserepo = new BaseRepository();
+        //    using (var connection = baserepo.GetDBConnection())
+        //    {
+        //        try
+        //        {
+        //            connection.Open();
+        //            MySqlCommand cmd = new MySqlCommand("Check_ContactNo_Exist", connection);
+        //            cmd.CommandType = CommandType.StoredProcedure;
+        //            cmd.Parameters.AddWithValue("@p_ConatctNo", contactNumber);
+
+        //            using (var reader = cmd.ExecuteReader())
+        //            {
+        //                while (reader.Read()) // Read all rows
+        //                {
+        //                    existingCount = reader.GetInt32(0); // Get the count
+        //                    if (!reader.IsDBNull(1))
+        //                    {
+        //                        patientIds.Add(reader.GetInt32(1)); // Add each PatientID to the list
+        //                    }
+        //                }
+        //            }
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            throw ex; // Optionally log the exception or handle it accordingly
+        //        }
+        //    }
+
+        //    return (existingCount > 0, patientIds);
+        //}
+
+        public bool CheckPatientExistence(string contactNumber, string firstName = null, string middleName = null, string lastName = null)
+        {
             BaseRepository baserepo = new BaseRepository();
             using (var connection = baserepo.GetDBConnection())
             {
@@ -246,27 +309,35 @@ namespace CMS_DataLayer
                     connection.Open();
                     MySqlCommand cmd = new MySqlCommand("Check_ContactNo_Exist", connection);
                     cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.Parameters.AddWithValue("@p_ConatctNo", contactNumber);
 
+                    cmd.Parameters.AddWithValue("@p_ContactNo", string.IsNullOrEmpty(contactNumber) ? DBNull.Value : (object)contactNumber);
+                    cmd.Parameters.AddWithValue("@p_FirstName", string.IsNullOrEmpty(firstName) ? DBNull.Value : (object)firstName);
+                    cmd.Parameters.AddWithValue("@p_MiddleName", string.IsNullOrEmpty(middleName) ? DBNull.Value : (object)middleName);
+                    cmd.Parameters.AddWithValue("@p_LastName", string.IsNullOrEmpty(lastName) ? DBNull.Value : (object)lastName);
+                    // Execute the query and process the results
                     using (var reader = cmd.ExecuteReader())
                     {
-                        while (reader.Read()) // Read all rows
+                        bool patientExists = false;
+                        while (reader.Read())
                         {
-                            existingCount = reader.GetInt32(0); // Get the count
-                            if (!reader.IsDBNull(1))
-                            {
-                                patientIds.Add(reader.GetInt32(1)); // Add each PatientID to the list
-                            }
+                            int patientId = reader.GetInt32("PatientID");
+                            string patientFirstName = reader.GetString("FirstName");
+                            string patientMiddleName = reader.GetString("MiddleName");
+                            string patientLastName = reader.GetString("LastName");
+                            string patientContactNumber = reader.GetString("ContactNumber");
+                            patientExists = true;
+
+                            Console.WriteLine($"PatientID: {patientId}, Name: {patientFirstName} {patientMiddleName} {patientLastName}, Contact: {patientContactNumber}");
                         }
+                        return patientExists;
                     }
                 }
                 catch (Exception ex)
                 {
-                    throw ex; // Optionally log the exception or handle it accordingly
+                    // Log the exception or handle it as necessary
+                    throw new Exception("Error while checking patient existence", ex);
                 }
             }
-
-            return (existingCount > 0, patientIds);
         }
 
         public DataSet GetFileDetailsByFolderNameDL(int patientId, int documentTypeId, int folderNameId)
