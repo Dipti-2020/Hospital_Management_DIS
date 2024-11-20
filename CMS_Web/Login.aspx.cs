@@ -38,33 +38,50 @@ namespace CMS_Web
             {
                 login.UserEmail = txtEmailID.Text;
                 Session["useremail"] = txtEmailID.Text;
-                login.Password = txtPassword.Text;
                 string userEmail=txtEmailID.Text;
+                // login.Password = txtPassword.Text;
+                string enteredPassword = txtPassword.Text;
+                LoginBL lBL=new LoginBL();
+                string dbpassword = lBL.GetPassword(userEmail);
+                string decryptedPass= decryptPass(dbpassword);
 
-                DataSet ds = objLogin.getMyLogin(login);
-                
-                    if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
-                    {
-                        // Access the first DataTable
-                        DataTable dt = ds.Tables[0];
+                if (enteredPassword == decryptedPass)
+                {
+                    Response.Write("<script>alert('Login Successfull !!');</script>");
+                    LoginBL objLoginBL = new LoginBL();
+                    string imagePath = objLoginBL.GetUserImagePath(userEmail);
+                    Session["UserImagePath"] = imagePath;
+                    Response.Redirect("MyProfile.aspx", false);
+                    Context.ApplicationInstance.CompleteRequest();
+                }
+                else
+                {
+                    Response.Write("<script>alert('Invalid Credentials !!');</script>");
+                }
 
-                        // Access the first DataRow
-                        DataRow row = dt.Rows[0];
+                //DataSet ds = objLogin.getMyLogin(login);
+                //    if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
+                //    {
+                //        // Access the first DataTable
+                //        DataTable dt = ds.Tables[0];
+
+                //        // Access the first DataRow
+                //        DataRow row = dt.Rows[0];
                        
-                        userEmail = row["user_email"].ToString();
-                        string userName = row["first_name"].ToString();
-                        Session["username"]=userName;
-                        Response.Write("<script>alert('Login Successfull !!');</script>");
-                        LoginBL objLoginBL = new LoginBL();
-                        string imagePath = objLoginBL.GetUserImagePath(userEmail);
-                        Session["UserImagePath"] = imagePath;
-                        Response.Redirect("MyProfile.aspx", false);
-                        Context.ApplicationInstance.CompleteRequest();
-                    }
-                    else
-                    {
-                        Response.Write("<script>alert('Invalid Credentials !!');</script>");
-                    }
+                //        userEmail = row["user_email"].ToString();
+                //        string userName = row["first_name"].ToString();
+                //        Session["username"]=userName;
+                //        Response.Write("<script>alert('Login Successfull !!');</script>");
+                //        LoginBL objLoginBL = new LoginBL();
+                //        string imagePath = objLoginBL.GetUserImagePath(userEmail);
+                //        Session["UserImagePath"] = imagePath;
+                //        Response.Redirect("MyProfile.aspx", false);
+                //        Context.ApplicationInstance.CompleteRequest();
+                //    }
+                //    else
+                //    {
+                //        Response.Write("<script>alert('Invalid Credentials !!');</script>");
+                //    }
             }
             catch (Exception ex)
             {
@@ -83,7 +100,44 @@ namespace CMS_Web
             txtEmailID.Text = string.Empty;
             txtPassword.Text = string.Empty;
         }
-
+        /// <summary>
+        /// created by : Nilambari
+        /// function used to encryt the password
+        /// </summary>
+        /// <param name="password"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
+        public string encryptPass(string password)
+        {
+            try
+            {
+                byte[] encData_byte = new byte[password.Length];
+                encData_byte = System.Text.Encoding.UTF8.GetBytes(password);
+                string encodedData = Convert.ToBase64String(encData_byte);
+                return encodedData;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error in base64Encode" + ex.Message);
+            }
+        }
+        /// <summary>
+        /// created by:Nilambari
+        /// function used to decrypt the password
+        /// </summary>
+        /// <param name="passdata"></param>
+        /// <returns></returns>
+        public string decryptPass(string passdata)
+        {
+            System.Text.UTF8Encoding encoder = new System.Text.UTF8Encoding();
+            System.Text.Decoder utf8Decode = encoder.GetDecoder();
+            byte[] todecode_byte = Convert.FromBase64String(passdata);
+            int charCount = utf8Decode.GetCharCount(todecode_byte, 0, todecode_byte.Length);
+            char[] decoded_char = new char[charCount];
+            utf8Decode.GetChars(todecode_byte, 0, todecode_byte.Length, decoded_char, 0);
+            string result = new String(decoded_char);
+            return result;
+        }
         protected void btnSave_Click1(object sender, EventArgs e)
         {
             string email = txtForgotEmail.Text.Trim();
@@ -95,9 +149,10 @@ namespace CMS_Web
                             setTimeout(function() { window.location.href = '" + Request.RawUrl + "'; }, 50);";
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", script, true);
             }
-            LoginBL loginBL = new LoginBL();
 
-            if (loginBL.UpdateUserPasswordBL(email, newPassword))
+            LoginBL loginBL = new LoginBL();
+            string Password = encryptPass(txtNewPassword.Text.Trim());
+            if (loginBL.UpdateUserPasswordBL(email, Password))
             {
                 
                 string script = @"alert('Password updated successfully.'); 

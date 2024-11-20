@@ -72,7 +72,7 @@ namespace CMS_Web
                     dentist_Entity.ContactNumber = txtNumber.Text;
                     dentist_Entity.PhotoFilePath = lblPhotoFilePath.Text;
                     dentist_Entity.Email = txtEmail.Text;
-                    dentist_Entity.Password = txtPass.Text;
+                    dentist_Entity.Password = encryptPass(txtPass.Text);
                     dentist_Entity.RoleID = Convert.ToInt32(ddRole.SelectedValue);
                     dentist_Entity.NameInPrescription = txtNameAppear.Text;
                     dentist_Entity.LicenseNo = txtLicense.Text;
@@ -151,7 +151,7 @@ namespace CMS_Web
         /// <param name="password"></param>
         /// <returns></returns>
         /// <exception cref="Exception"></exception>
-        public static string encryptPass(string password)
+        public string encryptPass(string password)
         {
             try
             {
