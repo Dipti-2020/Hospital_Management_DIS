@@ -29,7 +29,7 @@ namespace CMS_DataLayer
                 try
                 {
                     connection.Open();
-                    MySqlCommand cmd = new MySqlCommand("SELECT user_email,first_name FROM login_master where user_email = @useremail and password = @password", connection);
+                    MySqlCommand cmd = new MySqlCommand("SELECT user_id, user_email, first_name FROM login_master WHERE user_email = @useremail AND password = @password", connection);
                     cmd.Parameters.AddWithValue("@useremail", logent.UserEmail);
                     cmd.Parameters.AddWithValue("@password", logent.Password);
                     MySqlDataAdapter sda = new MySqlDataAdapter(cmd);
@@ -83,7 +83,7 @@ namespace CMS_DataLayer
         public string GetUserImagePath(string userEmail)
         {
             BaseRepository baserepo = new BaseRepository();
-            string path="";
+            string path = "";
 
             using (var connection = baserepo.GetDBConnection())
             {
@@ -123,13 +123,13 @@ namespace CMS_DataLayer
                 try
                 {
                     connection.Open();
-                    MySqlCommand cmd = new MySqlCommand("Update_Password", connection); 
+                    MySqlCommand cmd = new MySqlCommand("Update_Password", connection);
                     cmd.CommandType = CommandType.StoredProcedure;
                     cmd.Parameters.AddWithValue("@p_Email", userEmail);
                     //cmd.Parameters.AddWithValue("@p_Contact", userContact);
                     cmd.Parameters.AddWithValue("@p_NewPassword", newPassword);
                     cmd.ExecuteNonQuery();
-                    return true; 
+                    return true;
                 }
                 catch (Exception ex)
                 {
@@ -142,5 +142,110 @@ namespace CMS_DataLayer
             }
         }
 
+        public string GetStoredIpAddress(int userId)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            string storedIp = "";
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("SELECT address FROM user_profile WHERE user_id = @userId", connection);
+                    cmd.Parameters.AddWithValue("@userId", userId);
+                    storedIp = (string)cmd.ExecuteScalar();
+                }
+                catch (Exception ex)
+                {
+                    throw (ex);
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+            return storedIp;
+        } // Method to store a new IP address for a user
+
+
+        public bool StoreIpAddress(int userId, string ipAddress)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("UPDATE user_profile SET address = @ip_address WHERE user_id = @userId", connection);
+                    cmd.Parameters.AddWithValue("@ip_address", ipAddress);
+                    cmd.Parameters.AddWithValue("@userId", userId);
+                    cmd.ExecuteNonQuery(); return true;
+                }
+                catch (Exception ex)
+                {
+                    throw (ex);
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+
+        public bool UserProfileExists(int userId)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("SELECT COUNT(*) FROM user_profile WHERE user_id = @userId", connection);
+                    cmd.Parameters.AddWithValue("@userId", userId);
+                    int count = Convert.ToInt32(cmd.ExecuteScalar());
+                    return count > 0;
+                }
+                catch (Exception ex)
+                {
+                    throw (ex);
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+        public bool InsertUserProfile(int userId, string userEmail, string ipAddress)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("INSERT INTO user_profile (user_id, useremail, address) VALUES (@userId, @userEmail, @ipAddress)", connection);
+                    cmd.Parameters.AddWithValue("@userId", userId);
+                    cmd.Parameters.AddWithValue("@userEmail", userEmail);
+                    cmd.Parameters.AddWithValue("@ipAddress", ipAddress);
+                    int rowsAffected = cmd.ExecuteNonQuery();
+                    return rowsAffected > 0;
+                }
+                catch (Exception ex)
+                {
+                    throw (ex);
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+
     }
+
+
+
+
+
+
 }
