@@ -41,5 +41,27 @@ namespace CMS_BusinessLogic
 
             return isUpdated;
         }
+        public string GetStoredIpAddress(int userId) 
+        { 
+            LoginDL loginDL = new LoginDL();
+            return loginDL.GetStoredIpAddress(userId);
+        }
+        public bool StoreIpAddress(int userId, string ipAddress) 
+        { 
+            LoginDL loginDL = new LoginDL();
+            return loginDL.StoreIpAddress(userId, ipAddress); 
+        }
+        public bool UserProfileExists(int userId)
+        {
+            LoginDL loginDL = new LoginDL();
+            return loginDL.UserProfileExists(userId);
+        }
+
+        public bool InsertUserProfile(int userId, string userEmail, string ipAddress)
+        {
+            LoginDL loginDL = new LoginDL();
+            return loginDL.InsertUserProfile(userId, userEmail, ipAddress);
+        }
+
     }
 }
