@@ -32,75 +32,6 @@ namespace CMS_Web
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        //protected void btnLogin_Click(object sender, EventArgs e)
-        //{
-        //    LoginEntity login = new LoginEntity();
-        //    LoginBL objLogin = new LoginBL();
-        //    try
-        //    {
-        //        login.UserEmail = txtEmailID.Text;
-        //        Session["useremail"] = txtEmailID.Text;
-        //        login.Password = txtPassword.Text;
-        //        string userEmail=txtEmailID.Text;
-
-        //        DataSet ds = objLogin.getMyLogin(login);
-
-        //            if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
-        //            {
-        //                // Access the first DataTable
-        //                DataTable dt = ds.Tables[0];
-
-        //                // Access the first DataRow
-        //                DataRow row = dt.Rows[0];
-
-        //                userEmail = row["user_email"].ToString();
-        //                string userName = row["first_name"].ToString();
-
-        //            int userId = Convert.ToInt32(row["user_id"]);
-        //            string userIp = GetIpAddress();
-        //            string storedIp = objLogin.GetStoredIpAddress(userId);
-        //            if (string.IsNullOrEmpty(storedIp))
-        //            {
-        //                objLogin.StoreIpAddress(userId, userIp);
-        //                storedIp = userIp;
-        //            }
-        //                if (storedIp == userIp) 
-        //            {
-
-        //                Session["username"]=userName;
-        //                Response.Write("<script>alert('Login Successfull !!');</script>");
-        //                LoginBL objLoginBL = new LoginBL();
-        //                string imagePath = objLoginBL.GetUserImagePath(userEmail);
-        //                Session["UserImagePath"] = imagePath;
-        //                Response.Redirect("MyProfile.aspx", false);
-        //                Context.ApplicationInstance.CompleteRequest();
-
-        //            }
-        //            else 
-        //            {
-        //                Response.Write("<script>alert('IP Address mismatch. Access Denied.');</script>"); 
-        //            }
-        //            }
-        //            else
-        //            {
-        //                Response.Write("<script>alert('Invalid Credentials !!');</script>");
-        //            }
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        Response.Write("<script>alert('" + ex.Message + "');</script>");
-        //    }
-        //}
-        //private string GetIpAddress()
-        //{ 
-        //    string ip = HttpContext.Current.Request.ServerVariables["HTTP_X_FORWARDED_FOR"]; 
-        //    if (string.IsNullOrEmpty(ip)) 
-        //    { 
-        //        ip = HttpContext.Current.Request.ServerVariables["REMOTE_ADDR"];
-        //    } 
-        //    return ip; 
-        //}
-
         protected void btnLogin_Click(object sender, EventArgs e)
         {
             LoginEntity login = new LoginEntity();
@@ -109,49 +40,58 @@ namespace CMS_Web
             {
                 login.UserEmail = txtEmailID.Text;
                 Session["useremail"] = txtEmailID.Text;
-                login.Password = txtPassword.Text;
                 string userEmail = txtEmailID.Text;
+                //login.Password = txtPassword.Text;
 
-                DataSet ds = objLogin.getMyLogin(login);
+                string enteredPassword = txtPassword.Text;
+                LoginBL lBL = new LoginBL();
+                string dbpassword = lBL.GetPassword(userEmail);
+                string decryptedPass = decryptPass(dbpassword);
 
-                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
+                if (enteredPassword == decryptedPass)
                 {
-                    DataTable dt = ds.Tables[0];
-                    DataRow row = dt.Rows[0];
+                    login.Password = dbpassword;
+                    DataSet ds = objLogin.getMyLogin(login);
 
-                    userEmail = row["user_email"].ToString();
-                    string userName = row["first_name"].ToString();
-                    int userId = Convert.ToInt32(row["user_id"]);
-
-                    string userIp = GetIpAddress();
-                    string storedIp = objLogin.GetStoredIpAddress(userId);
-
-                    if (string.IsNullOrEmpty(storedIp))
+                    if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
                     {
-                        if (!objLogin.UserProfileExists(userId))
+                        DataTable dt = ds.Tables[0];
+                        DataRow row = dt.Rows[0];
+
+                        userEmail = row["user_email"].ToString();
+                        string userName = row["first_name"].ToString();
+                        int userId = Convert.ToInt32(row["user_id"]);
+
+                        string userIp = GetIpAddress();
+                        string storedIp = objLogin.GetStoredIpAddress(userId);
+
+                        if (string.IsNullOrEmpty(storedIp))
                         {
-                            objLogin.InsertUserProfile(userId, userEmail, userIp);
-                            storedIp = userIp; 
+                            if (!objLogin.UserProfileExists(userId))
+                            {
+                                objLogin.InsertUserProfile(userId, userEmail, userIp);
+                                storedIp = userIp;
+                            }
                         }
-                    }
 
-                    if (storedIp == userIp)
-                    {
-                        Session["username"] = userName;
-                        Response.Write("<script>alert('Login Successful !!');</script>");
-                        string imagePath = objLogin.GetUserImagePath(userEmail);
-                        Session["UserImagePath"] = imagePath;
-                        Response.Redirect("MyProfile.aspx", false);
-                        Context.ApplicationInstance.CompleteRequest();
+                        if (storedIp == userIp)
+                        {
+                            Session["username"] = userName;
+                            Response.Write("<script>alert('Login Successful !!');</script>");
+                            string imagePath = objLogin.GetUserImagePath(userEmail);
+                            Session["UserImagePath"] = imagePath;
+                            Response.Redirect("MyProfile.aspx", false);
+                            Context.ApplicationInstance.CompleteRequest();
+                        }
+                        else
+                        {
+                            Response.Write("<script>alert('IP Address mismatch. Please connect to the technical team.');</script>");
+                        }
                     }
                     else
                     {
-                        Response.Write("<script>alert('IP Address mismatch. Please connect to the technical team.');</script>");
+                        Response.Write("<script>alert('Invalid Credentials !!');</script>");
                     }
-                }
-                else
-                {
-                    Response.Write("<script>alert('Invalid Credentials !!');</script>");
                 }
             }
             catch (Exception ex)
@@ -202,6 +142,7 @@ namespace CMS_Web
         {
             string email = txtForgotEmail.Text.Trim();
             string newPassword = txtNewPassword.Text.Trim();
+
             if (string.IsNullOrEmpty(newPassword))
             {
                 //ClientScript.RegisterStartupScript(this.GetType(), "alert", "alert('Please enter a valid password.');", true);
@@ -210,8 +151,8 @@ namespace CMS_Web
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "alert", script, true);
             }
             LoginBL loginBL = new LoginBL();
-
-            if (loginBL.UpdateUserPasswordBL(email, newPassword))
+            string newPassword1 = encryptPass(newPassword);
+            if (loginBL.UpdateUserPasswordBL(email, newPassword1))
             {
                 
                 string script = @"alert('Password updated successfully.'); 
@@ -222,6 +163,45 @@ namespace CMS_Web
             {
                 ClientScript.RegisterStartupScript(this.GetType(), "alert", "alert('Error updating password. Please check your email and contact number.');", true);
             }
+        }
+
+        /// <summary>
+        /// created by : Nilambari
+        /// function used to encryt the password
+        /// </summary>
+        /// <param name="password"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
+        public string encryptPass(string password)
+        {
+            try
+            {
+                byte[] encData_byte = new byte[password.Length];
+                encData_byte = System.Text.Encoding.UTF8.GetBytes(password);
+                string encodedData = Convert.ToBase64String(encData_byte);
+                return encodedData;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error in base64Encode" + ex.Message);
+            }
+        }
+        /// <summary>
+        /// created by:Nilambari
+        /// function used to decrypt the password
+        /// </summary>
+        /// <param name="passdata"></param>
+        /// <returns></returns>
+        public string decryptPass(string passdata)
+        {
+            System.Text.UTF8Encoding encoder = new System.Text.UTF8Encoding();
+            System.Text.Decoder utf8Decode = encoder.GetDecoder();
+            byte[] todecode_byte = Convert.FromBase64String(passdata);
+            int charCount = utf8Decode.GetCharCount(todecode_byte, 0, todecode_byte.Length);
+            char[] decoded_char = new char[charCount];
+            utf8Decode.GetChars(todecode_byte, 0, todecode_byte.Length, decoded_char, 0);
+            string result = new String(decoded_char);
+            return result;
         }
 
     }
