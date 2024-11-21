@@ -48,25 +48,30 @@ namespace CMS_Web
         {
             try
             {
-                int patientId = Convert.ToInt32(ddPName.SelectedValue);
-                if (patientId == 0)
+                string selectedValue = ddPName.SelectedValue;
+               
+                if (string.IsNullOrEmpty(selectedValue) || selectedValue == "0")
                 {
-                    // If "Select Patient Name" is selected, disable fields and reset the form
                     ClearFormFields();
                     SetFieldsReadOnly();
                     btnSubmit.Enabled = true;
                     btnEdit.Enabled = false;
                 }
                 else 
-                { 
-                Patients_Examination_DetailsBL patients = new Patients_Examination_DetailsBL();
-                DataSet ds = patients.GetPatientExaminationDetailsByPatientIDBL(patientId);
-                if (ds.Tables.Count > 0)
                 {
-                    if (ds.Tables[0].Rows.Count > 0)
+                    int patientId;
+                    if (int.TryParse(selectedValue, out patientId))
                     {
-                        // Patient exists, fill the form with the fetched details
-                        DataRow row = ds.Tables[0].Rows[0];
+                        Patients_Examination_DetailsBL patients = new Patients_Examination_DetailsBL();
+                DataSet ds = patients.GetPatientExaminationDetailsByPatientIDBL(patientId);
+                        //if (ds.Tables.Count > 0)
+                        //{
+                        //    if (ds.Tables[0].Rows.Count > 0)
+                        //    {
+                        if (ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
+                        {
+                            // Patient exists, fill the form with the fetched details
+                            DataRow row = ds.Tables[0].Rows[0];
                         txtChiefComplaint.Text = row["ChiefComplaint"].ToString();
                         txtExamination.Text = row["OnExamination"].ToString();
                         txtSoftTissue.Text = row["SoftTissueExamination"].ToString();
@@ -127,14 +132,15 @@ namespace CMS_Web
                 }
                 if (!patientExists)
                 {
-                    lblShow.Text = "Patient doesn't exist.";
-                    lblShow.Visible = true;
+                    lblError.Text = "Patient doesn't exist.";
+                    lblError.Visible = true;
                     ddPName.SelectedIndex = -1;
                     ddPName.Enabled = false;
                 }
                 else
                 {
                     ddPName.Enabled = true;
+                    lblError.Visible=false;
                     if (IsValidContactNumber(searchText))
                     {
                         BindPatientDetailsDropdown(searchText, null, null, null);

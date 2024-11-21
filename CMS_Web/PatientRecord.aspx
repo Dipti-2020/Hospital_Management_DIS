@@ -194,14 +194,15 @@
             printWindow.focus();
             printWindow.print();
         }
-</script>
+    </script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="container p-3">
         <div class="row">
             <div class="col text-end">
+                <asp:Button ID="btnBack" runat="server" Text="Back" class="form-group btnStyle" Width="100px" BackColor="#157ede" ForeColor="White" OnClick="btnBack_Click" />
+
                 <button onclick="printReceipt()" style="background-color: #157ede; color: white;">Print Record</button>
-                <asp:Button ID="btnAppointment" runat="server" Text="Back to Appointment" class="form-group btnStyle" Width="180px" BackColor="#157ede" ForeColor="White" OnClick="btnAppointment_Click" />
             </div>
         </div>
         <asp:Panel ID="PrintPanel" runat="server">

@@ -211,14 +211,14 @@
                             </ItemTemplate>
                             <ItemStyle HorizontalAlign="Center" />
                         </asp:TemplateField>
-                        <asp:TemplateField HeaderText="Patient Record">
+                       <%-- <asp:TemplateField HeaderText="Patient Record">
                             <ItemTemplate>
                                 <asp:LinkButton ID="btnPatientRecord" runat="server"
                                     CommandName="PatientRecord"
                                     CommandArgument='<%# Eval("PatientId")%>'>
                                 View Patient Record</asp:LinkButton>
                             </ItemTemplate>
-                        </asp:TemplateField>
+                        </asp:TemplateField>--%>
                         <asp:TemplateField HeaderText="Treatment Page">
                             <ItemTemplate>
                                 <asp:LinkButton ID="btnTreatmentDetails" runat="server"

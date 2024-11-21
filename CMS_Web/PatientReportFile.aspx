@@ -10,6 +10,7 @@
     <div class="container p-3">
         <div class="row">
             <asp:Label ID="lblReport" runat="server" Text="PATIENT REPORTS" CssClass="HeadingLabel"></asp:Label>
+            
             <div class="card p-3 border-0">
                 <div class="row mb-2">
                     <div class="col-lg-2">
@@ -17,14 +18,10 @@
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtSearch" runat="server" CssClass="form-control textboxCss" Placeholder="Search Name or Contact Number" MaxLength="10" OnTextChanged="txtSearch_TextChanged" AutoPostBack="true" TabIndex="1"></asp:TextBox>
-                    <asp:Label ID="lblShow" runat="server" Text="" Visible="false"></asp:Label>
+                        <asp:Label ID="lblShow" runat="server" Text="" Visible="false"></asp:Label>
+                        <asp:Label ID="lblPatientId" runat="server" Text="" Visible="false"></asp:Label>
                     </div>
-                </div>
-                <div class="row mb-2">
-                    <asp:Label ID="lblPatientId" runat="server" Text="" Visible="false"></asp:Label>
-                    
-                </div>
-
+                    </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
                         <asp:Label ID="lblFName" runat="server" Text="Patient Name:<span style='color:red'>*</span>"></asp:Label>
@@ -32,8 +29,7 @@
                     <div class="col-lg-4">
                         <asp:DropDownList ID="ddPName" runat="server" data-toggle="dropdown" CssClass="form-control form-select textboxCss" OnSelectedIndexChanged="ddPName_SelectedIndexChanged" AutoPostBack="true"></asp:DropDownList>
                     </div>
-
-                </div>
+                    </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
                         <asp:Label ID="lblReportType" runat="server" Text="Patient Report Type:<span style='color:red'>*</span>"></asp:Label>
@@ -42,6 +38,11 @@
                         <asp:DropDownList ID="ddReportType" runat="server" data-toggle="dropdown" CssClass="form-control form-select textboxCss" OnSelectedIndexChanged="ddReportType_SelectedIndexChanged" AutoPostBack="true"></asp:DropDownList>
                     </div>
                 </div>
+                <div class="row mb-2">
+                                 <asp:Label ID="lblErrorMsg" runat="server" ForeColor="Red" Visible="false" Text="Patient doesn't have any payment transaction details."></asp:Label>
+
+                </div>
+                
             </div>
         </div>
     </div>

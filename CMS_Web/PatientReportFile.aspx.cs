@@ -3,6 +3,7 @@ using CMS_EntityLayer;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.IO;
 using System.Linq;
 using System.Web;
 using System.Web.UI;
@@ -14,26 +15,63 @@ namespace CMS_Web
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (!IsPostBack) 
+            if (!IsPostBack)
             {
                 BindReportTypeDropdown();
                 ddPName.Items.Insert(0, new ListItem("Select Patient", ""));
                 ddReportType.Enabled = false;
+
+                if (Session["SearchText"] != null)
+                {
+                    string searchText = Session["SearchText"].ToString();
+                    txtSearch.Text = searchText;
+                }
+
+                if (Session["SelectedPatientID"] != null)
+                {
+                    string selectedPatientId = Session["SelectedPatientID"].ToString();
+                    ddPName.SelectedItem.Value = selectedPatientId;
+                    if (ddPName.SelectedIndex > 0)
+                    {
+                        var selectedPatientItem = ddPName.Items.FindByValue(selectedPatientId);
+                        if (selectedPatientItem != null)
+                        {
+                            ddPName.SelectedItem.Text = selectedPatientItem.Text;
+                        }
+                    }
+                    ddPName.Enabled = true;
+                }
+
+                if (Session["SelectedReportTypeID"] != null)
+                {
+                    string selectedReportTypeId = Session["SelectedReportTypeID"].ToString();
+                    ddReportType.SelectedValue = selectedReportTypeId;
+                    if (ddReportType.SelectedIndex > 0)
+                    {
+                        var selectedReportItem = ddReportType.Items.FindByValue(selectedReportTypeId);
+                        if (selectedReportItem != null)
+                        {
+                            ddReportType.SelectedItem.Text = selectedReportItem.Text;
+                        }
+                    }
+                    ddReportType.Enabled = true;
+                }
             }
         }
+       
+       
         public void BindReportTypeDropdown()
         {
             DataSet TypeDS = new DataSet();
             PatientReportFileBL fileBL = new PatientReportFileBL();
             try
-            { 
+            {
                 TypeDS = fileBL.BindReportTypeBL();
                 ddReportType.DataSource = TypeDS;
-                    ddReportType.DataTextField = "ReportName";
-                    ddReportType.DataValueField = "ReportId";
-                    ddReportType.DataBind();
-                    ddReportType.Items.Insert(0, new ListItem("Select Report Type", ""));
-             
+                ddReportType.DataTextField = "ReportName";
+                ddReportType.DataValueField = "ReportId";
+                ddReportType.DataBind();
+                ddReportType.Items.Insert(0, new ListItem("Select Report Type", ""));
             }
             catch (Exception ex)
             {
@@ -47,29 +85,22 @@ namespace CMS_Web
         public void BindPatientDetailsDropdown(string contactNo, string firstName, string middleName, string lastName)
         {
             DataSet ds_Details = new DataSet();
-            PatientReportFileBL fileBL= new PatientReportFileBL();
+            PatientReportFileBL fileBL = new PatientReportFileBL();
             try
             {
-                // Call the method to get patient details by passing the search parameters
                 ds_Details = fileBL.BindPatientDetailsBL(contactNo, firstName, middleName, lastName);
-
-                // Bind the dropdown with the patient details
                 ddPName.DataSource = ds_Details;
-                ddPName.DataTextField = "FullNameContact";  // Ensure this is the concatenated field (FullName - ContactNo)
-                ddPName.DataValueField = "PatientID";      // Set PatientID as the value field
+                ddPName.DataTextField = "FullNameContact";
+                ddPName.DataValueField = "PatientID";
                 ddPName.DataBind();
-
-                // Insert the default "Select Patient Name" item at the top of the dropdown list
                 ddPName.Items.Insert(0, new ListItem("Select Patient Name", ""));
             }
             catch (Exception ex)
             {
-                // Log or handle exception (e.g., display message to user)
                 Response.Write("<script>alert('An error occurred: " + ex.Message + "');</script>");
             }
             finally
             {
-                // Dispose of the DataSet to release resources
                 ds_Details.Dispose();
             }
         }
@@ -83,12 +114,13 @@ namespace CMS_Web
                 Response.Write("<script>alert('Please enter a search term.');</script>");
                 return;
             }
+            Session["SearchText"] = searchText;
 
             try
-            { 
+            {
                 PatientReportFileBL fileBL = new PatientReportFileBL();
-
                 bool patientExists = false;
+
                 if (IsValidContactNumber(searchText))
                 {
                     patientExists = fileBL.CheckPatientExistenceBL(searchText, null, null, null);
@@ -101,6 +133,7 @@ namespace CMS_Web
                     string lastName = nameParts.Length > 2 ? nameParts[2] : null;
                     patientExists = fileBL.CheckPatientExistenceBL(null, firstName, middleName, lastName);
                 }
+
                 if (!patientExists)
                 {
                     lblShow.Text = "Patient doesn't exist.";
@@ -116,7 +149,6 @@ namespace CMS_Web
                     {
                         BindPatientDetailsDropdown(searchText, null, null, null);
                     }
-
                     else
                     {
                         string[] nameParts = searchText.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
@@ -138,35 +170,54 @@ namespace CMS_Web
         }
         protected void ddReportType_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (ddReportType.SelectedIndex > 0)  
+            
+            if (ddReportType.SelectedIndex > 0)
             {
                 string selectedPatientId = ddPName.SelectedValue;
                 string selectedReportTypeId = ddReportType.SelectedValue;
-                Response.Write($"<script>alert('Selected Report Type ID: {selectedReportTypeId}');</script>");
+                Session["SelectedPatientID"] = selectedPatientId;
+                Session["SelectedReportTypeID"] = selectedReportTypeId;
+                Session["SearchText"] = txtSearch.Text.Trim();
 
-                if (!string.IsNullOrEmpty(selectedPatientId))
+                // If no patient is selected, show an alert and don't proceed
+                if (string.IsNullOrEmpty(selectedPatientId))
                 {
-                    // Use the selected report type ID to decide which report to generate
-                    if (selectedReportTypeId == "1")  // Assuming ID 1 is for "Patient Dental report"
+                    Response.Write("<script>alert('Please select a patient first.');</script>");
+                    return;
+                }
+
+                // Redirect to the correct report type based on the selected report
+                if (selectedReportTypeId == "1")  // Assuming ID 1 is for "Patient Dental report"
+                {
+                    Response.Redirect($"Patient_Report_Details.aspx?PatientID={selectedPatientId}");
+                }
+                else if (selectedReportTypeId == "2")  // Assuming ID 2 is for "Patient Consent form report"
+                {
+                    Response.Redirect($"PatientRecord.aspx?PatientID={selectedPatientId}");
+                }
+                else if (selectedReportTypeId == "3")  // Assuming ID 3 is for "Patient consolidated Invoice report"
+                {
+                    PatientReportFileBL fileBL = new PatientReportFileBL();
+                    DataSet paymentDetails = fileBL.GetTransactionDetailsBL(Convert.ToInt32(selectedPatientId));
+
+                    // If no transactions are found for the selected patient, show an error message
+                    if (paymentDetails == null || paymentDetails.Tables.Count == 0 || paymentDetails.Tables[0].Rows.Count == 0)
                     {
-                        Response.Redirect($"Patient_Report_Details.aspx?PatientID={selectedPatientId}");
-                    }
-                    else if (selectedReportTypeId == "2")  // Assuming ID 2 is for "Patient Consent form report"
-                    {
-                        Response.Redirect($"PatientRecord.aspx?PatientID={selectedPatientId}");
-                    }
-                    else if (selectedReportTypeId == "3")  // Assuming ID 3 is for "Patient consolidated Invoice report"
-                    {
-                        Response.Redirect($"ConsolidatedPayment_Receipt.aspx?PatientID={selectedPatientId}");
+                        // Show the error message and prevent the redirect
+                        lblErrorMsg.Text = "Patient doesn't have any payment transaction details.";
+                        lblErrorMsg.Visible = true;
+                        return;  // Prevent the redirect
                     }
                     else
                     {
-                        Response.Write("<script>alert('Invalid report type selected.');</script>");
+                        // Hide the error message and proceed with the redirect to Consolidated Payment Receipt page
+                        lblErrorMsg.Visible = false;
+                        Response.Redirect($"ConsolidatedPayment_Receipt.aspx?PatientID={selectedPatientId}");
                     }
                 }
                 else
                 {
-                    Response.Write("<script>alert('Please select a patient first.');</script>");
+                    Response.Write("<script>alert('Invalid report type selected.');</script>");
                 }
             }
             else
@@ -175,16 +226,22 @@ namespace CMS_Web
             }
         }
 
+
         protected void ddPName_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (ddPName.SelectedIndex > 0)  
-            {
-                ddReportType.Enabled = true;
-            }
-            else
-            {
-                ddReportType.Enabled = false;
-            }
+            //if (ddPName.SelectedIndex > 0)  
+            //{
+            //    ddReportType.Enabled = true;
+            //}
+            //else
+            //{
+            //    ddReportType.Enabled = false;
+            //}
+            ddReportType.Enabled = ddPName.SelectedIndex > 0;
+        }
+
+            
         }
     }
-    }
+
+

@@ -124,6 +124,34 @@ namespace CMS_DataLayer
                 }
             }
         }
+        public DataSet GetTransactionDetails(int PatientId)
+        {
+            DataSet invoice = new DataSet();
+            BaseRepository baserepo = new BaseRepository();
+
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    using (MySqlCommand cmd = new MySqlCommand("Generate_Consilated_TrasancationReceipt", connection))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.AddWithValue("@p_patientId", PatientId);
+
+                        using (MySqlDataAdapter adapter = new MySqlDataAdapter(cmd))
+                        {
+                            adapter.Fill(invoice);
+                        }
+                    }
+                                            return invoice;
+                    
+                }
+                catch (Exception ex)
+                {
+                    throw new Exception("Error retrieving invoice details: " + ex.Message);
+                }
+            }
+        }
 
     }
 }

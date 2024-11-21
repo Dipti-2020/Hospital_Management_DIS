@@ -54,6 +54,32 @@ namespace CMS_BusinessLogic
             }
             return dropdown;
         }
+
+        public DataSet GetTransactionDetailsBL(int PatientId)
+        {
+            PatientReportFileDL fileDL = new PatientReportFileDL();
+            try
+            {
+                // Get the transaction details from the data layer
+                DataSet ds = fileDL.GetTransactionDetails(PatientId);
+
+                // Check if the DataSet is empty or contains no rows
+                if (ds == null || ds.Tables.Count == 0 || ds.Tables[0].Rows.Count == 0)
+                {
+                    // Return an empty DataSet or null instead of throwing an exception
+                    return null;  // No transaction data found
+                }
+
+                return ds;
+            }
+            catch (Exception ex)
+            {
+                // Log the exception and return null (or handle it as appropriate)
+                // You can use logging here if necessary (e.g., log the exception to a file or database)
+                // Return null to avoid throwing exceptions to the UI
+                return null;
+            }
+        }
     }
 }
     

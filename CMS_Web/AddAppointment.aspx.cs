@@ -533,21 +533,21 @@ namespace CMS_Web
             lblError.Visible = false;
             lblShow.Text = "";
          }
-            protected void btnAddDentalHistory_Click(object sender, EventArgs e)
-            {
-            string patientId = ddPName.SelectedValue;
-            //if (lblPatientId.Text != string.Empty)
-            //{
-            //    string patientId = lblPatientId.Text;
-                //int patientId = Convert.ToInt32(lblPatientId.Text);
-                string url = $"Add_Patient_DentalHistory.aspx?PatientID={patientId}";
-                Response.Redirect(url);
-            //}
-            //else
-            //{
-            //    Response.Write("<script>alert('PatientID not found.');</script>");
-            //}            
-        }
+        //    protected void btnAddDentalHistory_Click(object sender, EventArgs e)
+        //    {
+        //    string patientId = ddPName.SelectedValue;
+        //    //if (lblPatientId.Text != string.Empty)
+        //    //{
+        //    //    string patientId = lblPatientId.Text;
+        //        //int patientId = Convert.ToInt32(lblPatientId.Text);
+        //        string url = $"Add_Patient_DentalHistory.aspx?PatientID={patientId}";
+        //        Response.Redirect(url);
+        //    //}
+        //    //else
+        //    //{
+        //    //    Response.Write("<script>alert('PatientID not found.');</script>");
+        //    //}            
+        //}
 
         protected void AppointmentGridView_RowCommand(object sender, GridViewCommandEventArgs e)
         {

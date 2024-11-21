@@ -22,10 +22,10 @@ namespace CMS_Web
                 {
                     ConsolidatedPayemntReceiptBL paymentBL = new ConsolidatedPayemntReceiptBL();
                     DataSet paymentDetails = paymentBL.GetTransactionDetailsBL(patientId);
-                    BindPaymentTransactions(paymentDetails);
                     DataSet treatmentDetails = paymentBL.GetTreatmentDetailsBL(patientId);
                     BindTreatmentDetails(treatmentDetails);
-
+                    BindPaymentTransactions(paymentDetails);
+                    
                     BindPatientDetails(patientId);
                 }
                 else
@@ -113,6 +113,18 @@ namespace CMS_Web
             else
             {
                 lblTotalTreatmentAmount.Text = "No treatment details found for this patient.";
+            }
+        }
+
+        protected void btnBack_Click(object sender, EventArgs e)
+        {
+            if (Session["SelectedPatientID"] != null && Session["SelectedReportTypeID"] != null && Session["SearchText"] != null)
+            {
+                Response.Redirect("PatientReportFile.aspx");
+            }
+            else
+            {
+                Response.Write("<script>alert('Session has expired or missing. Please search again.');</script>");
             }
         }
     }

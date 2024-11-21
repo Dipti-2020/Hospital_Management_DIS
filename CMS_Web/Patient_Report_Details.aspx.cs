@@ -136,5 +136,16 @@ namespace CMS_Web
             }
         }
 
+        protected void btnBack_Click(object sender, EventArgs e)
+        {
+            if (Session["SelectedPatientID"] != null && Session["SelectedReportTypeID"] != null && Session["SearchText"] != null)
+            {
+                Response.Redirect("PatientReportFile.aspx");
+            }
+            else
+            {
+                Response.Write("<script>alert('Session has expired or missing. Please search again.');</script>");
+            }
+        }
     }
 }

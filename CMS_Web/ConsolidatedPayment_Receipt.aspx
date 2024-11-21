@@ -27,8 +27,9 @@
     <div class="row">
         <div class="print-button">
             <hr />
+            <asp:Button ID="btnBack" runat="server" Text="Back" class="form-group btnStyle" Width="100px" BackColor="#157ede" ForeColor="White" OnClick="btnBack_Click"/>
+
             <button onclick="printConsolidatedReceipt()">Print Receipt</button>
-            <asp:Button ID="btnBack" runat="server" Text="Back" class="form-group btnStyle" Width="180px" BackColor="#157ede" ForeColor="White" />
         </div>
     </div>
 

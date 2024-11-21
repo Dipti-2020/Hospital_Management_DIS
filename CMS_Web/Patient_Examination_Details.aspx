@@ -18,20 +18,15 @@
                     <div class="col-lg-2">
                         <asp:Label ID="lblSearch" runat="server" Text="Search for Patient:"></asp:Label>
                     </div>
-                    <div class="col-lg-6">
+                    <div class="col-lg-4">
                         <asp:TextBox ID="txtSearch" runat="server" CssClass="form-control textboxCss" OnTextChanged="txtSearch_TextChanged" AutoPostBack="true" Placeholder="Search Name or Contact Number" MaxLength="10" TabIndex="1"></asp:TextBox>
-<%--                        <asp:RegularExpressionValidator ID="revNumber" runat="server" ControlToValidate="txtSearch" ErrorMessage="Please enter a valid 10-digit mobile number." ValidationExpression="^\d{10}$" Display="Dynamic" ForeColor="Red"></asp:RegularExpressionValidator>--%>
+                        <asp:Label ID="lblPatientId" runat="server" Text="" Visible="false"></asp:Label>
+                         <asp:Label ID="lblError" runat="server" ForeColor="Red" Visible="False"></asp:Label>
                     </div>
-                </div>
-                <div class="row mb-2">
-                    <asp:Label ID="lblPatientId" runat="server" Text="" Visible="false"></asp:Label>
-                </div>
-
-                <div class="row mb-2">
                     <div class="col-lg-2">
                         <asp:Label ID="lblPName" runat="server" Text="Patient Name:<span style='color:red'>*</span>"></asp:Label>
                     </div>
-                    <div class="col-lg-6">
+                    <div class="col-lg-4">
                         <asp:DropDownList ID="ddPName" runat="server" data-toggle="dropdown" CssClass="form-control form-select textboxCss" AutoPostBack="true" OnSelectedIndexChanged="ddPName_SelectedIndexChanged"></asp:DropDownList>
                     </div>
                 </div>
@@ -81,7 +76,7 @@
                 <div class="row mb-2">
                     <div class="col-lg-2"></div>
                     <div class="col-lg-2">
-                        <asp:Label ID="lblCaries" runat="server" Text="|. Caries:"></asp:Label>
+                        <asp:Label ID="lblCaries" runat="server" Text="i. Caries:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtCaries" runat="server" CssClass="form-control textboxCss" TextMode="MultiLine" Rows="3" MaxLength="500"></asp:TextBox>
@@ -91,7 +86,7 @@
                 <div class="row mb-2">
                     <div class="col-lg-2"></div>
                     <div class="col-lg-2">
-                        <asp:Label ID="lblCervicalAbrasions" runat="server" Text="||. Cervical abrasions:"></asp:Label>
+                        <asp:Label ID="lblCervicalAbrasions" runat="server" Text="ii. Cervical abrasions:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtCervicalAbrasions" runat="server" CssClass="form-control textboxCss" TextMode="MultiLine" Rows="3" MaxLength="500"></asp:TextBox>
@@ -101,7 +96,7 @@
                 <div class="row mb-2">
                     <div class="col-lg-2"></div>
                     <div class="col-lg-2">
-                        <asp:Label ID="lblAttrition" runat="server" Text="|||. Attrition:"></asp:Label>
+                        <asp:Label ID="lblAttrition" runat="server" Text="iii. Attrition:"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtAttrition" runat="server" CssClass="form-control textboxCss" TextMode="MultiLine" Rows="3" MaxLength="500"></asp:TextBox>
@@ -149,9 +144,7 @@
                     </div>
                 </div>
                 <div class="row text-end mb-2">
-                    <asp:Label ID="lblShow" runat="server" ForeColor="Red" Visible="False"></asp:Label>
-                    <asp:Label ID="lblError" runat="server" ForeColor="Red" Visible="False"></asp:Label>
-                    <div class="col-lg">
+                                       <div class="col-lg">
                         <asp:Button ID="btnSubmit" runat="server" Text="Save" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnSubmit_Click" />
                         &nbsp;&nbsp;
                         <asp:Button ID="btnEdit" runat="server" Text="Edit" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnEdit_Click" />

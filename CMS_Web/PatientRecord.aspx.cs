@@ -15,26 +15,7 @@ namespace CMS_Web
         {
             if (!IsPostBack)
             {
-                //if (Session["PatientID"] != null)
-                //{
-                //    int patientId = Convert.ToInt32(Session["PatientID"]);
-                //if (Request.QueryString["PatientID"] != null)
-                //{
-                //    int patientId;
-                //    if (int.TryParse(Request.QueryString["PatientID"], out patientId))
-                //    {
-                //        lblId.Text = $"S.No: {patientId}";
-                //        lblHDateValue.Text = $"Date: {DateTime.Now.ToShortDateString()}";
-                //        LoadPatientInformation(patientId);
-                //        LoadPatientData(patientId);
-                //        //LoadTreatmentDoneData(patientId);
-
-                //    }
-                //}
-                //else
-                //{
-                //    lblPnameValue.Text = "Invalid Patient ID.";
-                //}
+                
 
                 int patientId = GetPatientIdFromQueryString();
                 if (patientId > 0)
@@ -123,14 +104,6 @@ namespace CMS_Web
             }
             else
             {
-                //lblPnameValue.Text = "No record found.";
-                //lblAgeValue.Text = "N/A";
-                //lblMaritalValue.Text = "N/A";
-                //lblOccupationValue.Text = "N/A";
-                //lblAddressValue.Text = "N/A";
-                //lblPhoneNumberValue.Text = "N/A";
-                //lblEmailValue.Text = "N/A";
-
                 lblDentistBeforeValue.Text = "N/A";
                 lblIfYesValue.Text = "N/A";
 
@@ -184,39 +157,22 @@ namespace CMS_Web
             }
 
         }
-        //private void LoadTreatmentDoneData(int patientId)
-        //{
-        //    try
-        //    { 
-        //    PatientRecord_BL record_BL = new PatientRecord_BL();
-        //    DataSet done = record_BL.GetPatientTreatmentDoneBL(patientId);
-
-        //    if (done != null && done.Tables.Count > 0)
-        //    {
-        //        DataTable dt_treatment = done.Tables[0];
-        //        rptTreatmentDetails.DataSource = dt_treatment;
-        //        rptTreatmentDetails.DataBind();
-        //    }
-        //    else
-        //    {
-        //        rptTreatmentDetails.DataSource = null;
-        //        rptTreatmentDetails.DataBind();
-        //    }
-        //}
-        //catch (Exception ex)
-        //{
-        //        ex.ToString();
-        //}
-    //}
-
+       
         protected void btnPrintReport_Click(object sender, EventArgs e)
         {
             PrintHelper.PrintWebControl(PrintPanel);
         }
 
-        protected void btnAppointment_Click(object sender, EventArgs e)
+        protected void btnBack_Click(object sender, EventArgs e)
         {
-            Response.Redirect("AddAppointment.aspx");
+            if (Session["SelectedPatientID"] != null && Session["SelectedReportTypeID"] != null && Session["SearchText"] != null)
+            {
+                Response.Redirect("PatientReportFile.aspx");
+            }
+            else
+            {
+                Response.Write("<script>alert('Session has expired or missing. Please search again.');</script>");
+            }
         }
     }
 }

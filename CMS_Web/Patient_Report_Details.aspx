@@ -200,12 +200,14 @@
             printWindow.focus();
             printWindow.print();
         }
-</script>
+    </script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="container p-3">
         <div class="row">
             <div class="col text-end">
+                <asp:Button ID="btnBack" runat="server" Text="Back" class="form-group btnStyle" Width="100px" BackColor="#157ede" ForeColor="White" OnClick="btnBack_Click"/>
+
                 <button onclick="printReceipt()" style="background-color: #157ede; color: white;">Print Record</button>
             </div>
         </div>
@@ -355,7 +357,7 @@
                                     <asp:Label ID="lblMouthOpening" runat="server" Font-Bold="true"></asp:Label></td>
                             </tr>
                             <tr>
-                                <td> 3. Diagnosis:</td>
+                                <td>3. Diagnosis:</td>
                                 <td>
                                     <asp:Label ID="lblDiagnosis" runat="server" Font-Bold="true"></asp:Label>
                                 </td>
