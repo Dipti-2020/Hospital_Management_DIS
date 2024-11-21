@@ -272,7 +272,7 @@
     <Content Include="PatientDataSet.xsc">
       <DependentUpon>PatientDataSet.xsd</DependentUpon>
     </Content>
-    <Content Include="dbScript\CMS_New_Script.zip" />
+    <Content Include="dbScript\cms_script.zip" />
     <None Include="PatientDataSet.xsd">
       <SubType>Designer</SubType>
       <Generator>MSDataSetGenerator</Generator>
