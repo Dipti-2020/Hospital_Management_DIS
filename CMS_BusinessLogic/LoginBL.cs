@@ -27,6 +27,14 @@ namespace CMS_BusinessLogic
             return dsUser;
         }
 
+        public string GetPassword(string userEmail) 
+        {
+            string dbpass;
+            LoginDL ldl = new LoginDL();
+            dbpass=ldl.GetPassword(userEmail);
+            return dbpass;
+        }
+
         public string GetUserImagePath(string userEmail) 
         {
             DataSet dspath = new DataSet();

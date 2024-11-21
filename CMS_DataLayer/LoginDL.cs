@@ -4,6 +4,7 @@ using MySql.Data.MySqlClient;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -46,7 +47,39 @@ namespace CMS_DataLayer
                 }
             }
         }
+        public string GetPassword(string userEmail) 
+        {
+            string dbpass="";
+            BaseRepository baserepo = new BaseRepository();
 
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("SELECT password FROM login_master where user_email = @useremail", connection);
+                    cmd.Parameters.AddWithValue("@useremail", userEmail);
+                    
+                    using (MySqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            dbpass = reader.GetString(0);
+                        }
+                    }
+                    return dbpass;
+                }
+                catch (Exception ex)
+                {
+                    throw (ex);
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+
+        }
         public string GetUserImagePath(string userEmail)
         {
             BaseRepository baserepo = new BaseRepository();
