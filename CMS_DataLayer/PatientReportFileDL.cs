@@ -143,12 +143,39 @@ namespace CMS_DataLayer
                             adapter.Fill(invoice);
                         }
                     }
-                                            return invoice;
+                    return invoice;
                     
                 }
                 catch (Exception ex)
                 {
                     throw new Exception("Error retrieving invoice details: " + ex.Message);
+                }
+            }
+        }
+
+        public DataSet BindBackPatientNameDL(int PatientID)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("Get_PatientName_ConctByID", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@p_id",PatientID);
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                    DataSet type = new DataSet();
+                    da.Fill(type);
+                    return type;
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
                 }
             }
         }

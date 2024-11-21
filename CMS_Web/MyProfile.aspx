@@ -118,11 +118,12 @@
             <div class="row">
                 <div style="display: flex; align-items: center; background-color: #dd449b; color: white; border-radius: 4px;">
 
-                    <asp:Label ID="lblSelectedDate" runat="server" CssClass="HeadingLabel" Text="" Style="align-items: center"></asp:Label>
                     <asp:ImageButton ID="imgCalendar" runat="server" ImageUrl="~/Images/calendar-icon.png" OnClick="imgCalendar_Click" Style="width: 15px; height: 15px; filter: invert(1); margin-right: 10px" />
                     <div style="position: relative;">
                         <asp:Calendar ID="Calendar1" runat="server" Visible="false" OnSelectionChanged="Calendar1_SelectionChanged" Style="position: absolute; top: 100%; z-index: 10; background-color: #cadaf8;" />
                     </div>
+                    <asp:Label ID="lblSelectedDate" runat="server" CssClass="HeadingLabel" Text="" Style="align-items: center"></asp:Label>
+
                 </div>
             </div>
 

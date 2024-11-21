@@ -30,7 +30,8 @@ namespace CMS_Web
                 if (Session["SelectedPatientID"] != null)
                 {
                     string selectedPatientId = Session["SelectedPatientID"].ToString();
-                    ddPName.SelectedItem.Value = selectedPatientId;
+                    BindPatientDetailsDropdown("", "", "", "");
+                    ddPName.SelectedValue = selectedPatientId;
                     if (ddPName.SelectedIndex > 0)
                     {
                         var selectedPatientItem = ddPName.Items.FindByValue(selectedPatientId);
@@ -58,8 +59,7 @@ namespace CMS_Web
                 }
             }
         }
-       
-       
+        
         public void BindReportTypeDropdown()
         {
             DataSet TypeDS = new DataSet();
@@ -109,11 +109,28 @@ namespace CMS_Web
         protected void txtSearch_TextChanged(object sender, EventArgs e)
         {
             string searchText = txtSearch.Text.Trim();
-            if (string.IsNullOrEmpty(searchText))
+            //if (string.IsNullOrEmpty(searchText))
+            //{
+            //    Response.Write("<script>alert('Please enter a search term.');</script>");
+            //    return;
+            //}
+            if (string.IsNullOrEmpty(searchText) || searchText.Equals("Search Name or Contact No", StringComparison.OrdinalIgnoreCase))
             {
-                Response.Write("<script>alert('Please enter a search term.');</script>");
+                // Clear and disable the dropdowns when search is empty or default text
+                ddPName.Items.Clear();
+                ddPName.Items.Insert(0, new ListItem("Select Patient", ""));
+                ddPName.Enabled = false;
+
+                ddReportType.Items.Clear();
+                ddReportType.Items.Insert(0, new ListItem("Select Report Type", ""));
+                ddReportType.Enabled = false;
+
+                //lblShow.Text = "Please enter a search term.";
+                //lblShow.Visible = true;
+
                 return;
             }
+
             Session["SearchText"] = searchText;
 
             try

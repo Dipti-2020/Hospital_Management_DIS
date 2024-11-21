@@ -80,6 +80,21 @@ namespace CMS_BusinessLogic
                 return null;
             }
         }
+
+        public DataSet BindBackPatientNameBL(int PatientID)
+        {
+            DataSet dropdown = new DataSet();
+            PatientReportFileDL fileDL = new PatientReportFileDL();
+            try
+            {
+                dropdown = fileDL.BindBackPatientNameDL(PatientID);
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            return dropdown;
+        }
     }
 }
     
