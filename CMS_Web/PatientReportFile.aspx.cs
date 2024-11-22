@@ -17,9 +17,16 @@ namespace CMS_Web
         {
             if (!IsPostBack)
             {
-                BindReportTypeDropdown();
+                txtSearch.Text = "";
+                ddPName.Items.Clear(); // Clear any existing items
                 ddPName.Items.Insert(0, new ListItem("Select Patient", ""));
-                ddReportType.Enabled = false;
+                BindReportTypeDropdown();
+                //ddReportType.Items.Clear(); // Clear any existing items
+                //ddReportType.Items.Insert(0, new ListItem("Select Report Type", "")); // Default item
+                //ddReportType.Items.Insert(1, new ListItem("Patient Dental Report", "1"));
+                //ddReportType.Items.Insert(2, new ListItem("Patient Consent Form", "2"));
+                //ddReportType.Items.Insert(3, new ListItem("Patient Consolidated Invoice", "3"));
+                ddReportType.Enabled = false; // Disable ddReportType initially
 
                 if (Session["SearchText"] != null)
                 {
@@ -60,28 +67,28 @@ namespace CMS_Web
             }
         }
         
-        public void BindReportTypeDropdown()
-        {
-            DataSet TypeDS = new DataSet();
-            PatientReportFileBL fileBL = new PatientReportFileBL();
-            try
-            {
-                TypeDS = fileBL.BindReportTypeBL();
-                ddReportType.DataSource = TypeDS;
-                ddReportType.DataTextField = "ReportName";
-                ddReportType.DataValueField = "ReportId";
-                ddReportType.DataBind();
-                ddReportType.Items.Insert(0, new ListItem("Select Report Type", ""));
-            }
-            catch (Exception ex)
-            {
-                Response.Write("<script>alert('Error in Report Type: " + ex.Message + "');</script>");
-            }
-            finally
-            {
-                TypeDS.Dispose();
-            }
-        }
+        //public void BindReportTypeDropdown()
+        //{
+        //    DataSet TypeDS = new DataSet();
+        //    PatientReportFileBL fileBL = new PatientReportFileBL();
+        //    try
+        //    {
+        //        TypeDS = fileBL.BindReportTypeBL();
+        //        ddReportType.DataSource = TypeDS;
+        //        ddReportType.DataTextField = "ReportName";
+        //        ddReportType.DataValueField = "ReportId";
+        //        ddReportType.DataBind();
+        //        ddReportType.Items.Insert(0, new ListItem("Select Report Type", ""));
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        Response.Write("<script>alert('Error in Report Type: " + ex.Message + "');</script>");
+        //    }
+        //    finally
+        //    {
+        //        TypeDS.Dispose();
+        //    }
+        //}
         public void BindPatientDetailsDropdown(string contactNo, string firstName, string middleName, string lastName)
         {
             DataSet ds_Details = new DataSet();
@@ -246,19 +253,38 @@ namespace CMS_Web
 
         protected void ddPName_SelectedIndexChanged(object sender, EventArgs e)
         {
-            //if (ddPName.SelectedIndex > 0)  
-            //{
-            //    ddReportType.Enabled = true;
-            //}
-            //else
-            //{
-            //    ddReportType.Enabled = false;
-            //}
-            ddReportType.Enabled = ddPName.SelectedIndex > 0;
+            if (ddPName.SelectedIndex > 0)
+            {
+                // Enable the Report Type dropdown once a patient is selected
+                ddReportType.Enabled = true;
+                BindReportTypeDropdown();
+            }
+            else
+            {
+                // Disable the Report Type dropdown if no patient is selected
+                ddReportType.Enabled = false;
+
+                // Optionally, you can clear the Report Type dropdown
+                ddReportType.Items.Clear();
+                ddReportType.Items.Insert(0, new ListItem("Select Report Type", ""));
+            }
         }
 
-            
+        public void BindReportTypeDropdown()
+        {
+            // Clear existing items
+            ddReportType.Items.Clear();
+
+            // Add static values for Report Type dropdown
+            ddReportType.Items.Insert(0, new ListItem("Select Report Type", "")); // Default value
+            ddReportType.Items.Insert(1, new ListItem("Patient Dental Report", "1"));
+            ddReportType.Items.Insert(2, new ListItem("Patient Consent Form", "2"));
+            ddReportType.Items.Insert(3, new ListItem("Patient Consolidated Invoice", "3"));
         }
+
+
+
     }
+}
 
 

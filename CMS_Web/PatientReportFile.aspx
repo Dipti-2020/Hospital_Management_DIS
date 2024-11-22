@@ -18,7 +18,7 @@
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtSearch" runat="server" CssClass="form-control textboxCss" Placeholder="Search Name or Contact Number" MaxLength="10" OnTextChanged="txtSearch_TextChanged" AutoPostBack="true" TabIndex="1"></asp:TextBox>
-                        <asp:Label ID="lblShow" runat="server" Text="" Visible="false"></asp:Label>
+                        <asp:Label ID="lblShow" runat="server" Text="" Visible="false" ForeColor="Red" ></asp:Label>
                         <asp:Label ID="lblPatientId" runat="server" Text="" Visible="false"></asp:Label>
                     </div>
                     </div>
@@ -35,7 +35,13 @@
                         <asp:Label ID="lblReportType" runat="server" Text="Patient Report Type:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
-                        <asp:DropDownList ID="ddReportType" runat="server" data-toggle="dropdown" CssClass="form-control form-select textboxCss" OnSelectedIndexChanged="ddReportType_SelectedIndexChanged" AutoPostBack="true"></asp:DropDownList>
+<%--                        <asp:DropDownList ID="ddReportType" runat="server" data-toggle="dropdown" CssClass="form-control form-select textboxCss" OnSelectedIndexChanged="ddReportType_SelectedIndexChanged" AutoPostBack="true"></asp:DropDownList>--%>
+                    <asp:DropDownList ID="ddReportType" runat="server" data-toggle="dropdown" CssClass="form-control form-select textboxCss" OnSelectedIndexChanged="ddReportType_SelectedIndexChanged" AutoPostBack="true">
+                            <asp:ListItem Text="Select Report Type" Value="" />
+                            <asp:ListItem Text="Patient Dental Report" Value="1" />
+                            <asp:ListItem Text="Patient Consent Form Report" Value="2" />
+                            <asp:ListItem Text="Patient Consolidated Invoice Report" Value="3" />
+                        </asp:DropDownList>
                     </div>
                 </div>
                 <div class="row mb-2">

@@ -236,25 +236,7 @@ namespace CMS_Web
             lblShow.Text = "";
             
         }
-        //public DataSet BindPatientNameDrodown(string ContactNo)
-        //{
-        //    DataSet ds_Details = new DataSet();
-        //    Upload_Patient_Document_BL upload_Patient=new Upload_Patient_Document_BL();
-        //    try
-        //    {
-        //        ds_Details = upload_Patient.GetPatientByContactNumberBL(ContactNo);
-        //        ddPName.DataSource = ds_Details;
-        //        ddPName.DataTextField = "FullName"; // Display full name
-        //        ddPName.DataValueField = "PatientID"; // Store Patient ID
-        //        ddPName.DataBind();
-        //        ddPName.Items.Insert(0, new ListItem("Select Patient Name", ""));
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        ex.ToString();
-        //    }
-        //    return ds_Details;
-        //}
+       
         public void BindPatientDetailsDropdown(string contactNo, string firstName, string middleName, string lastName)
         {
             DataSet ds_Details = new DataSet();
@@ -565,26 +547,85 @@ namespace CMS_Web
             return isValid;
         }
 
+        //protected void btnOpenFolder_Click(object sender, EventArgs e)
+        //{
+        //    if (sender == btnOpenFolder)
+        //    {
+        //        string folderPath = hiddenSelectedFolderPath.Value;
+        //        if (!string.IsNullOrEmpty(folderPath) && Directory.Exists(folderPath))
+        //        {
+        //            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo()
+        //            {
+        //                FileName = folderPath,
+        //                UseShellExecute = true,
+        //                Verb = "open"
+        //            });
+        //        }
+        //        else
+        //        {
+        //            ScriptManager.RegisterStartupScript(this, GetType(), "ShowErrorMessage", "alert('Folder does not exist.');", true);
+        //        }
+        //    }
+        //}
+
         protected void btnOpenFolder_Click(object sender, EventArgs e)
         {
             if (sender == btnOpenFolder)
             {
                 string folderPath = hiddenSelectedFolderPath.Value;
-                if (!string.IsNullOrEmpty(folderPath) && Directory.Exists(folderPath))
+
+                if (!string.IsNullOrEmpty(folderPath))
                 {
-                    System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo()
+                    try
                     {
-                        FileName = folderPath,
-                        UseShellExecute = true,
-                        Verb = "open"
-                    });
+                        // Check if it's a local path (e.g., on the user's machine) or IIS server path
+                        if (Path.IsPathRooted(folderPath) && Directory.Exists(folderPath)) // Local Machine Path
+                        {
+                            // Open folder in local system's file explorer
+                            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo()
+                            {
+                                FileName = folderPath,
+                                UseShellExecute = true,
+                                Verb = "open"
+                            });
+                        }
+                        else
+                        {
+                            // For IIS Server path (use Server.MapPath if folder is inside web directory)
+                            string serverFolderPath = Server.MapPath(folderPath); // Convert virtual path to server's physical path
+                            if (Directory.Exists(serverFolderPath))
+                            {
+                                // Since IIS cannot directly open a folder on the server, let's show a message
+                                // about what directory the user is trying to open (You can log or use for admin purposes)
+                                // Optionally you can open it via File Explorer if IIS is running with necessary permissions
+                                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo()
+                                {
+                                    FileName = serverFolderPath,
+                                    UseShellExecute = true,
+                                    Verb = "open"
+                                });
+                            }
+                            else
+                            {
+                                // Show error if the directory does not exist
+                                ScriptManager.RegisterStartupScript(this, GetType(), "ShowErrorMessage", "alert('Folder does not exist on the IIS server.');", true);
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        // Handle errors (e.g., permissions, invalid paths)
+                        ScriptManager.RegisterStartupScript(this, GetType(), "ShowErrorMessage", $"alert('Error: {ex.Message}');", true);
+                    }
                 }
                 else
                 {
-                    ScriptManager.RegisterStartupScript(this, GetType(), "ShowErrorMessage", "alert('Folder does not exist.');", true);
+                    // Handle case where the folder path is empty
+                    ScriptManager.RegisterStartupScript(this, GetType(), "ShowErrorMessage", "alert('Folder path is empty.');", true);
                 }
             }
         }
+
 
         protected void txtSearch_TextChanged(object sender, EventArgs e)
         {
