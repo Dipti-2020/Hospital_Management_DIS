@@ -12,31 +12,31 @@ namespace CMS_DataLayer
 {
     public class PatientReportFileDL
     {
-        public DataSet BindReportTypeDL()
-        {
-            BaseRepository baserepo = new BaseRepository();
-            using (var connection = baserepo.GetDBConnection())
-            {
-                try
-                {
-                    connection.Open();
-                    MySqlCommand cmd = new MySqlCommand("Get_Report_Type", connection);
-                    cmd.CommandType = CommandType.StoredProcedure;
-                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
-                    DataSet type = new DataSet();
-                    da.Fill(type);
-                    return type;
-                }
-                catch (Exception ex)
-                {
-                    throw ex;
-                }
-                finally
-                {
-                    connection.Dispose();
-                }
-            }
-        }
+        //public DataSet BindReportTypeDL()
+        //{
+        //    BaseRepository baserepo = new BaseRepository();
+        //    using (var connection = baserepo.GetDBConnection())
+        //    {
+        //        try
+        //        {
+        //            connection.Open();
+        //            MySqlCommand cmd = new MySqlCommand("Get_Report_Type", connection);
+        //            cmd.CommandType = CommandType.StoredProcedure;
+        //            MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+        //            DataSet type = new DataSet();
+        //            da.Fill(type);
+        //            return type;
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            throw ex;
+        //        }
+        //        finally
+        //        {
+        //            connection.Dispose();
+        //        }
+        //    }
+        //}
 
         public bool CheckPatientExistence(string contactNumber, string firstName = null, string middleName = null, string lastName = null)
         {

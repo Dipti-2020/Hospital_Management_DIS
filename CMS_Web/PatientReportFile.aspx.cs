@@ -21,11 +21,6 @@ namespace CMS_Web
                 ddPName.Items.Clear(); // Clear any existing items
                 ddPName.Items.Insert(0, new ListItem("Select Patient", ""));
                 BindReportTypeDropdown();
-                //ddReportType.Items.Clear(); // Clear any existing items
-                //ddReportType.Items.Insert(0, new ListItem("Select Report Type", "")); // Default item
-                //ddReportType.Items.Insert(1, new ListItem("Patient Dental Report", "1"));
-                //ddReportType.Items.Insert(2, new ListItem("Patient Consent Form", "2"));
-                //ddReportType.Items.Insert(3, new ListItem("Patient Consolidated Invoice", "3"));
                 ddReportType.Enabled = false; // Disable ddReportType initially
 
                 if (Session["SearchText"] != null)
