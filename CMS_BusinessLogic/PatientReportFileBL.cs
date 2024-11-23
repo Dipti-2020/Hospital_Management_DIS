@@ -11,20 +11,20 @@ namespace CMS_BusinessLogic
 {
     public class PatientReportFileBL
     {
-        public DataSet BindReportTypeBL()
-        {
-            DataSet dropdown = new DataSet();
-            PatientReportFileDL  fileDL= new PatientReportFileDL(); 
-            try
-            {
-                dropdown = fileDL.BindReportTypeDL();
-            }
-            catch (Exception ex)
-            {
-                ex.ToString();
-            }
-            return dropdown;
-        }
+        //public DataSet BindReportTypeBL()
+        //{
+        //    DataSet dropdown = new DataSet();
+        //    PatientReportFileDL  fileDL= new PatientReportFileDL(); 
+        //    try
+        //    {
+        //        dropdown = fileDL.BindReportTypeDL();
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        ex.ToString();
+        //    }
+        //    return dropdown;
+        //}
         public bool CheckPatientExistenceBL(string contactNumber, string firstName = null, string middleName = null, string lastName = null)
         {
             bool patientExists = false;
