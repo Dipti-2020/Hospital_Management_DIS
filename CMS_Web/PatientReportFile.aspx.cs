@@ -17,11 +17,12 @@ namespace CMS_Web
         {
             if (!IsPostBack)
             {
-                txtSearch.Text = "";
-                ddPName.Items.Clear(); // Clear any existing items
-                ddPName.Items.Insert(0, new ListItem("Select Patient", ""));
+                ClearFields();
+                //txtSearch.Text = "";
+                //ddPName.Items.Clear(); // Clear any existing items
+                //ddPName.Items.Insert(0, new ListItem("Select Patient", ""));
                 BindReportTypeDropdown();
-                ddReportType.Enabled = false; // Disable ddReportType initially
+                //ddReportType.Enabled = false; // Disable ddReportType initially
 
                 if (Session["SearchText"] != null)
                 {
@@ -277,6 +278,25 @@ namespace CMS_Web
             ddReportType.Items.Insert(3, new ListItem("Patient Consolidated Invoice", "3"));
         }
 
+        public void ClearFields()
+        {
+            // Clear the patient name dropdown
+            ddPName.Items.Clear();
+            ddPName.Items.Insert(0, new ListItem("Select Patient", ""));  // Default value
+            ddPName.Enabled = false;
+
+            // Clear the report type dropdown
+            ddReportType.Items.Clear();
+            ddReportType.Items.Insert(0, new ListItem("Select Report Type", ""));  // Default value
+            ddReportType.Enabled = false;
+
+            // Clear the search text box
+            txtSearch.Text = "";
+
+            // Optionally, hide any error messages or labels
+            lblShow.Visible = false;
+            lblErrorMsg.Visible = false;
+        }
 
 
     }
