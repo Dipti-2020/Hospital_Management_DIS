@@ -3,6 +3,8 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <link href="Content/bootstrap.min.css" rel="stylesheet" />
     <link href="Css/CommonCss.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
     <link href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css" rel="stylesheet">
     <script src="Scripts/DataTables/jquery.dataTables.min.js"></script>
     <script src="Scripts/jquery-3.4.1.min.js"></script>
@@ -29,6 +31,16 @@
             if (btn) {
                 btn.disabled = true; // Disable the button
             }
+        }
+
+    </script>
+    <script type="text/javascript">
+        function copyFolderPath() {
+            var folderPathTextbox = document.getElementById('<%= txtFolderPath.ClientID %>');
+            folderPathTextbox.select();
+            folderPathTextbox.setSelectionRange(0, 99999); // For mobile devices
+            document.execCommand("copy");
+            alert("Copied the text: " + folderPathTextbox.value);
         }
 </script>
     <style>
@@ -63,7 +75,7 @@
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtSearch" runat="server" CssClass="form-control textboxCss" OnTextChanged="txtSearch_TextChanged" AutoPostBack="true" Placeholder="Search Name or Contact Number" MaxLength="10"></asp:TextBox>
-<%--                        <asp:RegularExpressionValidator ID="revNumber" runat="server" ControlToValidate="txtSearch" ErrorMessage="Please enter a valid 10-digit mobile number." ValidationExpression="^\d{10}$" Display="Dynamic" ForeColor="Red"></asp:RegularExpressionValidator>--%>
+                        <%--                        <asp:RegularExpressionValidator ID="revNumber" runat="server" ControlToValidate="txtSearch" ErrorMessage="Please enter a valid 10-digit mobile number." ValidationExpression="^\d{10}$" Display="Dynamic" ForeColor="Red"></asp:RegularExpressionValidator>--%>
                     </div>
                     <%--<div class="col-lg-1">
                         <asp:Button ID="btnSearch" runat="server" Text="Search" class="form-group btnStyle" OnClick="btnSearch_Click" />
@@ -164,8 +176,27 @@
                     </div>
                     <div class="col-lg-2">
                         <button id="btnViewDocument" runat="server" type="button" class="form-group btnStyle mb-2 me-2" data-bs-toggle="modal" data-bs-target="#viewreport" style="width: 150px">View Document</button>
-                        <asp:Button ID="btnOpenFolder" runat="server" Text="Open Folder" class="form-group btnStyle mb-2 me-2" OnClick="btnOpenFolder_Click" style="width: 150px" />
+                        <%--                        <asp:Button ID="btnOpenFolder" runat="server" Text="Open Folder" class="form-group btnStyle mb-2 me-2" OnClick="btnOpenFolder_Click" style="width: 150px" />--%>
                     </div>
+                </div>
+                <div class="row mb-2 align-items-center">
+                    <div class="col-lg-5"></div>
+                    <div class="col-lg-2">
+                        <asp:Label ID="lblFolderPath" runat="server" Text="Folder Path:"></asp:Label>
+                    </div>
+                    <div class="col-lg-3">
+                        <asp:TextBox ID="txtFolderPath" runat="server" CssClass="form-control textboxCss" ReadOnly="true"></asp:TextBox>
+                    </div>
+                    <div class="col-lg-2">
+                        <%--<div class="input-group-append">
+                            <span class="input-group-text" id="basic-addon2">
+                                <i class="fas fa-copy" style="cursor: pointer;" onclick="copyFolderPath()"></i>Copy Path
+
+                            </span>
+                        </div>--%>
+                        <button type="button" class="form-group btnStyle mb-2 me-2" style="width: 150px" onclick="copyFolderPath()"> <i class="fas fa-copy"></i> Copy Path </button>
+                    </div>
+
                 </div>
             </div>
 
@@ -206,5 +237,6 @@
                 </div>
             </div>
         </div>
+
     </div>
 </asp:Content>

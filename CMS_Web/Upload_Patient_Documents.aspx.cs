@@ -508,7 +508,8 @@ namespace CMS_Web
                         string baseFolderPath = Server.MapPath("~/PatientDocuments/" + patientId);
                         string documentTypePath = Path.Combine(baseFolderPath, documentTypeName); 
                         string folderPath = Path.Combine(documentTypePath, folderName); 
-                        hiddenSelectedFolderPath.Value = folderPath;
+                        //hiddenSelectedFolderPath.Value = folderPath;
+                        txtFolderPath.Text=folderPath;
                     }
                     else
                     {
@@ -678,37 +679,39 @@ namespace CMS_Web
             return isValid;
         }
 
-        protected void btnOpenFolder_Click(object sender, EventArgs e)
-        {
-            if (sender == btnOpenFolder)
-            {
-                string patientId = ddPName.SelectedValue; 
-                string documentType = ddVDocType.SelectedItem.Text; 
-                string folderName = ddVFolder.SelectedItem.Text;
-                //string folderPath = hiddenSelectedFolderPath.Value;
-                //string folderPath = "E:\\PatientDocuments\\40\\Current medical report\\current doc";
-                //string folderPath = Server.MapPath("~/PatientDocuments/" + patientId);
-                //folderPath = folderPath+ DocumentType + FolderName;
+        //protected void btnOpenFolder_Click(object sender, EventArgs e)
+        //{
+        //    if (sender == btnOpenFolder)
+        //    {
+        //        string patientId = ddPName.SelectedValue; 
+        //        string documentType = ddVDocType.SelectedItem.Text; 
+        //        string folderName = ddVFolder.SelectedItem.Text;
+        //        //string folderPath = hiddenSelectedFolderPath.Value;
+        //        //string folderPath = "E:\\PatientDocuments\\40\\Current medical report\\current doc";
+        //        //string folderPath = Server.MapPath("~/PatientDocuments/" + patientId);
+        //        //folderPath = folderPath+ DocumentType + FolderName;
 
-                string baseFolderPath = Server.MapPath("~/PatientDocuments/" + patientId);
-                string documentTypePath = Path.Combine(baseFolderPath, documentType);
-                string folderPath = Path.Combine(documentTypePath, folderName);
-                //string folderPath = "E:\\PatientDocuments\\40\\Medical history report\\CurDoc";
-                if (!string.IsNullOrEmpty(folderPath) && Directory.Exists(folderPath))
-                {
-                    System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo()
-                    {
-                        FileName = folderPath,
-                        UseShellExecute = true,
-                        Verb = "open"
-                    });
-                }
-                else
-                {
-                    ScriptManager.RegisterStartupScript(this, GetType(), "ShowErrorMessage", "alert('Folder does not exist.');", true);
-                }
-            }
-        }
+        //        string baseFolderPath = Server.MapPath("~/PatientDocuments/" + patientId);
+        //        string documentTypePath = Path.Combine(baseFolderPath, documentType);
+        //        string folderPath = Path.Combine(documentTypePath, folderName);
+        //        //string folderPath = "E:\\PatientDocuments\\40\\Medical history report\\CurDoc";
+        //        if (!string.IsNullOrEmpty(folderPath) && Directory.Exists(folderPath))
+        //        {
+        //            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo()
+        //            {
+        //                FileName = folderPath,
+        //                UseShellExecute = true,
+        //                Verb = "open"
+        //            });
+        //        }
+        //        else
+        //        {
+        //            ScriptManager.RegisterStartupScript(this, GetType(), "ShowErrorMessage", "alert('Folder does not exist.');", true);
+        //        }
+        //    }
+        //}
+
+
 
         // protected void btnOpenFolder_Click(object sender, EventArgs e)
         //{
