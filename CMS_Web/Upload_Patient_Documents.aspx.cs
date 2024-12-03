@@ -2,7 +2,9 @@
 using CMS_EntityLayer;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Data;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Net.NetworkInformation;
@@ -27,6 +29,7 @@ namespace CMS_Web
                 rbNewFolder.Visible = false;
                 txtNewFolder.Visible = false;
                 SetFieldsEditable(false);
+
             }
         }
 
@@ -461,6 +464,7 @@ namespace CMS_Web
             }
             else
             {
+                txtFolderPath.Text =string.Empty;
                 ddVFolder.Items.Clear();
                 ddVFolder.Items.Add(new ListItem("Select Folder", ""));
             }
@@ -507,9 +511,10 @@ namespace CMS_Web
 
                         string baseFolderPath = Server.MapPath("~/PatientDocuments/" + patientId);
                         string documentTypePath = Path.Combine(baseFolderPath, documentTypeName); 
-                        string folderPath = Path.Combine(documentTypePath, folderName); 
+                        string folderPath = Path.Combine(documentTypePath, folderName);
                         //hiddenSelectedFolderPath.Value = folderPath;
                         txtFolderPath.Text=folderPath;
+                        //ScriptManager.RegisterStartupScript(this, GetType(), "SetFolderPath", $"setFolderPath('{folderPath.Replace("\\", "\\\\")}');", true);
                     }
                     else
                     {
@@ -679,118 +684,40 @@ namespace CMS_Web
             return isValid;
         }
 
-        //protected void btnOpenFolder_Click(object sender, EventArgs e)
-        //{
-        //    if (sender == btnOpenFolder)
-        //    {
-        //        string patientId = ddPName.SelectedValue; 
-        //        string documentType = ddVDocType.SelectedItem.Text; 
-        //        string folderName = ddVFolder.SelectedItem.Text;
-        //        //string folderPath = hiddenSelectedFolderPath.Value;
-        //        //string folderPath = "E:\\PatientDocuments\\40\\Current medical report\\current doc";
-        //        //string folderPath = Server.MapPath("~/PatientDocuments/" + patientId);
-        //        //folderPath = folderPath+ DocumentType + FolderName;
 
-        //        string baseFolderPath = Server.MapPath("~/PatientDocuments/" + patientId);
-        //        string documentTypePath = Path.Combine(baseFolderPath, documentType);
-        //        string folderPath = Path.Combine(documentTypePath, folderName);
-        //        //string folderPath = "E:\\PatientDocuments\\40\\Medical history report\\CurDoc";
-        //        if (!string.IsNullOrEmpty(folderPath) && Directory.Exists(folderPath))
-        //        {
-        //            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo()
-        //            {
-        //                FileName = folderPath,
-        //                UseShellExecute = true,
-        //                Verb = "open"
-        //            });
-        //        }
-        //        else
-        //        {
-        //            ScriptManager.RegisterStartupScript(this, GetType(), "ShowErrorMessage", "alert('Folder does not exist.');", true);
-        //        }
-        //    }
-        //}
+    //protected void btnOpenFolder_Click(object sender, EventArgs e)
+    //{
+    //    try
+    //    {
+    //        string folderPath = txtFolderPath.Text;
 
-
-
-        // protected void btnOpenFolder_Click(object sender, EventArgs e)
-        //{
-        //if (sender == btnOpenFolder)
-        //{
-        //    string folderPath = hiddenSelectedFolderPath.Value;
-
-        //    // Ensure folder path is valid
-        //    if (!string.IsNullOrEmpty(folderPath) && Directory.Exists(folderPath))
-        //    {
-        //        System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo()
-        //        {
-        //            FileName = folderPath,
-        //            UseShellExecute = true,
-        //            Verb = "open"
-        //        });
-        //    }
-        //    else
-        //    {
-        //        ScriptManager.RegisterStartupScript(this, GetType(), "ShowErrorMessage", "alert('Folder does not exist.');", true);
-        //    }
-        //}
-
-        // }
-        //protected void btnOpenFolder_Click(object sender, EventArgs e)
-        //{
-        //    try
-        //    {
-        //        string patientId = ddPName.SelectedValue;
-        //        if (string.IsNullOrEmpty(patientId))
-        //        {
-        //            throw new Exception("Please select a patient first.");
-        //        }
-
-        //        string documentTypeName = ddVDocType.SelectedItem.Text;
-        //        string folderName = ddVFolder.SelectedItem.Text;// Assuming you're passing this as a parameter or using a selected folder
-
-        //        // Define baseFolderPath depending on whether running locally or on IIS
-        //        string baseFolderPath;
-
-        //        if (HttpContext.Current.Request.IsLocal)  // Running locally
-        //        {
-        //            baseFolderPath = Path.Combine(@"C:\YourApp\PatientDocuments", patientId);  
-        //        }
-        //        else  // Running on IIS
-        //        {
-
-        //            baseFolderPath = Path.Combine(@"C:\inetpub\wwwroot\cms\PatientDocuments",patientId); 
-        //        }
-        //        if (!Directory.Exists(baseFolderPath))
-        //        {
-        //            throw new Exception("Patient folder does not exist: " + baseFolderPath);
-        //        }
-        //        // Construct the full path for the folder
-        //        string documentTypePath = Path.Combine(baseFolderPath, documentTypeName);
-        //        string folderPath = Path.Combine(documentTypePath, folderName);
-
-        //        // Check if the folder exists
-        //        if (Directory.Exists(folderPath))
-        //        {
-        //            // If the folder exists, open it (in browser or File Explorer)
-        //            string folderUrl = "~/PatientDocuments/" + patientId + "/" + documentTypeName + "/" + folderName;
-
-        //            // Open the folder in a new browser tab (URL resolution to the application folder)
-        //            ScriptManager.RegisterStartupScript(this, GetType(), "OpenFolder",
-        //                "window.open('" + ResolveUrl(folderUrl) + "', '_blank');", true);
-        //        }
-        //        else
-        //        {
-        //            throw new Exception("The folder does not exist: " + folderPath);
-        //        }
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        // Show error message if any exception occurs
-        //        ScriptManager.RegisterStartupScript(this, GetType(), "ShowErrorMessage",
-        //            "alert('Error: " + ex.Message + "');", true);
-        //    }
-        //}
+    //        if (string.IsNullOrEmpty(folderPath))
+    //        {
+    //            throw new Exception("Folder path is empty.");
+    //        }
+    //            if (Directory.Exists(folderPath))
+    //            {
+    //                Process.Start("explorer.exe", folderPath);
+                    
+    //            }
+    //            //if (Directory.Exists(folderPath))
+    //            //{
+    //            //    string filePathUrl = "file:///" + folderPath.Replace("\\", "/");
+    //            //    ScriptManager.RegisterStartupScript(this, GetType(), "OpenFolderPath",
+    //            //        $"window.open('{filePathUrl}', '_blank');", true);
+    //            //}
+    //        else
+    //        {
+    //            throw new Exception("The folder does not exist: " + folderPath);
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        // Show error message if any exception occurs
+    //        ScriptManager.RegisterStartupScript(this, GetType(), "ShowErrorMessage",
+    //            "alert('Error: " + ex.Message + "');", true);
+    //    }
+    //}
 
 
         protected void txtSearch_TextChanged(object sender, EventArgs e)
@@ -853,5 +780,6 @@ namespace CMS_Web
         {
             return searchText.All(char.IsDigit);
         }
+
     }
 }

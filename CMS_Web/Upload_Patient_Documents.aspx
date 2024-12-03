@@ -34,6 +34,19 @@
         }
 
     </script>
+    <%--<script type="text/javascript"> 
+        function setFolderPath(folderPath)
+        {
+            document.getElementById('txtFolderPath').value = folderPath;
+        }
+        function openFolder()
+        {
+            var folderPath = document.getElementById('txtFolderPath').value;
+            if (folderPath)
+            {
+                window.location.href = 'file:///' + folderPath.replace(/\\/g, '/');
+            }
+        } </script>--%>
     <script type="text/javascript">
         function copyFolderPath() {
             var folderPathTextbox = document.getElementById('<%= txtFolderPath.ClientID %>');
@@ -64,7 +77,7 @@
     </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
-    <asp:HiddenField ID="hiddenSelectedFolderPath" runat="server" />
+    <%--<asp:HiddenField ID="hiddenSelectedFolderPath" runat="server" />--%>
     <div class="container p-3">
         <div class="row">
             <asp:Label ID="lblAppoinment" runat="server" Text="UPLOAD DOCUMENT" CssClass="HeadingLabel"></asp:Label>
@@ -87,12 +100,10 @@
                         <asp:Label ID="lblFName" runat="server" Text="Patient Name:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-3">
-                        <%--<asp:TextBox ID="txtFName" runat="server" CssClass="form-control textboxCss"></asp:TextBox>--%>
                         <asp:DropDownList ID="ddPName" runat="server" data-toggle="dropdown" CssClass="form-control form-select textboxCss" AutoPostBack="true" OnSelectedIndexChanged="ddPName_SelectedIndexChanged"></asp:DropDownList>
                     </div>
                 </div>
                 <div class="row mb-2">
-                    <%--<asp:Label ID="lblNewPatientInfo" runat="server" Text="Patient Information" CssClass="sub-heading"></asp:Label>--%>
                     <asp:Label ID="lblPatientId" runat="server" Text="" Visible="false"></asp:Label>
                 </div>
 
@@ -158,48 +169,50 @@
 
         <div class="row">
             <asp:Label ID="lblView" runat="server" Text="VIEW DOCUMENT" CssClass="HeadingLabel"></asp:Label>
-            <div class="card p-3 border-0">
-                <div class="row mb-2 align-items-center">
-                    <div class="col-lg-2">
-                        <asp:Label ID="lblVDocType" runat="server" Text="Document Type:"></asp:Label>
-                    </div>
-                    <div class="col-lg-3">
-                        <asp:DropDownList ID="ddVDocType" CssClass="form-control form-select textboxCss" runat="server" AutoPostBack="true" OnSelectedIndexChanged="ddVDocType_SelectedIndexChanged">
-                        </asp:DropDownList>
-                    </div>
-                    <div class="col-lg-2">
-                        <asp:Label ID="lblVFolder" runat="server" Text="Folder Name:"></asp:Label>
-                    </div>
-                    <div class="col-lg-3">
-                        <asp:DropDownList ID="ddVFolder" CssClass="form-control form-select textboxCss" runat="server" AutoPostBack="true" OnSelectedIndexChanged="ddVFolder_SelectedIndexChanged">
-                        </asp:DropDownList>
-                    </div>
-                    <div class="col-lg-2">
-                        <button id="btnViewDocument" runat="server" type="button" class="form-group btnStyle mb-2 me-2" data-bs-toggle="modal" data-bs-target="#viewreport" style="width: 150px">View Document</button>
-                        <%--                        <asp:Button ID="btnOpenFolder" runat="server" Text="Open Folder" class="form-group btnStyle mb-2 me-2" OnClick="btnOpenFolder_Click" style="width: 150px" />--%>
-                    </div>
+        </div>
+        <div class="card p-3 border-0">
+            <div class="row mb-2 align-items-center">
+                <div class="col-lg-2">
+                    <asp:Label ID="lblVDocType" runat="server" Text="Document Type:"></asp:Label>
                 </div>
-                <div class="row mb-2 align-items-center">
-                    <div class="col-lg-5"></div>
-                    <div class="col-lg-2">
-                        <asp:Label ID="lblFolderPath" runat="server" Text="Folder Path:"></asp:Label>
-                    </div>
-                    <div class="col-lg-3">
-                        <asp:TextBox ID="txtFolderPath" runat="server" CssClass="form-control textboxCss" ReadOnly="true"></asp:TextBox>
-                    </div>
-                    <div class="col-lg-2">
-                        <%--<div class="input-group-append">
-                            <span class="input-group-text" id="basic-addon2">
-                                <i class="fas fa-copy" style="cursor: pointer;" onclick="copyFolderPath()"></i>Copy Path
-
-                            </span>
-                        </div>--%>
-                        <button type="button" class="form-group btnStyle mb-2 me-2" style="width: 150px" onclick="copyFolderPath()"> <i class="fas fa-copy"></i> Copy Path </button>
-                    </div>
-
+                <div class="col-lg-3">
+                    <asp:DropDownList ID="ddVDocType" CssClass="form-control form-select textboxCss" runat="server" AutoPostBack="true" OnSelectedIndexChanged="ddVDocType_SelectedIndexChanged">
+                    </asp:DropDownList>
+                </div>
+                <div class="col-lg-2">
+                    <asp:Label ID="lblVFolder" runat="server" Text="Folder Name:"></asp:Label>
+                </div>
+                <div class="col-lg-3">
+                    <asp:DropDownList ID="ddVFolder" CssClass="form-control form-select textboxCss" runat="server" AutoPostBack="true" OnSelectedIndexChanged="ddVFolder_SelectedIndexChanged">
+                    </asp:DropDownList>
+                </div>
+                <div class="col-lg-2">
+                    <button id="btnViewDocument" runat="server" type="button" class="form-group btnStyle mb-2 me-2" data-bs-toggle="modal" data-bs-target="#viewreport" style="width: 150px">View Document</button>
+                    <%--                        <asp:Button ID="btnOpenFolder" runat="server" Text="Open Folder" class="form-group btnStyle mb-2 me-2" OnClick="btnOpenFolder_Click" style="width: 150px" />--%>
                 </div>
             </div>
+            <div class="row mb-2 align-items-center">
+                <div class="col-lg-5"></div>
+                <div class="col-lg-2">
+                    <asp:Label ID="lblFolderPath" runat="server" Text="Folder Path:"></asp:Label>
+                    <%--<label for="txtFolderPath">Folder Path:</label>--%>
+                </div>
+                <div class="col-lg-3">
+                    <asp:TextBox ID="txtFolderPath" runat="server" CssClass="form-control textboxCss" ReadOnly="true"></asp:TextBox>
 
+                    <%-- <input type="text" id="txtFolderPath" class="textboxCss" readonly>--%>
+                </div>
+                <div class="col-lg-2">
+                    <button type="button" class="form-group btnStyle mb-2 me-2" style="width: 150px" onclick="copyFolderPath()"><i class="fas fa-copy"></i>Copy Path </button>
+                </div>
+                <%--<div class="col-lg-2"> 
+                    <button type="button" class="form-group btnStyle mb-2 me-2" style="width: 150px" onclick="openFolder()"> 
+                        <i class="fas fa-folder"></i> Open Folder </button>
+                                    </div>--%>
+                <%--<div class="col-lg-2">
+                    <asp:Button ID="btnOpenFolder" runat="server" CssClass="form-group btnStyle mb-2 me-2" Text="Open Folder" OnClick="btnOpenFolder_Click" />
+                </div>--%>
+            </div>
             <div class="modal fade" id="viewreport" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="viewReportModalLabel" aria-hidden="true">
                 <div class="modal-dialog modal-lg">
                     <div class="modal-content">
@@ -237,6 +250,7 @@
                 </div>
             </div>
         </div>
+
 
     </div>
 </asp:Content>
