@@ -204,6 +204,39 @@ namespace CMS_Web
             return result;
         }
 
+        protected void btnResetLink_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                string userEmail = Session["useremail"] as string;
+
+                if (!string.IsNullOrEmpty(userEmail))
+                {
+                    LoginBL loginBL = new LoginBL();
+                    bool isDeleted = loginBL.DeleteUserProfileBL(userEmail);
+
+                    if (isDeleted)
+                    {
+                        // Successfully deleted the user profile
+                        Response.Write("<script>alert('Reset successfully.');</script>");
+                    }
+                    else
+                    {
+                        Response.Write("<script>alert('No user profile found for the provided email.');</script>");
+                    }
+                }
+                else
+                {
+                    Response.Write("<script>alert('No user email found in session.');</script>");
+                }
+            }
+            catch (Exception ex)
+            {
+                // Log or display the error message
+                Response.Write("<script>alert('Error: " + ex.Message + "');</script>");
+            }
+
+        }
     }
 }
     

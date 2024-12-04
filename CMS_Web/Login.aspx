@@ -104,6 +104,13 @@
                                 <asp:Button CssClass="btn" ID="btnLogin" runat="server" Text="Login" BackColor="#1F5EC5" ForeColor="White" Width="100px" OnClick="btnLogin_Click" />
                                 <asp:Button CssClass="btn" ID="btnReset" runat="server" Text="Reset" BackColor="#1F5EC5" ForeColor="White" Width="100px" OnClick="btnReset_Click" />
                             </div>
+                            <div class="message mt-3">
+                                <p style="font-size: 12px; color: #1F5EC5;">
+                                    <strong>Note:</strong> If you find error "IP Address mismatch" Please click on
+                   
+                                    <asp:Button ID="btnResetLink" runat="server" Text="Reset" OnClick="btnResetLink_Click"  CssClass="btn-reset-link" CausesValidation="false" />
+                                </p>
+                            </div>
                         </center>
                     </div>
                 </div>
@@ -131,7 +138,7 @@
                             <div class="modal-footer">
                                 <asp:Button ID="btnSave" runat="server" CssClass="btn btn-primary" Text="Save" BackColor="#1F5EC5" ForeColor="White" OnClick="btnSave_Click1" />
                                 <button type="button" class="btn btn-secondary" style="background-color: #1F5EC5; color: white;" data-bs-dismiss="modal">Close</button>
-                                
+
                             </div>
                         </div>
                     </div>

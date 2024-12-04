@@ -178,7 +178,20 @@ namespace CMS_BusinessLogic
             }
             return ds;
         }
-
+        public DataSet GetPatientNameByIDBL(int patientId)
+        {
+            DataSet ds = new DataSet();
+            Upload_Patient_Document_DL upload = new Upload_Patient_Document_DL();
+            try
+            {
+                ds = upload.GetPatientNameByPatientIDDL(patientId);
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            return ds;
+        }
 
         public int CheckFolderExistsBL(string folderName,int documentTypeId)
         {

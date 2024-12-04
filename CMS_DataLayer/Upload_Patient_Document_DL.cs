@@ -371,7 +371,34 @@ namespace CMS_DataLayer
             }
         }
 
-
+        public DataSet GetPatientNameByPatientIDDL(int patientId)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    using (MySqlCommand cmd = new MySqlCommand("GetPatientName_By_ID", connection))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.AddWithValue("@p_PatientId", patientId);
+                        MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                        DataSet ds = new DataSet();
+                        da.Fill(ds);
+                        return ds;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw new Exception("An error occurred while retrieving Patient name.", ex);
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
 
         public int CheckFolderExistsDL(string folderName, int documentTypeId)
         {

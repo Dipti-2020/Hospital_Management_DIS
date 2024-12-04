@@ -241,6 +241,43 @@ namespace CMS_DataLayer
             }
         }
 
+        public bool DeleteUserProfile(string userEmail)
+        {
+            BaseRepository baserepo = new BaseRepository();
+
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    // Open connection
+                    connection.Open();
+
+                    // Prepare command to call stored procedure
+                    MySqlCommand cmd = new MySqlCommand("DeleteAllUserProfiles", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+
+                    // Add the parameter for user email
+                    cmd.Parameters.AddWithValue("@p_Email", userEmail);
+
+                    // Execute the command (assuming the stored procedure doesn't return anything)
+                    int rowsAffected = cmd.ExecuteNonQuery();
+
+                    // If rows affected is greater than 0, the delete operation was successful
+                    return rowsAffected > 0;
+                }
+                catch (Exception ex)
+                {
+                    // Log or handle exception as needed
+                    throw ex;
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
+
+
     }
 
 

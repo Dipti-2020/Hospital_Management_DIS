@@ -70,6 +70,20 @@ namespace CMS_BusinessLogic
             LoginDL loginDL = new LoginDL();
             return loginDL.InsertUserProfile(userId, userEmail, ipAddress);
         }
+        public bool DeleteUserProfileBL(string userEmail)
+        {
+            LoginDL loginDL = new LoginDL();
 
+            // Optionally, you can validate the email or check if the user profile exists first
+            if (string.IsNullOrEmpty(userEmail))
+            {
+                throw new ArgumentException("User email cannot be null or empty.");
+            }
+
+            // Call the method from the Data Layer to delete the profile
+            bool isDeleted = loginDL.DeleteUserProfile(userEmail);
+
+            return isDeleted;
+        }
     }
 }

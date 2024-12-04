@@ -116,7 +116,24 @@ namespace CMS_Web
                     {
                         throw new Exception("Patient ID is not set. Please search for a patient first.");
                     }
-                    string documentTypeName = ddDType.SelectedItem.Text;
+                    int patientIdInt = int.Parse(patientId);
+                    DataSet patientNameData = new Upload_Patient_Document_BL().GetPatientNameByIDBL(patientIdInt);
+
+                    // Step 2: Ensure the patient name data was returned
+                    if (patientNameData != null && patientNameData.Tables.Count > 0 && patientNameData.Tables[0].Rows.Count > 0)
+                    {
+                        // Extract the full name (assuming your SP returns a column 'PatientFullName')
+                        string patientFullName = patientNameData.Tables[0].Rows[0]["PatientName"].ToString();
+
+                        // If patientFullName is empty, throw an error
+                        if (string.IsNullOrEmpty(patientFullName))
+                        {
+                            throw new Exception("Patient full name is not available.");
+                        }
+
+                        // Step 3: Concatenate patientId and patientFullName to create the folder name
+                        string PatientName = patientId + "_" + patientFullName;
+                        string documentTypeName = ddDType.SelectedItem.Text;
                     int documentTypeId = int.Parse(ddDType.SelectedValue);
                     string documentDate = txtDocDate.Text;
                     string documentName = txtDocName.Text;
@@ -155,8 +172,9 @@ namespace CMS_Web
                     {
                         throw new Exception("Please select or create a folder.");
                     }
-                    string baseFolderPath = Server.MapPath("~/PatientDocuments/" + patientId);
-                    //string baseFolderPath = "E:\\PatientDocuments/" + patientId;
+                    string baseFolderPath = Server.MapPath("~/PatientDocuments/" + PatientName);
+                        //string baseFolderPath = "E:\\PatientDocuments/" + patientId;
+                    Session["BaseFolderPath"] = baseFolderPath;
                     string documentTypePath = Path.Combine(baseFolderPath, documentTypeName);
                     string folderPath = Path.Combine(documentTypePath, folderName);
 
@@ -215,6 +233,11 @@ namespace CMS_Web
                         }
                     }
                     string folName = txtNewFolder.Text;
+                    }
+                    else
+                    {
+                        throw new Exception("Patient details not found.");
+                    }
                 }
                 catch (Exception ex)
                 {
@@ -223,132 +246,7 @@ namespace CMS_Web
             }
         }
 
-        //protected void btnSave_Click(object sender, EventArgs e)
-        //{
-        //    if (fileUplaodAttached.HasFiles)
-        //    {
-        //        try
-        //        {
-        //            string patientId = ddPName.SelectedValue;
-        //            if (string.IsNullOrEmpty(patientId))
-        //            {
-        //                throw new Exception("Patient ID is not set. Please search for a patient first.");
-        //            }
-
-        //            string documentTypeName = ddDType.SelectedItem.Text;
-        //            int documentTypeId = int.Parse(ddDType.SelectedValue);
-        //            string documentDate = txtDocDate.Text;
-        //            string documentName = txtDocName.Text;
-        //            string createdBy = "Admin";
-        //            DateTime createdDate = DateTime.Now;
-        //            int folderNameId;
-        //            string folderName;
-
-        //            if (rbNewFolder.Checked)
-        //            {
-        //                folderName = txtNewFolder.Text;
-
-        //                if (string.IsNullOrEmpty(folderName))
-        //                {
-        //                    throw new Exception("Please provide a new folder name.");
-        //                }
-
-        //                Upload_Patient_Document_BL details = new Upload_Patient_Document_BL();
-        //                folderNameId = details.CheckFolderExistsBL(folderName, documentTypeId);
-
-        //                if (folderNameId == 0) 
-        //                {
-        //                    folderNameId = details.InsertNewFolderBL(folderName, documentTypeId);
-        //                }
-        //            }
-        //            else if (rbExistingFolder.Checked)
-        //            {
-        //                folderNameId = int.Parse(ddExistingFolder.SelectedValue);
-        //                folderName = ddExistingFolder.SelectedItem.Text;
-        //            }
-        //            else
-        //            {
-        //                throw new Exception("Please select or create a folder.");
-        //            }
-
-        //            if (folderNameId <= 0)
-        //            {
-        //                throw new Exception("Please select or create a folder.");
-        //            }
-
-        //            // Construct the full path for PatientDocuments inside IIS application
-        //            string iisRootPath = @"C:\inetpub\wwwroot\cms";  
-        //            string baseFolderPath = Path.Combine(iisRootPath, "PatientDocuments", patientId);
-
-        //            string documentTypePath = Path.Combine(baseFolderPath, documentTypeName);
-        //            string folderPath = Path.Combine(documentTypePath, folderName);
-
-        //            if (!Directory.Exists(folderPath))
-        //            {
-        //                Directory.CreateDirectory(folderPath);  
-        //            }
-
-        //            List<string> fileLinks = new List<string>();
-        //            string attachDocumentLink = string.Empty;
-        //            foreach (HttpPostedFile file in fileUplaodAttached.PostedFiles)
-        //            {
-        //                if (file != null && file.ContentLength > 0)
-        //                {
-        //                    string fileExtension = Path.GetExtension(file.FileName).ToLower();
-        //                    string[] allowedExtensions = { ".pdf", ".doc", ".docx", ".jpg", ".jpeg", ".png" };
-
-        //                    if (allowedExtensions.Contains(fileExtension))
-        //                    {
-        //                        string fileName = Path.GetFileName(file.FileName);
-        //                        string filePath = Path.Combine(folderPath, fileName);
-
-        //                        // Handle duplicate file names by appending a counter
-        //                        int counter = 1;
-        //                        while (File.Exists(filePath))
-        //                        {
-        //                            filePath = Path.Combine(folderPath, Path.GetFileNameWithoutExtension(file.FileName) + "_" + counter + fileExtension);
-        //                            counter++;
-        //                        }
-
-        //                        // Save the file
-        //                        file.SaveAs(filePath);
-
-        //                        // Create a relative URL to the uploaded document
-        //                        string relativePath = "~/PatientDocuments/" + patientId + "/" + documentTypeName + "/" + folderName + "/" + Path.GetFileName(filePath);
-        //                        attachDocumentLink = ResolveUrl(relativePath);
-        //                        fileLinks.Add($"<div><strong>{fileName}</strong><br/>" +
-        //                                       $"<a href='#' class='btn btn-info btn-sm' data-bs-toggle='modal' data-bs-target='#docModal' data-url='{attachDocumentLink}'>View</a></div>");
-
-        //                        // Save document details to the database
-        //                        Upload_Patient_Documents_Entity entity = new Upload_Patient_Documents_Entity()
-        //                        {
-        //                            PatientId = Convert.ToInt32(patientId),
-        //                            DocumentId = documentTypeId,
-        //                            MedicalDocName = documentName,
-        //                            FolderNameId = folderNameId,
-        //                            DocDate = DateTime.Parse(documentDate),
-        //                            AttachedLink = attachDocumentLink,
-        //                            CreatedBy = createdBy,
-        //                            CreatedDate = createdDate
-        //                        };
-
-        //                        Upload_Patient_Document_BL details_BL = new Upload_Patient_Document_BL();
-        //                        details_BL.SaveMedicalHistoryBL(entity);
-
-        //                        ScriptManager.RegisterStartupScript(this, GetType(), "ShowSuccessMessage", "alert('Document uploaded successfully.');", true);
-        //                        clearForm();
-        //                        SetFieldsEditable(false);
-        //                        ddPName.Enabled = false;
-        //                    }
-        //                }
-        //            }
-        //        }
-        //        catch (Exception ex)
-        //        {
-        //            ScriptManager.RegisterStartupScript(this, GetType(), "ShowErrorMessage", "alert('Error: " + ex.Message + "');", true);
-        //        }
-        //    }
-        //}
+        
 
 
         protected void btnCancel_Click(object sender, EventArgs e)
@@ -513,7 +411,7 @@ namespace CMS_Web
                         string documentTypePath = Path.Combine(baseFolderPath, documentTypeName); 
                         string folderPath = Path.Combine(documentTypePath, folderName);
                         //hiddenSelectedFolderPath.Value = folderPath;
-                        txtFolderPath.Text=folderPath;
+                        //txtFolderPath.Text=folderPath;
                         //ScriptManager.RegisterStartupScript(this, GetType(), "SetFolderPath", $"setFolderPath('{folderPath.Replace("\\", "\\\\")}');", true);
                     }
                     else
@@ -592,14 +490,53 @@ namespace CMS_Web
                 // Disable all fields
                 ResetAllFields();
                 SetFieldsEditable(false);
+                txtFolderPath.Text = "";
             }
             else
             {
                 // Enable all fields
                 SetFieldsEditable(true);
-                
+                int patientId = int.Parse(ddPName.SelectedValue);
+
+                // Get patient full name from BL (Business Layer)
+                DataSet patientNameData = new Upload_Patient_Document_BL().GetPatientNameByIDBL(patientId);
+
+                if (patientNameData != null && patientNameData.Tables.Count > 0 && patientNameData.Tables[0].Rows.Count > 0)
+                {
+                    // Extract the full name from the dataset
+                    string patientFullName = patientNameData.Tables[0].Rows[0]["PatientName"].ToString();
+                    if (string.IsNullOrEmpty(patientFullName))
+                    {
+                        txtFolderPath.Text = "";  // If full name is not found, clear the folder path textbox
+                        return;
+                    }
+
+                    // Concatenate patientId and patientFullName to create folder name (PatientID_PatientFullName)
+                    string PatientName = patientId + "_" + patientFullName;
+
+                    // Create the base folder path for the patient
+                    string baseFolderPath = Server.MapPath("~/PatientDocuments/" + PatientName);
+
+                    // Check if the folder exists
+                    if (Directory.Exists(baseFolderPath))
+                    {
+                        // Folder exists, display the folder path in txtFolderPath
+                        txtFolderPath.Text = baseFolderPath;
+                    }
+                    else
+                    {
+                        // Folder doesn't exist, display "null" or leave it empty
+                        txtFolderPath.Text = "null";
+                    }
+                }
+                else
+                {
+                    txtFolderPath.Text = "";  // If patient data not found, clear the folder path textbox
+                }
+
             }
         }
+        
         private void SetFieldsEditable(bool isEditable)
         {
             ddDType.Enabled = isEditable;

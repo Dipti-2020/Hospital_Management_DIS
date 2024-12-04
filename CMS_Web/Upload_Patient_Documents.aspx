@@ -203,7 +203,10 @@
                     <%-- <input type="text" id="txtFolderPath" class="textboxCss" readonly>--%>
                 </div>
                 <div class="col-lg-2">
-                    <button type="button" class="form-group btnStyle mb-2 me-2" style="width: 150px" onclick="copyFolderPath()"><i class="fas fa-copy"></i>Copy Path </button>
+                    <button type="button" class="form-group btnStyle mb-2 me-2" style="width: 150px" onclick="copyFolderPath()">
+                        <i class="fas fa-copy"></i><span style="margin-left: 5px;">Copy Path</span>
+
+                    </button>
                 </div>
                 <%--<div class="col-lg-2"> 
                     <button type="button" class="form-group btnStyle mb-2 me-2" style="width: 150px" onclick="openFolder()"> 
