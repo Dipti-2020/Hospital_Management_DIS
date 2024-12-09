@@ -123,7 +123,7 @@ namespace CMS_Web
                     if (patientNameData != null && patientNameData.Tables.Count > 0 && patientNameData.Tables[0].Rows.Count > 0)
                     {
                         // Extract the full name (assuming your SP returns a column 'PatientFullName')
-                        string patientFullName = patientNameData.Tables[0].Rows[0]["PatientName"].ToString();
+                        string patientFullName = patientNameData.Tables[0].Rows[0]["FirstName"].ToString();
 
                         // If patientFullName is empty, throw an error
                         if (string.IsNullOrEmpty(patientFullName))
@@ -204,7 +204,7 @@ namespace CMS_Web
                                 }
 
                                 file.SaveAs(filePath);
-                                string relativePath = "~/PatientDocuments/" + patientId + "/" + documentTypeName + "/" + folderName + "/" + Path.GetFileName(filePath);
+                                string relativePath = "~/PatientDocuments/" + PatientName + "/" + documentTypeName + "/" + folderName + "/" + Path.GetFileName(filePath);
                                 attachDocumentLink = ResolveUrl(relativePath);
 
 
@@ -368,13 +368,75 @@ namespace CMS_Web
             }
         }
 
+        //protected void ddVFolder_SelectedIndexChanged(object sender, EventArgs e)
+        //{
+        //        int patientId;
+        //        if (int.TryParse(ddPName.SelectedValue, out patientId))
+        //        {
+        //          if (!string.IsNullOrEmpty(ddVDocType.SelectedValue) && !string.IsNullOrEmpty(ddVFolder.SelectedValue))
+        //          {
+        //            int documentTypeId;
+        //            int folderNameId;
+
+        //            // Try to parse document type and folder name
+        //            if (int.TryParse(ddVDocType.SelectedValue, out documentTypeId) &&
+        //                int.TryParse(ddVFolder.SelectedValue, out folderNameId))
+        //            {
+        //                string documentTypeName = ddVDocType.SelectedItem.Text;
+        //                string folderName = ddVFolder.SelectedItem.Text;
+
+        //                Upload_Patient_Document_BL treatment_Details_BL = new Upload_Patient_Document_BL();
+        //                DataSet fileDetails = treatment_Details_BL.GetFileDetailsByFolderNameBL(patientId, documentTypeId, folderNameId);
+        //                DataTable fileTable = fileDetails.Tables[0];
+        //                StringBuilder sb = new StringBuilder();
+
+        //                if (fileTable.Rows.Count > 0)
+        //                {
+        //                    foreach (DataRow row in fileTable.Rows)
+        //                    {
+        //                        string fileName = row["FileName"].ToString();
+        //                        string fileUrl = ResolveUrl("~/PatientDocuments/" + patientId + "/" + documentTypeName + "/" + folderName + "/" + fileName);
+        //                        sb.AppendFormat("<div><strong>{0}</strong><br/>", fileName);
+        //                        sb.AppendFormat("<a href='#' class='btn btn-info btn-sm btn-view' data-url='{0}'>View</a></div>", ResolveUrl(fileUrl));
+        //                    }
+        //                }
+        //                else
+        //                {
+        //                    sb.Append("<div>No files found for this folder.</div>");
+        //                }
+
+        //                litFileLinks.Text = sb.ToString();
+
+        //                string baseFolderPath = Server.MapPath("~/PatientDocuments/" + patientId);
+        //                string documentTypePath = Path.Combine(baseFolderPath, documentTypeName); 
+        //                string folderPath = Path.Combine(documentTypePath, folderName);
+        //                //hiddenSelectedFolderPath.Value = folderPath;
+        //                //txtFolderPath.Text=folderPath;
+        //                //ScriptManager.RegisterStartupScript(this, GetType(), "SetFolderPath", $"setFolderPath('{folderPath.Replace("\\", "\\\\")}');", true);
+        //            }
+        //            else
+        //            {
+        //                litFileLinks.Text = "<div>Please select a valid document type and folder.</div>";
+        //            }
+        //          }
+        //        else
+        //        {
+        //            litFileLinks.Text = "<div>Please select a valid document type and folder.</div>";
+        //        }
+        //        }
+        //        else
+        //        {
+        //            litFileLinks.Text = "<div>No files found. Please ensure a patient is selected.</div>";
+        //        }
+        //}
+
         protected void ddVFolder_SelectedIndexChanged(object sender, EventArgs e)
         {
-                int patientId;
-                if (int.TryParse(ddPName.SelectedValue, out patientId))
+            int patientId;
+            if (int.TryParse(ddPName.SelectedValue, out patientId))
+            {
+                if (!string.IsNullOrEmpty(ddVDocType.SelectedValue) && !string.IsNullOrEmpty(ddVFolder.SelectedValue))
                 {
-                  if (!string.IsNullOrEmpty(ddVDocType.SelectedValue) && !string.IsNullOrEmpty(ddVFolder.SelectedValue))
-                  {
                     int documentTypeId;
                     int folderNameId;
 
@@ -382,53 +444,70 @@ namespace CMS_Web
                     if (int.TryParse(ddVDocType.SelectedValue, out documentTypeId) &&
                         int.TryParse(ddVFolder.SelectedValue, out folderNameId))
                     {
-                        string documentTypeName = ddVDocType.SelectedItem.Text;
-                        string folderName = ddVFolder.SelectedItem.Text;
+                        // Retrieve patient full name
+                        Upload_Patient_Document_BL patientDetailsBL = new Upload_Patient_Document_BL();
+                        DataSet patientNameData = patientDetailsBL.GetPatientNameByIDBL(patientId);
 
-                        Upload_Patient_Document_BL treatment_Details_BL = new Upload_Patient_Document_BL();
-                        DataSet fileDetails = treatment_Details_BL.GetFileDetailsByFolderNameBL(patientId, documentTypeId, folderNameId);
-                        DataTable fileTable = fileDetails.Tables[0];
-                        StringBuilder sb = new StringBuilder();
-
-                        if (fileTable.Rows.Count > 0)
+                        if (patientNameData != null && patientNameData.Tables.Count > 0 && patientNameData.Tables[0].Rows.Count > 0)
                         {
-                            foreach (DataRow row in fileTable.Rows)
+                            // Extract the full name from the dataset
+                            string patientFullName = patientNameData.Tables[0].Rows[0]["FirstName"].ToString();
+
+                            if (string.IsNullOrEmpty(patientFullName))
                             {
-                                string fileName = row["FileName"].ToString();
-                                string fileUrl = ResolveUrl("~/PatientDocuments/" + patientId + "/" + documentTypeName + "/" + folderName + "/" + fileName);
-                                sb.AppendFormat("<div><strong>{0}</strong><br/>", fileName);
-                                sb.AppendFormat("<a href='#' class='btn btn-info btn-sm btn-view' data-url='{0}'>View</a></div>", ResolveUrl(fileUrl));
+                                litFileLinks.Text = "<div>No files found for this folder.</div>";
+                                return;
                             }
+
+                            string documentTypeName = ddVDocType.SelectedItem.Text;
+                            string folderName = ddVFolder.SelectedItem.Text;
+
+                            DataSet fileDetails = patientDetailsBL.GetFileDetailsByFolderNameBL(patientId, documentTypeId, folderNameId);
+                            DataTable fileTable = fileDetails.Tables[0];
+                            StringBuilder sb = new StringBuilder();
+                            string PatientName = patientId + "_" + patientFullName;
+                            if (fileTable.Rows.Count > 0)
+                            {
+                                foreach (DataRow row in fileTable.Rows)
+                                {
+                                    //string fileName = row["FileName"].ToString();
+                                    //string fileUrl = ResolveUrl("~/PatientDocuments/" + PatientName + "/" + documentTypeName + "/" + folderName + "/" + fileName);
+                                    ////string fileUrl = ResolveUrl($"~/PatientDocuments/{patientId}_{patientFullName}/{documentTypeName}/{folderName}/{fileName}");
+                                    //sb.AppendFormat("<div><strong>{0}</strong><br/>", fileName);
+                                    //sb.AppendFormat("<a href='#' class='btn btn-info btn-sm btn-view' data-url='{0}'>View</a></div>", ResolveUrl(fileUrl));
+
+                                    string fileName = row["FileName"].ToString().Trim(); 
+                                    string fileUrl = ResolveUrl($"~/PatientDocuments/{HttpUtility.UrlEncode(PatientName)}/{HttpUtility.UrlEncode(documentTypeName)}/{HttpUtility.UrlEncode(folderName)}/{HttpUtility.UrlEncode(fileName)}"); 
+                                    sb.AppendFormat("<div><strong>{0}</strong><br/>", fileName); 
+                                    sb.AppendFormat("<a href='#' class='btn btn-info btn-sm btn-view' data-url='{0}'>View</a></div>", fileUrl);
+                                }
+                            }
+                            else
+                            {
+                                sb.Append("<div>No files found for this folder.</div>");
+                            }
+
+                            litFileLinks.Text = sb.ToString();
+                            
+                            string baseFolderPath = Server.MapPath("~/PatientDocuments/" + PatientName);
+                            string documentTypePath = Path.Combine(baseFolderPath, documentTypeName);
+                            string folderPath = Path.Combine(documentTypePath, folderName);
+                            hiddenSelectedFolderPath.Value = folderPath;
                         }
                         else
                         {
-                            sb.Append("<div>No files found for this folder.</div>");
+                            litFileLinks.Text = "<div>No files found for this folder.</div>";
                         }
-
-                        litFileLinks.Text = sb.ToString();
-
-                        string baseFolderPath = Server.MapPath("~/PatientDocuments/" + patientId);
-                        string documentTypePath = Path.Combine(baseFolderPath, documentTypeName); 
-                        string folderPath = Path.Combine(documentTypePath, folderName);
-                        //hiddenSelectedFolderPath.Value = folderPath;
-                        //txtFolderPath.Text=folderPath;
-                        //ScriptManager.RegisterStartupScript(this, GetType(), "SetFolderPath", $"setFolderPath('{folderPath.Replace("\\", "\\\\")}');", true);
                     }
-                    else
-                    {
-                        litFileLinks.Text = "<div>Please select a valid document type and folder.</div>";
-                    }
-                  }
-                else
-                {
-                    litFileLinks.Text = "<div>Please select a valid document type and folder.</div>";
-                }
                 }
                 else
                 {
-                    litFileLinks.Text = "<div>No files found. Please ensure a patient is selected.</div>";
+                    // If either dropdown is empty, clear the file links
+                    litFileLinks.Text = "<div>No files found for this folder.</div>";
                 }
+            }
         }
+
 
         protected void ddDType_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -504,7 +583,7 @@ namespace CMS_Web
                 if (patientNameData != null && patientNameData.Tables.Count > 0 && patientNameData.Tables[0].Rows.Count > 0)
                 {
                     // Extract the full name from the dataset
-                    string patientFullName = patientNameData.Tables[0].Rows[0]["PatientName"].ToString();
+                    string patientFullName = patientNameData.Tables[0].Rows[0]["FirstName"].ToString();
                     if (string.IsNullOrEmpty(patientFullName))
                     {
                         txtFolderPath.Text = "";  // If full name is not found, clear the folder path textbox

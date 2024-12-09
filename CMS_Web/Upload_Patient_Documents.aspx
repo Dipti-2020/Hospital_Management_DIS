@@ -10,6 +10,20 @@
     <script src="Scripts/jquery-3.4.1.min.js"></script>
     <script>
         // Handle button click to show modal
+        //$(document).on('click', '.btn-view', function (e) {
+        //    e.preventDefault();
+        //    var fileUrl = $(this).data('url');
+        //    $('#docIframe').attr('src', fileUrl);
+        //    $('#docModal').modal('show');
+        //});
+
+        //$(document).ready(function () {
+        //    $('#docModal').on('hidden.bs.modal', function () {
+        //        setTimeout(function () {
+        //            window.location.reload();
+        //        }, 50); // Adjust the timeout duration as needed
+        //    });
+        //});
         $(document).on('click', '.btn-view', function (e) {
             e.preventDefault();
             var fileUrl = $(this).data('url');
@@ -24,6 +38,7 @@
                 }, 50); // Adjust the timeout duration as needed
             });
         });
+
     </script>
     <script type="text/javascript">
         function disableButton() {
@@ -77,7 +92,7 @@
     </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
-    <%--<asp:HiddenField ID="hiddenSelectedFolderPath" runat="server" />--%>
+    <asp:HiddenField ID="hiddenSelectedFolderPath" runat="server" />
     <div class="container p-3">
         <div class="row">
             <asp:Label ID="lblAppoinment" runat="server" Text="UPLOAD DOCUMENT" CssClass="HeadingLabel"></asp:Label>
@@ -208,13 +223,7 @@
 
                     </button>
                 </div>
-                <%--<div class="col-lg-2"> 
-                    <button type="button" class="form-group btnStyle mb-2 me-2" style="width: 150px" onclick="openFolder()"> 
-                        <i class="fas fa-folder"></i> Open Folder </button>
-                                    </div>--%>
-                <%--<div class="col-lg-2">
-                    <asp:Button ID="btnOpenFolder" runat="server" CssClass="form-group btnStyle mb-2 me-2" Text="Open Folder" OnClick="btnOpenFolder_Click" />
-                </div>--%>
+
             </div>
             <div class="modal fade" id="viewreport" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="viewReportModalLabel" aria-hidden="true">
                 <div class="modal-dialog modal-lg">
@@ -234,6 +243,8 @@
                     </div>
                 </div>
             </div>
+
+
             <div class="modal fade" id="docModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="docModalLabel" aria-hidden="true">
                 <div class="modal-dialog modal-lg">
                     <div class="modal-content">
@@ -253,7 +264,6 @@
                 </div>
             </div>
         </div>
-
-
     </div>
+
 </asp:Content>
