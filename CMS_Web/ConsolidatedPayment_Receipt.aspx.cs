@@ -23,8 +23,9 @@ namespace CMS_Web
                     ConsolidatedPayemntReceiptBL paymentBL = new ConsolidatedPayemntReceiptBL();
                     DataSet paymentDetails = paymentBL.GetTransactionDetailsBL(patientId);
                     DataSet treatmentDetails = paymentBL.GetTreatmentDetailsBL(patientId);
-                    BindTreatmentDetails(treatmentDetails);
                     BindPaymentTransactions(paymentDetails);
+                    BindTreatmentDetails(treatmentDetails);
+                    
                     
                     BindPatientDetails(patientId);
                 }
@@ -106,9 +107,19 @@ namespace CMS_Web
                     totalAmountWithTax += amountWithTax;
                 }
                 lblTotalTreatmentAmount.Text = totalAmountWithTax.ToString("0.00");
-                decimal totalPaid = Convert.ToDecimal(lblTotalPaid.Text);
-                decimal balanceAmount = totalPaid - totalAmountWithTax;
-                lblBalanceAmount.Text = balanceAmount.ToString("0.00");
+                //decimal totalPaid = Convert.ToDecimal(lblTotalPaid.Text);
+                //decimal balanceAmount = totalPaid - totalAmountWithTax;
+                //lblBalanceAmount.Text = balanceAmount.ToString("0.00");
+                decimal totalPaid;
+                if (decimal.TryParse(lblTotalPaid.Text, out totalPaid))
+                {
+                    decimal balanceAmount = totalAmountWithTax-totalPaid;
+                    lblBalanceAmount.Text = balanceAmount.ToString("0.00");
+                }
+                else
+                {
+                    lblBalanceAmount.Text = "Error in Total Paid Amount";
+                }
             }
             else
             {

@@ -136,7 +136,7 @@ namespace CMS_Web
                         string documentTypeName = ddDType.SelectedItem.Text;
                     int documentTypeId = int.Parse(ddDType.SelectedValue);
                     string documentDate = txtDocDate.Text;
-                    string documentName = txtDocName.Text;
+                    string documentName = txtDocName.Text.Replace(" ", "_");
                     string createdBy = "Admin";
                     DateTime createdDate = DateTime.Now;
                     int folderNameId;
@@ -144,9 +144,9 @@ namespace CMS_Web
 
                     if (rbNewFolder.Checked)
                     {
-                        folderName = txtNewFolder.Text;
+                        folderName = txtNewFolder.Text.Replace(" ", "_");
 
-                        if (string.IsNullOrEmpty(folderName))
+                            if (string.IsNullOrEmpty(folderName))
                         {
                             throw new Exception("Please provide a new folder name.");
                         }
@@ -193,8 +193,8 @@ namespace CMS_Web
 
                             if (allowedExtensions.Contains(fileExtension))
                             {
-                                string fileName = Path.GetFileName(file.FileName);
-                                string filePath = Path.Combine(folderPath, fileName);
+                                    string fileName = Path.GetFileNameWithoutExtension(file.FileName).Replace(" ", "_") + fileExtension;
+                                    string filePath = Path.Combine(folderPath, fileName);
 
                                 int counter = 1;
                                 while (File.Exists(filePath))
@@ -229,10 +229,12 @@ namespace CMS_Web
                                 clearForm();
                                 SetFieldsEditable(false);
                                 ddPName.Enabled = false;
-                            }
+                                    ddVDocType.SelectedIndex = -1;
+                                }
                         }
                     }
                     string folName = txtNewFolder.Text;
+                        
                     }
                     else
                     {
