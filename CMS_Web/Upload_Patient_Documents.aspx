@@ -89,6 +89,11 @@
             color: white; /* Text color for the header */
             padding: 15px;
         }
+        .radioWithSpace input[type="radio"] 
+        { 
+            margin-right: 10px;
+
+        } 
     </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -131,10 +136,10 @@
                         </asp:DropDownList>
                     </div>
                     <div class="col-lg-3">
-                        <asp:RadioButton ID="rbExistingFolder" GroupName="folderOption" Text="ExistingFolder" Checked="true" runat="server" AutoPostBack="true" OnCheckedChanged="rbExistingFolder_CheckedChanged" />
+                        <asp:RadioButton ID="rbExistingFolder" GroupName="folderOption" Text="ExistingFolder" CssClass="radioWithSpace" Checked="true" runat="server" AutoPostBack="true" OnCheckedChanged="rbExistingFolder_CheckedChanged" />
                     </div>
                     <div class="col-lg-3">
-                        <asp:RadioButton ID="rbNewFolder" GroupName="folderOption" Text="NewFolder" runat="server" AutoPostBack="true" OnCheckedChanged="rbNewFolder_CheckedChanged" />
+                        <asp:RadioButton ID="rbNewFolder" GroupName="folderOption" Text="NewFolder" runat="server" CssClass="radioWithSpace" AutoPostBack="true" OnCheckedChanged="rbNewFolder_CheckedChanged" />
                     </div>
                 </div>
                 <div class="row mb-2">

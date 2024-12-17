@@ -521,6 +521,8 @@ namespace CMS_Web
                 rbExistingFolder.Enabled= true;
                 ddExistingFolder.Enabled=true;
                 rbNewFolder.Enabled=true;
+                rbExistingFolder.Checked = true; 
+                rbNewFolder.Checked = false;
                 int patientId;
                 if (int.TryParse(ddPName.SelectedValue, out patientId))
                 {
