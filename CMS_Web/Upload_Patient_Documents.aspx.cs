@@ -199,7 +199,7 @@ namespace CMS_Web
                                 int counter = 1;
                                 while (File.Exists(filePath))
                                 {
-                                    filePath = Path.Combine(folderPath, Path.GetFileNameWithoutExtension(file.FileName) + "_" + counter + fileExtension);
+                                    filePath = Path.Combine(folderPath, Path.GetFileNameWithoutExtension(file.FileName).Replace(" ", "_") + "_" + counter + fileExtension);
                                     counter++;
                                 }
 
