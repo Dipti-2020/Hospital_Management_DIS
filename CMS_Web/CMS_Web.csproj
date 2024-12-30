@@ -187,6 +187,8 @@
     <Content Include="PatientReportFile.aspx" />
     <Content Include="Patient_Examination_Details.aspx" />
     <Content Include="Patient_Report_Details.aspx" />
+    <Content Include="Patient_TreatmentDetails_Report.aspx" />
+    <Content Include="Patient_Treatment_Description.aspx" />
     <Content Include="Upload_Patient_Documents.aspx" />
     <Content Include="Add_Patient_DentalHistory.aspx" />
     <Content Include="Contact.aspx" />
@@ -423,6 +425,20 @@
     </Compile>
     <Compile Include="Patient_Report_Details.aspx.designer.cs">
       <DependentUpon>Patient_Report_Details.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Patient_TreatmentDetails_Report.aspx.cs">
+      <DependentUpon>Patient_TreatmentDetails_Report.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Patient_TreatmentDetails_Report.aspx.designer.cs">
+      <DependentUpon>Patient_TreatmentDetails_Report.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Patient_Treatment_Description.aspx.cs">
+      <DependentUpon>Patient_Treatment_Description.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Patient_Treatment_Description.aspx.designer.cs">
+      <DependentUpon>Patient_Treatment_Description.aspx</DependentUpon>
     </Compile>
     <Compile Include="Upload_Patient_Documents.aspx.cs">
       <DependentUpon>Upload_Patient_Documents.aspx</DependentUpon>

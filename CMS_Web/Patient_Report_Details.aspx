@@ -375,7 +375,7 @@
                         </table>
                     </div>
                 </div>--%>
-                <div class="row mb-2">
+                <%--<div class="row mb-2">
                     <div class="col">
                         <asp:Label ID="lblPlan" runat="server" Text="TREATMENT DETAILS:" Font-Bold="true" Font-Size="Larger"></asp:Label>
 
@@ -415,7 +415,7 @@
                             </FooterTemplate>
                         </asp:Repeater>
                     </div>
-                </div>
+                </div>--%>
 
             </div>
             <div class="container">

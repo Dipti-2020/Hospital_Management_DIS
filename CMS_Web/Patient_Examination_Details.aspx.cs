@@ -16,10 +16,71 @@ namespace CMS_Web
         {
             if (!IsPostBack)
             {
-                SetFieldsReadOnly();
-                btnSubmit.Enabled = true;
-                btnEdit.Enabled = false;
+                string patientName = Request.QueryString["PatientName"];
+                string patientContactNo = Request.QueryString["PatientContactNo"];
+                string patientId = Request.QueryString["PatientID"];
+                if (!string.IsNullOrEmpty(patientContactNo))
+                {
+                    txtSearch.Text = HttpUtility.UrlDecode(patientContactNo);
+                    txtSearch.ReadOnly = true;
+                }
+                if (!string.IsNullOrEmpty(patientName))
+                {
+                    ListItem patientItem = new ListItem(HttpUtility.UrlDecode(patientName), patientId);
+                    ddPName.Items.Add(patientItem);
+                    ddPName.SelectedValue = patientId;
+                    ddPName.Enabled = false;
+                }
+                if (int.TryParse(patientId, out int pId))
+                {
+                    ViewState["PatientID"] = pId;
+                    lblPatientId.Text = pId.ToString();
+                    CheckAndFillExaminationDetails(pId);
+                }
+                else
+                {
+                    ViewState["PatientID"] = null;
+                }
+                //SetFieldsReadOnly();
+                //btnSubmit.Enabled = true;
+                //btnEdit.Enabled = false;
             }
+        }
+        private void CheckAndFillExaminationDetails(int patientId)
+        {
+            try
+            {
+                Patients_Examination_DetailsBL patients = new Patients_Examination_DetailsBL(); 
+                DataSet ds = patients.GetPatientExaminationDetailsByPatientIDBL(patientId); 
+                if (ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
+                { 
+                    DataRow row = ds.Tables[0].Rows[0]; 
+                    txtChiefComplaint.Text = row["ChiefComplaint"].ToString(); 
+                    txtExamination.Text = row["OnExamination"].ToString(); 
+                    txtSoftTissue.Text = row["SoftTissueExamination"].ToString(); 
+                    txtHardTissue.Text = row["HardTissueExamination"].ToString(); 
+                    txtCaries.Text = row["Caries"].ToString(); 
+                    txtCervicalAbrasions.Text = row["CervicalAbrasions"].ToString();
+                    txtAttrition.Text = row["Attrition"].ToString(); 
+                    txtTMJ.Text = row["TMJ"].ToString();
+                    txtMuscles.Text = row["MusclesOfMastication"].ToString();
+                    txtMouthOpening.Text = row["MouthOpening"].ToString();
+                    txtDiagnosis.Text = row["Diagnosis"].ToString(); 
+                    SetFieldsReadOnly(); 
+                    btnSubmit.Enabled = false; 
+                    btnEdit.Enabled = true; 
+                } 
+                else
+                { 
+                    ClearFormFields(); 
+                    MakeFieldsEditable(); 
+                    btnSubmit.Enabled = true; 
+                    btnEdit.Enabled = false; 
+                }
+            } catch (Exception ex) 
+            { 
+                ClientScript.RegisterStartupScript(this.GetType(), "alert", "alert('Error: " + ex.Message + "');", true);
+            } 
         }
         public void BindPatientDetailsDropdown(string contactNo, string firstName, string middleName, string lastName)
         {
@@ -62,40 +123,45 @@ namespace CMS_Web
                     int patientId;
                     if (int.TryParse(selectedValue, out patientId))
                     {
-                        Patients_Examination_DetailsBL patients = new Patients_Examination_DetailsBL();
-                DataSet ds = patients.GetPatientExaminationDetailsByPatientIDBL(patientId);
-                        //if (ds.Tables.Count > 0)
-                        //{
-                        //    if (ds.Tables[0].Rows.Count > 0)
-                        //    {
-                        if (ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
-                        {
-                            // Patient exists, fill the form with the fetched details
-                            DataRow row = ds.Tables[0].Rows[0];
-                        txtChiefComplaint.Text = row["ChiefComplaint"].ToString();
-                        txtExamination.Text = row["OnExamination"].ToString();
-                        txtSoftTissue.Text = row["SoftTissueExamination"].ToString();
-                        txtHardTissue.Text = row["HardTissueExamination"].ToString();
-                        txtCaries.Text = row["Caries"].ToString();
-                        txtCervicalAbrasions.Text = row["CervicalAbrasions"].ToString();
-                        txtAttrition.Text = row["Attrition"].ToString();
-                        txtTMJ.Text = row["TMJ"].ToString();
-                        txtMuscles.Text = row["MusclesOfMastication"].ToString();
-                        txtMouthOpening.Text = row["MouthOpening"].ToString();
-                        txtDiagnosis.Text = row["Diagnosis"].ToString();
-                        SetFieldsReadOnly();
+                        CheckAndFillExaminationDetails(patientId);
+                    }
+                    //    if (int.TryParse(selectedValue, out patientId))
+                    //    {
+                    //        Patients_Examination_DetailsBL patients = new Patients_Examination_DetailsBL();
+                    //DataSet ds = patients.GetPatientExaminationDetailsByPatientIDBL(patientId);
+                    //        //if (ds.Tables.Count > 0)
+                    //        //{
+                    //        //    if (ds.Tables[0].Rows.Count > 0)
+                    //        //    {
+                    //        if (ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
+                    //        {
+                    //            // Patient exists, fill the form with the fetched details
+                    //            DataRow row = ds.Tables[0].Rows[0];
+                    //        txtChiefComplaint.Text = row["ChiefComplaint"].ToString();
+                    //        txtExamination.Text = row["OnExamination"].ToString();
+                    //        txtSoftTissue.Text = row["SoftTissueExamination"].ToString();
+                    //        txtHardTissue.Text = row["HardTissueExamination"].ToString();
+                    //        txtCaries.Text = row["Caries"].ToString();
+                    //        txtCervicalAbrasions.Text = row["CervicalAbrasions"].ToString();
+                    //        txtAttrition.Text = row["Attrition"].ToString();
+                    //        txtTMJ.Text = row["TMJ"].ToString();
+                    //        txtMuscles.Text = row["MusclesOfMastication"].ToString();
+                    //        txtMouthOpening.Text = row["MouthOpening"].ToString();
+                    //        txtDiagnosis.Text = row["Diagnosis"].ToString();
+                    //        SetFieldsReadOnly();
 
-                        btnSubmit.Enabled = false;
-                        btnEdit.Enabled = true;
-                    }
-                    else
-                    {
-                        ClearFormFields();
-                            MakeFieldsEditable();
-                            btnSubmit.Enabled = true;
-                        btnEdit.Enabled = false;
-                    }
-                }
+                    //        btnSubmit.Enabled = false;
+                    //        btnEdit.Enabled = true;
+                    //    }
+                    //    else
+                    //    {
+                    //        ClearFormFields();
+                    //            MakeFieldsEditable();
+                    //            btnSubmit.Enabled = true;
+                    //        btnEdit.Enabled = false;
+                    //    }
+                    //}
+
                 }
             }
             catch (Exception ex)
@@ -274,5 +340,10 @@ namespace CMS_Web
             txtMouthOpening.ReadOnly = false;
             txtDiagnosis.ReadOnly = false;
         }
+
+        protected void btnPatient_Click(object sender, EventArgs e)
+        {
+            Response.Redirect("AddPatients.aspx");
         }
+    }
 }

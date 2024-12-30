@@ -244,5 +244,12 @@ namespace CMS_BusinessLogic
             ds_grid = patient_DL.ShowGridViewDetailsDL();
             return ds_grid;
         }
+        public DataSet GetPatientInfoBL(int PatientId)
+        {
+            DataSet ds_grid = new DataSet();
+            Add_Patient_DL patient_DL = new Add_Patient_DL();
+            ds_grid = patient_DL.GetPatientInfoDL(PatientId);
+            return ds_grid;
+        }
     }
 }

@@ -4,7 +4,7 @@
     <link href="Content/bootstrap.min.css" rel="stylesheet" />
     <link href="Css/CommonCss.css" rel="stylesheet" />
     <link href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css" rel="stylesheet">
-        <script src="Scripts/DataTables/jquery.dataTables.min.js"></script>
+    <script src="Scripts/DataTables/jquery.dataTables.min.js"></script>
     <script src="Scripts/jquery-3.4.1.min.js"></script>
     <script>
         $(document).ready(function () {
@@ -230,7 +230,7 @@
                 </div>
             </div>
         </div>
-                <div class="row overflow-auto mt-0">
+        <div class="row overflow-auto mt-0">
             <asp:Label ID="lblGridView" runat="server" Text="VIEW DETAILS" CssClass="HeadingLabel"></asp:Label>
 
             <asp:GridView ID="PatientGridView" runat="server" CssClass="p-5 table table-bordered table-striped" DataKeyNames="PatientID"
@@ -301,6 +301,15 @@
 
                         </ItemTemplate>
                         <ItemStyle HorizontalAlign="Center" />
+                    </asp:TemplateField>
+                    <asp:TemplateField HeaderText="Consent Report">
+                        <ItemTemplate>
+                            <asp:LinkButton ID="btnConsentForm" runat="server"
+                                CommandName="ConsentReport" OnClick="btnConsentForm_Click"
+                                CommandArgument='<%# Eval("PatientID") %>'>
+            
+        Add Consent Report</asp:LinkButton>
+                        </ItemTemplate>
                     </asp:TemplateField>
                 </Columns>
                 <HeaderStyle BackColor="#CCCCCC" />

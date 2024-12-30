@@ -144,6 +144,10 @@
                     </div>
                 </div>
                 <div class="row text-end mb-2">
+                     <div class="col-lg text-start">
+         <asp:Button ID="btnPatient" runat="server" Text="Back to Add Patient" class="form-group btnStyle" Width="180px" OnClick="btnPatient_Click"/>
+
+ </div>
                                        <div class="col-lg">
                         <asp:Button ID="btnSubmit" runat="server" Text="Save" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnSubmit_Click" />
                         &nbsp;&nbsp;

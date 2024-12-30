@@ -24,20 +24,20 @@ namespace CMS_BusinessLogic
             }
             return Details;
         }
-        public DataSet GetPatientTreatmentDoneBL(int PatientID)
-        {
-            DataSet TreatmentDone = new DataSet();
-            Patient_Report_DetailsDL details_DL = new Patient_Report_DetailsDL();
-            try
-            {
-                TreatmentDone = details_DL.GetPatientTreatmentDoneDL(PatientID);
-            }
-            catch (Exception ex)
-            {
-                ex.ToString();
-            }
-            return TreatmentDone;
-        }
+        //public DataSet GetPatientTreatmentDoneBL(int PatientID)
+        //{
+        //    DataSet TreatmentDone = new DataSet();
+        //    Patient_Report_DetailsDL details_DL = new Patient_Report_DetailsDL();
+        //    try
+        //    {
+        //        TreatmentDone = details_DL.GetPatientTreatmentDoneDL(PatientID);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        ex.ToString();
+        //    }
+        //    return TreatmentDone;
+        //}
         public DataSet GetPatientExaminationDetailsBL(int PatientID)
         {
             DataSet TreatmentDone = new DataSet();

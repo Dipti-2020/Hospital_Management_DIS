@@ -588,6 +588,13 @@ namespace CMS_Web
                 btnSave.Enabled = true;
                 btnCancel.Enabled = true;
             }
+            //if (e.CommandName == "ConsentReport")
+            //{
+            //    int PatientId = Convert.ToInt32(e.CommandArgument);
+                
+            //    string url = $"Add_Patient_DentalHistory.aspx?PatientID={PatientId}";
+            //    Response.Redirect(url);
+            //}
         }
         /// <summary>
         /// function used to view the details
@@ -723,6 +730,28 @@ namespace CMS_Web
             {
                 txtAge.Text = string.Empty;  
             }
+        }
+
+        protected void btnConsentForm_Click(object sender, EventArgs e)
+        {
+            Add_Patient_BL patient_BL = new Add_Patient_BL();
+            LinkButton btn = (LinkButton)sender;
+            int PatientID = Convert.ToInt32(btn.CommandArgument);
+            var patientDetails = patient_BL.GetPatientInfoBL(PatientID);
+            if (patientDetails != null && patientDetails.Tables.Count > 0 && patientDetails.Tables[0].Rows.Count > 0)
+            {
+                DataRow row = patientDetails.Tables[0].Rows[0]; 
+                string patientName = row.Table.Columns.Contains("FullName") ? row["FullName"].ToString() : "N/A"; 
+                string patientId = row.Table.Columns.Contains("PatientID") ? row["PatientID"].ToString() : "0";
+                string contactNo = row.Table.Columns.Contains("ContactNumber") ? row["ContactNumber"].ToString() : "N/A"; 
+                string url = $"Add_Patient_DentalHistory.aspx?PatientID={HttpUtility.UrlEncode(patientId)}&PatientName={HttpUtility.UrlEncode(patientName)}&PatientContactNo={HttpUtility.UrlEncode(contactNo)}"; 
+                Response.Redirect(url);
+            }
+            else
+            {
+                Response.Write("<script>alert('No details found for the selected patient.');</script>");
+            }
+
         }
     }
 }

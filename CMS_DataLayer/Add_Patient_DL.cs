@@ -492,5 +492,32 @@ namespace CMS_DataLayer
                 }
             }
         }
+
+        public DataSet GetPatientInfoDL(int PatientId)
+        {
+            BaseRepository baserepo = new BaseRepository();
+            using (var connection = baserepo.GetDBConnection())
+            {
+                try
+                {
+                    connection.Open();
+                    MySqlCommand cmd = new MySqlCommand("GetPatientFullNameAndContact", connection);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@p_PatientID", PatientId);
+                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                    DataSet ds_grid = new DataSet();
+                    da.Fill(ds_grid);
+                    return ds_grid;
+                }
+                catch (Exception ex)
+                {
+                    throw (ex);
+                }
+                finally
+                {
+                    connection.Dispose();
+                }
+            }
+        }
     }
 }

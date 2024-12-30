@@ -215,6 +215,10 @@ namespace CMS_Web
                 {
                     Response.Redirect($"PatientRecord.aspx?PatientID={selectedPatientId}");
                 }
+                else if (selectedReportTypeId == "4")  
+                {
+                    Response.Redirect($"Patient_TreatmentDetails_Report.aspx?PatientID={selectedPatientId}");
+                }
                 else if (selectedReportTypeId == "3")  // Assuming ID 3 is for "Patient consolidated Invoice report"
                 {
                     PatientReportFileBL fileBL = new PatientReportFileBL();
@@ -273,9 +277,11 @@ namespace CMS_Web
 
             // Add static values for Report Type dropdown
             ddReportType.Items.Insert(0, new ListItem("Select Report Type", "")); // Default value
-            ddReportType.Items.Insert(1, new ListItem("Patient Dental Report", "1"));
+            ddReportType.Items.Insert(1, new ListItem("Patient Examination Report", "1"));
             ddReportType.Items.Insert(2, new ListItem("Patient Consent Form", "2"));
             ddReportType.Items.Insert(3, new ListItem("Patient Consolidated Invoice", "3"));
+            ddReportType.Items.Insert(4, new ListItem("Patient TreatmentDetails Report", "4"));
+
         }
 
         public void ClearFields()

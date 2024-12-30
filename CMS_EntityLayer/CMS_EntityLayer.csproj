@@ -100,6 +100,7 @@
     <Compile Include="Add_Clinic_Entity.cs" />
     <Compile Include="Add_Dentist_Entity.cs" />
     <Compile Include="Patient_Examination_Details_Entity.cs" />
+    <Compile Include="Patient_Treatment_DescEntity.cs" />
     <Compile Include="Upload_Patient_Documents_Entity.cs" />
     <Compile Include="Add_Patient_dentalHistory_Entity.cs" />
     <Compile Include="Add_Patient_Entity.cs" />

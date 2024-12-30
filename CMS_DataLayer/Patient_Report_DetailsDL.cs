@@ -38,32 +38,32 @@ namespace CMS_DataLayer
             }
         }
 
-        public DataSet GetPatientTreatmentDoneDL(int patientId)
-        {
-            BaseRepository baserepo = new BaseRepository();
-            using (var connection = baserepo.GetDBConnection())
-            {
-                try
-                {
-                    connection.Open();
-                    MySqlCommand cmd = new MySqlCommand("Get_Treatment_Done", connection);
-                    cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.Parameters.AddWithValue("@p_PatientId", patientId);
-                    MySqlDataAdapter da = new MySqlDataAdapter(cmd);
-                    DataSet ds_Done = new DataSet();
-                    da.Fill(ds_Done);
-                    return ds_Done;
-                }
-                catch (Exception ex)
-                {
-                    throw ex;
-                }
-                finally
-                {
-                    connection.Dispose();
-                }
-            }
-        }
+        //public DataSet GetPatientTreatmentDoneDL(int patientId)
+        //{
+        //    BaseRepository baserepo = new BaseRepository();
+        //    using (var connection = baserepo.GetDBConnection())
+        //    {
+        //        try
+        //        {
+        //            connection.Open();
+        //            MySqlCommand cmd = new MySqlCommand("GetTreatmentDescriptionsByPatientID", connection);
+        //            cmd.CommandType = CommandType.StoredProcedure;
+        //            cmd.Parameters.AddWithValue("@p_PatientID", patientId);
+        //            MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+        //            DataSet ds_Done = new DataSet();
+        //            da.Fill(ds_Done);
+        //            return ds_Done;
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            throw ex;
+        //        }
+        //        finally
+        //        {
+        //            connection.Dispose();
+        //        }
+        //    }
+        //}
 
         public DataSet GetPatientExaminationDetailsByPatientIDDL(int patientID)
         {
@@ -91,6 +91,7 @@ namespace CMS_DataLayer
                     connection.Dispose();
                 }
             }
+
         }
     }
 

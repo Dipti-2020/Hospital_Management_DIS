@@ -258,24 +258,6 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.Label lblDiagnosis;
 
         /// <summary>
-        /// lblPlan control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblPlan;
-
-        /// <summary>
-        /// rptTreatmentDetails control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Repeater rptTreatmentDetails;
-
-        /// <summary>
         /// lblPoint6 control.
         /// </summary>
         /// <remarks>

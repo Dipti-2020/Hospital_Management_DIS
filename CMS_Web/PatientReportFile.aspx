@@ -38,7 +38,8 @@
 <%--                        <asp:DropDownList ID="ddReportType" runat="server" data-toggle="dropdown" CssClass="form-control form-select textboxCss" OnSelectedIndexChanged="ddReportType_SelectedIndexChanged" AutoPostBack="true"></asp:DropDownList>--%>
                     <asp:DropDownList ID="ddReportType" runat="server" data-toggle="dropdown" CssClass="form-control form-select textboxCss" OnSelectedIndexChanged="ddReportType_SelectedIndexChanged" AutoPostBack="true">
                             <asp:ListItem Text="Select Report Type" Value="" />
-                            <asp:ListItem Text="Patient Dental Report" Value="1" />
+                            <asp:ListItem Text="Patient Examination Report" Value="1" />
+                            <asp:ListItem Text="Patient TreatmentDetails Report" Value="4" />
                             <asp:ListItem Text="Patient Consent Form Report" Value="2" />
                             <asp:ListItem Text="Patient Consolidated Invoice Report" Value="3" />
                         </asp:DropDownList>

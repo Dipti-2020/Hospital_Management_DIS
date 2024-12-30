@@ -402,6 +402,15 @@ namespace CMS_Web
         protected global::System.Web.UI.WebControls.TextBox txtFollowing;
 
         /// <summary>
+        /// btnPatient control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnPatient;
+
+        /// <summary>
         /// lblShow control.
         /// </summary>
         /// <remarks>
@@ -436,5 +445,14 @@ namespace CMS_Web
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnCancel;
+
+        /// <summary>
+        /// btnPatientReport control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnPatientReport;
     }
 }

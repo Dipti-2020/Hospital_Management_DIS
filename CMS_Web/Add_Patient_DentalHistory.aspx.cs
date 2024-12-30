@@ -16,10 +16,35 @@ namespace CMS_Web
         {
              if (!IsPostBack)
              {
-                //string patientIdQueryString = Request.QueryString["PatientID"];
-                //if (!string.IsNullOrEmpty(patientIdQueryString) && int.TryParse(patientIdQueryString, out int patientId))
-                //{
-                //    Add_Patient_DentalHistory_BL add_Patient = new Add_Patient_DentalHistory_BL();
+                string patientName = Request.QueryString["PatientName"];
+                string patientContactNo = Request.QueryString["PatientContactNo"];
+                string patientId = Request.QueryString["PatientID"];
+                if (!string.IsNullOrEmpty(patientContactNo))
+                {
+                    txtSearch.Text = HttpUtility.UrlDecode(patientContactNo); 
+                    txtSearch.ReadOnly = true; 
+                } 
+                if (!string.IsNullOrEmpty(patientName)) 
+                {
+                    ListItem patientItem = new ListItem(HttpUtility.UrlDecode(patientName), patientId); 
+                    ddPName.Items.Add(patientItem); 
+                    ddPName.SelectedValue = patientId; 
+                    ddPName.Enabled = false; 
+                } 
+                if (int.TryParse(patientId, out int pId)) 
+                { 
+                    ViewState["PatientID"] = pId;
+                    lblPatientId.Text = pId.ToString();
+                    CheckAndFillDentalHistoryDetails(pId);
+                } 
+                else 
+                { 
+                    ViewState["PatientID"] = null; 
+                }
+                                                                                                                                                                                                 //string patientIdQueryString = Request.QueryString["PatientID"];
+                                                                                                                                                                                                 //if (!string.IsNullOrEmpty(patientIdQueryString) && int.TryParse(patientIdQueryString, out int patientId))
+                                                                                                                                                                                                 //{
+                                                                                                                                                                                                 //    Add_Patient_DentalHistory_BL add_Patient = new Add_Patient_DentalHistory_BL();
 
                 //    DataSet patientData = add_Patient.GetPatientNameBL(patientId);
                 //    if (patientData.Tables.Count > 0 && patientData.Tables[0].Rows.Count > 0)
@@ -51,10 +76,54 @@ namespace CMS_Web
                 //}
                 //else
                 //{
-                    
+
                 //    lblPatientInfoValue.Text = "No patient ID provided.";
                 //}
             }
+        }
+
+        private void CheckAndFillDentalHistoryDetails(int patientId)
+        {
+            try
+            {
+                Add_Patient_DentalHistory_BL add_Patient = new Add_Patient_DentalHistory_BL(); 
+                DataSet ds = add_Patient.GetPatientDentalHistoryDetailsByPatientIDBL(patientId); 
+                if (ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
+                { 
+                    DataRow row = ds.Tables[0].Rows[0]; 
+                    rbtnVisitYes.Checked = Convert.ToBoolean(row["VisitedDentistBefore"]);
+                    txtYes.Text = row["DentistVisitDetails"].ToString();
+                    chkDiabetes.Checked = Convert.ToBoolean(row["Diabetes"]); 
+                    chkAlleries.Checked = Convert.ToBoolean(row["Allergies"]); 
+                    chkAsthma.Checked = Convert.ToBoolean(row["Asthma"]); 
+                    chkHypertension.Checked = Convert.ToBoolean(row["Hypertension"]); 
+                    chkPregnancy.Checked = Convert.ToBoolean(row["Pregnancy"]);
+                    chkOthers.Checked = Convert.ToBoolean(row["Others"]); 
+                    chkCardiac.Checked = Convert.ToBoolean(row["CardiacProblem"]); 
+                    chkThyroid.Checked = Convert.ToBoolean(row["Thyroid"]); 
+                    rbtnYes.Checked = Convert.ToBoolean(row["Hospitalized"]); 
+                    txtIfYes.Text = row["HospitalizationDetails"].ToString(); 
+                    rbtnAbnormalYes.Checked = Convert.ToBoolean(row["AbnormalBleeding"]);
+                    txtIfYesAbnormal.Text = row["AbnormalBleedingDetails"].ToString();
+                    rbtnMedicationYes.Checked = Convert.ToBoolean(row["OnMedication"]); 
+                    txtIfYesMedication.Text = row["MedicationDetails"].ToString(); 
+                    txtFollowing.Text = row["AdditionalDetails"].ToString(); 
+                    SetFieldsReadOnly();
+                    btnSubmit.Enabled = false; 
+                    btnEdit.Enabled = true; 
+                } 
+                else 
+                { 
+                    ClearFormFields(); 
+                    //MakeFieldsEditable();
+                    btnSubmit.Enabled = true; 
+                    btnEdit.Enabled = false; 
+                } 
+            }
+            catch (Exception ex) 
+            { 
+                ClientScript.RegisterStartupScript(this.GetType(), "alert", "alert('Error: " + ex.Message + "');", true); 
+            } 
         }
         public void BindPatientDetailsDropdown(string contactNo, string firstName, string middleName, string lastName)
         {
@@ -425,7 +494,68 @@ namespace CMS_Web
         }
         protected void ddPName_SelectedIndexChanged(object sender, EventArgs e)
         {
+            try 
+            { 
+                string selectedValue = ddPName.SelectedValue;
+                if (string.IsNullOrEmpty(selectedValue) || selectedValue == "0") 
+                { 
+                    ClearFormFields(); 
+                    SetFieldsReadOnly();
+                    btnSubmit.Enabled = true; 
+                    btnEdit.Enabled = false;
+                } 
+                else 
+                { 
+                    int patientId; 
+                    if (int.TryParse(selectedValue, out patientId)) 
+                    { 
+                        CheckAndFillDentalHistoryDetails(patientId);
+                    }
+                } 
+            } 
+            catch (Exception ex) 
+            { 
+                ClientScript.RegisterStartupScript(this.GetType(), "alert", "alert('Error: " + ex.Message + "');", true);
+            }
+        }
 
+        protected void btnPatientReport_Click(object sender, EventArgs e)
+        {
+            //Add_Patient_DentalHistory_BL add_Patient =new Add_Patient_DentalHistory_BL();
+            //LinkButton btn = (LinkButton)sender;
+            //int PatientID = Convert.ToInt32(btn.CommandArgument);
+            //var patientDetails = add_Patient.GetPatientInfoBL(PatientID);
+            //if (patientDetails != null && patientDetails.Tables.Count > 0 && patientDetails.Tables[0].Rows.Count > 0)
+            //{
+            //    DataRow row = patientDetails.Tables[0].Rows[0];
+            //    string patientName = row.Table.Columns.Contains("FullName") ? row["FullName"].ToString() : "N/A";
+            //    string patientId = row.Table.Columns.Contains("PatientID") ? row["PatientID"].ToString() : "0";
+            //    string contactNo = row.Table.Columns.Contains("ContactNumber") ? row["ContactNumber"].ToString() : "N/A";
+            //    string url = $"Patient_Examination_Details.aspx?PatientID={HttpUtility.UrlEncode(patientId)}&PatientName={HttpUtility.UrlEncode(patientName)}&PatientContactNo={HttpUtility.UrlEncode(contactNo)}";
+            //    Response.Redirect(url);
+            //}
+            //else
+            //{
+            //    Response.Write("<script>alert('No details found for the selected patient.');</script>");
+            //}
+
+            string patientName = Request.QueryString["PatientName"];
+            string patientContactNo = Request.QueryString["PatientContactNo"];
+            string patientId = Request.QueryString["PatientID"];
+            if (!string.IsNullOrEmpty(patientName) && !string.IsNullOrEmpty(patientContactNo) && !string.IsNullOrEmpty(patientId))
+            {
+                string url = $"Patient_Examination_Details.aspx?PatientID={HttpUtility.UrlEncode(patientId)}&PatientName={HttpUtility.UrlEncode(patientName)}&PatientContactNo={HttpUtility.UrlEncode(patientContactNo)}";
+                Response.Redirect(url);
+            }
+            else
+            {
+                Response.Redirect("Patient_Examination_Details.aspx");
+            }
+        }
+
+        protected void btnPatient_Click(object sender, EventArgs e)
+        {
+            Response.Redirect("AddPatients.aspx");
         }
     }
 }

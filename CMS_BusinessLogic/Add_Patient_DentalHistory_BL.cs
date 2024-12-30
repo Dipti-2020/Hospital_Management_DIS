@@ -106,5 +106,27 @@ namespace CMS_BusinessLogic
             }
             return Patient;
         }
+
+        public DataSet GetPatientDentalHistoryDetailsByPatientIDBL(int PatientId)
+        {
+            DataSet ds = new DataSet();
+            Add_Patient_DentalHistory_DL add_Patient = new Add_Patient_DentalHistory_DL();
+            try
+            {
+                ds =add_Patient.GetPatientDentalHistoryByPatientIDDL(PatientId);
+            }
+            catch (Exception ex)
+            {
+                ex.ToString();
+            }
+            return ds;
+        }
+        public DataSet GetPatientInfoBL(int PatientId)
+        {
+            DataSet ds_grid = new DataSet();
+            Add_Patient_DentalHistory_DL history_DL = new Add_Patient_DentalHistory_DL();
+            ds_grid = history_DL.GetPatientInfoDL(PatientId);
+            return ds_grid;
+        }
     }
 }

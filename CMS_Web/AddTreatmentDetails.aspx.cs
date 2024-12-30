@@ -105,7 +105,7 @@ namespace CMS_Web
                     details_Entity.TreatementStatusID = Convert.ToInt32(ddStatus.SelectedValue);
                     details_Entity.TreatmentCost = Convert.ToDecimal(txtTCharges.Text);
                     details_Entity.MedicationNotes = txtMNotes.Text;
-                    details_Entity.Notes = txtNotes.Text;
+                    //details_Entity.Notes = txtNotes.Text;
                     details_Entity.TreatmentPlanID = Convert.ToInt32(ddTreatment.SelectedValue);
                     if (decimal.TryParse(txtTax.Text, out decimal tax))
                     {
@@ -187,11 +187,11 @@ namespace CMS_Web
                 isValid = false;
                 lblError.Text += "Please enter further treatment.<br/>";
             }
-            if (string.IsNullOrWhiteSpace(txtNotes.Text))
-            {
-                isValid = false;
-                lblError.Text += "Please enter Clinical examination details.<br/>";
-            }
+            //if (string.IsNullOrWhiteSpace(txtNotes.Text))
+            //{
+            //    isValid = false;
+            //    lblError.Text += "Please enter Clinical examination details.<br/>";
+            //}
             if (string.IsNullOrWhiteSpace(txtTotalAmt.Text))
             {
                 isValid = false;
@@ -233,7 +233,7 @@ namespace CMS_Web
             txtPName.ReadOnly = true;
             txtAId.ReadOnly = true;
             txtDName.ReadOnly = true;
-            txtNotes.Text = "";
+            //txtNotes.Text = "";
             txtMNotes.Text = "";
             txtDates.Text = "";
             txtDCharge.Text = "";
@@ -391,7 +391,7 @@ namespace CMS_Web
                         txtAId.Text = row["AppointmentID"].ToString();
                         txtDName.Text = row["DoctorName"].ToString();
                         txtPName.Text = row["PatientName"].ToString();
-                        txtNotes.Text = row["Notes"].ToString();
+                        //txtNotes.Text = row["Notes"].ToString();
                         txtDCharge.Text = row["DoctorCharges"].ToString();
                         txtTCharges.Text = row["TreatmentCharges"].ToString();
                         if (row["TaxPercentage"] != DBNull.Value)
@@ -435,7 +435,7 @@ namespace CMS_Web
             txtAId.ReadOnly = true; 
             txtDName.ReadOnly = true; 
             txtPName.ReadOnly = true;
-            txtNotes.ReadOnly = isReadOnly;
+            //txtNotes.ReadOnly = isReadOnly;
             txtDCharge.ReadOnly = isReadOnly;
             txtMNotes.ReadOnly = isReadOnly;
             txtDates.ReadOnly = isReadOnly;
@@ -492,11 +492,6 @@ namespace CMS_Web
             }
             txtTotalAmt.Text = totalCharges.ToString("0.00");
         }
-        //protected void btnUpload_Click(object sender, EventArgs e)
-        //{
-        //    Response.Redirect("Upload_Patient_Documents.aspx");
-        //}
-
         protected void txtDCharge_TextChanged(object sender, EventArgs e)
         {
             CalculateTotalAmount();
@@ -505,6 +500,29 @@ namespace CMS_Web
         protected void txtTCharges_TextChanged(object sender, EventArgs e)
         {
             CalculateTotalAmount();
+        }
+
+        protected void btnDesc_Click(object sender, EventArgs e)
+        {
+            Add_Treatment_Details_BL details_BL = new Add_Treatment_Details_BL();
+            LinkButton btn = (LinkButton)sender;
+            int treatmentID = Convert.ToInt32(btn.CommandArgument);
+            var treatmentDetails = details_BL.GetPaymentDetailsBL(treatmentID);
+            if (treatmentDetails != null && treatmentDetails.Tables.Count > 0 && treatmentDetails.Tables[0].Rows.Count > 0)
+            {
+                DataRow row = treatmentDetails.Tables[0].Rows[0];
+                string patientName = row.Table.Columns.Contains("PatientName") ? row["PatientName"].ToString() : "N/A";
+                string patientId = row.Table.Columns.Contains("PatientId") ? row["PatientId"].ToString() : "0";
+                int treatmentDetailsId = row.Table.Columns.Contains("TreatmentDetailsID") ? Convert.ToInt32(row["TreatmentDetailsID"]) : 0;
+                string treatmentPlanName = row.Table.Columns.Contains("TreatmentPlanName") ? row["TreatmentPlanName"].ToString() : "N/A";
+                string treatmentPlanNameId = row.Table.Columns.Contains("TreatmentID") ? row["TreatmentID"].ToString() : "0";
+                string url = $"Patient_Treatment_Description.aspx?TreatmentDetailsID={treatmentDetailsId}&PatientName={HttpUtility.UrlEncode(patientName)}&TreatmentPlanName={HttpUtility.UrlEncode(treatmentPlanName)}&PatientId={HttpUtility.UrlEncode(patientId)}&TreatmentID={HttpUtility.UrlEncode(treatmentPlanNameId)}";
+                Response.Redirect(url);
+            }
+            else
+            {
+                Response.Write("<script>alert('No details found for the selected treatment.');</script>");
+            }
         }
     }
 }

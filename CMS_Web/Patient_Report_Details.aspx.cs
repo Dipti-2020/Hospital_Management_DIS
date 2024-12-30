@@ -19,7 +19,7 @@ namespace CMS_Web
                 lblId.Text = $"S.No: {patientId}";
                 lblHDateValue.Text = $"Date: {DateTime.Now.ToShortDateString()}";
                 LoadPatientInformation(patientId);
-                LoadTreatmentDoneData(patientId);
+                //LoadTreatmentDoneData(patientId);
                 LoadPatientExaminationDetails(patientId);
             }
             else
@@ -111,30 +111,30 @@ namespace CMS_Web
                 // Log.Error(ex);
             }
         }
-    private void LoadTreatmentDoneData(int patientId)
-        {
-            try
-            {
-                Patient_Report_DetailsBL record_BL = new Patient_Report_DetailsBL();
-                DataSet done = record_BL.GetPatientTreatmentDoneBL(patientId);
+    //private void LoadTreatmentDoneData(int patientId)
+    //    {
+    //        try
+    //        {
+    //            Patient_Report_DetailsBL record_BL = new Patient_Report_DetailsBL();
+    //            DataSet done = record_BL.GetPatientTreatmentDoneBL(patientId);
 
-                if (done != null && done.Tables.Count > 0)
-                {
-                    DataTable dt_treatment = done.Tables[0];
-                    rptTreatmentDetails.DataSource = dt_treatment;
-                    rptTreatmentDetails.DataBind();
-                }
-                else
-                {
-                    rptTreatmentDetails.DataSource = null;
-                    rptTreatmentDetails.DataBind();
-                }
-            }
-            catch (Exception ex)
-            {
-                ex.ToString();
-            }
-        }
+    //            if (done != null && done.Tables.Count > 0)
+    //            {
+    //                DataTable dt_treatment = done.Tables[0];
+    //                rptTreatmentDetails.DataSource = dt_treatment;
+    //                rptTreatmentDetails.DataBind();
+    //            }
+    //            else
+    //            {
+    //                rptTreatmentDetails.DataSource = null;
+    //                rptTreatmentDetails.DataBind();
+    //            }
+    //        }
+    //        catch (Exception ex)
+    //        {
+    //            ex.ToString();
+    //        }
+    //    }
 
         protected void btnBack_Click(object sender, EventArgs e)
         {

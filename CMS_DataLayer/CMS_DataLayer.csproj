@@ -103,6 +103,8 @@
     <Compile Include="PatientReportFileDL.cs" />
     <Compile Include="Patient_Examination_DetailsDL.cs" />
     <Compile Include="Patient_Report_DetailsDL.cs" />
+    <Compile Include="Patient_Treatement_DescDL.cs" />
+    <Compile Include="Patient_TreatmentDetails_ReportDL.cs" />
     <Compile Include="Upload_Patient_Document_DL.cs" />
     <Compile Include="Add_Patient_DentalHistory_DL.cs" />
     <Compile Include="Add_Patient_DL.cs" />

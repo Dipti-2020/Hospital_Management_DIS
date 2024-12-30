@@ -15,17 +15,8 @@
             <asp:Label ID="lblHistory" runat="server" Text="PATIENT CONSENT REPORT" CssClass="HeadingLabel"></asp:Label>
         </div>
         <div class="card p-3 border-0">
-            <div class="row mb-2">
-                <%--<div class="col-2">
-                    <asp:Label ID="lblPatientInfo" runat="server" Text="Patient Info:" CssClass="sub-heading"></asp:Label>
-                </div>
-                <div class="col-4">
-                    <asp:Label ID="lblPatientInfoValue" runat="server"></asp:Label>
-                </div>--%>
-                <%--<div class="col-4 text-end">
-                    <asp:Button ID="btnAppointment" runat="server" Text="Back to Appointment" class="form-group btnStyle" Width="150px" OnClick="btnAppointment_Click"/>
-                </div>--%>
-
+                        <div class="row mb-2">
+                              
                 <div class="col-lg-2">
                     <asp:Label ID="lblSearch" runat="server" Text="Search for Patient:"></asp:Label>
                 </div>
@@ -188,7 +179,7 @@
                 </div>
             </div>
         </div>
-        <div class="row text-end mb-2">
+       <%-- <div class="row text-end mb-2">
 
             <div class="col-lg">
                 <asp:Label ID="lblShow" runat="server" Visible="false" ForeColor="Red"></asp:Label>
@@ -199,6 +190,23 @@
                 <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="90px" OnClick="btnCancel_Click" />
 
             </div>
-        </div>
+        </div>--%>
+        <div class="row text-end mb-2">
+            <div class="col-lg text-start">
+                    <asp:Button ID="btnPatient" runat="server" Text="Back to Add Patient" class="form-group btnStyle" Width="180px" OnClick="btnPatient_Click"/>
+
+            </div>
+    <div class="col-lg">
+        <asp:Label ID="lblShow" runat="server" Visible="false" ForeColor="Red"></asp:Label>
+        <asp:Button ID="btnSubmit" runat="server" Text="Save" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnSubmit_Click" />
+        &nbsp;&nbsp;
+        <asp:Button ID="btnEdit" runat="server" Text="Edit" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnEdit_Click" />
+        &nbsp;&nbsp;
+        <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="90px" OnClick="btnCancel_Click" />
+        &nbsp;&nbsp;
+        <asp:Button ID="btnPatientReport" runat="server" Text="Add Examination Report" class="form-group btnStyle" BorderColor="#028E8E" Width="180px" OnClick="btnPatientReport_Click"/>
+    </div>
+</div>
+
     </div>
 </asp:Content>
