@@ -102,6 +102,7 @@ namespace CMS_Web
         }
         protected void btnCancel_Click(object sender, EventArgs e)
         {
+            btnSubmit.Text = "Save";
             clearForm();
         }
 
@@ -193,6 +194,18 @@ namespace CMS_Web
             TreatmentDescGridView.DataBind();
             TreatmentDescGridView.UseAccessibleHeader = true; 
         }
-        
+
+        protected void TreatmentDescGridView_RowDataBound(object sender, GridViewRowEventArgs e)
+        {
+            if (e.Row.RowType == DataControlRowType.DataRow) 
+            { 
+                Label lblGridTDesc = (Label)e.Row.FindControl("lblGridTDesc");
+                if (lblGridTDesc != null)
+                { 
+                    lblGridTDesc.Text = lblGridTDesc.Text.Replace("\n", "<br />").Replace("\r", "<br />");
+                } 
+            }
+        }
+
     }
 }

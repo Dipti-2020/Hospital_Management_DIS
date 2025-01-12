@@ -102,7 +102,7 @@
                     </div>--%>
                     <div class="col-lg-2">
 
-                        <asp:Label ID="lblMNotes" runat="server" Text="Further Treatment:<span style='color:red'>*</span>"></asp:Label>
+                        <asp:Label ID="lblMNotes" runat="server" Text="Treatment Description"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtMNotes" runat="server" CssClass="form-control textboxCss" TextMode="MultiLine" Rows="30" Columns="5"></asp:TextBox>
@@ -182,12 +182,12 @@
                         </ItemTemplate>
                         <ItemStyle HorizontalAlign="Center" />
                     </asp:TemplateField>
-                    <asp:TemplateField HeaderText="Add Treatment Desc">
+                    <asp:TemplateField HeaderText="Treatment Done Details">
                         <ItemTemplate>
                             <asp:LinkButton ID="btnDesc" runat="server"
                                 CommandName="TreatmentDesc"
                                 CommandArgument='<%# Eval("TreatmentDetailsID") %>' OnClick="btnDesc_Click">
-             Treatment Desc</asp:LinkButton>
+             Treatment Done Details</asp:LinkButton>
                         </ItemTemplate>
                     </asp:TemplateField>
                     <asp:TemplateField HeaderText="Payment Screen">

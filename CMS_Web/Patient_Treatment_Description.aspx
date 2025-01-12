@@ -17,7 +17,7 @@
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="container p-3">
         <div class="row">
-            <asp:Label ID="lblTreatment" runat="server" Text="TREATMENT DESCRIPTION" CssClass="HeadingLabel"></asp:Label>
+            <asp:Label ID="lblTreatment" runat="server" Text="TREATMENT DONE DETAILS" CssClass="HeadingLabel"></asp:Label>
 
             <div class="card p-3 border-0">
                 <div class="row mb-2">
@@ -45,7 +45,7 @@
 
                     </div>
                     <div class="col-lg-2">
-                        <asp:Label ID="lblDates" runat="server" Text="Date:"></asp:Label>
+                        <asp:Label ID="lblDates" runat="server" Text="Date:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtDates" runat="server" CssClass="form-control textboxCss" TextMode="Date"></asp:TextBox>
@@ -53,7 +53,7 @@
                 </div>
                 <div class="row mb-2">
                     <div class="col-lg-2">
-                        <asp:Label ID="lblTdesc" runat="server" Text="Treatment Description:<span style='color:red'>*</span>"></asp:Label>
+                        <asp:Label ID="lblTdesc" runat="server" Text="Treatment Done Details:<span style='color:red'>*</span>"></asp:Label>
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtDesc" runat="server" TextMode="MultiLine" Rows="5" Columns="30" CssClass="form-control textboxCss"></asp:TextBox>
@@ -74,7 +74,7 @@
             <asp:Label ID="lblGridView" runat="server" Text="VIEW DETAILS" CssClass="HeadingLabel"></asp:Label>
 
             <asp:GridView ID="TreatmentDescGridView" runat="server" CssClass="table table-bordered table-striped table-hover" DataKeyNames="treatmentDescId"
-                AutoGenerateColumns="False" Width="100%" OnRowDeleting="TreatmentDescGridView_RowDeleting" OnRowCommand="TreatmentDescGridView_RowCommand">
+                AutoGenerateColumns="False" Width="100%" OnRowDeleting="TreatmentDescGridView_RowDeleting" OnRowCommand="TreatmentDescGridView_RowCommand" OnRowDataBound="TreatmentDescGridView_RowDataBound">
                 <Columns>
                     <asp:TemplateField HeaderText="Date">
                         <EditItemTemplate>
@@ -84,7 +84,7 @@
                             <asp:Label ID="lblGridDate" runat="server" Text='<%# Eval("date", "{0:yyyy-MM-dd}") %>'></asp:Label>
                         </ItemTemplate>
                     </asp:TemplateField>
-                    <asp:TemplateField HeaderText="Treatment Name">
+                    <asp:TemplateField HeaderText="Treatment Plan Name">
                         <EditItemTemplate>
                             <asp:TextBox ID="txtGridTName" runat="server" Text='<%# Bind("TreatmentPlanName") %>'></asp:TextBox>
                         </EditItemTemplate>
@@ -92,9 +92,9 @@
                             <asp:Label ID="lblGridTName" runat="server" Text='<%# Bind("TreatmentPlanName") %>'></asp:Label>
                         </ItemTemplate>
                     </asp:TemplateField>
-                    <asp:TemplateField HeaderText="Treatment Description">
+                    <asp:TemplateField HeaderText="Treatment Done">
                         <EditItemTemplate>
-                            <asp:TextBox ID="txtGridTDesc" runat="server" Text='<%# Bind("treatmentDescription") %>'></asp:TextBox>
+                            <asp:TextBox ID="txtGridTDesc" runat="server" Text='<%# Bind("treatmentDescription") %>' TextMode="MultiLine" Rows="4" Columns="50"></asp:TextBox>
 
                         </EditItemTemplate>
                         <ItemTemplate>

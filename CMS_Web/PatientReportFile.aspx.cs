@@ -15,6 +15,7 @@ namespace CMS_Web
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+
             if (!IsPostBack)
             {
                 ClearFields();
@@ -63,28 +64,6 @@ namespace CMS_Web
             }
         }
         
-        //public void BindReportTypeDropdown()
-        //{
-        //    DataSet TypeDS = new DataSet();
-        //    PatientReportFileBL fileBL = new PatientReportFileBL();
-        //    try
-        //    {
-        //        TypeDS = fileBL.BindReportTypeBL();
-        //        ddReportType.DataSource = TypeDS;
-        //        ddReportType.DataTextField = "ReportName";
-        //        ddReportType.DataValueField = "ReportId";
-        //        ddReportType.DataBind();
-        //        ddReportType.Items.Insert(0, new ListItem("Select Report Type", ""));
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        Response.Write("<script>alert('Error in Report Type: " + ex.Message + "');</script>");
-        //    }
-        //    finally
-        //    {
-        //        TypeDS.Dispose();
-        //    }
-        //}
         public void BindPatientDetailsDropdown(string contactNo, string firstName, string middleName, string lastName)
         {
             DataSet ds_Details = new DataSet();

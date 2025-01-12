@@ -206,7 +206,7 @@
     <div class="container p-3">
         <div class="row">
             <div class="col text-end">
-                <asp:Button ID="btnBack" runat="server" Text="Back" class="form-group btnStyle" Width="100px" BackColor="#157ede" ForeColor="White" OnClick="btnBack_Click"/>
+                <asp:Button ID="btnBack" runat="server" Text="Back" class="form-group btnStyle" Width="100px" BackColor="#157ede" ForeColor="White" OnClick="btnBack_Click" />
 
                 <button onclick="printReceipt()" style="background-color: #157ede; color: white;">Print Record</button>
             </div>
@@ -291,16 +291,20 @@
                         <asp:Repeater ID="rptTreatmentplan" runat="server">
                             <HeaderTemplate>
                                 <table class="table table-bordered">
-                                    <%--<tr>
+                                    <tr>
                                         <th>
                                             <asp:Label ID="lblPlan" runat="server" Text="Plan Name"></asp:Label></th>
-                                    </tr>--%>
+                                        <th>
+                                            <asp:Label ID="lblDescription" runat="server" Text="Description"></asp:Label></th>
+                                    </tr>
                                     <tbody>
                             </HeaderTemplate>
                             <ItemTemplate>
                                 <tr>
                                     <td>
                                         <asp:Label ID="lblPlan" runat="server" Text='<%# Eval("TreatmentPlanName") %>' /></td>
+                                    <td>
+                                        <asp:Label ID="lblDescription" runat="server" Text='<%# Eval("MedicationNotes") %>' /></td>
                                 </tr>
                             </ItemTemplate>
                             <FooterTemplate>

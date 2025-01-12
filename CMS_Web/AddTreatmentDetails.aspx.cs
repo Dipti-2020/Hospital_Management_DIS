@@ -182,11 +182,11 @@ namespace CMS_Web
                 lblError.Text += "Please enter Treatment Charges.<br/>";
             }
 
-            if (string.IsNullOrWhiteSpace(txtMNotes.Text))
-            {
-                isValid = false;
-                lblError.Text += "Please enter further treatment.<br/>";
-            }
+            //if (string.IsNullOrWhiteSpace(txtMNotes.Text))
+            //{
+            //    isValid = false;
+            //    lblError.Text += "Please enter further treatment.<br/>";
+            //}
             //if (string.IsNullOrWhiteSpace(txtNotes.Text))
             //{
             //    isValid = false;
