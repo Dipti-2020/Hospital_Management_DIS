@@ -34,7 +34,7 @@ namespace CMS_Web
                 if (Session["SelectedPatientID"] != null)
                 {
                     string selectedPatientId = Session["SelectedPatientID"].ToString();
-                    BindPatientDetailsDropdown("", "", "", "");
+                    BindPatientDetailsDropdown("", "");
                     ddPName.SelectedValue = selectedPatientId;
                     if (ddPName.SelectedIndex > 0)
                     {
@@ -63,14 +63,15 @@ namespace CMS_Web
                 }
             }
         }
-        
-        public void BindPatientDetailsDropdown(string contactNo, string firstName, string middleName, string lastName)
+
+        public void BindPatientDetailsDropdown(string contactNo, string namePart)
         {
             DataSet ds_Details = new DataSet();
             PatientReportFileBL fileBL = new PatientReportFileBL();
             try
             {
-                ds_Details = fileBL.BindPatientDetailsBL(contactNo, firstName, middleName, lastName);
+                ds_Details = fileBL.BindPatientDetailsBL(contactNo, namePart);
+
                 ddPName.DataSource = ds_Details;
                 ddPName.DataTextField = "FullNameContact";
                 ddPName.DataValueField = "PatientID";
@@ -122,17 +123,17 @@ namespace CMS_Web
 
                 if (IsValidContactNumber(searchText))
                 {
-                    patientExists = fileBL.CheckPatientExistenceBL(searchText, null, null, null);
+                    patientExists = fileBL.CheckPatientExistenceBL(searchText, null);
                 }
-                else
-                {
-                    string[] nameParts = searchText.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-                    string firstName = nameParts.Length > 0 ? nameParts[0] : null;
-                    string middleName = nameParts.Length > 1 ? nameParts[1] : null;
-                    string lastName = nameParts.Length > 2 ? nameParts[2] : null;
-                    patientExists = fileBL.CheckPatientExistenceBL(null, firstName, middleName, lastName);
-                }
-
+                //else
+                //{
+                //    string[] nameParts = searchText.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                //    string firstName = nameParts.Length > 0 ? nameParts[0] : null;
+                //    string middleName = nameParts.Length > 1 ? nameParts[1] : null;
+                //    string lastName = nameParts.Length > 2 ? nameParts[2] : null;
+                //    patientExists = fileBL.CheckPatientExistenceBL(null, firstName, middleName, lastName);
+                //}
+                else { patientExists = fileBL.CheckPatientExistenceBL(null, searchText); }
                 if (!patientExists)
                 {
                     lblShow.Text = "Patient doesn't exist.";
@@ -146,16 +147,17 @@ namespace CMS_Web
                     ddPName.Enabled = true;
                     if (IsValidContactNumber(searchText))
                     {
-                        BindPatientDetailsDropdown(searchText, null, null, null);
+                        BindPatientDetailsDropdown(searchText, null);
                     }
-                    else
-                    {
-                        string[] nameParts = searchText.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-                        string firstName = nameParts.Length > 0 ? nameParts[0] : null;
-                        string middleName = nameParts.Length > 1 ? nameParts[1] : null;
-                        string lastName = nameParts.Length > 2 ? nameParts[2] : null;
-                        BindPatientDetailsDropdown(null, firstName, middleName, lastName);
-                    }
+                    //else
+                    //{
+                    //    string[] nameParts = searchText.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                    //    string firstName = nameParts.Length > 0 ? nameParts[0] : null;
+                    //    string middleName = nameParts.Length > 1 ? nameParts[1] : null;
+                    //    string lastName = nameParts.Length > 2 ? nameParts[2] : null;
+                    //    BindPatientDetailsDropdown(null, firstName, middleName, lastName);
+                    //}
+                    else { BindPatientDetailsDropdown(null, searchText); }
                 }
             }
             catch (Exception ex)

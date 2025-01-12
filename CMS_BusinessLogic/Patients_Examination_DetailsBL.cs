@@ -11,27 +11,28 @@ namespace CMS_BusinessLogic
 {
     public class Patients_Examination_DetailsBL
     {
-        public DataSet BindPatientDetailsBL(string contactNumber, string firstName = null, string middleName = null, string lastName = null)
+        public DataSet BindPatientDetailsBL(string contactNumber, string namePart)
         {
             DataSet dropdown = new DataSet();
-            Patient_Examination_DetailsDL fileDL = new Patient_Examination_DetailsDL();
+            Patient_Examination_DetailsDL add_Patient = new Patient_Examination_DetailsDL();
             try
             {
-                dropdown = fileDL.GetPatientByContactNumber(contactNumber, firstName, middleName, lastName);
+                dropdown = add_Patient.GetPatientByContactNumberOrNamePart(contactNumber, namePart);
             }
             catch (Exception ex)
             {
-                ex.ToString();
+                
+                throw new Exception("Error while binding patient details", ex);
             }
             return dropdown;
         }
-        public bool CheckPatientExistenceBL(string contactNumber, string firstName = null, string middleName = null, string lastName = null)
+        public bool CheckPatientExistenceBL(string contactNumber, string namePart)
         {
             bool patientExists = false;
-            Patient_Examination_DetailsDL fileDL = new Patient_Examination_DetailsDL();
+            Patient_Examination_DetailsDL add_Patient = new Patient_Examination_DetailsDL();
             try
             {
-                patientExists = fileDL.CheckPatientExistence(contactNumber, firstName, middleName, lastName);
+                patientExists = add_Patient.CheckPatientExistence(contactNumber, namePart);
             }
             catch (Exception ex)
             {
@@ -39,7 +40,6 @@ namespace CMS_BusinessLogic
             }
             return patientExists;
         }
-
         public void SavePatientExaminationDetailsBL(Patient_Examination_Details_Entity details_Entity)
         {
             Patient_Examination_DetailsDL add_Patient = new Patient_Examination_DetailsDL();

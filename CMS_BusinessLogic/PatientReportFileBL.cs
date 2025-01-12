@@ -11,50 +11,37 @@ namespace CMS_BusinessLogic
 {
     public class PatientReportFileBL
     {
-        //public DataSet BindReportTypeBL()
-        //{
-        //    DataSet dropdown = new DataSet();
-        //    PatientReportFileDL  fileDL= new PatientReportFileDL(); 
-        //    try
-        //    {
-        //        dropdown = fileDL.BindReportTypeDL();
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        ex.ToString();
-        //    }
-        //    return dropdown;
-        //}
-        public bool CheckPatientExistenceBL(string contactNumber, string firstName = null, string middleName = null, string lastName = null)
+
+        public bool CheckPatientExistenceBL(string contactNumber, string namePart)
         {
             bool patientExists = false;
-            PatientReportFileDL fileDL = new PatientReportFileDL(); 
+            PatientReportFileDL fileDL = new PatientReportFileDL();
             try
             {
-                patientExists = fileDL.CheckPatientExistence(contactNumber, firstName, middleName, lastName);
+                patientExists = fileDL.CheckPatientExistence(contactNumber, namePart);
             }
             catch (Exception ex)
             {
-                 throw new Exception("An error occurred while checking patient existence.", ex);
+                throw new Exception("An error occurred while checking patient existence.", ex);
             }
-            return patientExists; 
+            return patientExists;
         }
 
-        public DataSet BindPatientDetailsBL(string contactNumber, string firstName = null, string middleName = null, string lastName = null)
+        public DataSet BindPatientDetailsBL(string contactNumber, string namePart)
         {
             DataSet dropdown = new DataSet();
             PatientReportFileDL fileDL = new PatientReportFileDL();
             try
             {
-                dropdown = fileDL.GetPatientByContactNumber(contactNumber, firstName, middleName, lastName);
+                dropdown = fileDL.GetPatientByContactNumberOrNamePart(contactNumber, namePart);
             }
             catch (Exception ex)
             {
-                ex.ToString();
+                // Consider logging the exception message instead of just converting it to a string
+                throw new Exception("Error while binding patient details", ex);
             }
             return dropdown;
         }
-
         public DataSet GetTransactionDetailsBL(int PatientId)
         {
             PatientReportFileDL fileDL = new PatientReportFileDL();

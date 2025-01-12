@@ -36,7 +36,7 @@
                     </div>
                     <div class="col-lg-4">
                         <asp:TextBox ID="txtSearch" runat="server" CssClass="form-control textboxCss" OnTextChanged="txtSearch_TextChanged" AutoPostBack="true" Placeholder="Search Name or Contact Number" MaxLength="10" TabIndex="1"></asp:TextBox>
-                        <asp:RegularExpressionValidator ID="revNumber" runat="server" ControlToValidate="txtSearch" ErrorMessage="Please enter a valid 10-digit mobile number." ValidationExpression="^\d{10}$" Display="Dynamic" ForeColor="Red"></asp:RegularExpressionValidator>
+<%--                        <asp:RegularExpressionValidator ID="revNumber" runat="server" ControlToValidate="txtSearch" ErrorMessage="Please enter a valid 10-digit mobile number." ValidationExpression="^\d{10}$" Display="Dynamic" ForeColor="Red"></asp:RegularExpressionValidator>--%>
                     </div>
                     <%--<div class="col-lg-1">
                         <asp:Button ID="btnSearch" runat="server" Text="Search" class="form-group btnStyle" OnClick="btnSearch_Click" TabIndex="2" />

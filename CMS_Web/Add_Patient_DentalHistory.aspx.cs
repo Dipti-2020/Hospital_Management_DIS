@@ -42,43 +42,7 @@ namespace CMS_Web
                     ViewState["PatientID"] = null; 
                 }
                                                                                                                                                                                                  //string patientIdQueryString = Request.QueryString["PatientID"];
-                                                                                                                                                                                                 //if (!string.IsNullOrEmpty(patientIdQueryString) && int.TryParse(patientIdQueryString, out int patientId))
-                                                                                                                                                                                                 //{
-                                                                                                                                                                                                 //    Add_Patient_DentalHistory_BL add_Patient = new Add_Patient_DentalHistory_BL();
-
-                //    DataSet patientData = add_Patient.GetPatientNameBL(patientId);
-                //    if (patientData.Tables.Count > 0 && patientData.Tables[0].Rows.Count > 0)
-                //    {
-                //        DataRow row = patientData.Tables[0].Rows[0];
-                //        string patientName = row["PatientName"].ToString();
-                //        lblPatientInfoValue.Text = $"{patientId} - {patientName}";
-                //    }
-                //    else
-                //    {
-                //        lblPatientInfoValue.Text = $"Patient not found";
-                //    }
-                //    DataSet dataSet = add_Patient.CheckPatientAvailabilityBL(patientId);
-                //    if (dataSet.Tables.Count > 0 && dataSet.Tables[0].Rows.Count > 0)
-                //    {
-                //        ViewMedicalHistoryInfo(patientId); // Populate fields with existing data
-                //        SetFieldsReadOnly();
-                //        btnSubmit.Enabled = false; // Disable Save button
-                //        btnEdit.Enabled = true;    // Enable Edit button
-                //        btnCancel.Enabled = false;
-                //    }
-                //    else
-                //    {
-                //        btnSubmit.Text = "Save";
-                //        btnSubmit.Enabled = true;   // Enable Save button
-                //        btnEdit.Enabled = false;    // Disable Edit button
-                //        btnCancel.Enabled = true;
-                //    }
-                //}
-                //else
-                //{
-
-                //    lblPatientInfoValue.Text = "No patient ID provided.";
-                //}
+                
             }
         }
 
@@ -125,13 +89,36 @@ namespace CMS_Web
                 ClientScript.RegisterStartupScript(this.GetType(), "alert", "alert('Error: " + ex.Message + "');", true); 
             } 
         }
-        public void BindPatientDetailsDropdown(string contactNo, string firstName, string middleName, string lastName)
+        //public void BindPatientDetailsDropdown(string contactNo, string firstName, string middleName, string lastName)
+        //{
+        //    DataSet ds_Details = new DataSet();
+        //    Add_Patient_DentalHistory_BL fileBL = new Add_Patient_DentalHistory_BL();
+        //    try
+        //    {
+        //        ds_Details = fileBL.BindPatientDetailsBL(contactNo, firstName, middleName, lastName);
+
+        //        ddPName.DataSource = ds_Details;
+        //        ddPName.DataTextField = "FullNameContact";
+        //        ddPName.DataValueField = "PatientID";
+        //        ddPName.DataBind();
+        //        ddPName.Items.Insert(0, new ListItem("Select Patient Name", ""));
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        Response.Write("<script>alert('An error occurred: " + ex.Message + "');</script>");
+        //    }
+        //    finally
+        //    {
+        //        ds_Details.Dispose();
+        //    }
+        //}
+        public void BindPatientDetailsDropdown(string contactNo, string namePart)
         {
             DataSet ds_Details = new DataSet();
             Add_Patient_DentalHistory_BL fileBL = new Add_Patient_DentalHistory_BL();
             try
             {
-                ds_Details = fileBL.BindPatientDetailsBL(contactNo, firstName, middleName, lastName);
+                ds_Details = fileBL.BindPatientDetailsBL(contactNo, namePart);
 
                 ddPName.DataSource = ds_Details;
                 ddPName.DataTextField = "FullNameContact";
@@ -445,16 +432,17 @@ namespace CMS_Web
                 bool patientExists = false;
                 if (IsValidContactNumber(searchText))
                 {
-                    patientExists = fileBL.CheckPatientExistenceBL(searchText, null, null, null);
+                    patientExists = fileBL.CheckPatientExistenceBL(searchText, null);
                 }
-                else
-                {
-                    string[] nameParts = searchText.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-                    string firstName = nameParts.Length > 0 ? nameParts[0] : null;
-                    string middleName = nameParts.Length > 1 ? nameParts[1] : null;
-                    string lastName = nameParts.Length > 2 ? nameParts[2] : null;
-                    patientExists = fileBL.CheckPatientExistenceBL(null, firstName, middleName, lastName);
-                }
+                //else
+                //{
+                //    string[] nameParts = searchText.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                //    string firstName = nameParts.Length > 0 ? nameParts[0] : null;
+                //    string middleName = nameParts.Length > 1 ? nameParts[1] : null;
+                //    string lastName = nameParts.Length > 2 ? nameParts[2] : null;
+                //    patientExists = fileBL.CheckPatientExistenceBL(null, firstName, middleName, lastName);
+                //}
+                else { patientExists = fileBL.CheckPatientExistenceBL(null, searchText); }
                 if (!patientExists)
                 {
                     lblShow.Text = "Patient doesn't exist.";
@@ -469,18 +457,19 @@ namespace CMS_Web
                     ddPName.Enabled = true;
                     if (IsValidContactNumber(searchText))
                     {
-                        BindPatientDetailsDropdown(searchText, null, null, null);
+                        BindPatientDetailsDropdown(searchText, null);
                     }
 
-                    else
-                    {
-                        string[] nameParts = searchText.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-                        string firstName = nameParts.Length > 0 ? nameParts[0] : null;
-                        string middleName = nameParts.Length > 1 ? nameParts[1] : null;
-                        string lastName = nameParts.Length > 2 ? nameParts[2] : null;
-                        BindPatientDetailsDropdown(null, firstName, middleName, lastName);
-                    }
+                    //else
+                    //{
+                    //    string[] nameParts = searchText.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                    //    string firstName = nameParts.Length > 0 ? nameParts[0] : null;
+                    //    string middleName = nameParts.Length > 1 ? nameParts[1] : null;
+                    //    string lastName = nameParts.Length > 2 ? nameParts[2] : null;
+                    //    BindPatientDetailsDropdown(null, firstName, middleName, lastName);
+                    //}
                     //DisableControls();
+                    else { BindPatientDetailsDropdown(null, searchText); }
                 }
             }
             catch (Exception ex)

@@ -131,7 +131,45 @@ namespace CMS_DataLayer
         //    }
         //}
 
-        public DataSet GetPatientByContactNumber(string contactNumber, string firstName, string middleName, string lastName)
+        //public DataSet GetPatientByContactNumber(string contactNumber, string firstName, string middleName, string lastName)
+        //{
+        //    BaseRepository baserepo = new BaseRepository();
+        //    using (var connection = baserepo.GetDBConnection())
+        //    {
+        //        try
+        //        {
+        //            connection.Open();
+
+        //            // Define the stored procedure to call
+        //            MySqlCommand cmd = new MySqlCommand("Get_PatientDetails_By_ContactNo", connection);
+        //            cmd.CommandType = CommandType.StoredProcedure;
+
+        //            // Add parameters to the command with values
+        //            cmd.Parameters.AddWithValue("@p_ContactNo", string.IsNullOrEmpty(contactNumber) ? (object)DBNull.Value : contactNumber);
+        //            cmd.Parameters.AddWithValue("@p_FirstName", string.IsNullOrEmpty(firstName) ? (object)DBNull.Value : firstName);
+        //            cmd.Parameters.AddWithValue("@p_MiddleName", string.IsNullOrEmpty(middleName) ? (object)DBNull.Value : middleName);
+        //            cmd.Parameters.AddWithValue("@p_LastName", string.IsNullOrEmpty(lastName) ? (object)DBNull.Value : lastName);
+
+        //            // Create data adapter to fill the dataset
+        //            MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+        //            DataSet patient = new DataSet();
+
+        //            // Fill the dataset with the result of the query
+        //            da.Fill(patient);
+        //            return patient;
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            throw ex; // Handle or log the exception as needed
+        //        }
+        //        finally
+        //        {
+        //            // Dispose connection object
+        //            connection.Dispose();
+        //        }
+        //    }
+        //}
+        public DataSet GetPatientByContactNumberOrNamePart(string contactNumber, string namePart)
         {
             BaseRepository baserepo = new BaseRepository();
             using (var connection = baserepo.GetDBConnection())
@@ -146,9 +184,7 @@ namespace CMS_DataLayer
 
                     // Add parameters to the command with values
                     cmd.Parameters.AddWithValue("@p_ContactNo", string.IsNullOrEmpty(contactNumber) ? (object)DBNull.Value : contactNumber);
-                    cmd.Parameters.AddWithValue("@p_FirstName", string.IsNullOrEmpty(firstName) ? (object)DBNull.Value : firstName);
-                    cmd.Parameters.AddWithValue("@p_MiddleName", string.IsNullOrEmpty(middleName) ? (object)DBNull.Value : middleName);
-                    cmd.Parameters.AddWithValue("@p_LastName", string.IsNullOrEmpty(lastName) ? (object)DBNull.Value : lastName);
+                    cmd.Parameters.AddWithValue("@p_NamePart", string.IsNullOrEmpty(namePart) ? (object)DBNull.Value : namePart);
 
                     // Create data adapter to fill the dataset
                     MySqlDataAdapter da = new MySqlDataAdapter(cmd);
@@ -222,7 +258,7 @@ namespace CMS_DataLayer
         //    }
         //}
 
-        public bool CheckPatientExistence(string contactNumber, string firstName = null, string middleName = null, string lastName = null)
+        public bool CheckPatientExistence(string contactNumber, string namePart)
         {
             BaseRepository baserepo = new BaseRepository();
             using (var connection = baserepo.GetDBConnection())
@@ -234,9 +270,8 @@ namespace CMS_DataLayer
                     cmd.CommandType = CommandType.StoredProcedure;
 
                     cmd.Parameters.AddWithValue("@p_ContactNo", string.IsNullOrEmpty(contactNumber) ? DBNull.Value : (object)contactNumber);
-                    cmd.Parameters.AddWithValue("@p_FirstName", string.IsNullOrEmpty(firstName) ? DBNull.Value : (object)firstName);
-                    cmd.Parameters.AddWithValue("@p_MiddleName", string.IsNullOrEmpty(middleName) ? DBNull.Value : (object)middleName);
-                    cmd.Parameters.AddWithValue("@p_LastName", string.IsNullOrEmpty(lastName) ? DBNull.Value : (object)lastName);
+                    cmd.Parameters.AddWithValue("@p_NamePart", string.IsNullOrEmpty(namePart) ? DBNull.Value : (object)namePart);
+
                     // Execute the query and process the results
                     using (var reader = cmd.ExecuteReader())
                     {

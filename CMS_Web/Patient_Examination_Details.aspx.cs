@@ -82,13 +82,13 @@ namespace CMS_Web
                 ClientScript.RegisterStartupScript(this.GetType(), "alert", "alert('Error: " + ex.Message + "');", true);
             } 
         }
-        public void BindPatientDetailsDropdown(string contactNo, string firstName, string middleName, string lastName)
+        public void BindPatientDetailsDropdown(string contactNo, string namePart)
         {
             DataSet ds_Details = new DataSet();
-            Patients_Examination_DetailsBL fileBL = new Patients_Examination_DetailsBL();
+            Patients_Examination_DetailsBL patients = new Patients_Examination_DetailsBL();
             try
             {
-                ds_Details = fileBL.BindPatientDetailsBL(contactNo, firstName, middleName, lastName);
+                ds_Details = patients.BindPatientDetailsBL(contactNo, namePart);
 
                 ddPName.DataSource = ds_Details;
                 ddPName.DataTextField = "FullNameContact";
@@ -186,16 +186,9 @@ namespace CMS_Web
                 bool patientExists = false;
                 if (IsValidContactNumber(searchText))
                 {
-                    patientExists = fileBL.CheckPatientExistenceBL(searchText, null, null, null);
+                    patientExists = fileBL.CheckPatientExistenceBL(searchText, null);
                 }
-                else
-                {
-                    string[] nameParts = searchText.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-                    string firstName = nameParts.Length > 0 ? nameParts[0] : null;
-                    string middleName = nameParts.Length > 1 ? nameParts[1] : null;
-                    string lastName = nameParts.Length > 2 ? nameParts[2] : null;
-                    patientExists = fileBL.CheckPatientExistenceBL(null, firstName, middleName, lastName);
-                }
+                else { patientExists = fileBL.CheckPatientExistenceBL(null, searchText); }
                 if (!patientExists)
                 {
                     lblError.Text = "Patient doesn't exist.";
@@ -209,17 +202,9 @@ namespace CMS_Web
                     lblError.Visible=false;
                     if (IsValidContactNumber(searchText))
                     {
-                        BindPatientDetailsDropdown(searchText, null, null, null);
+                        BindPatientDetailsDropdown(searchText, null);
                     }
-
-                    else
-                    {
-                        string[] nameParts = searchText.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-                        string firstName = nameParts.Length > 0 ? nameParts[0] : null;
-                        string middleName = nameParts.Length > 1 ? nameParts[1] : null;
-                        string lastName = nameParts.Length > 2 ? nameParts[2] : null;
-                        BindPatientDetailsDropdown(null, firstName, middleName, lastName);
-                    }
+                    else { BindPatientDetailsDropdown(null, searchText); }
                 }
             }
             catch (Exception ex)

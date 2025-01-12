@@ -47,35 +47,23 @@ namespace CMS_BusinessLogic
                 ex.ToString();
             }
         }
-        //public DataSet GetPatientByContactNumberBL(string ContactNo)
-        //{
-        //    DataSet patient = new DataSet();
-        //    Add_AppointmentDL appointmentDL = new Add_AppointmentDL();
-        //    try
-        //    {
-        //        patient = appointmentDL.GetPatientByContactNumber(ContactNo);
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        ex.ToString();
-        //    }
-        //    return patient;
-        //}
-
-        public DataSet BindPatientDetailsBL(string contactNumber, string firstName = null, string middleName = null, string lastName = null)
+        
+        public DataSet BindPatientDetailsBL(string contactNumber, string namePart)
         {
             DataSet dropdown = new DataSet();
             Add_AppointmentDL fileDL = new Add_AppointmentDL();
             try
             {
-                dropdown = fileDL.GetPatientByContactNumber(contactNumber, firstName, middleName, lastName);
+                dropdown = fileDL.GetPatientByContactNumberOrNamePart(contactNumber, namePart);
             }
             catch (Exception ex)
             {
-                ex.ToString();
+                // Consider logging the exception message instead of just converting it to a string
+                throw new Exception("Error while binding patient details", ex);
             }
             return dropdown;
         }
+
         /// <summary>
         /// This function is used to bind the appointment dropdown
         /// Created By:Diptimayee
@@ -188,27 +176,14 @@ namespace CMS_BusinessLogic
                 throw new Exception("Error checking doctor's availability: " + ex.Message);
             }
         }
-        //public bool CheckPatientExistenceBL(string contactNumber)
-        //{
-        //    Add_AppointmentDL appointmentDL = new Add_AppointmentDL();
-        //    try
-        //    {
-        //        return appointmentDL.CheckPatientExistence(contactNumber);
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        // Log exception
-        //        throw new Exception("Error checking patient's existence: " + ex.Message);
-        //    }
-        //}
-
-        public bool CheckPatientExistenceBL(string contactNumber, string firstName = null, string middleName = null, string lastName = null)
+       
+        public bool CheckPatientExistenceBL(string contactNumber, string namePart)
         {
             bool patientExists = false;
             Add_AppointmentDL fileDL = new Add_AppointmentDL();
             try
             {
-                patientExists = fileDL.CheckPatientExistence(contactNumber, firstName, middleName, lastName);
+                patientExists = fileDL.CheckPatientExistence(contactNumber, namePart);
             }
             catch (Exception ex)
             {

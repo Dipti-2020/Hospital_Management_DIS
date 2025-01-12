@@ -11,34 +11,21 @@ namespace CMS_BusinessLogic
 {
     public class Upload_Patient_Document_BL
     {
-        //public DataSet GetPatientByContactNumberBL(string ContactNo)
-        //{
-        //    DataSet patient = new DataSet();
-        //    Upload_Patient_Document_DL upload_Patient=new Upload_Patient_Document_DL();
-        //    try
-        //    {
-        //        patient = upload_Patient.GetPatientByContactNumber(ContactNo);
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        ex.ToString();
-        //    }
-        //    return patient;
-        //}
-        public DataSet GetPatientDetailsBL(string contactNumber, string firstName = null, string middleName = null, string lastName = null)
+        public bool CheckPatientExistenceBL(string contactNumber, string namePart)
         {
-            DataSet dropdown = new DataSet();
+            bool patientExists = false;
             Upload_Patient_Document_DL upload_Patient = new Upload_Patient_Document_DL();
             try
             {
-                dropdown = upload_Patient.GetPatientByContactNumber(contactNumber, firstName, middleName, lastName);
+                patientExists = upload_Patient.CheckPatientExistence(contactNumber, namePart);
             }
             catch (Exception ex)
             {
-                ex.ToString();
+                throw new Exception("An error occurred while checking patient existence.", ex);
             }
-            return dropdown;
+            return patientExists;
         }
+       
         public void SaveMedicalHistoryBL(Upload_Patient_Documents_Entity entity)
         {
             Upload_Patient_Document_DL upload_Patient = new Upload_Patient_Document_DL();
@@ -115,47 +102,21 @@ namespace CMS_BusinessLogic
             }
             return ds;
         }
-        //public (bool exists, int? patientId) CheckPatientExistenceBL(string contactNumber)
-        //{
-        //    Upload_Patient_Document_DL upload_Patient = new Upload_Patient_Document_DL();
-        //    try
-        //    {
-        //        return upload_Patient.CheckPatientExistence(contactNumber);
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        // Log exception
-        //        throw new Exception("Error checking patient's existence: " + ex.Message);
-        //    }
-        //}
-
-        //public (bool exists, List<int> patientIds) CheckPatientExistenceBL(string contactNumber)
-        //{
-        //    Upload_Patient_Document_DL upload_Patient = new Upload_Patient_Document_DL();
-
-        //    try
-        //    {
-        //        return upload_Patient.CheckPatientExistence(contactNumber);
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        // Log the exception (you can implement logging here)
-        //        throw new Exception("Error checking patient's existence: " + ex.Message);
-        //    }
-        //}
-        public bool CheckPatientExistenceBL(string contactNumber, string firstName = null, string middleName = null, string lastName = null)
+        
+        public DataSet BindPatientDetailsBL(string contactNumber, string namePart)
         {
-            bool patientExists = false;
+            DataSet dropdown = new DataSet();
             Upload_Patient_Document_DL upload_Patient = new Upload_Patient_Document_DL();
             try
             {
-                patientExists = upload_Patient.CheckPatientExistence(contactNumber, firstName, middleName, lastName);
+                dropdown = upload_Patient.GetPatientByContactNumberOrNamePart(contactNumber, namePart);
             }
             catch (Exception ex)
             {
-                throw new Exception("An error occurred while checking patient existence.", ex);
+                // Consider logging the exception message instead of just converting it to a string
+                throw new Exception("Error while binding patient details", ex);
             }
-            return patientExists;
+            return dropdown;
         }
 
         /// <summary>

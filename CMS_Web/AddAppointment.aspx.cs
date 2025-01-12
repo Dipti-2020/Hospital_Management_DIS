@@ -417,30 +417,17 @@ namespace CMS_Web
         //    }
         //}
 
-        public void BindPatientDetailsDropdown(string contactNo, string firstName, string middleName, string lastName)
+        public void BindPatientDetailsDropdown(string contactNo, string namePart)
         {
             DataSet ds_Details = new DataSet();
             Add_Appointment_BL fileBL = new Add_Appointment_BL();
             try
             {
-                //DataTable dt = new DataTable();
-                //dt.Columns.Add("FullNameContact", typeof(string));
-                //dt.Columns.Add("PatientID", typeof(int));  // Assuming PatientID is an integer
-
-                //// Concatenate the patient name and contact number
-                //string fullNameContact = $"{firstName} {middleName} {lastName} - {contactNo}";
-
-                //// Create a new row for the DataTable
-                //DataRow row = dt.NewRow();
-                //row["FullNameContact"] = fullNameContact;
-                //row["PatientID"] = lblPatientId.Text;  // Assuming you have the PatientID already set
-                //dt.Rows.Add(row);
-
-                ds_Details = fileBL.BindPatientDetailsBL(contactNo, firstName, middleName, lastName);
+                ds_Details = fileBL.BindPatientDetailsBL(contactNo, namePart);
 
                 ddPName.DataSource = ds_Details;
-                ddPName.DataTextField = "FullNameContact";  
-                ddPName.DataValueField = "PatientID";    
+                ddPName.DataTextField = "FullNameContact";
+                ddPName.DataValueField = "PatientID";
                 ddPName.DataBind();
                 ddPName.Items.Insert(0, new ListItem("Select Patient Name", ""));
             }
@@ -453,6 +440,7 @@ namespace CMS_Web
                 ds_Details.Dispose();
             }
         }
+
         private void ClearPatientInfo()
         {
             ddPName.Items.Clear();
@@ -609,25 +597,14 @@ namespace CMS_Web
                     ddDoctor.Text= row["DoctorId"].ToString();
                     BindBranchDropdown();
                     ddBName.Text = row["BranchLocation"].ToString();
-                    //BindPatientNameDrodown(txtSearch.Text);
-                    //if (row["PatientId"] != DBNull.Value)
-                    //{
-                    //    // Ensure the dropdown list is populated before setting the value
-                    //    if (ddPName.Items.Count > 1)
-                    //    {
-                    //ddPName.SelectedValue = row["PatientId"].ToString();
-                    //    }
-                    //}
-                    BindPatientDetailsDropdown(contactNumber,firstName, middleName, lastName);
 
-                    // Set the selected value of the patient dropdown
-                    //if (row["PatientId"] != DBNull.Value)
-                    //{
+                    // BindPatientDetailsDropdown(contactNumber,firstName, middleName, lastName);
+                    string namePart = $"{firstName} {middleName} {lastName}".Trim(); 
+                    BindPatientDetailsDropdown(contactNumber, namePart);
                     ddPName.SelectedValue = row["PatientID"].ToString();
-                    //}
+                    
                     SetFieldsReadOnly(true);
-                    //txtSearch.ReadOnly = true;
-                    //btnSearch.Enabled = false;
+                    
                 }
             }
             catch (Exception ex)
@@ -771,42 +748,7 @@ namespace CMS_Web
 
         protected void txtSearch_TextChanged(object sender, EventArgs e)
         {
-            //string contactNumber = txtSearch.Text.Trim();
-
-            //if (string.IsNullOrEmpty(contactNumber))
-            //{
-            //    Response.Write("<script>alert('Please enter a contact number to search.');</script>");
-            //    return;
-            //}
-            //try
-            //{
-            //    Add_Appointment_BL appointment_BL = new Add_Appointment_BL();
-            //    bool patientExists = appointment_BL.CheckPatientExistenceBL(contactNumber);
-
-            //    if (!patientExists)
-            //    {
-
-            //        lblShow.Text = "Patient doesn't exist.";
-            //        lblShow.Visible = true;
-            //        ddPName.SelectedIndex = -1;
-            //        ddPName.Enabled = false;
-            //        DisableControls();
-
-            //    }
-            //    else
-            //    {
-            //        lblShow.Visible = false;
-            //        ddPName.Enabled = true;
-            //        DisableControls();
-            //        BindPatientNameDrodown(contactNumber);
-            //    }
-
-            //}
-
-            //catch (Exception ex)
-            //{
-            //    Response.Write("<script>alert('An error occurred: " + ex.Message + "');</script>");
-            //}
+            
 
             string searchText = txtSearch.Text.Trim();
             if (string.IsNullOrEmpty(searchText))
@@ -822,16 +764,17 @@ namespace CMS_Web
                 bool patientExists = false;
                 if (IsValidContactNumber(searchText))
                 {
-                    patientExists = fileBL.CheckPatientExistenceBL(searchText, null, null, null);
+                    patientExists = fileBL.CheckPatientExistenceBL(searchText, null);
                 }
-                else
-                {
-                    string[] nameParts = searchText.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-                    string firstName = nameParts.Length > 0 ? nameParts[0] : null;
-                    string middleName = nameParts.Length > 1 ? nameParts[1] : null;
-                    string lastName = nameParts.Length > 2 ? nameParts[2] : null;
-                    patientExists = fileBL.CheckPatientExistenceBL(null, firstName, middleName, lastName);
-                }
+                //else
+                //{
+                //    string[] nameParts = searchText.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                //    string firstName = nameParts.Length > 0 ? nameParts[0] : null;
+                //    string middleName = nameParts.Length > 1 ? nameParts[1] : null;
+                //    string lastName = nameParts.Length > 2 ? nameParts[2] : null;
+                //    patientExists = fileBL.CheckPatientExistenceBL(null, firstName, middleName, lastName);
+                //}
+                else { patientExists = fileBL.CheckPatientExistenceBL(null, searchText); }
                 if (!patientExists)
                 {
                     lblShow.Text = "Patient doesn't exist.";
@@ -846,17 +789,18 @@ namespace CMS_Web
                     ddPName.Enabled = true;
                     if (IsValidContactNumber(searchText))
                     {
-                        BindPatientDetailsDropdown(searchText, null, null, null);
+                        BindPatientDetailsDropdown(searchText, null);
                     }
 
-                    else
-                    {
-                        string[] nameParts = searchText.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-                        string firstName = nameParts.Length > 0 ? nameParts[0] : null;
-                        string middleName = nameParts.Length > 1 ? nameParts[1] : null;
-                        string lastName = nameParts.Length > 2 ? nameParts[2] : null;
-                        BindPatientDetailsDropdown(null, firstName, middleName, lastName);
-                    }
+                    //else
+                    //{
+                    //    string[] nameParts = searchText.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                    //    string firstName = nameParts.Length > 0 ? nameParts[0] : null;
+                    //    string middleName = nameParts.Length > 1 ? nameParts[1] : null;
+                    //    string lastName = nameParts.Length > 2 ? nameParts[2] : null;
+                    //    BindPatientDetailsDropdown(null, firstName, middleName, lastName);
+                    //}
+                    else { BindPatientDetailsDropdown(null, searchText); }
                     DisableControls();
                 }
             }

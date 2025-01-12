@@ -270,14 +270,14 @@ namespace CMS_Web
             lblShow.Text = "";
             
         }
-       
-        public void BindPatientDetailsDropdown(string contactNo, string firstName, string middleName, string lastName)
+
+        public void BindPatientDetailsDropdown(string contactNo, string namePart)
         {
             DataSet ds_Details = new DataSet();
-            Upload_Patient_Document_BL upload_Patient = new Upload_Patient_Document_BL();
+            Upload_Patient_Document_BL details_BL = new Upload_Patient_Document_BL();
             try
             {
-                ds_Details = upload_Patient.GetPatientDetailsBL(contactNo, firstName, middleName, lastName);
+                ds_Details = details_BL.BindPatientDetailsBL(contactNo, namePart);
 
                 ddPName.DataSource = ds_Details;
                 ddPName.DataTextField = "FullNameContact";
@@ -756,16 +756,9 @@ namespace CMS_Web
                 bool patientExists = false;
                 if (IsValidContactNumber(searchText))
                 {
-                    patientExists = fileBL.CheckPatientExistenceBL(searchText, null, null, null);
+                    patientExists = fileBL.CheckPatientExistenceBL(searchText, null);
                 }
-                else
-                {
-                    string[] nameParts = searchText.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-                    string firstName = nameParts.Length > 0 ? nameParts[0] : null;
-                    string middleName = nameParts.Length > 1 ? nameParts[1] : null;
-                    string lastName = nameParts.Length > 2 ? nameParts[2] : null;
-                    patientExists = fileBL.CheckPatientExistenceBL(null, firstName, middleName, lastName);
-                }
+                else { patientExists = fileBL.CheckPatientExistenceBL(null, searchText); }
                 if (!patientExists)
                 {
                     lblShow.Text = "Patient doesn't exist.";
@@ -778,17 +771,10 @@ namespace CMS_Web
                     ddPName.Enabled = true;
                     if (IsValidContactNumber(searchText))
                     {
-                        BindPatientDetailsDropdown(searchText, null, null, null);
+                        BindPatientDetailsDropdown(searchText, null);
                     }
 
-                    else
-                    {
-                        string[] nameParts = searchText.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-                        string firstName = nameParts.Length > 0 ? nameParts[0] : null;
-                        string middleName = nameParts.Length > 1 ? nameParts[1] : null;
-                        string lastName = nameParts.Length > 2 ? nameParts[2] : null;
-                        BindPatientDetailsDropdown(null, firstName, middleName, lastName);
-                    }
+                    else { BindPatientDetailsDropdown(null, searchText); }
                 }
             }
             catch (Exception ex)

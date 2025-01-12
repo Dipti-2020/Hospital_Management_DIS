@@ -49,42 +49,28 @@ namespace CMS_BusinessLogic
         //    }
         //    return Patient;
         //}
-        public DataSet BindPatientDetailsBL(string contactNumber, string firstName = null, string middleName = null, string lastName = null)
+        public DataSet BindPatientDetailsBL(string contactNumber, string namePart)
         {
             DataSet dropdown = new DataSet();
-            Add_Patient_DentalHistory_DL fileDL = new Add_Patient_DentalHistory_DL();
+            Add_Patient_DentalHistory_DL add_Patient = new Add_Patient_DentalHistory_DL();
             try
             {
-                dropdown = fileDL.GetPatientByContactNumber(contactNumber, firstName, middleName, lastName);
+                dropdown = add_Patient.GetPatientByContactNumberOrNamePart(contactNumber, namePart);
             }
             catch (Exception ex)
             {
-                ex.ToString();
+                // Consider logging the exception message instead of just converting it to a string
+                throw new Exception("Error while binding patient details", ex);
             }
             return dropdown;
         }
-        //public DataSet CheckPatientAvailabilityBL(int PatientID)
-        //{
-        //    DataSet Patient = new DataSet();
-        //    Add_Patient_DentalHistory_DL add_Patient = new Add_Patient_DentalHistory_DL();
-        //    try
-        //    {
-        //        Patient = add_Patient.CheckPatientAvailabilityDL(PatientID);
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        ex.ToString();
-        //    }
-        //    return Patient;
-        //}
-
-        public bool CheckPatientExistenceBL(string contactNumber, string firstName = null, string middleName = null, string lastName = null)
+        public bool CheckPatientExistenceBL(string contactNumber, string namePart)
         {
             bool patientExists = false;
-            Add_Patient_DentalHistory_DL fileDL = new Add_Patient_DentalHistory_DL();
+            Add_Patient_DentalHistory_DL add_Patient = new Add_Patient_DentalHistory_DL();
             try
             {
-                patientExists = fileDL.CheckPatientExistence(contactNumber, firstName, middleName, lastName);
+                patientExists = add_Patient.CheckPatientExistence(contactNumber, namePart);
             }
             catch (Exception ex)
             {
