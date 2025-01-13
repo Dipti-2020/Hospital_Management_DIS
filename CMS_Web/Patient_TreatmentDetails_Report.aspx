@@ -160,7 +160,15 @@
                     margin: 0;
                     font-weight: normal;
                 }
+                .lblTreatmentDescription { display: block; white-space: pre-wrap; word-wrap: break-word; padding: 5px; overflow: hidden; }
         }
+          .lblTreatmentDescription {
+        display: block;
+        white-space: pre-wrap;
+        word-wrap: break-word;
+        padding: 5px;           /* Optional: add padding for better look */
+        overflow: hidden;       /* Ensures no drag handles appear */
+    }
     </style>
     <script type="text/javascript">
         function printReceipt() {
@@ -190,6 +198,7 @@
             printWindow.document.write('.address { text-align: right; }');
             printWindow.document.write('.contact-info p, .address p { margin: 0; font-weight: normal; }');
             printWindow.document.write('.container { padding-top: 40px; margin-top: 60px; }');
+            printWindow.document.write('.lblTreatmentDescription { display: block; white-space: pre-wrap; word-wrap: break-word; padding: 5px; overflow: hidden; }');
             printWindow.document.write('</style>');
             printWindow.document.write('</head><body>');
             printWindow.document.write(printContent);
@@ -335,8 +344,11 @@
                                 <tr>
                                     <td>
                                         <asp:Label ID="lblDate" runat="server" Text='<%# Convert.ToDateTime(Eval("date")).ToString("dd-MM-yyyy") %>' /></td>
-                                    <td>
-                                        <asp:Label ID="lblTreatmentDescription" runat="server" Text='<%# Eval("treatmentDescription") %>' /></td>
+                                     <td>
+                                        <asp:Label ID="lblTreatmentDescription" CssClass="lblTreatmentDescription" runat="server" Text='<%# Eval("treatmentDescription") %>'/></td>
+                                    <%--<td>
+                                        <asp:TextBox ID="lblTreatmentDescription" runat="server" ReadOnly="true" BorderStyle="None" BackColor="Transparent" Text='<%# Eval("treatmentDescription") %>' TextMode="MultiLine" Rows="5" Columns="30"></asp:TextBox>--%>
+                                   <%-- </td>--%>
                                     <td>
                                         <asp:Label ID="lblDoctor" runat="server" Text='<%# Eval("DoctorName") %>'></asp:Label>
                                     </td>

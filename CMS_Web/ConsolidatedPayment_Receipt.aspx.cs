@@ -95,37 +95,46 @@ namespace CMS_Web
 
         private void BindTreatmentDetails(DataSet treatmentData)
         {
-            if (treatmentData != null && treatmentData.Tables.Count > 0)
+            try
             {
-                rptInvoiceDetails.DataSource = treatmentData.Tables[0];
-                rptInvoiceDetails.DataBind();
-                decimal totalAmountWithTax = 0;
+                if (treatmentData != null && treatmentData.Tables.Count > 0)
+                {
+                    rptInvoiceDetails.DataSource = treatmentData.Tables[0];
+                    rptInvoiceDetails.DataBind();
+                    decimal totalAmountWithTax = 0;
 
-                foreach (DataRow row in treatmentData.Tables[0].Rows)
-                {
-                    decimal amountWithTax = Convert.ToDecimal(row["AmountWithTax"]);
-                    totalAmountWithTax += amountWithTax;
-                }
-                lblTotalTreatmentAmount.Text = totalAmountWithTax.ToString("0.00");
-                //decimal totalPaid = Convert.ToDecimal(lblTotalPaid.Text);
-                //decimal balanceAmount = totalPaid - totalAmountWithTax;
-                //lblBalanceAmount.Text = balanceAmount.ToString("0.00");
-                decimal totalPaid;
-                if (decimal.TryParse(lblTotalPaid.Text, out totalPaid))
-                {
-                    decimal balanceAmount = totalAmountWithTax-totalPaid;
-                    lblBalanceAmount.Text = balanceAmount.ToString("0.00");
+                    foreach (DataRow row in treatmentData.Tables[0].Rows)
+                    {
+                        decimal amountWithTax = Convert.ToDecimal(row["AmountWithTax"]);
+                        totalAmountWithTax += amountWithTax;
+                    }
+                    lblTotalTreatmentAmount.Text = totalAmountWithTax.ToString("0.00");
+
+                    decimal totalPaid;
+                    if (decimal.TryParse(lblTotalPaid.Text, out totalPaid))
+                    {
+                        decimal balanceAmount = totalAmountWithTax - totalPaid;
+                        lblBalanceAmount.Text = balanceAmount.ToString("0.00");
+                    }
+                    else
+                    {
+                        lblBalanceAmount.Text = "Error in Total Paid Amount";
+                    }
                 }
                 else
                 {
-                    lblBalanceAmount.Text = "Error in Total Paid Amount";
+                    lblTotalTreatmentAmount.Text = "No treatment details found for this patient.";
                 }
             }
-            else
+            catch (Exception ex)
             {
-                lblTotalTreatmentAmount.Text = "No treatment details found for this patient.";
+                // Handle the exception as needed, such as logging the error message
+                Response.Write("<script>alert('An error occurred: " + ex.Message + "');</script>");
+                lblTotalTreatmentAmount.Text = "Error retrieving treatment details.";
+                lblBalanceAmount.Text = string.Empty;
             }
         }
+
 
         protected void btnBack_Click(object sender, EventArgs e)
         {
