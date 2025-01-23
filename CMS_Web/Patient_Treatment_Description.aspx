@@ -84,14 +84,14 @@
                             <asp:Label ID="lblGridDate" runat="server" Text='<%# Eval("date", "{0:yyyy-MM-dd}") %>'></asp:Label>
                         </ItemTemplate>
                     </asp:TemplateField>
-                    <asp:TemplateField HeaderText="Treatment Plan Name">
+                    <%--<asp:TemplateField HeaderText="Treatment Plan Name">
                         <EditItemTemplate>
                             <asp:TextBox ID="txtGridTName" runat="server" Text='<%# Bind("TreatmentPlanName") %>'></asp:TextBox>
                         </EditItemTemplate>
                         <ItemTemplate>
                             <asp:Label ID="lblGridTName" runat="server" Text='<%# Bind("TreatmentPlanName") %>'></asp:Label>
                         </ItemTemplate>
-                    </asp:TemplateField>
+                    </asp:TemplateField>--%>
                     <asp:TemplateField HeaderText="Treatment Done">
                         <EditItemTemplate>
                             <asp:TextBox ID="txtGridTDesc" runat="server" Text='<%# Bind("treatmentDescription") %>' TextMode="MultiLine" Rows="4" Columns="50"></asp:TextBox>

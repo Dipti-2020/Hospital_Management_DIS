@@ -39,37 +39,46 @@ namespace CMS_Web
         }
         private void LoadPatientInformation(int patientId)
         {
-            Patient_TreatementDetails_ReportBL details_ReportBL=new Patient_TreatementDetails_ReportBL();
-            DataSet ds = details_ReportBL.GetPatientDetailsBL(patientId);
-            if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
+            try
             {
-                DataTable patientInfo = ds.Tables[0];
-                if (patientInfo.Rows.Count > 0)
+                Patient_TreatementDetails_ReportBL details_ReportBL = new Patient_TreatementDetails_ReportBL();
+                DataSet ds = details_ReportBL.GetPatientDetailsBL(patientId);
+
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
                 {
-                    DataRow row = patientInfo.Rows[0];
-                    lblPnameValue.Text = row["PatientName"] != DBNull.Value ? row["PatientName"].ToString() : "N/A";
-                    string age = row["Age"] != DBNull.Value ? row["Age"].ToString() : "N/A";
-                    string sex = row["Sex"] != DBNull.Value ? row["Sex"].ToString() : "N/A";
-                    lblAgeValue.Text = $"{age}/{sex}";
-                    lblOccupationValue.Text = row["Occupation"] != DBNull.Value ? row["Occupation"].ToString() : "N/A";
-                    lblMaritalValue.Text = row["MaritalStatus"] != DBNull.Value ? row["MaritalStatus"].ToString() : "N/A";
-                    lblAddressValue.Text = row["Address"] != DBNull.Value ? row["Address"].ToString() : "N/A";
-                    lblPhoneNumberValue.Text = row["PhoneNumber"] != DBNull.Value ? row["PhoneNumber"].ToString() : "N/A";
-                    lblEmailValue.Text = row["Email"] != DBNull.Value ? row["Email"].ToString() : "N/A";
-                }
-                else
-                {
-                    lblPnameValue.Text = "No record found.";
-                    lblAgeValue.Text = "N/A";
-                    lblMaritalValue.Text = "N/A";
-                    lblOccupationValue.Text = "N/A";
-                    lblAddressValue.Text = "N/A";
-                    lblPhoneNumberValue.Text = "N/A";
-                    lblEmailValue.Text = "N/A";
+                    DataTable patientInfo = ds.Tables[0];
+                    if (patientInfo.Rows.Count > 0)
+                    {
+                        DataRow row = patientInfo.Rows[0];
+                        lblPnameValue.Text = row["PatientName"] != DBNull.Value ? row["PatientName"].ToString() : "N/A";
+                        string age = row["Age"] != DBNull.Value ? row["Age"].ToString() : "N/A";
+                        string sex = row["Sex"] != DBNull.Value ? row["Sex"].ToString() : "N/A";
+                        lblAgeValue.Text = $"{age}/{sex}";
+                        lblOccupationValue.Text = row["Occupation"] != DBNull.Value ? row["Occupation"].ToString() : "N/A";
+                        lblMaritalValue.Text = row["MaritalStatus"] != DBNull.Value ? row["MaritalStatus"].ToString() : "N/A";
+                        lblAddressValue.Text = row["Address"] != DBNull.Value ? row["Address"].ToString() : "N/A";
+                        lblPhoneNumberValue.Text = row["PhoneNumber"] != DBNull.Value ? row["PhoneNumber"].ToString() : "N/A";
+                        lblEmailValue.Text = row["Email"] != DBNull.Value ? row["Email"].ToString() : "N/A";
+                    }
+                    else
+                    {
+                        lblPnameValue.Text = "No record found.";
+                        lblAgeValue.Text = "N/A";
+                        lblMaritalValue.Text = "N/A";
+                        lblOccupationValue.Text = "N/A";
+                        lblAddressValue.Text = "N/A";
+                        lblPhoneNumberValue.Text = "N/A";
+                        lblEmailValue.Text = "N/A";
+                    }
                 }
             }
-
+            catch (Exception ex)
+            {
+                // Handle the exception by displaying an error message or logging the error
+                Response.Write("<script>alert('An error occurred: " + ex.Message + "');</script>");
+            }
         }
+
         private void LoadTreatmentPlan(int patientId)
         {
             try
