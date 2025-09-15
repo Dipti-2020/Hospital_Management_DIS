@@ -270,101 +270,7 @@ namespace CMS_Web
                 ds_cities.Dispose();
             }
         }
-        /// <summary>
-        /// This function is used to edit the row
-        /// Created By:Diptimayee
-        /// Created On:23/07/2024
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        //protected void ClinicGridView_RowEditing(object sender, GridViewEditEventArgs e)
-        //{
-        //    try
-        //    {
-        //        ClinicGridView.EditIndex = e.NewEditIndex;
-        //        ShowGridViewDetails();
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        ex.ToString();
-        //    }
-        //}
-        /// <summary>
-        /// This function is used to cancel the edit row
-        /// Created By:Diptimayee
-        /// Created On:23/07/2024
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        //protected void ClinicGridView_RowCancelingEdit(object sender, GridViewCancelEditEventArgs e)
-        //{
-        //    try
-        //    {
-        //        ClinicGridView.EditIndex = -1;
-        //        ShowGridViewDetails();
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        ex.ToString();
-        //    }
-        //}
-        /// <summary>
-        /// This function is used to update the grid view details
-        /// Created By:Diptimayee
-        /// Created On:23/07/2024
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        //protected void ClinicGridView_RowUpdating(object sender, GridViewUpdateEventArgs e)
-        //{
-        //    Add_Clinic_BL clinic_BL = new Add_Clinic_BL();
-        //    Add_Clinic_Entity entity = new Add_Clinic_Entity();
-        //    try
-        //    {
-        //        int rowIndex = e.RowIndex;
-        //        entity.ClinicID = Convert.ToInt32(ClinicGridView.DataKeys[rowIndex].Value);
-        //        entity.ClinicName = ((TextBox)ClinicGridView.Rows[rowIndex].FindControl("txtGridClinic")).Text;
-        //        entity.ContactNo = ((TextBox)ClinicGridView.Rows[rowIndex].FindControl("txtGridNumber")).Text;
-        //        entity.Address = ((TextBox)ClinicGridView.Rows[rowIndex].FindControl("txtGridAddress")).Text;
-        //        entity.UpdatedDate = DateTime.Now;
-        //        clinic_BL.UpdateClinicDetailsBL(entity);
-
-        //        ClinicGridView.EditIndex = -1;
-        //        ShowGridViewDetails();
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        ex.ToString();
-        //    }
-        //    finally
-        //    {
-        //    }
-        //}
-        /// <summary>
-        /// This function is used to delete the row
-        /// Created By:Diptimayee
-        /// Created On:23/07/2024
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        //protected void ClinicGridView_RowDeleting(object sender, GridViewDeleteEventArgs e)
-        //{
-        //    Add_Clinic_BL clinic_BL = new Add_Clinic_BL();
-        //    try
-        //    {
-        //        int rowIndex = e.RowIndex;
-        //        int id = Convert.ToInt32(ClinicGridView.DataKeys[rowIndex].Value);
-        //        clinic_BL.DeleteClinicDetailsBL(id);
-        //        ShowGridViewDetails();
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        ex.ToString();
-        //    }
-        //    finally
-        //    {
-        //    }
-        //}
+      
         /// <summary>
         /// This function is used to show the grid view
         /// Created By:Diptimayee
@@ -457,28 +363,6 @@ namespace CMS_Web
             ddState.Enabled = !isReadOnly;
             ddCity.Enabled = !isReadOnly;
         }
-        //private void PopulateFieldsForEditing(int PaymentId)
-        //{
-        //    Add_PaymentBL paymentBL = new Add_PaymentBL();
-        //    DataSet ds = paymentBL.ViewPaymentDetailsBL(PaymentId);
-        //    if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
-        //    {
-        //        DataRow row = ds.Tables[0].Rows[0];
-        //        txtTreatment.Text = row["TreatmentDetailsID"].ToString();
-        //        txtTransactionNo.Text = row["TransactionNumber"].ToString();
-        //        txtDate.Text = Convert.ToDateTime(row["PaymentDate"]).ToString("yyyy-MM-dd");
-        //        txtRemarks.Text = row["Remarks"].ToString();
-        //        txtInstallmentAmount.Text = row["AmountPaid"].ToString();
-
-        //        BindPaymentMethodDropdown();
-        //        BindInstallmentPlanDropdown();
-
-        //        ddPType.SelectedValue = row["PaymentType"].ToString();
-        //        ddPlanName.SelectedValue = row["InstallmentPlanID"].ToString();
-        //        ddPMethod.SelectedValue = row["PaymentMethodID"].ToString();
-
-        //        SetFieldsReadOnly(false);
-        //    }
-        //}
+       
     }
 }

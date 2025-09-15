@@ -77,8 +77,9 @@
                 AutoGenerateColumns="False" Width="100%" OnRowDeleting="TreatmentDescGridView_RowDeleting" OnRowCommand="TreatmentDescGridView_RowCommand" OnRowDataBound="TreatmentDescGridView_RowDataBound">
                 <Columns>
                     <asp:TemplateField HeaderText="Date">
+                         <ItemStyle Width="15%" />
                         <EditItemTemplate>
-                            <asp:TextBox ID="txtGridDate" runat="server" Text='<%# Eval("date", "{0:yyyy-MM-dd}") %>'></asp:TextBox>
+                                                      <asp:TextBox ID="txtGridDate" runat="server" Text='<%# Eval("date", "{0:yyyy-MM-dd}") %>'></asp:TextBox>
                         </EditItemTemplate>
                         <ItemTemplate>
                             <asp:Label ID="lblGridDate" runat="server" Text='<%# Eval("date", "{0:yyyy-MM-dd}") %>'></asp:Label>
@@ -93,6 +94,8 @@
                         </ItemTemplate>
                     </asp:TemplateField>--%>
                     <asp:TemplateField HeaderText="Treatment Done">
+                         <ItemStyle Width="70%" />
+                <ControlStyle Width="100%" />
                         <EditItemTemplate>
                             <asp:TextBox ID="txtGridTDesc" runat="server" Text='<%# Bind("treatmentDescription") %>' TextMode="MultiLine" Rows="4" Columns="50"></asp:TextBox>
 
@@ -103,6 +106,7 @@
                     </asp:TemplateField>
 
                     <asp:TemplateField HeaderText="Status">
+                         <ItemStyle Width="15%" />
                         <EditItemTemplate>
                             <%--<asp:LinkButton ID="btnUpdate" runat="server" CommandName="Update">Update</asp:LinkButton>
                             &nbsp;|&nbsp;<asp:LinkButton ID="btnCan" runat="server" CommandName="cancel">Cancel</asp:LinkButton>--%>

@@ -26,135 +26,111 @@
     </script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
-    <div class="container p-3">
-        <div class="row">
-            <asp:Label ID="lblClinic" runat="server" Text="ADD CLINIC" CssClass="HeadingLabel"></asp:Label>
-            <div class="card p-3 border-0">
-                <div class="row mb-2">
-                    <div class="col-lg-6">
-                        <asp:Label ID="lblClinicInfo" runat="server" Text="Clinic Information" CssClass="sub-heading"></asp:Label>
-                    </div>
-                </div>
-                <div class="row mb-2">
-                    <div class="col-lg-2">
-                        <asp:Label ID="lblCName" runat="server" Text="Clinic Name:<span style='color:red'>*</span>"></asp:Label>
-                    </div>
-                    <div class="col-lg-4">
-                        <asp:TextBox ID="txtCName" runat="server" CssClass="form-control textboxCss"></asp:TextBox>
-                    </div>
-                    <div class="col-lg-2">
-                        <asp:Label ID="lblNumber" runat="server" Text="Contact No:<span style='color:red'>*</span>"></asp:Label>
-                    </div>
-                    <div class="col-lg-4">
-                        <asp:TextBox ID="txtNumber" runat="server" TextMode="Number" CssClass="form-control textboxCss" MaxLength="10"></asp:TextBox>
-                        <asp:RegularExpressionValidator ID="revNumber" runat="server" ControlToValidate="txtNumber" ErrorMessage="Please enter a valid 10-digit mobile number." ValidationExpression="^\d{10}$" Display="Dynamic" ForeColor="Red"></asp:RegularExpressionValidator>
-                    </div>
-                </div>
-                <div class="row mb-2">
-                    <div class="col-lg-2">
-                        <asp:Label ID="lblBranchName" runat="server" Text="Branch Location:<span style='color:red'>*</span>"></asp:Label>
-                    </div>
-                    <div class="col-lg-4">
-                        <asp:TextBox ID="txtBranchName" runat="server" CssClass="form-control textboxCss" ></asp:TextBox>
-                    </div>
-                    <div class="col-lg-2">
-                        <asp:Label ID="lblCountry" runat="server" Text="Country:<span style='color:red'>*</span>"></asp:Label>
-                    </div>
-                    <div class="col-lg-4">
-                       <asp:DropDownList ID="ddCountry" runat="server" data-toggle="dropdown" CssClass="form-select ddStyle" AutoPostBack="true" OnSelectedIndexChanged="ddCountry_SelectedIndexChanged1"></asp:DropDownList>
-                    </div>
+    <!-- Page Title -->
+    <h3 class="mb-4 text-center text-primary fw-semibold border-bottom pb-2">
+    <i class="fas fa-plus-circle me-2 text-success"></i>Add Clinic
+</h3>
 
-                </div>
-                <div class="row mb-2">
 
-                    <div class="col-lg-2">
-                        <asp:Label ID="lblState" runat="server" Text="State:<span style='color:red'>*</span>"></asp:Label>
-                    </div>
-                    <div class="col-lg-4">
-                        <asp:DropDownList ID="ddState" runat="server" data-toggle="dropdown" CssClass="form-select ddStyle" AutoPostBack="true" OnSelectedIndexChanged="ddState_SelectedIndexChanged"></asp:DropDownList>
-                    </div>
-                    <div class="col-lg-2">
-                        <asp:Label ID="lblCity" runat="server" Text="City:<span style='color:red'>*</span>"></asp:Label>
-                    </div>
-                    <div class="col-lg-4">
-                        <asp:DropDownList ID="ddCity" runat="server" data-toggle="dropdown" CssClass="form-select ddStyle"></asp:DropDownList>
-                    </div>
+    <!-- Form Card -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Clinic Title<span class="text-danger">*</span></label>
+                    <asp:TextBox ID="txtCName" runat="server" CssClass="form-control" />
                 </div>
-                <div class="row mb-2 align-items-end justify-content-end">
-                    <div class="col-lg-2 d-flex align-items-start">
-                        <asp:Label ID="lblAddress" runat="server" Text="Address:"></asp:Label>
-                    </div>
-                    <div class="col-lg-4">
-                        <asp:TextBox ID="txtAddress" runat="server" CssClass="form-control textboxCss" TextMode="MultiLine" Rows="5" Columns="30" Height="51px"></asp:TextBox>
-                    </div>
-                    <div class="col-lg text-end">
-                        <asp:Label ID="lblError" runat="server" ForeColor="Red" Visible="False"></asp:Label>
-                        <asp:Button ID="btnSubmit" runat="server" Text="Save" class="form-group btnStyle" BorderColor="#028E8E" Width="85px" OnClick="btnSubmit_Click" OnClientClick="return confirmAction('save');" />
-                        &nbsp;&nbsp;
-                        <asp:Button ID="btnCancel" runat="server" Text="Cancel" class="form-group btnStyle" BorderColor="#028E8E" Width="90px" OnClick="btnCancel_Click" OnClientClick="return confirmAction('cancel');" />
-                    </div>
+                <div class="col-md-6">
+    <label class="form-label">Clinic Branch<span class="text-danger">*</span></label>
+    <asp:TextBox ID="txtBranchName" runat="server" CssClass="form-control" />
+</div>
+                              
+
+                <div class="col-md-6">
+                   <label class="form-label">Select Country<span class="text-danger">*</span></label>
+                    <asp:DropDownList ID="ddCountry" runat="server" CssClass="form-select"
+                        AutoPostBack="true" OnSelectedIndexChanged="ddCountry_SelectedIndexChanged1">
+                    </asp:DropDownList>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">State<span class="text-danger">*</span></label>
+                    <asp:DropDownList ID="ddState" runat="server" CssClass="form-select"
+                        AutoPostBack="true" OnSelectedIndexChanged="ddState_SelectedIndexChanged">
+                    </asp:DropDownList>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">City<span class="text-danger">*</span></label>
+                    <asp:DropDownList ID="ddCity" runat="server" CssClass="form-select"></asp:DropDownList>
+                </div>
+                 <div class="col-md-6">
+     <label class="form-label">Phone Number<span class="text-danger">*</span></label>
+     <asp:TextBox ID="txtNumber" runat="server" CssClass="form-control" MaxLength="10" TextMode="Number" />
+     <asp:RegularExpressionValidator ID="revNumber" runat="server"
+         ControlToValidate="txtNumber"
+         ErrorMessage="Enter a valid 10-digit mobile number."
+         ValidationExpression="^\d{10}$"
+         Display="Dynamic"
+         ForeColor="Red" />
+ </div>
+                <div class="col-md-6">
+                    <label class="form-label">Address</label>
+                    <asp:TextBox ID="txtAddress" runat="server" CssClass="form-control" TextMode="MultiLine" Rows="3" />
+                </div>
+
+                <div class="col-md-12 text-end pt-3">
+                    <asp:Label ID="lblError" runat="server" ForeColor="Red" Visible="false" />
+                    <asp:Button ID="btnSubmit" runat="server" Text="Save"
+                        CssClass="btn btn-success me-2"
+                        OnClick="btnSubmit_Click"
+                        OnClientClick="return confirmAction('save');" />
+                    <asp:Button ID="btnCancel" runat="server" Text="Cancel"
+                        CssClass="btn btn-secondary"
+                        OnClick="btnCancel_Click"
+                        OnClientClick="return confirmAction('cancel');" />
                 </div>
             </div>
         </div>
-        <div class="row overflow-auto">
-            <asp:Label ID="lblGridView" runat="server" Text="VIEW DETAILS" CssClass="HeadingLabel"></asp:Label>
-            <asp:GridView ID="ClinicGridView" runat="server" CssClass=" gridStyle p-5 table table-bordered table-striped table-hover" DataKeyNames="ClinicID"
-                 AutoGenerateColumns="False" OnRowCommand="ClinicGridView_RowCommand" Width="100%">
-                <Columns>
-                    <asp:TemplateField HeaderText="Clinic Name">
-                        <EditItemTemplate>
-                            <asp:TextBox ID="txtGridClinic" runat="server" Text='<%# Bind("ClinicName") %>'></asp:TextBox>
-                        </EditItemTemplate>
-                        <ItemTemplate>
-                            <asp:Label ID="lblGridClinic" runat="server" Text='<%# Bind("ClinicName") %>'></asp:Label>
-                        </ItemTemplate>
-                    </asp:TemplateField>
-                    <asp:TemplateField HeaderText="Contact Number">
-                        <EditItemTemplate>
-                            <asp:TextBox ID="txtGridNumber" runat="server" Text='<%# Bind("ContactNumber") %>'></asp:TextBox>
-                        <asp:RegularExpressionValidator ID="revGridNumber" runat="server" ControlToValidate="txtGridNumber" ErrorMessage="Please enter a valid 10-digit mobile number." ValidationExpression="^\d{10}$" Display="Dynamic" ForeColor="Red"></asp:RegularExpressionValidator>
-
-                        </EditItemTemplate>
-                        <ItemTemplate>
-                            <asp:Label ID="lblGridNumber" runat="server" Text='<%# Bind("ContactNumber") %>'></asp:Label>
-                        </ItemTemplate>
-                    </asp:TemplateField>
-                    <asp:TemplateField HeaderText="Branch Location">
-                        <EditItemTemplate>
-                            <asp:TextBox ID="txtGridBLoc" runat="server" Text='<%# Bind("BranchLocation") %>'></asp:TextBox>
-                        </EditItemTemplate>
-                        <ItemTemplate>
-                            <asp:Label ID="lblGridBLoc" runat="server" Text='<%# Bind("BranchLocation") %>'></asp:Label>
-                        </ItemTemplate>
-                        <ItemStyle HorizontalAlign="Center" />
-                    </asp:TemplateField>
-                    <asp:TemplateField HeaderText="Address">
-                        <EditItemTemplate>
-                            <asp:TextBox ID="txtGridAddress" runat="server" Text='<%# Bind("Address") %>'></asp:TextBox>
-                        </EditItemTemplate>
-                        <ItemTemplate>
-                            <asp:Label ID="lblGridAddress" runat="server" Text='<%# Bind("Address") %>'></asp:Label>
-                        </ItemTemplate>
-                        <ItemStyle HorizontalAlign="Center" />
-                    </asp:TemplateField>
-                    <asp:TemplateField HeaderText="Status">
-                        <EditItemTemplate>
-                           <%-- <asp:LinkButton ID="btnUpdate" runat="server" CommandName="Update">Update</asp:LinkButton>
-                            &nbsp;|&nbsp;<asp:LinkButton ID="btnCan" runat="server" CommandName="cancel">Cancel</asp:LinkButton>--%>
-                        </EditItemTemplate>
-                        <ItemTemplate>
-                            <asp:LinkButton ID="btnView" runat="server" CommandName="View" CommandArgument='<%# Eval("ClinicID") %>'>View</asp:LinkButton>
-                            &nbsp;|&nbsp;
-                            <asp:LinkButton ID="btnEdit" runat="server" CommandName="EditInfo" CommandArgument='<%# Eval("ClinicID") %>'>Edit</asp:LinkButton>
-                           
-                    
-                        </ItemTemplate>
-                        <ItemStyle HorizontalAlign="Center" />
-                    </asp:TemplateField>
-                </Columns>
-                <HeaderStyle BackColor="#CCCCCC" />
-
-            </asp:GridView>
-        </div>
     </div>
+
+    <!-- Grid View -->
+    <div class="card shadow-sm border-0 mb-4">
+    <div class="card-header bg-gradient bg-primary text-white fw-semibold">
+        <i class="fas fa-clinic-medical me-2"></i>Registered Clinic Branches
+    </div>
+    <div class="card-body">
+        <asp:GridView ID="ClinicGridView" runat="server" CssClass="table table-hover align-middle"
+            AutoGenerateColumns="False"
+            DataKeyNames="ClinicID"
+            OnRowCommand="ClinicGridView_RowCommand">
+            <Columns>
+                <asp:BoundField DataField="ClinicName" HeaderText="Clinic Title" />
+
+                <asp:BoundField DataField="ContactNumber" HeaderText="Phone Number" />
+                <asp:BoundField DataField="Address" HeaderText="Address" />
+
+                <asp:TemplateField HeaderText="Manage">
+                    <ItemTemplate>
+                        <div class="d-flex justify-content-center gap-2">
+                            <asp:LinkButton ID="btnView" runat="server" CssClass="btn btn-sm btn-info text-white" CommandName="View" CommandArgument='<%# Eval("ClinicID") %>' ToolTip="View">
+                                <i class="fas fa-eye"></i>
+                            </asp:LinkButton>
+                            <asp:LinkButton ID="btnEdit" runat="server" CssClass="btn btn-sm btn-warning text-dark" CommandName="EditInfo" CommandArgument='<%# Eval("ClinicID") %>' ToolTip="Edit">
+                                <i class="fas fa-edit"></i>
+                            </asp:LinkButton>
+                            <asp:LinkButton ID="btnDelete" runat="server" CssClass="btn btn-sm btn-danger" CommandName="DeleteInfo" CommandArgument='<%# Eval("ClinicID") %>' ToolTip="Delete" OnClientClick="return confirm('Are you sure you want to delete this clinic?');">
+                                <i class="fas fa-trash-alt"></i>
+                            </asp:LinkButton>
+                        </div>
+                    </ItemTemplate>
+                </asp:TemplateField>
+            </Columns>
+
+            <HeaderStyle CssClass="table-light text-primary text-uppercase" />
+            <RowStyle CssClass="align-middle" />
+        </asp:GridView>
+    </div>
+</div>
+
 </asp:Content>

@@ -50,7 +50,7 @@ namespace CMS_DataLayer
                     connection.Open();
                     MySqlCommand cmd = new MySqlCommand("Get_AppointmentDetails_By_Date", connection);
                     cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.Parameters.AddWithValue("p_appointmentDate", AppointmentDate);
+                    cmd.Parameters.AddWithValue("p_date", AppointmentDate);
                     MySqlDataAdapter da = new MySqlDataAdapter(cmd);
                     DataSet patient = new DataSet();
                     da.Fill(patient);

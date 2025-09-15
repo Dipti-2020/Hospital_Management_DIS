@@ -184,6 +184,8 @@
     <Content Include="AddTreatmentPlan.aspx" />
     <Content Include="ConsolidatedPayment_Receipt.aspx" />
     <Content Include="Images\calendar-icon.png" />
+    <Content Include="Images\hos.jpg" />
+    <Content Include="Images\medical.jpg" />
     <Content Include="PatientReportFile.aspx" />
     <Content Include="Patient_Examination_Details.aspx" />
     <Content Include="Patient_Report_Details.aspx" />
@@ -275,6 +277,7 @@
       <DependentUpon>PatientDataSet.xsd</DependentUpon>
     </Content>
     <Content Include="dbScript\cms_script.zip" />
+    <Content Include="Images\Hospital background.webp" />
     <None Include="PatientDataSet.xsd">
       <SubType>Designer</SubType>
       <Generator>MSDataSetGenerator</Generator>

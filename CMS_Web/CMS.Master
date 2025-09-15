@@ -1,156 +1,184 @@
 ﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="CMS.master.cs" Inherits="CMS_Web.CMS" %>
-
 <!DOCTYPE html>
-
 <html>
 <head runat="server">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CMS</title>
+    <!-- Bootstrap & Fonts -->
     <link href="../Content/bootstrap.min.css" rel="stylesheet" />
-
     <link href="../Content/all.css" rel="stylesheet" />
     <link href="../Css/MasterCSS.css" rel="stylesheet" />
-    <link href="../Content/fontawesome.min.css" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400&display=swap" rel="stylesheet">
-    <link href="https://cdn.datatables.net/1.10.20/css/jquery.dataTables.css" rel="stylesheet" type="text/css" />
-    <asp:ContentPlaceHolder ID="head" runat="server">
-    </asp:ContentPlaceHolder>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f7f9fc;
+            margin: 0;
+        }
+        header {
+            background: linear-gradient(135deg, #0077b6, #00b4d8);
+            color: #fff;
+            padding: 0.8rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+        }
+        header img {
+            height: 50px;
+        }
+        .user-name {
+            font-weight: 600;
+            color: #fff;
+        }
+       .sidebar {
+    background: #023e8a;
+    min-height: 100vh;
+    color: #fff;
+    padding-top: 1rem;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.2);
+}
+
+.sidebar .nav-link {
+    color: #d9e9ff;
+    display: flex;
+    align-items: center;
+    padding: 8px 15px;
+    font-size: 0.95rem;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.sidebar .nav-link:hover {
+    background: #0077b6;
+    color: #fff;
+}
+
+/* General sidebar icon styling */
+.sidebar .nav-link i {
+    margin-right: 8px;
+    font-size: 1.1rem;
+    width: 20px;
+    text-align: center;
+}
+
+/* Colorful icons */
+.sidebar .fa-user-circle { color: #ff6b6b; }     /* red */
+.sidebar .fa-hospital { color: #4cc9f0; }       /* light blue */
+.sidebar .fa-user-md { color: #3a86ff; }        /* blue */
+.sidebar .fa-procedures { color: #ffb703; }     /* orange */
+.sidebar .fa-notes-medical { color: #8338ec; }  /* purple */
+.sidebar .fa-stethoscope { color: #2a9d8f; }    /* teal green */
+.sidebar .fa-pills { color: #d00000; }          /* dark red */
+.sidebar .fa-calendar-check { color: #06d6a0; } /* green */
+.sidebar .fa-file-upload { color: #ff9e00; }    /* amber */
+.sidebar .fa-file-medical-alt { color: #7209b7; } /* violet */
+
+
+.sidebar .nav-link.fw-bold {
+    color: #90e0ef !important;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+}
+
+        .content-area {
+            padding: 1.5rem;
+        }
+        footer {
+            background: #023e8a;
+            color: #fff;
+            text-align: center;
+            padding: 0.8rem;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+            box-shadow: 0 -2px 6px rgba(0,0,0,0.1);
+        }
+        .logo img {
+    max-width: 100px;
+    height: auto;
+    object-fit: contain;
+}
+
+
+    </style>
 </head>
 <body>
     <form id="form1" runat="server">
+        <!-- Header -->
         <header>
-            <img src="Images/LogoofAura.png" />
-            <div class="header-icon">
-                <%--<i class="fas fa-user me-0"></i>--%>
-                <asp:Label ID="lblname" runat="server" Text=""></asp:Label>
-            </div>
-            <%--<div class="header-container">
-                <asp:Image ID="UserImage" runat="server" CssClass="user-image" />
-            </div>--%>
-
-            <nav class="navbar navbar-expand-lg navbar-light">
-                <div class="container-fluid justify-content-end">
-                    <div class="profile-section d-flex align-items-center">
-                        <asp:Image ID="UserImage" runat="server" CssClass="header-container user-image" />
-                        <span id="UserName" runat="server" class="user-name ms-2">Welcome, User</span>
-                        <div class="dropdown ms-1">
-                            <a href="#" class="dropdown-toggle text-decoration-none" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                <%-- <i class="fas fa-caret-down text-dark"></i>--%>
-                            </a>
-                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
-                                <li><a class="dropdown-item" href="MyProfile.aspx">My Profile</a></li>
-                                <li>
-                                    <hr class="dropdown-divider">
-                                </li>
-                                <li><a class="dropdown-item" href="Login.aspx">Logout</a></li>
-                            </ul>
-                        </div>
-                    </div>
+            <div class="logo d-flex align-items-center">
+            <img src="Images/medical.jpg" alt="Logo" />
+                <span class="logo-text ms-2 text-white fw-bold">Medical Care</span>
                 </div>
-            </nav>
-
+            <div class="d-flex align-items-center">
+                <asp:Image ID="UserImage" runat="server" CssClass="rounded-circle" Style="height:40px;width:40px;" />
+                <span id="UserName" runat="server" class="user-name ms-2">Welcome, User</span>
+                <div class="dropdown ms-3">
+                    <a href="#" class="text-white text-decoration-none dropdown-toggle" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false"></a>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                        <li><a class="dropdown-item" href="MyProfile.aspx">My Profile</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="Login.aspx">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
         </header>
+
         <div class="container-fluid">
-            <div class="row w-100">
-                <div class="left_part col-2 d-flex flex-column justify-content-between">
-                                   <div>
-                        <ul class="nav nav-pills flex-column pt-5 mt-sm-0" id="menu">
-                            <li class="nav-item">
-                                <a href="#sidemenu" class="nav-link text-center text-sm-start" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="sidemenu">
-                                    <i class="fas fa-tachometer-alt"></i>
-                                    <span class="ms-3 d-none d-sm-inline">My Dashboard</span>
-                                    <i class="fa fa-caret-down"></i>
-                                </a>
-                                <ul class="nav collapse ms-1 flex-column" id="sidemenu" data-bs-parent="#menu">
-                                    <li class="nav-item">
-                                        <a class="nav-link ms-4 py-0" href="MyProfile.aspx">- My Profile</a>
-                                    </li>
-                                </ul>
-                            </li>
+            <div class="row">
+                <!-- Sidebar -->
+              <nav class="sidebar col-md-2 d-none d-md-block">
+    <ul class="nav flex-column" id="menu">
+        <!-- Dashboard -->
+        <li class="nav-item">
+            <span class="nav-link fw-bold text-uppercase small text-muted">Dashboard</span>
+            <a class="nav-link ms-2" href="MyProfile.aspx">
+                <i class="fas fa-user-circle"></i> My Profile
+            </a>
+        </li>
 
-                            <li class="nav-item">
-                                <a href="#smenu" data-bs-toggle="collapse" class="nav-link text-center text-sm-start" role="button" aria-expanded="false" aria-controls="smenu">
-                                    <i class="fas fa-clinic-medical"></i>
-                                    <span class="ms-3 d-none d-sm-inline">Clinic Management</span>
-                                    <i class="fa fa-caret-down"></i>
-                                </a>
-                                <ul class="nav collapse ms-1 flex-column" id="smenu" data-bs-parent="#menu">
-                                    <li class="nav-item">
-                                        <a class="nav-link ms-4 py-0" href="AddClinic.aspx">- Add/View Clinic</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link ms-4 py-0" href="AddDentist.aspx">- Add/View Doctor</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link ms-4 py-0" href="AddPatients.aspx">- Add/View Patients</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link ms-4 py-0" href="Add_Patient_DentalHistory.aspx">- Add Patients History</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link ms-4 py-0" href="Patient_Examination_Details.aspx">- Add Examination Info</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link ms-4 py-0" href="AddTreatmentPlan.aspx">- Add Treatment Plan</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link ms-4 py-0" href="AddAppointment.aspx">- Add/View Appointment</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link ms-4 py-0" href="Upload_Patient_Documents.aspx">- Upload/View Document</a>
-                                    </li>
+        <!-- Clinic Management -->
+        <li class="nav-item mt-3">
+    <span class="nav-link fw-bold text-uppercase small text-muted">Clinic Management</span>
+    <a class="nav-link ms-2" href="AddClinic.aspx"><i class="fas fa-hospital"></i> Clinics</a>
+    <a class="nav-link ms-2" href="AddDentist.aspx"><i class="fas fa-user-md"></i> Doctors</a>
+    <a class="nav-link ms-2" href="AddPatients.aspx"><i class="fas fa-procedures"></i> Patients</a>
+    <a class="nav-link ms-2" href="Add_Patient_DentalHistory.aspx"><i class="fas fa-notes-medical"></i> Patient History</a>
+    <a class="nav-link ms-2" href="Patient_Examination_Details.aspx"><i class="fas fa-stethoscope"></i> Examinations</a>
+    <a class="nav-link ms-2" href="AddTreatmentPlan.aspx"><i class="fas fa-pills"></i> Treatment Plans</a>
+    <a class="nav-link ms-2" href="AddAppointment.aspx"><i class="fas fa-calendar-check"></i> Appointments</a>
+    <a class="nav-link ms-2" href="Upload_Patient_Documents.aspx"><i class="fas fa-file-upload"></i> Documents</a>
+</li>
 
-                                </ul>
-                            </li>
 
-                            <li class="nav-item">
-                                <a href="#s1menu" data-bs-toggle="collapse" class="nav-link text-center text-sm-start" role="button" aria-expanded="false" aria-controls="s1menu">
-                                    <i class="fas fa-clinic-medical"></i>
-                                    <span class="ms-3 d-none d-sm-inline">Reports</span>
-                                    <i class="fa fa-caret-down"></i>
-                                </a>
-                                <ul class="nav collapse ms-1 flex-column" id="s1menu" data-bs-parent="#menu">
-                                    <li class="nav-item">
-                                        <a class="nav-link ms-4 py-0" href="PatientReportFile.aspx">- Patient Reports</a>
-                                    </li>
-                                </ul>
-                            </li>
-                        </ul>
-                    </div>
+        <!-- Reports -->
+        <li class="nav-item mt-3">
+            <span class="nav-link fw-bold text-uppercase small text-muted">Reports</span>
+            <a class="nav-link ms-2" href="PatientReportFile.aspx"><i class="fas fa-file-medical-alt"></i> Patient Reports</a>
+        </li>
+    </ul>
+</nav>
 
-                    <div class="flex-grow-1">
-                        <!-- Add your other content here -->
-                    </div>
 
-                    <%--<div class="logout-button text-center mt-auto mb-3">
-                        <asp:Button ID="btnLogout" runat="server" CssClass="btnlogout" Text="Logout" OnClick="btnLogout_Click" />
-                    </div>--%>
-                </div>
-                <div class="right_part justify-content-between container-content">
-                    <div class="row">
-                        <div class="col w-100">
-                            <div>
-                                <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
-                                </asp:ContentPlaceHolder>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+
+                <!-- Main Content -->
+                <main class="col-md-10 ms-sm-auto content-area">
+                    <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server"></asp:ContentPlaceHolder>
+                </main>
             </div>
-            </div>
-       
-        <footer class="footer">
-            <p class="align-items-center text-center mt-3 ">&copy; Copyright @2024</p>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2024 Clinic Management System</p>
         </footer>
     </form>
-    <!-- jQuery -->
-    <script src="../Scripts/jquery-3.4.1.slim.min.js"></script>
-    <!-- DataTables JS -->
-    <script src="../Scripts/jquery.dataTables.min.js"></script>
-    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
-    <script type="text/javascript" src="https://cdn.datatables.net/1.10.20/js/jquery.dataTables.min.js"></script>
+
+    <!-- Scripts -->
     <script src="../Scripts/bootstrap.bundle.min.js"></script>
-    <script src="../Scripts/Master.js"></script>
 </body>
 </html>

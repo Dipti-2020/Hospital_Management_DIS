@@ -22,11 +22,11 @@ namespace CMS_Web
                 {
                     email = Session["Useremail"].ToString();
                 }
-                show_Doctorprofile_data(email);
-                lblSelectedDate.Text = "";
-                lblSelectedDate.Text = $"Appointment Today - {DateTime.Now.ToString("MMMM d, yyyy")}";
-                BindDentistDropdown();
-                ShowGridViewDetails(DateTime.Now);
+                //show_Doctorprofile_data(email);
+                //lblSelectedDate.Text = "";
+                //lblSelectedDate.Text = $"Appointment Today - {DateTime.Now.ToString("MMMM d, yyyy")}";
+                //BindDentistDropdown();
+                //ShowGridViewDetails(DateTime.Now);
             }
         }
         public void show_Doctorprofile_data(string MailID)
@@ -109,7 +109,7 @@ namespace CMS_Web
         {
             if (int.TryParse(ddDoctor.SelectedValue, out int doctorID) && doctorID > 0)
             {
-                BindAppointmentsGridView(doctorID);
+                //BindAppointmentsGridView(doctorID);
             }
             else
             {
@@ -157,25 +157,25 @@ namespace CMS_Web
         }
         protected void btnTreatmentDetails_Click(object sender, EventArgs e)
         {
-            My_Profile_BL my_Profile_BL = new My_Profile_BL();
-            LinkButton btn = (LinkButton)sender;
-            int appointmentID = Convert.ToInt32(btn.CommandArgument);
-            var appointmentDetails = my_Profile_BL.GetAppointmentDetailsBL(appointmentID);
-            if (appointmentDetails != null && appointmentDetails.Tables.Count > 0 && appointmentDetails.Tables[0].Rows.Count > 0)
-            {
-                DataRow row = appointmentDetails.Tables[0].Rows[0];
-                string patientName = row["PatientName"].ToString();
-                string doctorName = row["DoctorName"].ToString();
-                string patientId = row["PatientId"].ToString();
-                string doctorId = row["DoctorId"].ToString();
+            //My_Profile_BL my_Profile_BL = new My_Profile_BL();
+            //LinkButton btn = (LinkButton)sender;
+            //int appointmentID = Convert.ToInt32(btn.CommandArgument);
+            //var appointmentDetails = my_Profile_BL.GetAppointmentDetailsBL(appointmentID);
+            //if (appointmentDetails != null && appointmentDetails.Tables.Count > 0 && appointmentDetails.Tables[0].Rows.Count > 0)
+            //{
+            //    DataRow row = appointmentDetails.Tables[0].Rows[0];
+            //    string patientName = row["PatientName"].ToString();
+            //    string doctorName = row["DoctorName"].ToString();
+            //    string patientId = row["PatientId"].ToString();
+            //    string doctorId = row["DoctorId"].ToString();
 
-                string url = $"AddTreatmentDetails.aspx?AppointmentID={appointmentID}&PatientName={HttpUtility.UrlEncode(patientName)}&DoctorName={HttpUtility.UrlEncode(doctorName)}&PatientId={HttpUtility.UrlEncode(patientId)}&DoctorId={HttpUtility.UrlEncode(doctorId)}";
-                Response.Redirect(url);
-            }
-            else
-            {
-                Response.Write("<script>alert('No details found for the selected appointment.');</script>");
-            }
+            //    string url = $"AddTreatmentDetails.aspx?AppointmentID={appointmentID}&PatientName={HttpUtility.UrlEncode(patientName)}&DoctorName={HttpUtility.UrlEncode(doctorName)}&PatientId={HttpUtility.UrlEncode(patientId)}&DoctorId={HttpUtility.UrlEncode(doctorId)}";
+            //    Response.Redirect(url);
+            //}
+            //else
+            //{
+            //    Response.Write("<script>alert('No details found for the selected appointment.');</script>");
+            //}
         }
 
         protected void btnPendingAppointments_Click(object sender, EventArgs e)
